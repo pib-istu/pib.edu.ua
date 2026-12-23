@@ -1,0 +1,212 @@
+# AGENTS.md
+
+This file provides guidance to AI coding agents when working with code in this repository.
+
+## Project Overview
+
+Public website of the Poltava Institute of Business (pib.edu.ua): about 90 static pages in Ukrainian, ported from Joomla 2.5. Astro builds them from React components written in TSX. All content is written by hand in TSX; there is no CMS.
+
+React runs only at build time. The browser gets plain HTML, legacy scripts from `public/` and one small bundle built from `src/client.ts`.
+
+## Development Commands
+
+```bash
+npm start                  # Development server on port 3000
+npm run build              # Production build into dist/
+npm run serve              # Serve the production build on port 3000
+npm run check:types        # All type checks
+npm run check:types:ts     # Only `.ts` and `.tsx`, with TypeScript 7
+npm run check:types:astro  # Only what `astro check` covers, with TypeScript 6
+```
+
+Prefer npm scripts from `package.json` to running tools directly.
+
+Two TypeScript versions are installed on purpose: `@typescript/native` is TypeScript 7 and checks the code, while `typescript` stays on version 6 because `@astrojs/check` doesn't support 7 yet.
+
+`public/` is about 1.4 GB and every build copies it to `dist/`. Don't keep extra copies of `dist/`.
+
+## Architecture
+
+| Path | Purpose |
+| --- | --- |
+| `src/views/` | Pages. The file path is the URL: `views/pib/about.tsx` is `/pib/about/` |
+| `src/components/` | Components that views and the page frame use |
+| `src/App.tsx` | Page frame: header, footer and content wrappers |
+| `src/routes.ts` | List of views, used for pages and the sitemap |
+| `src/client.ts` | Entry of the browser bundle |
+| `src/pages/[...path].astro` | HTML document of every page |
+| `src/legacy.d.ts` | Types of globals that scripts in `public/` create |
+| `public/` | Files copied to the site as they are |
+
+- **Write TSX, not `.astro`.** `src/pages/[...path].astro` is the only `.astro` file. It exists because Astro can't route to `.tsx` and adds bundled scripts and styles only to a document written in `.astro`.
+- **A view** exports a component by default and, optionally, `title` and `Head`, a component with extra elements for `<head>`.
+- **Hooks with effects or state and event handlers do nothing**, because components never run in the browser. Put behaviour into `<Component>.client.ts` next to the component and import it in `src/client.ts`. Every page loads that bundle, so check that the elements exist before using them.
+- **The current path** comes from `PathnameContext` and always has a trailing slash.
+
+### Legacy Code
+
+- The order of scripts and stylesheets in `[...path].astro` matters. MooTools owns `$` and jQuery is only available as `jQuery`.
+- Scripts in `public/` find elements by ID and class, for example `#icetabs92`, `.ice-main-item`, `.divslide` and `.toggleDiv`. Search `public/` before renaming an ID or a class.
+- Browsers cache CSS and JS for a year. After changing a file in `public/` that pages load, add or increase the `?v` in its URL.
+- Files without references in the code may still have links from other sites. Don't delete or rename anything in `public/media` or `public/images` unless asked to.
+
+### URLs
+
+Keep existing URLs, including the trailing slash, `/sitemap.xml` and `/404.html`. Many file names are Cyrillic and contain spaces. The site is built and hosted on Linux, where names are case-sensitive, unlike on macOS.
+
+## Code Guidelines
+
+### Always Do
+
+- Read files before modifying them and understand the existing code first
+- Use `zod` to validate unknown input, such as API responses. Import `zod/mini` in code for the browser to keep the bundle small
+- Mark temporary solutions with `@todo` comments explaining why
+- Add a comment explaining the reason for every `preventDefault()` or `stopPropagation()` call
+
+### When Removing Code
+
+Check if removed functions, constants and types are used elsewhere and clean them up if not. Recursively check if cleaned-up code can also be removed.
+
+### When Renaming
+
+Keep one term per concept everywhere: component, prop, CSS class, element ID, file name. TypeScript doesn't read CSS or the scripts in `public/`, so a rename that stops at type-checked files compiles and then fails in the browser. Search for the raw string across every file type before calling the rename done.
+
+### Never Do
+
+- Introduce security vulnerabilities (XSS, injection, OWASP top 10)
+- Skip TypeScript types or use `any` without justification
+- Commit `.env` files or secrets. The repository is public
+- Push directly to `master`: it deploys to production
+
+### Prefer
+
+- **Dumb components** - Presentational components that get everything through props
+- **Proper HTML elements** - `<button>` and `<input>` over divs with handlers
+- **Early returns** - Use them instead of `else if` chains for cleaner control flow
+- **Inline until extraction pays** - A constant, helper, component or file exists because several places need the same behaviour and should change together, or because it is substantial enough to read on its own. Code that only looks alike stays separate, because it usually diverges. A shorter file alone is no reason to extract
+- **Plain constructs** - Model mutually exclusive steps or modes as one discriminated union, not as overlapping boolean checks. Use a direct expression rather than a generic helper that callers have to unpack
+
+### Comments
+
+- Code is the primary way to express intent. Prefer a clearer name or type over a comment, and default to none.
+- A comment earns its place only by telling the reader what the code can't:
+
+  - a non-obvious _why_ or deliberate choice
+  - a gotcha, requirement, or invariant a maintainer could silently break
+  - what a sentinel or magic value means (e.g. `0` = unsupported, `null` = unset)
+  - a `@todo` or `@deprecated` marker and the condition to remove it
+
+  Otherwise drop it. Don't restate or narrate mechanics.
+
+- Prefer JSDoc for comments on elements IDEs can refer to: variables, properties, functions, types, etc.
+- Indent multiline comments correctly:
+
+  ```tsx
+  /**
+   * Some example
+   *
+   * @note This is a multiline example
+   *       to show indentation
+   */
+  ```
+
+- If a comment you touch contradicts the code, fix or remove it.
+
+### TypeScript
+
+- **Avoid type casting** - Fix the types instead of using `as Type`. Casting should be the last resort.
+- **Avoid unnecessary type aliases** - Prefer `MyType | null` directly instead of `type MyNullableType = MyType | null`.
+- **Exhaustive switch statements** - Use `satisfies never` in the `default` case to catch unhandled values at compile time. Always include a fallback return after the check:
+
+  ```typescript
+  switch (type) {
+    case 'a':
+      return 'A'
+    default:
+      void (type satisfies never) // compile error if a new value is added
+      return 'fallback'
+  }
+  ```
+
+- **`const` arrow functions** - Write `const foo = () => {}`, not `function foo() {}`. Use `function` only where an arrow can't work (own `this`, generators, overloads).
+- **Classes for state and values** - State with a lifecycle (changing fields, timers, listeners) is a class, not module-level `let` variables or a factory returning closures. A small utility around one timer can stay a function. Decoded API data stays plain, and a class is not a namespace for static functions.
+
+### Naming
+
+- **Booleans** - Prefix boolean values with `is`, `has`, `can`, `should` or similar: `shouldShowSidebar`, not `showSidebar`.
+- **Functions** - Start function names with a verb, so they don't read as values: `findFileInfo`, not `fileInfo`. Components and callback props keep their conventions (`FrontNews`, `onClick`).
+- **Constants** - Fixed module-level values such as limits, settings and lookup tables are `SCREAMING_SNAKE_CASE`. Functions and computed values stay camelCase.
+
+### Components
+
+- **Don't leak external details into component props** - Components should not know _why_ they're in a certain state, only _that_ they are. Prefer generic prop names (`disabled`) over business-logic names (`isAdmissionClosed`).
+
+### Accessibility
+
+- `role='presentation'`, `aria-hidden`, or `alt=''` on decorative elements
+- `aria-label` on elements without text (icon buttons)
+- `:focus-visible` for keyboard-only focus outlines
+
+### Styling
+
+Styles are global CSS files in `public/assets/pib/css/`, listed in `src/pages/[...path].astro`.
+
+- Keep selectors simple and flat
+- Use mobile-first media queries (`min-width`, not `max-width`)
+- Explain magic numbers with a comment
+- Prefer unitless `line-height` (`1.5`, not `24px`), so it scales with font size
+- Use `background-color` (not the `background` shorthand) when setting only a solid color
+- Avoid wildcard selectors (`> *`). Use specific classes instead
+- Don't add CSS properties without a clear purpose
+- **Disabled elements**: Prefer `cursor: default` (not `not-allowed`) and `:disabled` (not a `.disabled` class) for native form elements
+
+### Error Handling
+
+- **Error messages** - Name the condition (`Connection timeout`) or the step that failed. In logs, start with `Failed to X`, not `Unable to X`
+- **Handle once** - Either log an error or propagate it, not both
+- **Don't discard promises with `void`** - Catch and log instead: `promise.catch((error) => console.error('Failed to load the schedule', error))`
+- **Error variable name** - Use `error`, not `err` or `e`
+
+### Where Code Lives
+
+- **Group by purpose** - A folder holds one feature or concept, and its subfolders hold that concept's parts.
+- **One named thing per file** - A file is named after the one thing it holds or the role it plays: `<Component>.tsx`, `<Component>.client.ts`, `<Component>.helpers.ts`. A lone helper, constant or type doesn't get a file of its own.
+- **Code lives with what it's about** - A helper, constant or type that only one file uses stays in that file. Code several files share sits at the narrowest scope that holds them.
+
+## Verifying Changes
+
+There are no automated tests. After a change:
+
+1. Run `npm run check:types` and `npm run build`.
+2. Open the affected pages from `npm run serve` in a browser and check the console for new errors.
+3. If you touched shared markup, styles or scripts, also check the home page sliders, the schedule popup in the top bar, the accordions on `/entrant/entrance/` and `/business-college/entrance/`, and the active menu items.
+
+## Git & PR Workflow
+
+### Branch Naming
+
+`feature/{feature-name}` or `hotfix/{description}`
+
+### Commits
+
+[Semantic Commit Messages](https://gist.github.com/joshbuchea/6f47e86d2510bce28f8e7f42ae84c716), with a scope where it helps: `feat(teasers): update teasers`
+
+- Organize changes into relevant standalone commits with a readable history
+- Focus on **what** changed and **why**. Don't list changed files
+- Don't amend commits that were already pushed, unless asked to
+
+### Pull Requests
+
+- Keep them small and focused. Don't mix features with refactoring
+- CI checks types and builds every pull request. Merging to `master` deploys to production
+- The description is a self-contained, high-level summary:
+
+  - **What changed**: the effect on the site, not code mechanics
+  - **Why**: the goal behind the change
+  - **Technical details**: only for decisions that aren't obvious from the diff, tricky edge cases or non-obvious implications
+  - **Testing**: how the change was checked
+  - **Scope boundaries**: what's intentionally left out or deferred
+  - **Visuals**: screenshots for visible changes
+
+- Update the title and description when pushing changes that affect the scope. Read the current description again before editing, so you don't override someone's edits
+- When addressing review comments, reply with a message starting with `code: ` explaining what was done and why
