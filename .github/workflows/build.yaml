@@ -98,6 +98,14 @@ jobs:
           DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
           DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: |
+          ssh_command="ssh -p $DEPLOY_PORT -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
+
+          # cPanel keeps the PHP version of the site in the server's `.htaccess`, which the build overwrites, so carry it over
+          rsync --ignore-missing-args -e "$ssh_command" "$DEPLOY_USER@$DEPLOY_HOST:${DEPLOY_PATH%/}/.htaccess" "$RUNNER_TEMP/server.htaccess"
+          if [ -f "$RUNNER_TEMP/server.htaccess" ]; then
+            sed -n '/^# php -- BEGIN cPanel-generated handler/,/^# php -- END cPanel-generated handler/p' "$RUNNER_TEMP/server.htaccess" >> dist/.htaccess
+          fi
+
           rsync --recursive --links --checksum --compress \
             --delete-delay --delay-updates \
             --itemize-changes --human-readable --stats \
@@ -107,5 +115,5 @@ jobs:
             --filter='P /media/schedule/' \
             --filter='P error_log' \
             ${DRY_RUN:+"$DRY_RUN"} \
-            -e "ssh -p $DEPLOY_PORT -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
+            -e "$ssh_command" \
             dist/ "$DEPLOY_USER@$DEPLOY_HOST:${DEPLOY_PATH%/}/"
