@@ -6,7 +6,7 @@ import App from '../App'
 import { ROUTES } from '../routes'
 
 export const getStaticPaths = () =>
-  ROUTES.map(({ path, pathname, view }) => ({ params: { path: path || undefined }, props: { pathname, view } }))
+  ROUTES.map(({ path, view }) => ({ params: { path: path || undefined }, props: { pathname: `/${path}`, view } }))
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>
 

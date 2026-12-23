@@ -4,15 +4,14 @@ import { PathnameContext } from '../PathnameContext'
 
 type NavLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & { readonly to: string }
 
-const NavLink: FC<NavLinkProps> = ({ children, ...props }) => {
+const NavLink: FC<NavLinkProps> = ({ children, to, ...props }) => {
   const pathname = useContext(PathnameContext)
-  const isExternal = props.to.includes('//') || props.target === '_blank'
+  const isExternal = to.includes('//') || props.target === '_blank'
 
   if (isExternal) return (
-    <a {...props} href={props.to}>{children}</a>
+    <a {...props} href={to}>{children}</a>
   )
 
-  const { to, className = '', ...rest } = props
   const encodedTo = encodeURI(to)
   const isCurrent = pathname === encodedTo
   const isPartiallyCurrent = pathname.startsWith(encodedTo)
@@ -20,8 +19,8 @@ const NavLink: FC<NavLinkProps> = ({ children, ...props }) => {
   return (
     <a
       aria-current={isCurrent ? 'page' : undefined}
-      {...rest}
-      className={`${isPartiallyCurrent ? 'active' : ''} ${isCurrent ? 'current' : ''} ${className}`}
+      {...props}
+      className={`${isPartiallyCurrent ? 'active' : ''} ${isCurrent ? 'current' : ''} ${props.className ?? ''}`}
       href={to}
     >
       {children}
@@ -42,21 +41,6 @@ const Loc: FC<PropsWithChildren<Matcher>> = ({ children, match, shouldBeExact = 
 }
 
 type NavItemProps = HTMLAttributes<HTMLLIElement> & Matcher
-
-const NavSection: FC<NavItemProps> = ({ children, ...props }) => {
-  const { match, shouldBeExact = false, className = '', ...rest } = props
-  const pathname = useContext(PathnameContext)
-  const hasMatch = shouldBeExact ? pathname === match : pathname.startsWith(match);
-
-  return (
-    <li
-      {...rest}
-      className={`${hasMatch ? 'active' : ''} ${className}`}
-    >
-      {children}
-    </li>
-  )
-}
 
 const NavItem: FC<NavItemProps> = ({ children, ...props }) => {
   const { match, shouldBeExact = false, className = '', ...rest } = props
@@ -102,7 +86,7 @@ export default () => {
     <div className="bottom_end">
       <ul className="menu" id="other_menu">
         <Loc match="/home">
-        <NavSection match="/" shouldBeExact={true} id="item-101" className="lvl1 deeper parent">
+        <NavItem match="/" shouldBeExact={true} id="item-101" className="lvl1 deeper parent">
           <NavLink to="/">Головна</NavLink>
           <ul>
             <li id="item-179"><span className="separator"> </span></li>
@@ -110,11 +94,11 @@ export default () => {
             <NavItemLink id="item-138" to="/home/events">Розклад подій</NavItemLink>
             <NavItemLink id="item-139" to="/home/reviews">Відгуки</NavItemLink>
           </ul>
-        </NavSection>
+        </NavItem>
         </Loc>
 
         <Loc match="/pib">
-        <NavSection match="/pib" id="item-102" className="lvl1 deeper parent">
+        <NavItem match="/pib" id="item-102" className="lvl1 deeper parent">
           <NavLink to="/pib">ПІБ МНТУ</NavLink>
           <ul>
             <li id="item-180"><span className="separator"> </span></li>
@@ -124,15 +108,15 @@ export default () => {
             <NavItemLink id="item-151" to="/pib/public-info">Публічна інформація</NavItemLink>
             <li id="item-193"><span className="separator"> </span></li>
           </ul>
-        </NavSection>
+        </NavItem>
         </Loc>
 
         <Loc match='/entrant'>
-        <NavSection match='/entrant' id="item-103" className="lvl1 deeper parent">
+        <NavItem match='/entrant' id="item-103" className="lvl1 deeper parent">
           <NavLink to="/entrant/courses">Абітурієнту</NavLink>
           <ul>
             <li id="item-181"><span className="separator"> </span></li>
-            <NavSection match='/entrant/courses' id="item-140" className="deeper parent">
+            <NavItem match='/entrant/courses' id="item-140" className="deeper parent">
               <NavLink to="/entrant/courses">Спеціальності</NavLink>
               <Loc match='/entrant/courses'>
                 <ul>
@@ -149,9 +133,9 @@ export default () => {
                   {/* <NavItemLink id="item-190" to="/entrant/courses/course-ecology">Екологія</NavItemLink> */}
                 </ul>
               </Loc>
-            </NavSection>
+            </NavItem>
             <NavItemLink id="item-147" to="/entrant/military">Військова кафедра</NavItemLink>
-            <NavSection match='/entrant/entrance' id="item-152" className="deeper parent">
+            <NavItem match='/entrant/entrance' id="item-152" className="deeper parent">
               <NavLink to="/entrant/entrance">Вступ до ПІБ МНТУ</NavLink>
               <Loc match='/entrant/entrance'>
                 <ul>
@@ -163,20 +147,20 @@ export default () => {
                   <NavItemLink id="item-235" to="/media/docs/entrant/Список рекомендованих до зарахування на основі ПЗСО заочна форма.pdf" target="_blank">Список рекомендованих до зарахування на основі ПЗСО (заочна форма)</NavItemLink>
                 </ul>
               </Loc>
-            </NavSection>
+            </NavItem>
             <NavItemLink id="item-156" to="/entrant/faq">Часто запитують</NavItemLink>
             {/* <NavItemLink id="item-175" to="/entrant/list">Рейтинговий список вступників</NavItemLink> */}
             {/* <NavItemLink id="item-176" to="/entrant/apply">Подати заявку на вступ</NavItemLink> */}
           </ul>
-        </NavSection>
+        </NavItem>
         </Loc>
 
         <Loc match='/business-college'>
-        <NavSection match='/business-college' id="item-146" className="lvl1 deeper parent">
+        <NavItem match='/business-college' id="item-146" className="lvl1 deeper parent">
           <NavLink to="/business-college/about">Бізнес-коледж</NavLink>
           <ul>
               <li id="item-162"><span className="separator"> </span></li>
-              <NavSection match='/business-college/courses' id="item-218" className="deeper parent">
+              <NavItem match='/business-college/courses' id="item-218" className="deeper parent">
                 <NavLink to="/business-college/about">Спеціальності</NavLink>
                 <Loc match='/business-college/courses'>
                   <ul>
@@ -189,9 +173,9 @@ export default () => {
                     <NavItemLink id="item-232" to="/business-college/courses/course-college-petroleum-engineering-and-technology">Нафтогазова інженерія та технології</NavItemLink>
                   </ul>
                 </Loc>
-              </NavSection>
+              </NavItem>
               <NavItemLink id="item-220" to="/business-college/about">Про коледж</NavItemLink>
-              <NavSection match='/business-college/entrance' id="item-219" className="deeper parent">
+              <NavItem match='/business-college/entrance' id="item-219" className="deeper parent">
                 <NavLink to="/business-college/entrance">Вступ до коледжу</NavLink>
                 <Loc match='/business-college/entrance'>
                   <ul>
@@ -201,13 +185,13 @@ export default () => {
                     <NavItemLink id="item-235" to="/media/docs/business-college/Список рекомендованих до зарахування 2022.pdf" target="_blank">Список рекомендованих до зарахування</NavItemLink>
                   </ul>
                 </Loc>
-              </NavSection>
+              </NavItem>
           </ul>
-        </NavSection>
+        </NavItem>
         </Loc>
 
         <Loc match='/other'>
-        <NavSection match='/other' id="item-104" className="lvl1 deeper parent">
+        <NavItem match='/other' id="item-104" className="lvl1 deeper parent">
           <a href="#">Студенту</a>
           <ul>
             <li id="item-182"><span className="separator"> </span></li>
@@ -218,22 +202,22 @@ export default () => {
             <NavItemLink id="item-160" to="/other/pib-student-self-governance">Студентське самоврядування інституту</NavItemLink>
             <NavItemLink id="item-160" to="/other/ombudsman">Офіс студентського омбудсмена</NavItemLink>
           </ul>
-        </NavSection>
+        </NavItem>
         </Loc>
 
         <Loc match='/contact'>
-        <NavSection match='/contact' id="item-106" className="lvl1 deeper parent">
+        <NavItem match='/contact' id="item-106" className="lvl1 deeper parent">
           <NavLink to="/contact">Контакти</NavLink>
           <ul>
             <NavItemLink id="item-207" to="/contact/email">Написати email ПІБ МНТУ</NavItemLink>
           </ul>
-        </NavSection>
+        </NavItem>
         </Loc>
 
         {/* <Loc match='/sitemap'>
-        <NavSection match='/sitemap' id="item-106" className="lvl1 deeper parent">
+        <NavItem match='/sitemap' id="item-106" className="lvl1 deeper parent">
           <NavItemLink id="item-107" to="/sitemap">Мапа сайту</NavItemLink>
-        </NavSection>
+        </NavItem>
         </Loc> */}
       </ul>
     </div>

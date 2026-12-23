@@ -12,7 +12,4 @@ interface View {
 export const ROUTES = Object.entries(import.meta.glob<View>('./views/**/*.tsx', { eager: true }))
   .map(([file, view]) => ({ file: file.replace(/^\.\/views\/|\.tsx$/g, ''), view }))
   .sort((a, b) => (a.file < b.file ? -1 : 1))
-  .map(({ file, view }) => {
-    const path = file.replace(/(^|\/)index$/, '')
-    return { path, pathname: path === '' ? '/' : `/${path}/`, view }
-  })
+  .map(({ file, view }) => ({ path: file.replace(/(^|\/)index$/, ''), view }))

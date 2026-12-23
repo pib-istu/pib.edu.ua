@@ -8,15 +8,14 @@ const COL_STYLE: CSSProperties = { width: '280px' }
 // @todo Workarounds https://github.com/stylelint/stylelint/issues/4490
 COL_STYLE.float = 'left'
 
-const NavLink: FC<NavLinkProps> = ({ children, ...props }) => {
+const NavLink: FC<NavLinkProps> = ({ children, to, ...props }) => {
   const pathname = useContext(PathnameContext)
-  const isExternal = props.to.includes('//')
+  const isExternal = to.includes('//')
 
   if (isExternal) return (
-    <a {...props} href={props.to}>{children}</a>
+    <a {...props} href={to}>{children}</a>
   )
 
-  const { to, className = '', ...rest } = props
   const encodedTo = encodeURI(to)
   const isCurrent = pathname === encodedTo
   const isPartiallyCurrent = pathname.startsWith(encodedTo)
@@ -24,8 +23,8 @@ const NavLink: FC<NavLinkProps> = ({ children, ...props }) => {
   return (
     <a
       aria-current={isCurrent ? 'page' : undefined}
-      {...rest}
-      className={`${isPartiallyCurrent ? 'icemega_active active' : ''} ${isCurrent ? 'current' : ''} ${className}`}
+      {...props}
+      className={`${isPartiallyCurrent ? 'icemega_active active' : ''} ${isCurrent ? 'current' : ''} ${props.className ?? ''}`}
       href={to}
     >
       {children}
