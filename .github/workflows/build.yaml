@@ -104,6 +104,7 @@ jobs:
             --filter='P /.well-known/' \
             --filter='P /cgi-bin/' \
             --filter='P /.htaccess' \
+            --filter='P /media/schedule/' \
             --filter='P error_log' \
             ${DRY_RUN:+"$DRY_RUN"} \
             -e "ssh -p $DEPLOY_PORT -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
