@@ -6,37 +6,69 @@ import App from '../App'
 import { ROUTES } from '../routes'
 
 export const getStaticPaths = () =>
-  ROUTES.map(({ path, view }) => ({ params: { path: path || undefined }, props: { pathname: `/${path}`, view } }))
+  ROUTES.map(({ path, view }) => ({
+    params: { path: path || undefined },
+    props: { pathname: `/${path}`, view },
+  }))
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>
 
 const { pathname, view } = Astro.props
-const { default: View, title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Головна', Head } = view
+const {
+  default: View,
+  title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Головна',
+  Head,
+} = view
 ---
 
 <!doctype html>
 <html lang="uk-ua">
   <head>
     <meta charset="UTF-8" />
-    <meta name="description" content="Сайт Полтавського інституту Бізнесу Міжнародного науково-технічного університету імені академіка Бугая - все про ПІБ МНТУ для абітурієнтів" />
+    <meta
+      name="description"
+      content="Сайт Полтавського інституту Бізнесу Міжнародного науково-технічного університету імені академіка Бугая - все про ПІБ МНТУ для абітурієнтів"
+    />
 
     {/*
       Legacy scripts depend on this order and on running before `client.ts`:
       MooTools owns `$`, so jQuery has to load after it and give `$` back with `noConflict`.
       `is:inline` keeps Astro from bundling and deferring them.
     */}
-    <script is:inline src="https://connect.facebook.net/ru_RU/all.js?hash=ab35b7708555c021057c617c95543681&amp;ua=modern_es6" crossorigin="anonymous"></script>
-    <script is:inline id="twitter-wjs" src="//platform.twitter.com/widgets.js"></script>
-    <script is:inline id="facebook-jssdk" src="//connect.facebook.net/ru_RU/all.js#xfbml=1"></script>
+    <script
+      is:inline
+      src="https://connect.facebook.net/ru_RU/all.js?hash=ab35b7708555c021057c617c95543681&amp;ua=modern_es6"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      is:inline
+      id="twitter-wjs"
+      src="//platform.twitter.com/widgets.js"
+    ></script>
+    <script
+      is:inline
+      id="facebook-jssdk"
+      src="//connect.facebook.net/ru_RU/all.js#xfbml=1"
+    ></script>
     <script is:inline src="https://ssl.google-analytics.com/ga.js"></script>
     <script is:inline src="/media/system/js/mootools-core.js"></script>
     <script is:inline src="/media/system/js/mootools-more.js"></script>
     <script is:inline src="/modules/mod_icetabs/assets/script_16.js"></script>
-    <script is:inline src="https://ajax.googleapis.com/ajax/libs/jquery/1.6.4/jquery.min.js"></script>
+    <script
+      is:inline
+      src="https://ajax.googleapis.com/ajax/libs/jquery/1.6.4/jquery.min.js"
+    ></script>
     <script is:inline src="/assets/pib/js/showHide.js"></script>
-    <script is:inline charset="utf-8" src="https://platform.twitter.com/js/button.e24f3bcdec527b80b9c80e88b62047c3.js"></script>
+    <script
+      is:inline
+      charset="utf-8"
+      src="https://platform.twitter.com/js/button.e24f3bcdec527b80b9c80e88b62047c3.js"
+    ></script>
 
-    <link rel="stylesheet" href="/modules/mod_icemegamenu/themes/css3/css/css3_icemegamenu.css" />
+    <link
+      rel="stylesheet"
+      href="/modules/mod_icemegamenu/themes/css3/css/css3_icemegamenu.css"
+    />
     <link rel="stylesheet" href="/assets/pib/css/base.css?v7" />
     <link rel="stylesheet" href="/assets/pib/css/other.css?v7" />
     <link rel="stylesheet" href="/assets/pib/css/joomla.css" />
@@ -50,7 +82,7 @@ const { default: View, title = 'ПІБ МНТУ - Полтавський інс�
     <script is:inline>
       Object.assign(window, {
         $defined(obj) {
-          return (obj != undefined);
+          return obj != undefined
         },
         $clear(a) {
           clearInterval(a)
@@ -60,12 +92,12 @@ const { default: View, title = 'ПІБ МНТУ - Полтавський інс�
           Object.append(a, b)
           a.appended = true
           return a
-        }
+        },
       })
     </script>
 
     <script is:inline>
-      jQuery.noConflict();
+      jQuery.noConflict()
     </script>
 
     {/* prettier-ignore */}

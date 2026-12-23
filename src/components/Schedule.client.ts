@@ -4,14 +4,26 @@ import { findFileInfo } from './Files.helpers'
 const SCHEDULE_URL = 'https://pib.edu.ua/api/schedule-files/'
 
 /** The endpoint returns `null` when the server has no schedule folder */
-const ScheduleFiles = z.nullable(z.array(z.object({
-  name: z.string(),
-  ext: z._default(z.string(), ''),
-  url: z.string(),
-})))
+const ScheduleFiles = z.nullable(
+  z.array(
+    z.object({
+      name: z.string(),
+      ext: z._default(z.string(), ''),
+      url: z.string(),
+    }),
+  ),
+)
 
 /** Must match the markup of `File` in `Files.tsx` */
-const createFileItem = ({ name, ext, url }: { name: string, ext: string, url: string }) => {
+const createFileItem = ({
+  name,
+  ext,
+  url,
+}: {
+  name: string
+  ext: string
+  url: string
+}) => {
   const info = findFileInfo(ext)
 
   const icon = document.createElement('img')
@@ -49,5 +61,6 @@ const loadSchedule = async (lists: NodeListOf<Element>) => {
   lists.forEach((list) => list.replaceChildren(...files.map(createFileItem)))
 }
 
-loadSchedule(document.querySelectorAll('[data-schedule] ul'))
-  .catch((error) => console.error('Failed to fetch schedule files', error))
+loadSchedule(document.querySelectorAll('[data-schedule] ul')).catch((error) =>
+  console.error('Failed to fetch schedule files', error),
+)

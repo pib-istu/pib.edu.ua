@@ -10,13 +10,14 @@ interface Props {
 }
 
 const App: FC<Props> = ({ pathname, view: View }) => {
-  if (pathname === '/') return (
-    <PathnameContext value={pathname}>
-      <FrontHeader />
-      <View />
-      <Footer />
-    </PathnameContext>
-  )
+  if (pathname === '/')
+    return (
+      <PathnameContext value={pathname}>
+        <FrontHeader />
+        <View />
+        <Footer />
+      </PathnameContext>
+    )
 
   return (
     <PathnameContext value={pathname}>

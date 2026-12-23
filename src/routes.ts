@@ -9,7 +9,12 @@ interface View {
 }
 
 /** The file path in `views/` is the URL: `views/pib/about.tsx` is `/pib/about/` */
-export const ROUTES = Object.entries(import.meta.glob<View>('./views/**/*.tsx', { eager: true }))
-  .map(([file, view]) => ({ file: file.replace(/^\.\/views\/|\.tsx$/g, ''), view }))
+export const ROUTES = Object.entries(
+  import.meta.glob<View>('./views/**/*.tsx', { eager: true }),
+)
+  .map(([file, view]) => ({
+    file: file.replace(/^\.\/views\/|\.tsx$/g, ''),
+    view,
+  }))
   .sort((a, b) => (a.file < b.file ? -1 : 1))
   .map(({ file, view }) => ({ path: file.replace(/(^|\/)index$/, ''), view }))

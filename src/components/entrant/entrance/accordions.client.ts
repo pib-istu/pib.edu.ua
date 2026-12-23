@@ -34,4 +34,5 @@ const startAccordions = (jQuery: LegacyJQueryStatic) => {
 }
 
 // `showHide` adds handlers to the whole document, so it must not run on other pages
-if (window.jQuery && document.querySelector('.divslide2, .divslide3')) startAccordions(window.jQuery)
+if (window.jQuery && document.querySelector('.divslide2, .divslide3'))
+  startAccordions(window.jQuery)

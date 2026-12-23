@@ -6,9 +6,7 @@ export default () => {
   return (
     <WithSidebar shouldShowSidebar={true}>
       <div id="page-header">
-        <h1 className="text">
-          Наукоа діяльність
-        </h1>
+        <h1 className="text">Наукоа діяльність</h1>
       </div>
 
       <br />

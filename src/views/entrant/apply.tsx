@@ -1,7 +1,6 @@
 import { WithSidebar } from 'components/WithSidebar'
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Подати заявку на вступ"
 
-
 export default () => {
   return (
     <WithSidebar shouldShowSidebar={true}>
@@ -13,33 +12,35 @@ export default () => {
       <script src="/components/com_chronoforms/js/formcheck/lang/ru.js"></script> */}
 
       <div id="page-header">
-        <h1 className="text">
-          Подати заявку на вступ
-        </h1>
+        <h1 className="text">Подати заявку на вступ</h1>
       </div>
 
       <p>Дякуємо за вибір ПІБ МНТУ!</p>
-      <p>Для того, щоб подати заявку на вступ, будь ласка, зв'яжіться з нами зручним для вас способом:</p>
+      <p>
+        Для того, щоб подати заявку на вступ, будь ласка, зв'яжіться з нами
+        зручним для вас способом:
+      </p>
 
       <br />
       <br />
 
       <div className="center">
         <p>
-          <a href="mailto:info@pib.edu.ua?subject=Заявка%20на%20вступ" className="highlight gold" style={{ display: 'inline-block', padding: '20px'}} target="_blank">
+          <a
+            href="mailto:info@pib.edu.ua?subject=Заявка%20на%20вступ"
+            className="highlight gold"
+            style={{ display: 'inline-block', padding: '20px' }}
+            target="_blank"
+          >
             Написати листа
           </a>
         </p>
 
         <p>
           Або зателефонуйте нам за номером{' '}
-          <span className="orange bold">
-            (0532) 50-81-78
-          </span>
+          <span className="orange bold">(0532) 50-81-78</span>
         </p>
       </div>
-
-
 
       {/* <form action="https://pib.edu.ua/entrant/apply?chronoform=Contact_apply&event=submit" name="Contact_apply" id="chronoform_Contact_apply" method="post" className="Chronoform hasValidation">
         <div className="ccms_form_element cfdiv_text" id="input_admin_name_container_div" style={{}}>

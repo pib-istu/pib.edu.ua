@@ -27,16 +27,16 @@ Two TypeScript versions are installed on purpose: `@typescript/native` is TypeSc
 
 ## Architecture
 
-| Path | Purpose |
-| --- | --- |
-| `src/views/` | Pages. The file path is the URL: `views/pib/about.tsx` is `/pib/about/` |
-| `src/components/` | Components that views and the page frame use |
-| `src/App.tsx` | Page frame: header, footer and content wrappers |
-| `src/routes.ts` | List of views, used for pages and the sitemap |
-| `src/client.ts` | Entry of the browser bundle |
-| `src/pages/[...path].astro` | HTML document of every page |
-| `src/legacy.d.ts` | Types of globals that scripts in `public/` create |
-| `public/` | Files copied to the site as they are |
+| Path                        | Purpose                                                                 |
+| --------------------------- | ----------------------------------------------------------------------- |
+| `src/views/`                | Pages. The file path is the URL: `views/pib/about.tsx` is `/pib/about/` |
+| `src/components/`           | Components that views and the page frame use                            |
+| `src/App.tsx`               | Page frame: header, footer and content wrappers                         |
+| `src/routes.ts`             | List of views, used for pages and the sitemap                           |
+| `src/client.ts`             | Entry of the browser bundle                                             |
+| `src/pages/[...path].astro` | HTML document of every page                                             |
+| `src/legacy.d.ts`           | Types of globals that scripts in `public/` create                       |
+| `public/`                   | Files copied to the site as they are                                    |
 
 - **Write TSX, not `.astro`.** `src/pages/[...path].astro` is the only `.astro` file. It exists because Astro can't route to `.tsx` and adds bundled scripts and styles only to a document written in `.astro`.
 - **A view** exports a component by default and, optionally, `title` and `Head`, a component with extra elements for `<head>`.

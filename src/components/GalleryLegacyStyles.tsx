@@ -1,10 +1,16 @@
 export default () => {
   return (
     <>
-        <link rel="stylesheet" href="/modules/mod_phocagallery_image/css/phocagallery_module_image.css" />
-        <link rel="stylesheet" href="/components/com_phocagallery/assets/phocagallery.css" />
+      <link
+        rel="stylesheet"
+        href="/modules/mod_phocagallery_image/css/phocagallery_module_image.css"
+      />
+      <link
+        rel="stylesheet"
+        href="/components/com_phocagallery/assets/phocagallery.css"
+      />
 
-        {/* <Script html={`
+      {/* <Script html={`
           Shadowbox.loadSkin("classic", "/components/com_phocagallery/assets/js/shadowbox/src/skin");
           Shadowbox.loadLanguage("en", "/components/com_phocagallery/assets/js/shadowbox/src/lang");
           Shadowbox.loadPlayer(["img"], "/components/com_phocagallery/assets/js/shadowbox/src/player");
@@ -13,7 +19,7 @@ export default () => {
           });
         `} /> */}
 
-        {/* <link rel="stylesheet" href="/components/com_phocagallery/assets/js/shadowbox/src/skin/classic/skin.css" />
+      {/* <link rel="stylesheet" href="/components/com_phocagallery/assets/js/shadowbox/src/skin/classic/skin.css" />
         <script src="/components/com_phocagallery/assets/js/shadowbox/src/skin/classic/skin.js"></script>
         <script src="/components/com_phocagallery/assets/js/shadowbox/src/lang/shadowbox-en.js"></script>
         <script src="/components/com_phocagallery/assets/js/shadowbox/src/player/shadowbox-img.js"></script>

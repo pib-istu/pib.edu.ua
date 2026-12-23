@@ -6,12 +6,26 @@ interface NavItemProps {
   shouldUseSingleLine?: boolean
 }
 
-const NavItem: FC<NavItemProps> = ({ imageSrc, heading, shouldUseSingleLine = true }) => {
+const NavItem: FC<NavItemProps> = ({
+  imageSrc,
+  heading,
+  shouldUseSingleLine = true,
+}) => {
   return (
-    <li style={{width: '322px', height: '74px'}}>
+    <li style={{ width: '322px', height: '74px' }}>
       <div>
-        <img width="88" height="50" style={{ objectFit: 'cover' }} src={imageSrc} alt="" />
-        <h4 className={`ice-title ${shouldUseSingleLine ? 'singleline' : 'doubleline'}`}>{heading}</h4>
+        <img
+          width="88"
+          height="50"
+          style={{ objectFit: 'cover' }}
+          src={imageSrc}
+          alt=""
+        />
+        <h4
+          className={`ice-title ${shouldUseSingleLine ? 'singleline' : 'doubleline'}`}
+        >
+          {heading}
+        </h4>
       </div>
     </li>
   )
@@ -24,19 +38,31 @@ interface ItemProps extends HTMLAttributes<HTMLDivElement> {
   target?: string
 }
 
-const Item: FC<ItemProps> = ({ url, imageSrc, heading, target, children, ...props }) => {
+const Item: FC<ItemProps> = ({
+  url,
+  imageSrc,
+  heading,
+  target,
+  children,
+  ...props
+}) => {
   return (
     <div className="ice-main-item" {...props}>
       <div className="ice-description">
+        <a className="ice-readmore" target={target} href={url} title={heading}>
+          <img
+            width="615"
+            height="353"
+            style={{ objectFit: 'cover' }}
+            src={imageSrc}
+            alt=""
+          />
+        </a>
         <a
-          className="ice-readmore"
+          className="ice-description-inside block center"
           target={target}
           href={url}
-          title={heading}
         >
-          <img width="615" height="353" style={{ objectFit: 'cover' }} src={imageSrc} alt="" />
-        </a>
-        <a className="ice-description-inside block center" target={target} href={url}>
           <h3 className="ice-title dashed gold">{heading}</h3>
           {children}
           <span className="ice-readmore">Дізнатися&nbsp;більше</span>
@@ -48,34 +74,41 @@ const Item: FC<ItemProps> = ({ url, imageSrc, heading, target, children, ...prop
 
 const TEASERS = [
   {
-    heading: "Вступ 2025",
-    url: "/images/hero/вступ-2025.png",
-    target: "_blank",
-    imageSrc: "/images/hero/вступ-2025.png",
+    heading: 'Вступ 2025',
+    url: '/images/hero/вступ-2025.png',
+    target: '_blank',
+    imageSrc: '/images/hero/вступ-2025.png',
     children: null,
   },
   {
-    heading: "6 кроків для вступу",
-    url: "/images/hero/вступ-2025-кроки.png",
-    target: "_blank",
-    imageSrc: "/images/hero/вступ-2025-кроки.png",
+    heading: '6 кроків для вступу',
+    url: '/images/hero/вступ-2025-кроки.png',
+    target: '_blank',
+    imageSrc: '/images/hero/вступ-2025-кроки.png',
     shouldUseSingleLine: false,
   },
   // Вступ без ЗНО
   // <img src="images/hero/without-oir.jpg" border="0" alt="" />
   // <p>Можливість вступу без ЗНО для випускників середніх загальноосвітніх навчальних закладів</p>
   {
-    heading: "Вступ без ЗНО",
-    url: "/images/hero/ФПБК%20ВСТУП%20БЕЗ%20%20ЗНО.doc",
+    heading: 'Вступ без ЗНО',
+    url: '/images/hero/ФПБК%20ВСТУП%20БЕЗ%20%20ЗНО.doc',
     target: '_blank',
-    imageSrc: "/images/hero/1.jpg",
-    children: <p>Перелік спеціальностей та умов за яких можливий вступ без ЗНО</p>,
+    imageSrc: '/images/hero/1.jpg',
+    children: (
+      <p>Перелік спеціальностей та умов за яких можливий вступ без ЗНО</p>
+    ),
   },
   {
-    heading: "Полтавський бізнес-коледж",
-    url: "/business-college/about",
-    imageSrc: "/images/hero/business-college.jpg",
-    children: <p>Запрошуємо на навчання випускників 9-х, 11-х класів до бізнес-коледжу із зарахування на III курс ПІБ МНТУ після закінчення</p>,
+    heading: 'Полтавський бізнес-коледж',
+    url: '/business-college/about',
+    imageSrc: '/images/hero/business-college.jpg',
+    children: (
+      <p>
+        Запрошуємо на навчання випускників 9-х, 11-х класів до бізнес-коледжу із
+        зарахування на III курс ПІБ МНТУ після закінчення
+      </p>
+    ),
   },
 
   // {
@@ -90,27 +123,38 @@ const TEASERS = [
   // <img src="images/hero/spec-rel.jpg" border="0" alt="" />
   // <p>Унікальна спеціалізація для випускників духовних навчальних закладів та осіб, які бажають отримати вищу освіту</p>
   {
-    heading: "Військова кафедра",
-    url: "/images/hero/military-2023.png",
+    heading: 'Військова кафедра',
+    url: '/images/hero/military-2023.png',
     target: '_blank',
-    imageSrc: "/images/hero/military-2023.png",
+    imageSrc: '/images/hero/military-2023.png',
     children: null,
-  }
+  },
 ]
 
 export default () => {
   return (
     <div id="front_header_teaser">
-      <div id="icetabs92" className="ice-tabs-black ice-right-sl-black clearfix" style={{height: '370px', width: 'auto'}}>
+      <div
+        id="icetabs92"
+        className="ice-tabs-black ice-right-sl-black clearfix"
+        style={{ height: '370px', width: 'auto' }}
+      >
         <div className="ice-navigator-wrapper">
-          <div className="ice-navigator-outer" style={{width: '322px', height: '370px'}}>
+          <div
+            className="ice-navigator-outer"
+            style={{ width: '322px', height: '370px' }}
+          >
             <ul className="ice-navigator">
-              {TEASERS.map((t) => <NavItem {...t} />)}
+              {TEASERS.map((t) => (
+                <NavItem {...t} />
+              ))}
             </ul>
           </div>
         </div>
         <div className="ice-main-wapper">
-          {TEASERS.map((t, i) => <Item {...t} style={i === 0 ? {display: 'block'} : undefined} />)}
+          {TEASERS.map((t, i) => (
+            <Item {...t} style={i === 0 ? { display: 'block' } : undefined} />
+          ))}
         </div>
       </div>
     </div>
