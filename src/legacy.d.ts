@@ -10,7 +10,12 @@ interface LegacyJQuery {
   showHide(options: { speed: number, easing: string, changeText: 0 | 1 }): LegacyJQuery
 }
 
-declare const jQuery: (target: string | Element | Document) => LegacyJQuery
+type LegacyJQueryStatic = (target: string | Element | Document) => LegacyJQuery
+
+interface Window {
+  /** Comes from a CDN, so it can be missing */
+  readonly jQuery?: LegacyJQueryStatic
+}
 
 interface MooToolsElement extends HTMLElement {
   getElement(selector: string): MooToolsElement | null

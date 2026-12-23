@@ -1,4 +1,4 @@
-const startAccordions = () => {
+const startAccordions = (jQuery: LegacyJQueryStatic) => {
   jQuery(document).ready(() => {
     jQuery('.divslide2').bind('click', function () {
       if (jQuery(this).hasClass('active')) {
@@ -34,4 +34,4 @@ const startAccordions = () => {
 }
 
 // `showHide` adds handlers to the whole document, so it must not run on other pages
-if (document.querySelector('.divslide2, .divslide3')) startAccordions()
+if (window.jQuery && document.querySelector('.divslide2, .divslide3')) startAccordions(window.jQuery)
