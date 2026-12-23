@@ -17,7 +17,7 @@ export default () => {
       return
     }
 
-    window.fetch('https://pib.edu.ua/api/schedule-files/', {
+    window.fetch('https://pib.edu.ua/api/schedule-files/?v=2', {
       // mode: 'no-cors',
       headers: {
         'Content-Type': 'application/json'
