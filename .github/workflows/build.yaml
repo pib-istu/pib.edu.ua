@@ -100,11 +100,9 @@ jobs:
         run: |
           ssh_command="ssh -p $DEPLOY_PORT -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
 
-          # cPanel keeps the PHP version of the site in the server's `.htaccess`, which the build overwrites, so carry it over
-          rsync --ignore-missing-args -e "$ssh_command" "$DEPLOY_USER@$DEPLOY_HOST:${DEPLOY_PATH%/}/.htaccess" "$RUNNER_TEMP/server.htaccess"
-          if [ -f "$RUNNER_TEMP/server.htaccess" ]; then
-            sed -n '/^# php -- BEGIN cPanel-generated handler/,/^# php -- END cPanel-generated handler/p' "$RUNNER_TEMP/server.htaccess" >> dist/.htaccess
-          fi
+          # `--links`, so that a symlink is noticed instead of skipped
+          rsync --links --ignore-missing-args -e "$ssh_command" "$DEPLOY_USER@$DEPLOY_HOST:${DEPLOY_PATH%/}/.htaccess" "$RUNNER_TEMP/server.htaccess"
+          .github/scripts/keep-php-version.sh "$RUNNER_TEMP/server.htaccess" dist/.htaccess
 
           rsync --recursive --links --checksum --compress \
             --delete-delay --delay-updates \
@@ -112,7 +110,7 @@ jobs:
             --filter='P /.well-known/' \
             --filter='P /cgi-bin/' \
             --filter='P /.htaccess' \
-            --filter='P /media/schedule/' \
+            --filter='P /media/schedule' \
             --filter='P error_log' \
             ${DRY_RUN:+"$DRY_RUN"} \
             -e "$ssh_command" \
