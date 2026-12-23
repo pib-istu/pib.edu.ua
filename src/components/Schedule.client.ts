@@ -6,7 +6,7 @@ const SCHEDULE_URL = 'https://pib.edu.ua/api/schedule-files/'
 /** The endpoint returns `null` when the server has no schedule folder */
 const ScheduleFiles = z.nullable(z.array(z.object({
   name: z.string(),
-  ext: z.string(),
+  ext: z._default(z.string(), ''),
   url: z.string(),
 })))
 
@@ -32,8 +32,9 @@ const createFileItem = ({ name, ext, url }: { name: string, ext: string, url: st
   return item
 }
 
-const loadSchedule = async (list: Element) => {
+const loadSchedule = async (lists: NodeListOf<Element>) => {
   const response = await fetch(SCHEDULE_URL, {
+    cache: 'no-cache',
     headers: {
       'Content-Type': 'application/json',
     },
@@ -45,9 +46,8 @@ const loadSchedule = async (list: Element) => {
     return
   }
 
-  list.replaceChildren(...files.map(createFileItem))
+  lists.forEach((list) => list.replaceChildren(...files.map(createFileItem)))
 }
 
-document.querySelectorAll('[data-schedule] ul').forEach((list) => {
-  loadSchedule(list).catch((error) => console.error('Failed to fetch schedule files', error))
-})
+loadSchedule(document.querySelectorAll('[data-schedule] ul'))
+  .catch((error) => console.error('Failed to fetch schedule files', error))
