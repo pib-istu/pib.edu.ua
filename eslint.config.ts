@@ -8,6 +8,7 @@ import jsxA11yPlugin from 'eslint-plugin-jsx-a11y-x'
 import promisePlugin from 'eslint-plugin-promise'
 import reactHooksPlugin from 'eslint-plugin-react-hooks'
 import regexpPlugin from 'eslint-plugin-regexp'
+import storybookPlugin from 'eslint-plugin-storybook'
 import { defineConfig, globalIgnores } from 'eslint/config'
 import globals from 'globals'
 import tseslint from 'typescript-eslint'
@@ -39,6 +40,8 @@ export default defineConfig(
   promisePlugin.configs['flat/recommended'],
   regexpPlugin.configs['flat/recommended'],
   astroPlugin.configs.recommended,
+  storybookPlugin.configs['flat/recommended'],
+  storybookPlugin.configs['flat/csf'],
 
   {
     plugins: { 'import-x': importX },
@@ -126,6 +129,8 @@ export default defineConfig(
       eslintReact.configs['disable-type-checked'],
     ],
     rules: {
+      // Astro has no keys
+      '@eslint-react/no-missing-key': 'off',
       // Inline scripts are mostly snippets of analytics and social networks, kept as their vendors wrote them
       'no-var': 'off',
       '@typescript-eslint/no-unused-expressions': 'off',

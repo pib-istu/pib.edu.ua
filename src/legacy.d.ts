@@ -14,7 +14,11 @@ interface LegacyJQuery {
   }): LegacyJQuery
 }
 
-type LegacyJQueryStatic = (target: string | Element | Document) => LegacyJQuery
+interface LegacyJQueryStatic {
+  (target: string | Element | Document): LegacyJQuery
+  /** Gives `$` back to MooTools */
+  noConflict(): void
+}
 
 interface Window {
   /** Comes from a CDN, so it can be missing */

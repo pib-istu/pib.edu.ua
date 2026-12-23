@@ -8,9 +8,15 @@ interface View {
   readonly Head?: ComponentType
 }
 
-/** The file path in `views/` is the URL: `views/pib/about.tsx` is `/pib/about/` */
+/**
+ * The file path in `views/` is the URL: `views/pib/about.tsx` is `/pib/about/`.
+ * Without the exclusions, stories and tests would become public pages.
+ */
 export const ROUTES = Object.entries(
-  import.meta.glob<View>('./views/**/*.tsx', { eager: true }),
+  import.meta.glob<View>(
+    ['./views/**/*.tsx', '!./views/**/*.{stories,test}.tsx'],
+    { eager: true },
+  ),
 )
   .map(([file, view]) => ({
     file: file.replace(/^\.\/views\/|\.tsx$/g, ''),
