@@ -6,8 +6,7 @@
 
 # Build
 dist
-artifacts
-tmp
+.astro
 
 # Misc
 *.orig

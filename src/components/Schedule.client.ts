@@ -1,0 +1,53 @@
+import * as z from 'zod/mini'
+import { findFileInfo } from './Files.helpers'
+
+const SCHEDULE_URL = 'https://pib.edu.ua/api/schedule-files/'
+
+/** The endpoint returns `null` when the server has no schedule folder */
+const ScheduleFiles = z.nullable(z.array(z.object({
+  name: z.string(),
+  ext: z.string(),
+  url: z.string(),
+})))
+
+/** Must match the markup of `File` in `Files.tsx` */
+const createFileItem = ({ name, ext, url }: { name: string, ext: string, url: string }) => {
+  const info = findFileInfo(ext)
+
+  const icon = document.createElement('img')
+  icon.className = 'easyfolderlisting__icon'
+  icon.src = info.iconSrc
+  icon.alt = info.alt
+
+  const link = document.createElement('a')
+  link.className = 'easyfolderlisting__link'
+  link.href = url
+  link.target = '_blank'
+  link.rel = 'nofollow noreferrer'
+  link.textContent = name
+
+  const item = document.createElement('li')
+  item.className = 'easyfolderlisting__item'
+  item.append(icon, ' ', link)
+  return item
+}
+
+const loadSchedule = async (list: Element) => {
+  const response = await fetch(SCHEDULE_URL, {
+    headers: {
+      'Content-Type': 'application/json',
+    },
+  })
+  const files = ScheduleFiles.parse(await response.json())
+
+  if (!files) {
+    console.error('Failed to fetch schedule files: null returned', files)
+    return
+  }
+
+  list.replaceChildren(...files.map(createFileItem))
+}
+
+document.querySelectorAll('[data-schedule] ul').forEach((list) => {
+  loadSchedule(list).catch((error) => console.error('Failed to fetch schedule files', error))
+})

@@ -1,7 +1,7 @@
-import React, { FC } from 'react'
+import type { FC, PropsWithChildren } from 'react'
 import NavSide from './NavSide'
 
-export const WithSidebar: FC<{ readonly shouldShowSidebar?: boolean }> = ({ shouldShowSidebar = true, children }) => {
+export const WithSidebar: FC<PropsWithChildren<{ readonly shouldShowSidebar?: boolean }>> = ({ shouldShowSidebar = true, children }) => {
   return (
     <>
       {shouldShowSidebar && <div id="other_menu_wrapper" />}

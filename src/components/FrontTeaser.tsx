@@ -1,8 +1,4 @@
-import React, { FC, useEffect } from 'react'
-
-declare var $: any
-declare var IceSlideShow: any
-declare var Fx: any
+import type { FC, HTMLAttributes } from 'react'
 
 interface NavItemProps {
   imageSrc: string
@@ -21,7 +17,7 @@ const NavItem: FC<NavItemProps> = ({ imageSrc, heading, shouldUseSingleLine = tr
   )
 }
 
-interface ItemProps extends React.HTMLAttributes<HTMLDivElement> {
+interface ItemProps extends HTMLAttributes<HTMLDivElement> {
   url: string
   heading: string
   imageSrc: string
@@ -103,28 +99,6 @@ const TEASERS = [
 ]
 
 export default () => {
-  useEffect(() => {
-    setTimeout(() => {
-      const _lofmain = $('icetabs92');
-      const object = new IceSlideShow(_lofmain.getElement('.ice-main-wapper'),
-                      _lofmain.getElement('.ice-navigator-outer .ice-navigator'),
-                      _lofmain.getElement('.ice-navigator-outer'),
-                      {
-                        fxObject:{
-                        transition:Fx.Transitions.Sine.easeInOut,
-                        duration:700},
-                        mainItemSelector: 'div.ice-main-item',
-                        interval:8000,
-                        direction :'vrup',
-                        navItemHeight:74,
-                        navItemWidth:322,
-                        navItemsDisplay:5,
-                        navPos:'right'
-                      });
-          object.start(1, _lofmain.getElement('.preload'));
-    }, 2_000);
-  }, [])
-
   return (
     <div id="front_header_teaser">
       <div id="icetabs92" className="ice-tabs-black ice-right-sl-black clearfix" style={{height: '370px', width: 'auto'}}>

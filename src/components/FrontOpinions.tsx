@@ -1,31 +1,4 @@
-import React, { useEffect } from 'react'
-
-declare var $: any
-declare var IceSlideShow: any
-declare var Fx: any
-
 export default () => {
-  useEffect(() => {
-    var _lofmain = $('icetabs107');
-    var object = new IceSlideShow(_lofmain.getElement('.ice-main-wapper'),
-                  _lofmain.getElement('.ice-navigator-outer .ice-navigator'),
-                  _lofmain.getElement('.ice-navigator-outer'),
-                  {
-                    fxObject:{
-                    transition:Fx.Transitions.Sine.easeOut,
-                    duration:700},
-                    mainItemSelector: 'div.ice-main-item',
-                    interval:10000,
-                    direction :'hrright',
-                    navItemHeight:100,
-                    navItemWidth:290,
-                    navItemsDisplay:3,
-                    navPos:'0'
-                  });
-      object.registerButtonsControl('click', {next:_lofmain.getElement('.ice-next'),previous:_lofmain.getElement('.ice-previous')});
-      object.start(1, _lofmain.getElement('.preload'));
-  }, [])
-
   return (
     <div id="front_opinions_wrapper">
       <div className="slot1">

@@ -1,9 +1,6 @@
-import React from 'react'
-import { Head } from 'react-static'
-
 export default () => {
   return (
-    <Head>
+    <>
         <link rel="stylesheet" href="/modules/mod_phocagallery_image/css/phocagallery_module_image.css" />
         <link rel="stylesheet" href="/components/com_phocagallery/assets/phocagallery.css" />
 
@@ -23,6 +20,6 @@ export default () => {
 
         <script src="/components/com_phocagallery/assets/js/shadowbox/shadowbox.js" ></script>
         <script src="/components/com_phocagallery/assets/overlib/overlib_mini.js" ></script> */}
-    </Head>
+    </>
   )
 }

@@ -1,50 +1,37 @@
-import React from 'react'
-
-import { Root, Routes } from 'react-static'
-import { Router } from '@reach/router'
-
-import './app.css'
+import type { ComponentType, FC } from 'react'
 import FrontHeader from 'components/FrontHeader'
 import OtherHeader from 'components/OtherHeader'
 import Footer from 'components/Footer'
+import { PathnameContext } from './PathnameContext'
 
+interface Props {
+  readonly pathname: string
+  readonly view: ComponentType
+}
 
-function App() {
+const App: FC<Props> = ({ pathname, view: View }) => {
+  if (pathname === '/') return (
+    <PathnameContext value={pathname}>
+      <FrontHeader />
+      <View />
+      <Footer />
+    </PathnameContext>
+  )
+
   return (
-    <Root>
-      <React.Suspense fallback={<em>...</em>}>
-        <Router>
-           <FrontHeader path="/" />
-           <OtherHeader path="/*" />
-        </Router>
-
-        <Router>
-          <Routes
-            path="*"
-            render={({ routePath, getComponentForPath }) => {
-              const isIndex = routePath === '/'
-              const component = getComponentForPath(routePath)
-
-              if (isIndex) return component
-
-              return (
-                <div id="other_main">
-                  <div className="top">
-                    <div className="bottom">
-                      <div className="wrapper">
-                        {component}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )
-            }}
-          />
-        </Router>
-
-        <Footer />
-      </React.Suspense>
-    </Root>
+    <PathnameContext value={pathname}>
+      <OtherHeader />
+      <div id="other_main">
+        <div className="top">
+          <div className="bottom">
+            <div className="wrapper">
+              <View />
+            </div>
+          </div>
+        </div>
+      </div>
+      <Footer />
+    </PathnameContext>
   )
 }
 
