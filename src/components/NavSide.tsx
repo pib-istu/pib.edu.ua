@@ -1,10 +1,11 @@
-import { useContext } from 'react'
+import { use } from 'react'
 import type {
   AnchorHTMLAttributes,
   FC,
   HTMLAttributes,
   PropsWithChildren,
 } from 'react'
+
 import { PathnameContext } from '../PathnameContext'
 
 type NavLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
@@ -12,7 +13,7 @@ type NavLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
 }
 
 const NavLink: FC<NavLinkProps> = ({ children, to, ...props }) => {
-  const pathname = useContext(PathnameContext)
+  const pathname = use(PathnameContext)
   const isExternal = to.includes('//') || props.target === '_blank'
 
   if (isExternal)
@@ -48,7 +49,7 @@ const Loc: FC<PropsWithChildren<Matcher>> = ({
   match,
   shouldBeExact = false,
 }) => {
-  const pathname = useContext(PathnameContext)
+  const pathname = use(PathnameContext)
   const hasMatch = shouldBeExact
     ? pathname === match
     : pathname.startsWith(match)
@@ -60,7 +61,7 @@ type NavItemProps = HTMLAttributes<HTMLLIElement> & Matcher
 
 const NavItem: FC<NavItemProps> = ({ children, ...props }) => {
   const { match, shouldBeExact = false, className = '', ...rest } = props
-  const pathname = useContext(PathnameContext)
+  const pathname = use(PathnameContext)
   const hasMatch = shouldBeExact
     ? pathname === match
     : pathname.startsWith(match)

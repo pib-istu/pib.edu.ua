@@ -17,4 +17,4 @@ export const ROUTES = Object.entries(
     view,
   }))
   .sort((a, b) => (a.file < b.file ? -1 : 1))
-  .map(({ file, view }) => ({ path: file.replace(/(^|\/)index$/, ''), view }))
+  .map(({ file, view }) => ({ path: file.replace(/(?:^|\/)index$/, ''), view }))

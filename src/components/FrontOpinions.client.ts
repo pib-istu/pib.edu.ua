@@ -19,6 +19,7 @@ if (root) {
       navPos: '0',
     },
   )
+
   slider.registerButtonsControl('click', {
     next: root.getElement('.ice-next'),
     previous: root.getElement('.ice-previous'),

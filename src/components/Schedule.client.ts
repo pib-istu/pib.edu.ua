@@ -1,4 +1,5 @@
 import * as z from 'zod/mini'
+
 import { findFileInfo } from './Files.helpers'
 
 const SCHEDULE_URL = 'https://pib.edu.ua/api/schedule-files/'
@@ -27,11 +28,13 @@ const createFileItem = ({
   const info = findFileInfo(ext)
 
   const icon = document.createElement('img')
+
   icon.className = 'easyfolderlisting__icon'
   icon.src = info.iconSrc
   icon.alt = info.alt
 
   const link = document.createElement('a')
+
   link.className = 'easyfolderlisting__link'
   link.href = url
   link.target = '_blank'
@@ -39,6 +42,7 @@ const createFileItem = ({
   link.textContent = name
 
   const item = document.createElement('li')
+
   item.className = 'easyfolderlisting__item'
   item.append(icon, ' ', link)
   return item

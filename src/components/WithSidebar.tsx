@@ -1,4 +1,5 @@
 import type { FC, PropsWithChildren } from 'react'
+
 import NavSide from './NavSide'
 
 export const WithSidebar: FC<

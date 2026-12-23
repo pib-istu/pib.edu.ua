@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro'
+
 import { ROUTES } from '../routes'
 
 export const GET: APIRoute = () => {

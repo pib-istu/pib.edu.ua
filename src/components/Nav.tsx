@@ -1,22 +1,21 @@
-import { useContext } from 'react'
+import { use } from 'react'
 import type {
   AnchorHTMLAttributes,
   CSSProperties,
   FC,
   HTMLAttributes,
 } from 'react'
+
 import { PathnameContext } from '../PathnameContext'
 
 type NavLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   readonly to: string
 }
 
-const COL_STYLE: CSSProperties = { width: '280px' }
-// @todo Workarounds https://github.com/stylelint/stylelint/issues/4490
-COL_STYLE.float = 'left'
+const COL_STYLE: CSSProperties = { width: '280px', float: 'left' }
 
 const NavLink: FC<NavLinkProps> = ({ children, to, ...props }) => {
-  const pathname = useContext(PathnameContext)
+  const pathname = use(PathnameContext)
   const isExternal = to.includes('//')
 
   if (isExternal)
@@ -49,7 +48,7 @@ type NavItemProps = HTMLAttributes<HTMLLIElement> & {
 
 const NavItem: FC<NavItemProps> = ({ children, ...props }) => {
   const { match, shouldBeExact = false, className = '', ...rest } = props
-  const pathname = useContext(PathnameContext)
+  const pathname = use(PathnameContext)
   const hasMatch = shouldBeExact
     ? pathname === match
     : pathname.startsWith(match)

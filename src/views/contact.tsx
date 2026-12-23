@@ -40,11 +40,7 @@ export default () => {
           <div className="fax center bold">
             <span className="city-code">(0532)</span> 50-81-79
           </div>
-          <style
-            dangerouslySetInnerHTML={{
-              __html: '\n      .drop-element { display: none; }\n    ',
-            }}
-          />
+          <style>{'.drop-element { display: none; }'}</style>
           <div className="email center">
             <span className="highlight">
               <a href="mailto:info@pib.edu.ua" className="gold">
@@ -56,6 +52,7 @@ export default () => {
         <div className="float-right">
           <div className="thumb border">
             <iframe
+              title="ПІБ МНТУ на мапі"
               width={419}
               height={341}
               frameBorder={0}

@@ -1,4 +1,5 @@
 import type { FC, HTMLAttributes } from 'react'
+
 import { findFileInfo } from './Files.helpers'
 
 interface FileProps {

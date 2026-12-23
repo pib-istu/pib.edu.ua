@@ -8,9 +8,11 @@ const REACT_IMAGE_PRELOAD = /<link rel="preload" as="image"[^>]*>/g
  */
 export const onRequest = defineMiddleware(async (_context, next) => {
   const response = await next()
+
   if (!response.headers.get('content-type')?.startsWith('text/html'))
     return response
 
   const html = await response.text()
+
   return new Response(html.replace(REACT_IMAGE_PRELOAD, ''), response)
 })

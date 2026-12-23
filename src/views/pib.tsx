@@ -1,8 +1,7 @@
 import { WithSidebar } from 'components/WithSidebar'
 import Courses from 'components/Courses'
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - ПІБ МНТУ"
-
 import ReadyBannerFullSize from 'components/ReadyBannerFullSize'
+// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - ПІБ МНТУ"
 
 export default () => {
   return (

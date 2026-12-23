@@ -1,4 +1,5 @@
 import type { ComponentType, FC } from 'react'
+
 import FrontHeader from 'components/FrontHeader'
 import OtherHeader from 'components/OtherHeader'
 import Footer from 'components/Footer'

@@ -1,4 +1,5 @@
 import type { FC } from 'react'
+
 import { EntranceSectionFooter } from './EntranceSectionFooter'
 
 const CURRENT_YEAR = new Date().getFullYear()
