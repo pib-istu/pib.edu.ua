@@ -4,6 +4,7 @@
     "allowJs": false,
     "jsx": "react-jsx",
     "jsxImportSource": "react",
+    "types": ["astro/client"],
     "paths": {
       "components/*": ["./src/components/*"],
       "views/*": ["./src/views/*"]
