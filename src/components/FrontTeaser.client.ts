@@ -23,4 +23,6 @@ const startSlider = () => {
   slider.start(1, root.getElement('.preload'))
 }
 
+// The slider measures its size only once, when it starts. Right after the first page load it got a wrong height,
+// so the start is delayed. Two seconds is a guess that works, not a guarantee.
 setTimeout(startSlider, 2_000)

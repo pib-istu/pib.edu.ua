@@ -40,8 +40,8 @@ Two TypeScript versions are installed on purpose: `@typescript/native` is TypeSc
 
 - **Write TSX, not `.astro`.** `src/pages/[...path].astro` is the only `.astro` file. It exists because Astro can't route to `.tsx` and adds bundled scripts and styles only to a document written in `.astro`.
 - **A view** exports a component by default and, optionally, `title` and `Head`, a component with extra elements for `<head>`.
-- **Hooks with effects or state and event handlers do nothing**, because components never run in the browser. Put behaviour into `<Component>.client.ts` next to the component and import it in `src/client.ts`. Every page loads that bundle, so check that the elements exist before using them.
-- **The current path** comes from `PathnameContext` and always has a trailing slash.
+- **Hooks with effects or state and event handlers do nothing**, because components never run in the browser. Put behaviour into `<Component>.client.ts` next to the component and import it in `src/client.ts`. Every page loads that bundle, so check that the elements exist before using them. An error in one module stops the modules after it. Only jQuery comes from a CDN and can be missing, so use it as `window.jQuery?.()`.
+- **The current path** comes from `PathnameContext` and has no trailing slash, like links in the menus. Pages are built with the active links already marked.
 
 ### Legacy Code
 
