@@ -36,7 +36,6 @@ export default () => {
           <div className={styles.faxNumber}>
             <span className={styles.cityCode}>(0532)</span> 50-81-79
           </div>
-          <style>{'.drop-element { display: none; }'}</style>
           <div className={styles.email}>
             <span className={styles.emailBox}>
               <a href="mailto:info@pib.edu.ua" className={styles.emailLink}>

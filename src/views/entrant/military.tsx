@@ -13,10 +13,7 @@ export default () => {
     <WithSidebar shouldShowSidebar={true}>
       <PageHeader>Військова кафедра </PageHeader>
       <a
-        style={{}}
-        className="thumbnail"
         href={studentsPhoto}
-        rel="lightbox[11]"
         title="Студенти військової кафедри"
         target="_blank"
       >
@@ -78,10 +75,7 @@ export default () => {
       </div>
       <div className={styles.portrait}>
         <a
-          style={{}}
-          className="thumbnail"
           href={lozaPhoto}
-          rel="lightbox[11]"
           title="Голова Факультету військової підготовки, полковник Лоза Олександр Михайлович"
           target="_blank"
         >

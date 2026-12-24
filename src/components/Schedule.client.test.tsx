@@ -33,9 +33,7 @@ const findLists = () =>
 const renderFiles = (files: readonly (typeof PDF)[]) => {
   const root = document.createElement('div')
 
-  root.innerHTML = renderToStaticMarkup(
-    <Files files={files.map((file) => ({ type: 'file', ...file }))} />,
-  )
+  root.innerHTML = renderToStaticMarkup(<Files files={files} />)
   return Array.from(root.querySelectorAll('li'))
 }
 
