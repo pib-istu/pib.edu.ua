@@ -3,13 +3,13 @@ import type { FC, HTMLAttributes } from 'react'
 import { findFileInfo } from './Files.helpers'
 import styles from './Files.module.scss'
 
-interface FileProps {
-  name: string
-  ext: string
-  url: string
+export interface FileItem {
+  readonly name: string
+  readonly ext: string
+  readonly url: string
 }
 
-const File: FC<FileProps> = ({ name, ext, url }) => {
+const File: FC<FileItem> = ({ name, ext, url }) => {
   const info = findFileInfo(ext)
 
   return (
@@ -25,12 +25,6 @@ const File: FC<FileProps> = ({ name, ext, url }) => {
       </a>
     </li>
   )
-}
-
-export interface FileItem {
-  readonly name: string
-  readonly ext: string
-  readonly url: string
 }
 
 interface Props extends HTMLAttributes<HTMLDivElement> {
