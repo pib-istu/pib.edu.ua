@@ -1,9 +1,10 @@
 @mixin paint-tab($light, $edge, $fill) {
   background:
-    radial-gradient(ellipse 36px 12px at left bottom, $light, transparent),
-    radial-gradient(ellipse 36px 12px at right bottom, $light, transparent),
-    linear-gradient(to right, $edge, transparent 10%, transparent 90%, $edge),
+    radial-gradient(ellipse 36px 16px at left bottom, $light, transparent),
+    radial-gradient(ellipse 36px 16px at right bottom, $light, transparent),
+    linear-gradient(to right, $edge, transparent 7%, transparent 93%, $edge),
     $fill;
+  background-clip: padding-box;
 }
 
 .schedule {
@@ -23,17 +24,17 @@
   white-space: nowrap;
   width: 121px;
   height: 23px;
-  padding-inline: 13px 8px;
+  padding-inline: 12px 9px;
   margin-left: 8px;
   color: #e4e4e4;
   -webkit-font-smoothing: antialiased;
-  border: 1px solid #14253d;
+  border: 1px solid rgb(0 0 0 / 28%);
   border-top: 0;
   border-radius: 0 0 4px 4px;
 
   @include paint-tab(
-    rgb(255 14 29 / 42%),
-    #740916,
+    rgb(255 14 29 / 56%),
+    #610611,
     linear-gradient(#44060e, #39050a 50%, #45050c 80%, #52060e 94%, #850917)
   );
 
@@ -44,19 +45,19 @@
     flex: none;
     width: 14px;
     height: 15px;
-    margin-top: -3px;
+    margin-top: -2px;
     background: url('./calendar.svg') no-repeat;
     filter: drop-shadow(0 0 2px #140103);
   }
 
   .schedule:hover:not(:disabled) &,
   .schedule:focus & {
-    color: #fff;
+    color: #f8f8f8;
     padding-top: 2px;
 
     @include paint-tab(
-      rgb(255 14 29 / 60%),
-      #9b0d17,
+      rgb(255 14 29 / 70%),
+      #760612,
       linear-gradient(#4b060e, #390409 55%, #45050a 80%, #6a070e 94%, #cb0a15)
     );
   }

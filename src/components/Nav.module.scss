@@ -1,6 +1,6 @@
 @use 'chevron';
 
-.item {
+.root {
   &::before {
     @include chevron.mark;
 

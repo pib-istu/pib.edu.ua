@@ -76,7 +76,7 @@ const NavItemLink: FC<NavItemLinkProps> = ({ children, ...props }) => {
     props
 
   return (
-    <NavItem match={to} id={id} className={clsx(className, styles.item)}>
+    <NavItem match={to} id={id} className={clsx(className, styles.root)}>
       <NavLink {...linkProps} to={to} className={linkClassName}>
         <span className={spanClassName}>{children}</span>
       </NavLink>
@@ -235,7 +235,7 @@ export default () => {
                     id="iceMenu_140"
                     className={clsx(
                       'iceMenuLiLevel_2 parent',
-                      styles.item,
+                      styles.root,
                       styles.branch,
                     )}
                   >
@@ -327,7 +327,7 @@ export default () => {
                   <NavItem
                     match="/entrant/entrance"
                     id="iceMenu_152"
-                    className={clsx('iceMenuLiLevel_2 parent', styles.item)}
+                    className={clsx('iceMenuLiLevel_2 parent', styles.root)}
                   >
                     <NavLink to="/entrant/entrance" className=" iceMenuTitle">
                       <span className="icemega_title icemega_nosubtitle">
@@ -409,7 +409,7 @@ export default () => {
                     id="iceMenu_218"
                     className={clsx(
                       'iceMenuLiLevel_2 parent',
-                      styles.item,
+                      styles.root,
                       styles.branch,
                     )}
                   >
@@ -510,7 +510,7 @@ export default () => {
                     id="iceMenu_219"
                     className={clsx(
                       'iceMenuLiLevel_2 parent',
-                      styles.item,
+                      styles.root,
                       styles.branch,
                     )}
                   >

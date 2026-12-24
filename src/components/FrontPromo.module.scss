@@ -50,6 +50,7 @@ $line: rgb(0 3 12 / 38%);
       400 72px / 1 'PT Sans Narrow',
       sans-serif;
     color: transparent;
+    -webkit-text-stroke: 0.6px rgb(11 22 47 / 50%);
     transform: scaleX(0.95);
     background-image: linear-gradient(
       #ffca43 30%,
