@@ -141,6 +141,14 @@ The comparison also fails when:
 
 Both commits need these commands and the same stories, so commit new stories before the change. Run `npm ci` after switching if `package-lock.json` differs. Compare on one computer, because fonts look different on others. That's why screenshots aren't committed and CI doesn't compare them.
 
+## Dependency updates
+
+On the first day of every month, Dependabot opens a few pull requests for npm packages and GitHub Actions, grouped in [`.github/dependabot.yml`](.github/dependabot.yml). Major versions come separately, and security fixes come at any time.
+
+- **Check:** CI doesn't compare how pages look. After updates of Astro, Vite, React or Sass, [compare screenshots](#screenshots) and open a few pages. For major versions, read the release notes first.
+- **Don't merge without a look:** `typescript` above 6.0, and `sharp` or `vite` that differ from Astro's (`npm ls sharp vite` must show one version of each).
+- **Update by hand:** `@typescript/native`, which Dependabot skips, and Node.js in `.nvmrc`, `engines` and `@types/node` together.
+
 ## Deployment
 
 Every push to `master` is built and deployed to production by [GitHub Actions](.github/workflows/build.yaml). A failed check holds the deploy back. Pull requests are only checked, tested and built.

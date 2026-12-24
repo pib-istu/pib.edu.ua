@@ -1,0 +1,139 @@
+# `README.md` explains what to check before merging these updates
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: build
+      include: scope
+
+    # A package goes to the first group that matches, so `other` is the last of the monthly ones.
+    # Major versions without a group come one by one.
+    groups:
+      # `@astrojs/check` and `typescript-eslint` decide which TypeScript the project can use
+      typescript:
+        patterns:
+          - typescript
+          - typescript-eslint
+          - '@astrojs/check'
+        update-types: [minor, patch]
+
+      # Astro brings its own `sharp` and `vite`. Different versions would be installed twice
+      astro:
+        patterns:
+          - astro
+          - '@astrojs/*'
+          - sharp
+          - vite
+        update-types: [minor, patch]
+      astro-major:
+        patterns:
+          - astro
+          - '@astrojs/*'
+          - vite
+        update-types: [major]
+
+      react-major:
+        patterns:
+          - react
+          - react-dom
+          - '@types/react'
+          - '@types/react-dom'
+        update-types: [major]
+
+      storybook:
+        patterns:
+          - storybook
+          - '@storybook/*'
+          - eslint-plugin-storybook
+        update-types: [minor, patch]
+      storybook-major:
+        patterns:
+          - storybook
+          - '@storybook/*'
+          - eslint-plugin-storybook
+        update-types: [major]
+
+      vitest:
+        patterns:
+          - vitest
+          - '@vitest/*'
+          - playwright
+        update-types: [minor, patch]
+      vitest-major:
+        patterns:
+          - vitest
+          - '@vitest/*'
+          - playwright
+        update-types: [major]
+
+      linters:
+        patterns:
+          - eslint
+          - eslint-*
+          - '@eslint/*'
+          - '@eslint-react/*'
+          - '@types/eslint-*'
+          - prettier
+          - prettier-*
+          - stylelint
+          - stylelint-*
+        update-types: [minor, patch]
+      linters-major:
+        patterns:
+          - eslint
+          - eslint-*
+          - '@eslint/*'
+          - '@eslint-react/*'
+          - '@types/eslint-*'
+          - prettier
+          - prettier-*
+          - stylelint
+          - stylelint-*
+        update-types: [major]
+
+      other:
+        patterns: ['*']
+        update-types: [minor, patch]
+
+      # These don't wait for the monthly run, and groups above don't apply to them
+      security:
+        applies-to: security-updates
+        patterns: ['*']
+        update-types: [minor, patch]
+
+    # Security updates ignore `update-types`, so they can still suggest these versions
+    ignore:
+      # `@astrojs/check` and `typescript-eslint` need TypeScript 6.0.
+      # TypeScript 7 is `@typescript/native`, which Dependabot skips because it's an alias of another package
+      - dependency-name: typescript
+        update-types:
+          - version-update:semver-minor
+          - version-update:semver-major
+
+      # Must stay on the version that Astro installs. Before 1.0, minor versions are breaking too
+      - dependency-name: sharp
+        update-types:
+          - version-update:semver-minor
+          - version-update:semver-major
+
+      # Must match Node.js, which is updated by hand in `.nvmrc` and `engines`
+      - dependency-name: '@types/node'
+        update-types:
+          - version-update:semver-major
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: ci
+      include: scope
+    groups:
+      # Workflows name only major versions, such as `@v7`, so every update here is a major one
+      actions:
+        patterns: ['*']
