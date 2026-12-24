@@ -1,13 +1,11 @@
+import logo from './assets/Header/logo.png?url'
+
 export default () => {
   return (
     <>
       <div id="header_logo">
         <a className="link" href="/" title="На головну">
-          <img
-            className="img_float_left"
-            src="/assets/pib/img/header_logo.png"
-            alt="ПІБ МНТУ"
-          />
+          <img className="img_float_left" src={logo} alt="ПІБ МНТУ" />
         </a>{' '}
         <br />
         <span className="title">

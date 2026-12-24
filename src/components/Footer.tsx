@@ -1,3 +1,11 @@
+import cityLibraryBanner from './assets/Footer/city-library.gif?url'
+import youthLibraryBanner from './assets/Footer/youth-library.gif?url'
+import ministryOfEducationBanner from './assets/Footer/ministry-of-education.gif?url'
+import onlineAdmissionBanner from './assets/Footer/online-admission.gif?url'
+import rabotaUaBanner from './assets/Footer/rabota-ua.png?url'
+import mapPinIcon from './assets/Footer/map-pin.png?url'
+import privat24Banner from './assets/Footer/privat24.png?url'
+
 const CURRENT_YEAR = new Date().getFullYear()
 
 export default () => {
@@ -47,7 +55,7 @@ export default () => {
                   >
                     <img
                       className="img_float_left"
-                      src="/assets/pib/img/ban_cbs-2.gif"
+                      src={cityLibraryBanner}
                       alt="Полтавська міська ЦБС"
                     />
                   </a>
@@ -59,7 +67,7 @@ export default () => {
                   >
                     <img
                       className="img_float_left"
-                      src="/assets/pib/img/ban_BidliotekaPOBU1-2.gif"
+                      src={youthLibraryBanner}
                       alt="Полтавська обласна бібліотека для юнацтва імені Олеся Гончара"
                     />
                   </a>
@@ -71,7 +79,7 @@ export default () => {
                   >
                     <img
                       className="img_float_left"
-                      src="/assets/pib/img/ban_minosvit.gif"
+                      src={ministryOfEducationBanner}
                       alt="Міністерство освіти і науки, молоді та спорту України"
                     />
                   </a>
@@ -83,7 +91,7 @@ export default () => {
                   >
                     <img
                       className="img_float_left"
-                      src="/assets/pib/img/ban_register.gif"
+                      src={onlineAdmissionBanner}
                       alt="Система Еклектронний вступ"
                     />
                   </a>
@@ -95,7 +103,7 @@ export default () => {
                   >
                     <img
                       className="img_float_left"
-                      src="/assets/pib/img/partner-rabouta-ua.png"
+                      src={rabotaUaBanner}
                       alt="Rabota.ua — работа в Полтаві"
                       width={129}
                     />
@@ -120,10 +128,7 @@ export default () => {
                       title="Показати ПІБ МНТУ на мапі"
                       target="_blank"
                     >
-                      <img
-                        src="/assets/pib/img/footer_cont_mappin.png"
-                        alt="Показати ПІБ МНТУ на мапі"
-                      />
+                      <img src={mapPinIcon} alt="Показати ПІБ МНТУ на мапі" />
                     </a>
                   </p>
                   <p className="contact">
@@ -136,7 +141,7 @@ export default () => {
                   href='https://next.privat24.ua/payments/form/{"token":"b1141b64-69ca-413c-8d76-1c5f9593f8d2"}'
                 >
                   <img
-                    src="/assets/pib/img/privat-pay2.png"
+                    src={privat24Banner}
                     style={{ marginTop: '60px' }}
                     alt="Оплатити через Приват24"
                   />

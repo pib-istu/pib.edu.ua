@@ -1,5 +1,11 @@
 import type { FC, HTMLAttributes } from 'react'
 
+import admission2025Image from './assets/FrontTeaser/admission-2025.png?url'
+import admission2025StepsImage from './assets/FrontTeaser/admission-2025-steps.png?url'
+import admissionWithoutZnoImage from './assets/FrontTeaser/admission-without-zno.jpg?url'
+import businessCollegeImage from './assets/FrontTeaser/business-college.jpg?url'
+import military2023Image from './assets/FrontTeaser/military-2023.png?url'
+
 interface NavItemProps {
   imageSrc: string
   heading: string
@@ -75,16 +81,16 @@ const Item: FC<ItemProps> = ({
 const TEASERS = [
   {
     heading: 'Вступ 2025',
-    url: '/images/hero/вступ-2025.png',
+    url: admission2025Image,
     target: '_blank',
-    imageSrc: '/images/hero/вступ-2025.png',
+    imageSrc: admission2025Image,
     children: null,
   },
   {
     heading: '6 кроків для вступу',
-    url: '/images/hero/вступ-2025-кроки.png',
+    url: admission2025StepsImage,
     target: '_blank',
-    imageSrc: '/images/hero/вступ-2025-кроки.png',
+    imageSrc: admission2025StepsImage,
     shouldUseSingleLine: false,
   },
   // Вступ без ЗНО
@@ -94,7 +100,7 @@ const TEASERS = [
     heading: 'Вступ без ЗНО',
     url: '/images/hero/ФПБК%20ВСТУП%20БЕЗ%20%20ЗНО.doc',
     target: '_blank',
-    imageSrc: '/images/hero/1.jpg',
+    imageSrc: admissionWithoutZnoImage,
     children: (
       <p>Перелік спеціальностей та умов за яких можливий вступ без ЗНО</p>
     ),
@@ -102,7 +108,7 @@ const TEASERS = [
   {
     heading: 'Полтавський бізнес-коледж',
     url: '/business-college/about',
-    imageSrc: '/images/hero/business-college.jpg',
+    imageSrc: businessCollegeImage,
     children: (
       <p>
         Запрошуємо на навчання випускників 9-х, 11-х класів до бізнес-коледжу із
@@ -124,9 +130,9 @@ const TEASERS = [
   // <p>Унікальна спеціалізація для випускників духовних навчальних закладів та осіб, які бажають отримати вищу освіту</p>
   {
     heading: 'Військова кафедра',
-    url: '/images/hero/military-2023.png',
+    url: military2023Image,
     target: '_blank',
-    imageSrc: '/images/hero/military-2023.png',
+    imageSrc: military2023Image,
     children: null,
   },
 ]

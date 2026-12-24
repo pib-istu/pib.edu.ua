@@ -1,6 +1,11 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Захід до Міжнародного жіночого дня"
 
 import { WithSidebar } from 'components/WithSidebar'
+import photo9494 from './assets/101-news-2020-07-19/IMG_9494.JPG?url'
+import photo9508 from './assets/101-news-2020-07-19/IMG_9508.JPG?url'
+import photo9543 from './assets/101-news-2020-07-19/IMG_9543.JPG?url'
+import photo9561 from './assets/101-news-2020-07-19/IMG_9561.JPG?url'
+import photo9572 from './assets/101-news-2020-07-19/IMG_9572.JPG?url'
 
 export default () => {
   return (
@@ -53,13 +58,13 @@ export default () => {
                         width: '182px',
                         objectFit: 'cover',
                       }}
-                      href="/images/news/15/IMG_9494.JPG"
+                      href={photo9494}
                       rel="shadowbox[PhocaGalleryPl1];options={slideshowDelay:5}"
                     >
                       <img
                         className="pg-image"
                         style={{ height: '100%', width: '100%' }}
-                        src="/images/news/15/IMG_9494.JPG"
+                        src={photo9494}
                       />
                     </a>
                   </div>
@@ -95,13 +100,13 @@ export default () => {
                         width: '182px',
                         objectFit: 'cover',
                       }}
-                      href="/images/news/15/IMG_9508.JPG"
+                      href={photo9508}
                       rel="shadowbox[PhocaGalleryPl1];options={slideshowDelay:5}"
                     >
                       <img
                         className="pg-image"
                         style={{ height: '100%', width: '100%' }}
-                        src="/images/news/15/IMG_9508.JPG"
+                        src={photo9508}
                       />
                     </a>
                   </div>
@@ -137,13 +142,13 @@ export default () => {
                         width: '182px',
                         objectFit: 'cover',
                       }}
-                      href="/images/news/15/IMG_9543.JPG"
+                      href={photo9543}
                       rel="shadowbox[PhocaGalleryPl1];options={slideshowDelay:5}"
                     >
                       <img
                         className="pg-image"
                         style={{ height: '100%', width: '100%' }}
-                        src="/images/news/15/IMG_9543.JPG"
+                        src={photo9543}
                       />
                     </a>
                   </div>
@@ -179,13 +184,13 @@ export default () => {
                         width: '182px',
                         objectFit: 'cover',
                       }}
-                      href="/images/news/15/IMG_9561.JPG"
+                      href={photo9561}
                       rel="shadowbox[PhocaGalleryPl1];options={slideshowDelay:5}"
                     >
                       <img
                         className="pg-image"
                         style={{ height: '100%', width: '100%' }}
-                        src="/images/news/15/IMG_9561.JPG"
+                        src={photo9561}
                       />
                     </a>
                   </div>
@@ -221,13 +226,13 @@ export default () => {
                         width: '182px',
                         objectFit: 'cover',
                       }}
-                      href="/images/news/15/IMG_9572.JPG"
+                      href={photo9572}
                       rel="shadowbox[PhocaGalleryPl1];options={slideshowDelay:5}"
                     >
                       <img
                         className="pg-image"
                         style={{ height: '100%', width: '100%' }}
-                        src="/images/news/15/IMG_9572.JPG"
+                        src={photo9572}
                       />
                     </a>
                   </div>

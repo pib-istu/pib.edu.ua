@@ -1,6 +1,12 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Вибори Голови студентської ради міста Полтави"
 
 import { WithSidebar } from 'components/WithSidebar'
+import photo201912055538616189244330196 from './assets/104-news-2020-07-22/201912055538616189244330196.jpg?url'
+import photo0150 from './assets/104-news-2020-07-22/DSC_0150.JPG?url'
+import photo0161 from './assets/104-news-2020-07-22/DSC_0161.JPG?url'
+import photo0164 from './assets/104-news-2020-07-22/DSC_0164.JPG?url'
+import photo0636 from './assets/104-news-2020-07-22/DSC_0636.JPG?url'
+import photo2725 from './assets/104-news-2020-07-22/IMG_2725.JPG?url'
 
 export default () => {
   return (
@@ -56,7 +62,7 @@ export default () => {
                     <a
                       className="shadowbox-button-rim"
                       style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href="/images/news/12/201912055538616189244330196.jpg"
+                      href={photo201912055538616189244330196}
                       rel="shadowbox[PhocaGalleryPl1];options={slideshowDelay:5}"
                     >
                       <img
@@ -66,7 +72,7 @@ export default () => {
                           width: '100%',
                           objectFit: 'contain',
                         }}
-                        src="/images/news/12/201912055538616189244330196.jpg"
+                        src={photo201912055538616189244330196}
                       />
                     </a>
                   </div>
@@ -104,7 +110,7 @@ export default () => {
                     <a
                       className="shadowbox-button-rim"
                       style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href="/images/news/12/DSC_0150.JPG"
+                      href={photo0150}
                       rel="shadowbox[PhocaGalleryPl1];options={slideshowDelay:5}"
                     >
                       <img
@@ -114,7 +120,7 @@ export default () => {
                           width: '100%',
                           objectFit: 'contain',
                         }}
-                        src="/images/news/12/DSC_0150.JPG"
+                        src={photo0150}
                       />
                     </a>
                   </div>
@@ -152,7 +158,7 @@ export default () => {
                     <a
                       className="shadowbox-button-rim"
                       style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href="/images/news/12/DSC_0161.JPG"
+                      href={photo0161}
                       rel="shadowbox[PhocaGalleryPl1];options={slideshowDelay:5}"
                     >
                       <img
@@ -162,7 +168,7 @@ export default () => {
                           width: '100%',
                           objectFit: 'contain',
                         }}
-                        src="/images/news/12/DSC_0161.JPG"
+                        src={photo0161}
                       />
                     </a>
                   </div>
@@ -200,7 +206,7 @@ export default () => {
                     <a
                       className="shadowbox-button-rim"
                       style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href="/images/news/12/DSC_0164.JPG"
+                      href={photo0164}
                       rel="shadowbox[PhocaGalleryPl1];options={slideshowDelay:5}"
                     >
                       <img
@@ -210,7 +216,7 @@ export default () => {
                           width: '100%',
                           objectFit: 'contain',
                         }}
-                        src="/images/news/12/DSC_0164.JPG"
+                        src={photo0164}
                       />
                     </a>
                   </div>
@@ -248,7 +254,7 @@ export default () => {
                     <a
                       className="shadowbox-button-rim"
                       style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href="/images/news/12/DSC_0636.JPG"
+                      href={photo0636}
                       rel="shadowbox[PhocaGalleryPl1];options={slideshowDelay:5}"
                     >
                       <img
@@ -258,7 +264,7 @@ export default () => {
                           width: '100%',
                           objectFit: 'contain',
                         }}
-                        src="/images/news/12/DSC_0636.JPG"
+                        src={photo0636}
                       />
                     </a>
                   </div>
@@ -296,7 +302,7 @@ export default () => {
                     <a
                       className="shadowbox-button-rim"
                       style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href="/images/news/12/IMG_2725.JPG"
+                      href={photo2725}
                       rel="shadowbox[PhocaGalleryPl1];options={slideshowDelay:5}"
                     >
                       <img
@@ -306,7 +312,7 @@ export default () => {
                           width: '100%',
                           objectFit: 'contain',
                         }}
-                        src="/images/news/12/IMG_2725.JPG"
+                        src={photo2725}
                       />
                     </a>
                   </div>

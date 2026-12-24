@@ -1,6 +1,7 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Менеджмент"
 
 import { WithSidebar } from 'components/WithSidebar'
+import illustration from '../../assets/courses/management.jpg?url'
 
 export default () => (
   <WithSidebar shouldShowSidebar={true}>
@@ -14,7 +15,7 @@ export default () => (
       </ul>
       <ul className="spec">
         <li className="top_course_image_wrapper">
-          <img src="/../assets/pib/img/universal_pictures/4.jpg" alt="" />
+          <img src={illustration} alt="" />
         </li>
       </ul>
       <div className="clear-both" />
