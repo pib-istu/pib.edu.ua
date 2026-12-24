@@ -6,7 +6,10 @@ $stitch: url('./assets/NavSide/nav-stitch.svg') right center no-repeat
 $stripe: url('./assets/NavSide/nav-chevron.svg') right 2px center no-repeat
   border-box;
 $grain: surface.$grain 3px 0 content-box;
-$bevel: linear-gradient(to right, rgb(55 127 224 / 6%) 2px, transparent 2px)
+
+// The outline fades around the rounded end before meeting the straight edge.
+$outline: linear-gradient(to right, #0b1725 4px, #060d15 18px) padding-box;
+$bevel: linear-gradient(to right, rgb(55 127 224 / 5%) 1px, transparent 3px)
   content-box;
 $light: radial-gradient(
     ellipse 65% 125% at 42% 0,
@@ -42,18 +45,11 @@ $width: 314px;
 
   &::before {
     left: 0;
-    background:
-      surface.$grain,
-      linear-gradient(to left, #ffffff10 1px, #0003 1px, transparent 6px)
-        no-repeat,
-      linear-gradient(to right, transparent 10%, rgb(0 0 0 / 10%)),
-      linear-gradient(#173566 1px, #17305a 1px 2px, #122644 2px, transparent)
-        top / 100% 48px no-repeat,
-      linear-gradient(#0e2033, #13273b) bottom / 100% 228px no-repeat,
-      #0e2034;
-    background-blend-mode: overlay, normal, normal, normal, normal, normal;
 
-    @include surface.bleed(2px);
+    // Shade the uninterrupted page grain, including the header and footer fades.
+    background:
+      linear-gradient(to left, #ffffff08 1px, #0003 1px, transparent 6px),
+      linear-gradient(to right, transparent, rgb(0 0 0 / 10%));
   }
 
   &::after {
@@ -68,10 +64,8 @@ $width: 314px;
       center / 1px 100% no-repeat;
 
     @supports (mask-composite: intersect) {
-      background:
-        linear-gradient(#1f4579, #1c3e64 48px, #20446a) right / 1px 100%
-          no-repeat,
-        #010102;
+      // The centre of each stitch blends from thread to reflection over one pixel.
+      background: linear-gradient(to right, #020407 0.5px, #1d3e64 1.5px);
       mask:
         linear-gradient(
             rgb(0 0 0 / 55%),
@@ -153,6 +147,11 @@ $width: 314px;
     opacity: 0;
     transition: opacity 120ms ease-in-out;
 
+    @media (resolution >= 1.5dppx) {
+      // Soften the single-pixel rim without blurring the grain inside it.
+      box-shadow: inset 0 0 1px 1px #10263e52;
+    }
+
     // System colours turn transparent borders into partial outlines.
     @media (forced-colors: active) {
       border-block-color: Canvas;
@@ -179,7 +178,7 @@ $width: 314px;
           #0e2440 calc(100% - 2px)
         )
         no-repeat content-box,
-      linear-gradient(to right, #0b1723 1px, #060e16 1px) padding-box;
+      $outline;
     background-blend-mode: normal, normal, overlay, normal, normal, normal;
 
     .isActive > & {
@@ -198,11 +197,11 @@ $width: 314px;
             #143056 24%,
             #102541 50%,
             #10243c 78%,
-            #10243f 90%,
-            #122948 calc(100% - 2px)
+            #10243f 94%,
+            #122948 calc(100% - 1.5px)
           )
           no-repeat content-box,
-        linear-gradient(to right, #0b1723 1px, #060e16 1px) padding-box;
+        $outline;
     }
   }
 
@@ -213,7 +212,7 @@ $width: 314px;
         $stitch,
         surface.$shimmer 3px 0 content-box,
         $stripe,
-        linear-gradient(to right, rgb(55 127 224 / 9%) 1px, transparent 4px)
+        linear-gradient(to right, rgb(55 127 224 / 7%) 1px, transparent 3px)
           content-box,
         $light,
         linear-gradient(
@@ -221,11 +220,11 @@ $width: 314px;
             #1a4188 2.5px,
             #153365 24%,
             #0f2648 50%,
-            #102544 78% 92%,
-            #132c51 calc(100% - 1px)
+            #102544 78% 94%,
+            #132c51 calc(100% - 1.5px)
           )
           no-repeat content-box,
-        linear-gradient(to right, #0b1723 1px, #050c12 1px) padding-box;
+        $outline;
       background-blend-mode:
         normal, color-dodge, screen, normal, normal, normal, normal;
     }
