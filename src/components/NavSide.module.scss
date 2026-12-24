@@ -172,17 +172,26 @@ $width: 314px;
       url('./assets/NavSide/nav-tip.svg') right center no-repeat border-box,
       $grain,
       $bevel,
+      radial-gradient(
+          ellipse 28% 105% at right bottom,
+          rgb(28 78 146 / 16%),
+          transparent
+        )
+        content-box,
       linear-gradient(
-          #174787 2px,
-          #14335f 2px,
+          #174787 1.5px,
+          #14335f 2.5px,
           #10294d 24%,
-          #0d213a 50%,
-          #0d2039 90%,
-          #0e2440 calc(100% - 2px)
+          #0d2039 50%,
+          #0d2038 80%,
+          #0d213c 94%,
+          #0e2544 calc(100% - 1.5px) calc(100% - 0.5px),
+          #0a1626
         )
         no-repeat content-box,
       $outline;
-    background-blend-mode: normal, normal, overlay, normal, normal, normal;
+    background-blend-mode:
+      normal, normal, overlay, normal, normal, normal, normal;
 
     .isActive > & {
       opacity: 1;
