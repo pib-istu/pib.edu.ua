@@ -132,7 +132,7 @@ export default () => {
               студентської клініки!
             </p>
             <ActionLink
-              variant="split"
+              variant="splitOffset"
               className="button"
               href="/other/juridical-help"
             >

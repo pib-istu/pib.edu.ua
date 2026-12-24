@@ -1,3 +1,15 @@
+$rim:
+  inset 0 1px rgb(255 255 255 / 34%),
+  inset 1px 0 rgb(255 255 255 / 17%),
+  inset -1px 0 rgb(255 255 255 / 12%),
+  inset 0 -1px rgb(255 255 255 / 7%);
+$litRim:
+  inset 0 1px rgb(255 255 255 / 50%),
+  inset 1px 0 rgb(255 215 83 / 40%),
+  inset -1px 0 rgb(255 215 83 / 36%),
+  inset 0 -1px rgb(255 215 83 / 19%),
+  inset 0 0 7px rgb(255 161 0 / 24%);
+
 .root {
   display: block;
   overflow: hidden;
@@ -7,39 +19,14 @@
     sans-serif;
   -webkit-font-smoothing: antialiased;
 
-  --depth: 2px;
-  --fill: linear-gradient(
-    #d57b00,
-    #cb6f00 24%,
-    #ba5b00 50%,
-    #a84600 77%,
-    #9b3700
-  );
-  --lit: linear-gradient(
-    #efb600,
-    #de8e00 15%,
-    #c76100 51%,
-    #b24000 87%,
-    #c43e00
-  );
-
   &.compact {
-    --depth: 1px;
-    --fill: linear-gradient(
-      #db8c00,
-      #d27c00 25%,
-      #c36600,
-      #b54f00 79%,
-      #ac4200
-    );
-    --lit: linear-gradient(#f3c500, #e49f00 16%, #d17300, #c24f00 88%, #cf4900);
-
     width: 156px;
     height: 36px;
     font-weight: 400;
   }
 
-  &.split {
+  &.split,
+  &.splitOffset {
     width: 185px;
     height: 42px;
   }
@@ -54,7 +41,7 @@
 .face {
   display: flex;
   box-sizing: border-box;
-  height: calc(100% - var(--depth));
+  height: calc(100% - 2px);
   align-items: center;
   justify-content: center;
   position: relative;
@@ -62,26 +49,31 @@
   text-shadow:
     0 0 3px rgb(255 255 255 / 35%),
     -1px 1px rgb(255 255 255 / 5%);
-  background-image: var(--fill);
+  background-image: linear-gradient(
+    #d57b00,
+    #cb6f00 24%,
+    #ba5b00 50%,
+    #a84600 77%,
+    #9b3700
+  );
   border: 1px solid #170e00;
   border-radius: 4px;
   box-shadow:
-    0 var(--depth) #170c01,
-    inset 0 1px rgb(255 255 255 / 34%),
-    inset 1px 0 rgb(255 255 255 / 17%),
-    inset -1px 0 rgb(255 255 255 / 12%),
-    inset 0 -1px rgb(255 255 255 / 7%);
+    0 2px #170c01,
+    $rim;
 
   .root:hover:not(:disabled) &,
   .root:focus & {
-    background-image: var(--lit);
+    background-image: linear-gradient(
+      #efb600,
+      #de8e00 15%,
+      #c76100 51%,
+      #b24000 87%,
+      #c43e00
+    );
     box-shadow:
-      0 var(--depth) #170c01,
-      inset 0 1px rgb(255 255 255 / 50%),
-      inset 1px 0 rgb(255 215 83 / 40%),
-      inset -1px 0 rgb(255 215 83 / 36%),
-      inset 0 -1px rgb(255 215 83 / 19%),
-      inset 0 0 7px rgb(255 161 0 / 24%);
+      0 2px #170c01,
+      $litRim;
   }
 
   .root:active & {
@@ -90,16 +82,42 @@
 
   // Optical offsets of the original labels within their frames.
   .compact & {
+    height: calc(100% - 1px);
     padding: 2px 0 0 4px;
+    background-image: linear-gradient(
+      #db8c00,
+      #d27c00 25%,
+      #c36600,
+      #b54f00 79%,
+      #ac4200
+    );
+    box-shadow:
+      0 1px #170c01,
+      $rim;
     color: rgb(20 13 0 / 91%);
   }
 
-  .split & {
+  .compact:hover:not(:disabled) &,
+  .compact:focus & {
+    background-image: linear-gradient(
+      #f3c500,
+      #e49f00 16%,
+      #d17300,
+      #c24f00 88%,
+      #cf4900
+    );
+    box-shadow:
+      0 1px #170c01,
+      $litRim;
+  }
+
+  .split &,
+  .splitOffset & {
     padding-right: 21px;
     color: rgb(20 13 0 / 76%);
   }
 
-  :global(.slot2) .split & {
+  .splitOffset & {
     padding-right: 15px;
   }
 

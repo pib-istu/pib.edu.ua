@@ -1,3 +1,11 @@
+@mixin paint-tab($light, $edge, $fill) {
+  background:
+    radial-gradient(ellipse 36px 12px at left bottom, $light, transparent),
+    radial-gradient(ellipse 36px 12px at right bottom, $light, transparent),
+    linear-gradient(to right, $edge, transparent 10%, transparent 90%, $edge),
+    $fill;
+}
+
 .schedule {
   text-decoration: none;
   text-transform: uppercase;
@@ -11,16 +19,6 @@
   align-items: center;
   gap: 7px;
 
-  --light: rgb(255 14 29 / 42%);
-  --edge: #740916;
-  --fill: linear-gradient(
-    #44060e,
-    #39050a 50%,
-    #45050c 80%,
-    #52060e 94%,
-    #850917
-  );
-
   letter-spacing: 0.12px;
   white-space: nowrap;
   width: 121px;
@@ -32,25 +30,13 @@
   border: 1px solid #14253d;
   border-top: 0;
   border-radius: 0 0 4px 4px;
-  background:
-    radial-gradient(
-      ellipse 36px 12px at left bottom,
-      var(--light),
-      transparent
-    ),
-    radial-gradient(
-      ellipse 36px 12px at right bottom,
-      var(--light),
-      transparent
-    ),
-    linear-gradient(
-      to right,
-      var(--edge),
-      transparent 10%,
-      transparent 90%,
-      var(--edge)
-    ),
-    var(--fill);
+
+  @include paint-tab(
+    rgb(255 14 29 / 42%),
+    #740916,
+    linear-gradient(#44060e, #39050a 50%, #45050c 80%, #52060e 94%, #850917)
+  );
+
   box-shadow: 0 2px 3px rgb(0 0 0 / 32%);
 
   &::after {
@@ -65,17 +51,13 @@
 
   .schedule:hover:not(:disabled) &,
   .schedule:focus & {
-    --light: rgb(255 14 29 / 60%);
-    --edge: #9b0d17;
-    --fill: linear-gradient(
-      #4b060e,
-      #390409 55%,
-      #45050a 80%,
-      #6a070e 94%,
-      #cb0a15
-    );
-
     color: #fff;
     padding-top: 2px;
+
+    @include paint-tab(
+      rgb(255 14 29 / 60%),
+      #9b0d17,
+      linear-gradient(#4b060e, #390409 55%, #45050a 80%, #6a070e 94%, #cb0a15)
+    );
   }
 }

@@ -19,6 +19,13 @@ export const Compact: Story = {}
 export const Split: Story = {
   args: { variant: 'split', children: 'Ознайомитись', href: '/pib#courses' },
 }
+export const SplitOffset: Story = {
+  args: {
+    variant: 'splitOffset',
+    children: 'Детальніше',
+    href: '/other/juridical-help',
+  },
+}
 export const Wide: Story = {
   args: {
     variant: 'wide',
