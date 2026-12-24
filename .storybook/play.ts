@@ -1,10 +1,27 @@
 // Steps for `play` functions. They rely on what a visitor sees, not on how a component is built
-import { expect, waitFor } from 'storybook/test'
+import { expect, spyOn, waitFor } from 'storybook/test'
 
 const HOVER_CLASS = 'is-hovered'
 
 /** Animations take less than a second and the teaser starts after two, but CI and busy computers are slow */
 const TIMEOUT = 10_000
+
+/** Not replaced by `changeAutoplay`, so that can run more than once */
+const startInterval = globalThis.setInterval.bind(globalThis)
+
+/** Longer than any test */
+export const NEVER = 3_600_000
+
+/**
+ * Sliders wait 8 or 10 seconds between slides, which is long for a test.
+ * They keep the interval that they started with until the next click
+ */
+export const changeAutoplay = (interval: number) => {
+  spyOn(globalThis, 'setInterval').mockImplementation((handler, delay = 0) =>
+    // Shorter ones belong to animations and to `waitFor`
+    startInterval(handler, delay < 5_000 ? delay : interval),
+  )
+}
 
 /**
  * Shows the styles of `:hover`. Events from `userEvent.hover` don't turn it on,
@@ -70,7 +87,9 @@ export const waitUntilShown = (element: HTMLElement) =>
       await new Promise((resolve) => setTimeout(resolve, 100))
       await expect(measure(element)).toEqual(before)
 
-      const { x, y, width, height } = element.getBoundingClientRect()
+      // Only the first line, because the middle of a link on two lines can be the gap between them
+      const [line] = element.getClientRects()
+      const { x, y, width, height } = line ?? element.getBoundingClientRect()
       const visibleElement = document.elementFromPoint(
         x + width / 2,
         y + height / 2,

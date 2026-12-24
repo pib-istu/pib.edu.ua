@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { waitUntilShown } from '../.storybook/play'
+import { changeAutoplay, NEVER, waitUntilShown } from '../.storybook/play'
 import App from './App'
 import NotFoundView from './views/404'
 import HomeView from './views/index'
@@ -21,6 +21,9 @@ export const InnerPage: Story = {
 export const Home: Story = {
   args: { pathname: '/', view: HomeView },
   parameters: { site: { hasClientScript: true } },
+  beforeEach: () => {
+    changeAutoplay(NEVER)
+  },
   // Until the slider starts, its last slide covers the first one
   play: async ({ canvas }) => {
     await waitUntilShown(

@@ -13,6 +13,14 @@ import {
   waitForStylesheets,
 } from './legacyAssets'
 
+const stopNavigation = (event: MouseEvent) => {
+  const isLink = event.target instanceof Element && event.target.closest('a')
+
+  // When the script that handles a link is broken, the click would leave the story,
+  // and the test would lose its connection instead of failing
+  if (isLink) event.preventDefault()
+}
+
 const withSite: Decorator = (Story, { parameters }) => {
   const { pathname = '/' } = parameters.site ?? {}
 
@@ -53,6 +61,7 @@ export default {
     if (!hasClientScript) return removeLegacyStylesheets
 
     await loadLegacyScripts()
+    window.addEventListener('click', stopNavigation)
 
     // The client script requests the schedule on every page
     spyOn(window, 'fetch').mockImplementation(
