@@ -40,13 +40,13 @@ Two TypeScript versions are installed on purpose: `@typescript/native` is TypeSc
 | `tsconfig.browser.json` | `src/client.ts`, `*.client.ts` and files they share with views | The DOM and legacy globals       |
 | `tsconfig.astro.json`   | `src/pages/`, `src/middleware.ts`                              | Node.js, Astro's modules         |
 | `tsconfig.test.json`    | Unit tests, stories, `.storybook/`                             | The DOM, Node.js, legacy globals |
-| `tsconfig.tooling.json` | `*.config.ts`, `stylelint/`, Node.js files of `.storybook/`    | Node.js                          |
+| `tsconfig.tooling.json` | `*.config.ts`, Node.js files of `.storybook/`                  | Node.js                          |
 
 - Components can use neither the DOM nor Node.js, because they render in Node.js during the build and in a browser in Storybook
 - `site` and `browser` can't import files of other projects. If both need a file, add it to `include` of `tsconfig.browser.json`, so it's checked in both environments
 - ESLint fails on a TypeScript file that belongs to no project. Tool configs are written in TypeScript where the tool can load it
 
-`public/` is about 1.3 GB and every build copies it to `dist/`. Don't keep extra copies of `dist/`. Linters skip `public/`.
+`public/` is large and every build copies it to `dist/`. Don't keep extra copies of `dist/`. Linters skip `public/`.
 
 ## Architecture
 
@@ -280,7 +280,7 @@ Browser scripts and the build log with `console`.
 - `parameters.site.hasClientScript` runs `src/client.ts` after the component renders, with legacy scripts loaded before it, as on the site. The page reloads when such a story closes, because client scripts run once per page
 - Put at most one story with `hasClientScript` in a file, and put it last. Vitest uses one page per file without reloading it, so the client script runs only once and legacy scripts stay loaded for the stories after it
 - Steps for `play` functions are in `.storybook/play.ts`. `waitUntilShown` also waits until an animation is over and checks that nothing covers the element, so prefer it to `toBeVisible`. `forceHover` shows `:hover` styles, which `userEvent.hover` doesn't
-- Stories of whole pages live next to the view. Add one only for markup or styles that no other story has
+- Stories are for components. A whole page gets one, next to its view, only when the story has steps that need the page, such as opening its accordions
 - Stylesheets that only some pages add, such as slider themes, belong in the story's decorator
 
 ## Testing

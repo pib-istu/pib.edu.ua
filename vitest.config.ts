@@ -9,7 +9,7 @@ export default defineConfig({
         resolve: { tsconfigPaths: true },
         test: {
           name: 'unit',
-          include: ['{src,stylelint}/**/*.test.{ts,tsx}'],
+          include: ['src/**/*.test.{ts,tsx}'],
           unstubGlobals: true,
           restoreMocks: true,
         },
