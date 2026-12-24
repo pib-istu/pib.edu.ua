@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="33" viewBox="0 0 24 33">
+  <linearGradient id="gold" x2="0" y2="1">
+    <stop stop-color="#ffd765"/>
+    <stop offset=".51" stop-color="#ffac00"/>
+    <stop offset=".51" stop-color="#905804"/>
+    <stop offset="1" stop-color="#e6a921"/>
+  </linearGradient>
+  <path fill="url(#gold)" d="M0 .5h4L13 16.5 4 32.5H0l7.5-16ZM11 .5h4L24 16.5 15 32.5h-4l7.5-16Z"/>
+</svg>

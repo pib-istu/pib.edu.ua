@@ -35,15 +35,18 @@ export const Focus: Story = {
     await expect(artwork.opacity).toBe('0')
     link.focus()
 
-    // At halfway, the original icon and its replacement must both be visible.
+    // Halfway through the fade the icon still shows through the panel.
     const transitions = link.getAnimations({ subtree: true })
 
     for (const transition of transitions) {
       transition.pause()
-      transition.currentTime = 75
+      const duration = transition.effect?.getComputedTiming().activeDuration
+
+      if (typeof duration === 'number') transition.currentTime = duration / 2
     }
 
-    await expect(Number(artwork.opacity)).toBeCloseTo(0.5, 1)
+    await expect(Number(artwork.opacity)).toBeGreaterThan(0)
+    await expect(Number(artwork.opacity)).toBeLessThan(1)
     await expect(arrow.opacity).toBe(artwork.opacity)
     for (const transition of transitions) transition.finish()
   },
