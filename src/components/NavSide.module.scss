@@ -140,9 +140,6 @@ $width: 314px;
     inset: 0 0 0 1px;
     border-block: 1px solid transparent;
 
-    @media (forced-colors: active) {
-      border-block: 0;
-    }
     padding: 1px;
     border-radius: 7px 0 0 7px;
     clip-path: polygon(
@@ -155,6 +152,11 @@ $width: 314px;
     );
     opacity: 0;
     transition: opacity 120ms ease-in-out;
+
+    // System colours turn transparent borders into partial outlines.
+    @media (forced-colors: active) {
+      display: none;
+    }
 
     .submenu & {
       display: none;

@@ -21,7 +21,12 @@ $glow:
     box-shadow: 0 0 6px rgb(0 0 0 / 60%);
   }
 
-  &:is(:hover:not(:disabled), :focus-visible, :has(:focus-visible))::before {
+  &:hover:not(:disabled)::before,
+  &:focus-visible::before {
+    box-shadow: $glow;
+  }
+
+  &:has(:focus-visible)::before {
     box-shadow: $glow;
   }
 }
