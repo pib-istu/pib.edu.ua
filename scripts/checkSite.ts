@@ -30,8 +30,14 @@ const decode = (text: string) => {
 export const findProblems = async (folder: string) => {
   // Compared with this list and not with the disk, because macOS ignores case and the server doesn't
   const files = new Set(
-    (await readdir(folder, { recursive: true }))
-      .map((file) => `/${file.split(path.sep).join('/')}`)
+    (await readdir(folder, { recursive: true, withFileTypes: true }))
+      // The server doesn't show folders without `index.html`
+      .filter((entry) => !entry.isDirectory())
+      .map(({ parentPath, name }) => {
+        const file = path.relative(folder, path.join(parentPath, name))
+
+        return `/${file.split(path.sep).join('/')}`
+      })
       .sort(),
   )
   const documents = new Map<string, Document>()
@@ -66,9 +72,13 @@ export const findProblems = async (folder: string) => {
     // Browsers scroll to the start of the page without an element for `#top`
     if (!target || id === '' || id === 'top') return null
 
-    return target.getElementById(id) || target.getElementsByName(id).length > 0
-      ? null
-      : `Link to a missing section ${href}`
+    const hasSection =
+      target.getElementById(id) !== null ||
+      Array.from(target.querySelectorAll('a[name]')).some(
+        (anchor) => anchor.getAttribute('name') === id,
+      )
+
+    return hasSection ? null : `Link to a missing section ${href}`
   }
 
   const problems = new Map<string, Set<string>>()

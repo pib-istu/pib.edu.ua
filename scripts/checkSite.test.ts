@@ -12,9 +12,10 @@ beforeEach(async () => {
   await mkdir(path.join(root, 'about'))
   await writeFile(
     path.join(root, 'about/index.html'),
-    '<h2 id="історія">Історія</h2><a name="old"></a>',
+    '<h2 id="історія">Історія</h2><a name="old"></a><input name="email">',
   )
   await writeFile(path.join(root, 'Правила прийому.PDF'), '')
+  await mkdir(path.join(root, 'docs'))
 })
 
 afterEach(() => rm(root, { recursive: true }))
@@ -51,6 +52,9 @@ it.each([
   '/missing',
   'missing.pdf',
   '/about/missing/',
+  // Folders without a page
+  '/docs',
+  '/docs/',
   'https://pib.edu.ua/missing',
   // Works on macOS, but not on the server
   '/About',
@@ -63,7 +67,7 @@ it.each([
   ])
 })
 
-it.each(['#missing', '/about/#missing'])(
+it.each(['#missing', '/about/#missing', '/about/#email'])(
   'reports the missing section %s',
   async (href) => {
     expect(await findProblemsOf(`<a href="${href}">Link</a>`)).toEqual([
