@@ -1,7 +1,6 @@
 /* css3 transactions */
 
 .button-overlay,
-#other_main ul.pib-courses li a,
 #phocagallery-categories-detail ul li {
 	-webkit-transition-duration: 120ms;
 	-webkit-transition-timing-function: ease-in-out;
@@ -46,13 +45,6 @@ div.highlight {
 }
 div.highlight.blue {
 	border-left: 3px solid #03AA96
-}
-
-.arrow-gold {
-	background-image: url(../img/arrow_18px_gold.png);
-	background-position: right 6px;
-	background-repeat: no-repeat;
-	padding-right: 10px;
 }
 
 /* Text styling */

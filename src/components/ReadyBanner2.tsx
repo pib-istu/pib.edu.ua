@@ -1,21 +1,24 @@
+import { OverlayLink } from './OverlayLink'
+import styles from './ReadyBanner2.module.scss'
+
 export default () => {
   return (
-    <div className="custom">
-      <ul id="pib-course-actions">
-        <li className="benefits button-overlay float-left">
-          <a href="/pib/benefits" className="block unline">
-            <span className="title">Чому ПІБ МНТУ</span>
-            <br />
-            <span className="desc">Про наші ключові переваги</span>
-          </a>
-        </li>
-        <li className="entrance button-overlay float-left">
-          <a href="/entrant/entrance" className="block unline">
-            <span className="title">Вступ до ПІБ МНТУ</span>
-            <br />
-            <span className="desc">Про процес та умови вступу</span>
-          </a>
-        </li>
+    <div>
+      <ul className={styles.root}>
+        <OverlayLink
+          href="/pib/benefits"
+          title="Чому ПІБ МНТУ"
+          description="Про наші ключові переваги"
+          className={styles.item}
+          linkClassName={`${styles.link} ${styles.benefits}`}
+        />
+        <OverlayLink
+          href="/entrant/entrance"
+          title="Вступ до ПІБ МНТУ"
+          description="Про процес та умови вступу"
+          className={styles.item}
+          linkClassName={`${styles.link} ${styles.entrance}`}
+        />
       </ul>
     </div>
   )

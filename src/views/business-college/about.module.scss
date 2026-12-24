@@ -1,0 +1,81 @@
+.root {
+  padding: 0 37px;
+}
+
+.icon {
+  float: left;
+  width: 124px;
+  height: 133px;
+  margin-top: 4px;
+  background: url('./assets/about/college.png') no-repeat;
+}
+
+.intro {
+  // To the right of the icon
+  padding-left: 145px;
+
+  &.start {
+    padding-top: 5px;
+    text-align: center;
+  }
+
+  &.invitation {
+    padding-top: 3px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #8dc4ff;
+    text-align: center;
+  }
+
+  &.level {
+    padding-bottom: 0;
+  }
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #8dc4ff;
+  text-transform: uppercase;
+}
+
+.benefits {
+  margin: 0 30px;
+}
+
+.benefitsTitle {
+  color: #f69a0b;
+}
+
+.benefitList {
+  float: left;
+  width: 350px;
+}
+
+.note {
+  float: left;
+  width: 350px;
+  padding: 15px;
+  margin-left: 50px;
+  text-align: center;
+  background-image: url('../../assets/backgrounds/overlay-37.jpg');
+  border-left: 3px solid #03aa96;
+  border-radius: 3px;
+}
+
+.noteText {
+  padding: 0;
+  line-height: 18px;
+
+  &.isMain {
+    padding: 17px 0 14px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #8dc4ff;
+    text-transform: uppercase;
+  }
+}
+
+.end {
+  clear: both;
+}

@@ -1,0 +1,33 @@
+.root {
+  background-image: url('../assets/backgrounds/overlay-37.jpg');
+  border-radius: 3px;
+  transition: 120ms ease-in-out;
+
+  &:hover {
+    background-image: url('../assets/backgrounds/overlay-63.jpg');
+  }
+}
+
+.link {
+  display: block;
+  text-decoration: none;
+}
+
+.title {
+  font-size: 16px;
+  color: #b3d2f2;
+
+  .link:hover &,
+  .link:focus & {
+    color: #fff;
+  }
+}
+
+.description {
+  color: #578ec7;
+
+  .link:hover &,
+  .link:focus & {
+    color: #6ca7e4;
+  }
+}
