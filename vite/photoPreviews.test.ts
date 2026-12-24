@@ -57,7 +57,7 @@ describe('photoPreviews', () => {
       path.join(root, 'entry.js'),
       `export { default as preview } from './photo (1).jpg?preview'
       export { default as square } from './photo (1).jpg?square-preview'
-      export { default as page } from './photo (1).jpg?page-preview'`,
+      export { default as whole } from './photo (1).jpg?whole-preview'`,
     )
   })
 
@@ -85,7 +85,7 @@ describe('photoPreviews', () => {
     return result.output
   }
 
-  it('builds cropped previews the way browsers rotate the original', async () => {
+  it('builds previews the way browsers rotate the original', async () => {
     const files = await buildFiles()
     const previews = files.flatMap((file) =>
       file.type === 'asset' && typeof file.source !== 'string'
@@ -102,7 +102,7 @@ describe('photoPreviews', () => {
       expect.arrayContaining([
         { size: [162, 140], top: 'red', bottom: 'blue' },
         { size: [121, 121], top: 'red', bottom: 'blue' },
-        { size: [155, 213], top: 'red', bottom: 'blue' },
+        { size: [142, 213], top: 'red', bottom: 'blue' },
       ]),
     )
     expect(previews).toHaveLength(3)

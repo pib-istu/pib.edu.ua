@@ -104,7 +104,7 @@ export default defineConfig(
         },
         {
           selector:
-            "CallExpression[callee.property.name='glob']:has(Literal[value=/\\/assets\\//]):not(:has(Property[key.name='query'] > Literal[value=/^\\?(?:url|preview|square-preview|page-preview)$/]))",
+            "CallExpression[callee.property.name='glob']:has(Literal[value=/\\/assets\\//]):not(:has(Property[key.name='query'] > Literal[value=/^\\?(?:url|preview|square-preview|whole-preview)$/]))",
           message:
             "Add `query: '?url'` or `query: '?preview'` to the glob of images. Without it Astro gives objects instead of URLs.",
         },

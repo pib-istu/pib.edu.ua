@@ -24,3 +24,8 @@
   // The frame has a shadow at the bottom
   margin-bottom: 17px;
 }
+
+.image {
+  // Whole previews of upright photos are higher than the frame
+  max-height: 140px;
+}

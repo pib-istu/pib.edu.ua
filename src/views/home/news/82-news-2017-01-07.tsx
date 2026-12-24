@@ -10,7 +10,7 @@ export default () => {
       <div>
         <ArticleHeader
           date="07.01.2017"
-          title="Запрошуемо студентів відвідати конференцію"
+          title="Запрошуємо студентів відвідати конференцію"
           href="/home/news/82-news-2017-01-07"
           level={1}
         />

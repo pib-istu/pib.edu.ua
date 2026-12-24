@@ -23,7 +23,7 @@ export const ROUTES = Object.entries(
   .sort((a, b) => (a.file < b.file ? -1 : 1))
   .map(({ file, view }) => {
     // Types can't check it, because the glob trusts the type it's given
-    if (!view.title) throw new Error(`View ${file}.tsx has no title`)
+    if (!view.title?.trim()) throw new Error(`View ${file}.tsx has no title`)
 
     const path = file.replace(/(?:^|\/)index$/, '')
 

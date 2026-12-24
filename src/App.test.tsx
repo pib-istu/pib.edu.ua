@@ -22,4 +22,22 @@ describe('every page', () => {
       ),
     ).toEqual([])
   })
+
+  it('gives links to different photos different names', () => {
+    expect(
+      PAGES.filter(({ root }) => {
+        const names = new Map(
+          Array.from(
+            root.querySelectorAll<HTMLImageElement>('a[href] > img'),
+            (image) => [image.closest('a')?.href, image.alt],
+          ),
+        )
+
+        return new Set(names.values()).size !== names.size
+      }).map(({ pathname }) => pathname),
+    ).toEqual([
+      // @todo Number the photos of `FrontPhotos`, then remove
+      '/',
+    ])
+  })
 })
