@@ -8,8 +8,8 @@ import {
 import { PathnameContext } from '../src/PathnameContext'
 import {
   loadLegacyScripts,
-  loadLegacyStylesheets,
-  removeLegacyStylesheets,
+  loadStylesheets,
+  removeStylesheets,
   waitForStylesheets,
 } from './legacyAssets'
 
@@ -47,10 +47,10 @@ export default {
     // Same as in `src/pages/[...path].astro`. Fonts and hyphenation depend on it
     document.documentElement.lang = 'uk-ua'
 
-    await loadLegacyStylesheets()
+    await loadStylesheets()
 
     // Otherwise the site's styles would also change docs pages
-    if (!hasClientScript) return removeLegacyStylesheets
+    if (!hasClientScript) return removeStylesheets
 
     await loadLegacyScripts()
 
@@ -60,7 +60,7 @@ export default {
     )
 
     // Vitest gives every file its own page and fails if a test reloads it
-    if ('__vitest_browser__' in window) return removeLegacyStylesheets
+    if ('__vitest_browser__' in window) return removeStylesheets
 
     // The client script runs once per page and legacy scripts change built-in objects,
     // so whatever renders next needs a fresh page
