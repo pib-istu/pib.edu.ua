@@ -10,7 +10,7 @@ $grain: url('/assets/pib/img/front_op_bg.jpg');
     inset: 0 ($rail - $rim) 0 0;
     border-radius: 4px;
     background-image:
-      linear-gradient(to right, transparent 80%, #1e385b 99%),
+      linear-gradient(to right, transparent 80%, rgb(33 60 97 / 56%) 99%),
       linear-gradient(rgb(54 83 150 / 30%), rgb(16 25 51 / 30%) 90%), $grain;
   }
 }
@@ -35,7 +35,7 @@ $grain: url('/assets/pib/img/front_op_bg.jpg');
   // IceTabs moves .active synchronously. Paint across the rim without a transition.
   .root &:global(.active)::before {
     left: 0;
-    background: linear-gradient(to right, #090709, #070405), $grain;
+    background: linear-gradient(to right, #090710, #07050c), $grain;
     background-blend-mode: screen;
   }
 }

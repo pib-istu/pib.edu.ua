@@ -17,7 +17,7 @@
 }
 
 .controls {
-  .root &:focus-within {
+  .root &:has(:focus-visible) {
     opacity: 1;
   }
 }
@@ -25,7 +25,9 @@
 .control {
   border: 0;
   padding: 0;
-  background-color: transparent;
+
+  // On long reviews the controls cover the end of the author's line.
+  background-image: url('/assets/pib/img/bg_noise.jpg');
   color: #95b3d2;
 
   &::before {
@@ -49,7 +51,7 @@
   }
 
   &:hover:not(:disabled),
-  &:focus {
+  &:focus-visible {
     color: #ffa000;
   }
 
