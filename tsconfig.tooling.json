@@ -5,10 +5,5 @@
     "tsBuildInfoFile": "./node_modules/.cache/tsc/tooling.tsbuildinfo",
     "types": ["node"]
   },
-  "include": [
-    "*.config.ts",
-    "stylelint/*.ts",
-    ".storybook/main.ts",
-    ".storybook/*.config.ts"
-  ]
+  "include": ["*.config.ts", ".storybook/main.ts", ".storybook/*.config.ts"]
 }

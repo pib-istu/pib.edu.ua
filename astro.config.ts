@@ -7,7 +7,7 @@ export default defineConfig({
   build: { assets: 'assets' },
   vite: {
     build: {
-      // Inlined images would be repeated in every page, and file icons would add 16 KB to the bundle that all pages load
+      // Inlined images would be repeated in every page, and file icons would grow the bundle that all pages load
       assetsInlineLimit: (file) =>
         /\.(?:gif|jpe?g|png)$/i.test(file) ? false : undefined,
     },
