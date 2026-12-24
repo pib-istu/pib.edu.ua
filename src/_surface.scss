@@ -33,9 +33,3 @@ $double-grain:
   @return stripe(135deg, $down, $ink) $position / 202px 202px,
     stripe(45deg, $up, $ink) $position / 202px 202px;
 }
-
-// Combine the fine grain with a larger field of noise. Their different
-// periods keep the pattern from repeating across a row of the navigator.
-$blue:
-  $grain, linear-gradient(rgb(54 132 210 / 18%) 0 0),
-  url('./assets/backgrounds/noise.jpg');

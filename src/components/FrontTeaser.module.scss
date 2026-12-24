@@ -1,6 +1,11 @@
 @use 'chevron';
 @use '../surface';
 
+// The different tile sizes keep the blue grain from repeating across a row.
+$frame-texture:
+  surface.$grain, linear-gradient(rgb(54 132 210 / 18%) 0 0),
+  url('../assets/backgrounds/noise.jpg');
+
 // The list begins one frame width inside the picture surround.
 $frame-width: 8px;
 $list-width: 322px;
@@ -21,7 +26,7 @@ $list-width: 322px;
     background-image:
       linear-gradient(to right, transparent 80%, rgb(33 60 97 / 56%) 99%),
       linear-gradient(rgb(54 83 150 / 30%), rgb(16 25 51 / 30%) 90%),
-      surface.$blue;
+      $frame-texture;
     background-blend-mode: normal, normal, overlay, normal, normal;
   }
 }
@@ -72,13 +77,13 @@ $list-width: 322px;
         rgb(42 64 106 / 40%) $frame-width,
         rgb(22 33 57 / 53%) $frame-width
       ),
-      surface.$blue;
+      $frame-texture;
     background-blend-mode: normal, overlay, normal, normal;
   }
 
   // The current row covers the rim even while another slide moves.
   &[aria-current='true']::before {
-    background: linear-gradient(to right, #090710, #07050c), surface.$blue;
+    background: linear-gradient(to right, #090710, #07050c), $frame-texture;
     background-blend-mode: screen, overlay, normal, normal;
   }
 }

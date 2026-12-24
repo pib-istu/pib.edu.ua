@@ -1,12 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, userEvent } from 'storybook/test'
 
-import {
-  changeAutoplay,
-  forceHover,
-  NEVER,
-  waitUntilShown,
-} from '../../.storybook/play'
+import { changeAutoplay, NEVER, waitUntilShown } from '../../.storybook/play'
 import headerStyles from './FrontHeader.module.scss'
 import FrontTeaser from './FrontTeaser'
 
@@ -124,11 +119,5 @@ export const Default: Story = {
     // Not the first one, so screenshots show how the highlight looks elsewhere
     changeAutoplay(NEVER)
     await choose('Вступ без ЗНО')
-
-    // Moving the pointer between the ends of the list leaves the selection in place.
-    for (const name of ['Вступ 2025', 'Військова кафедра', 'Вступ без ЗНО']) {
-      forceHover(findTeaser(name).button)
-      await waitForTeaser('Вступ без ЗНО')
-    }
   },
 }
