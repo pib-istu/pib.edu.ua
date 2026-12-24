@@ -14,7 +14,7 @@ export default () => {
     <PageContent hasSidebar={true}>
       <PageHeading>
         Екологія, охорона навколишнього середовища та збалансоване
-        природокористування{' '}
+        природо...{' '}
       </PageHeading>
       <Course name="Екологія" imageSrc={illustration}>
         <p>
