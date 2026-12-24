@@ -8,7 +8,6 @@ export const HomeNews: FC = () => {
       <div className={styles.column}>
         <div className={styles.header}>
           <span className={styles.title}>Останні новини</span>
-          {/* <a className="rss" href="/index.php?option=com_ninjarsssyndicator&feed_id=1&format=raw" title="Стрічка RSS">Стрічка RSS</a> */}
           <span className={styles.all}>
             <a className={styles.allLink} href="/home/news">
               архів новин

@@ -83,9 +83,6 @@ const TEASERS = [
     imageSrc: admission2025StepsImage,
     shouldUseSingleLine: false,
   },
-  // Вступ без ЗНО
-  // <img src="images/hero/without-oir.jpg" border="0" alt="" />
-  // <p>Можливість вступу без ЗНО для випускників середніх загальноосвітніх навчальних закладів</p>
   {
     heading: 'Вступ без ЗНО',
     url: '/images/hero/ФПБК%20ВСТУП%20БЕЗ%20%20ЗНО.doc',
@@ -108,18 +105,6 @@ const TEASERS = [
       </p>
     ),
   },
-
-  // {
-  //   heading: "Менеджмент безпеки підприємницької діяльності",
-  //   url: "/9-home/teaser/32-spec-management",
-  //   imageSrc: "/images/hero/spec-management-sob.jpg",
-  //   children: <p>Унікальна спеціалізація для тих, кто дбає про безпеку</p>,
-  //   shouldUseSingleLine: false,
-  // },
-
-  // Унікальна спеціалізація: юрист релігійної сфери
-  // <img src="images/hero/spec-rel.jpg" border="0" alt="" />
-  // <p>Унікальна спеціалізація для випускників духовних навчальних закладів та осіб, які бажають отримати вищу освіту</p>
   {
     heading: 'Військова кафедра',
     url: military2023Image,

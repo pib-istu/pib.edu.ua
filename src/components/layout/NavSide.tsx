@@ -161,22 +161,18 @@ export const NavSide: FC = () => {
                 <NavLink href="/entrant/courses">Спеціальності</NavLink>
                 <SectionMenu match="/entrant/courses">
                   <ul className={styles.submenu}>
-                    {/* <NavItemLink id="item-185" href="/entrant/courses/course-law">Право</NavItemLink> */}
                     <NavItemLink
                       id="item-224"
                       href="/entrant/courses/course-psychology"
                     >
                       Психологія
                     </NavItemLink>
-                    {/* <NavItemLink id="item-226" href="/entrant/courses/course-petroleum-engineering-and-technology">Нафтогазова інженерія та технології</NavItemLink> */}
                     <NavItemLink
                       id="item-191"
                       href="/entrant/courses/course-it"
                     >
                       Інженерія програмного забезпечення
                     </NavItemLink>
-                    {/* <NavItemLink id="item-223" href="/entrant/courses/course-radio-electronic">Телекомунікації та радіотехніка</NavItemLink> */}
-                    {/* <NavItemLink id="item-225" href="/entrant/courses/course-public-management-and-administration">Публічне управління та адміністрування</NavItemLink> */}
                     <NavItemLink
                       id="item-187"
                       href="/entrant/courses/course-health"
@@ -201,7 +197,6 @@ export const NavSide: FC = () => {
                     >
                       Менеджмент
                     </NavItemLink>
-                    {/* <NavItemLink id="item-190" href="/entrant/courses/course-ecology">Екологія</NavItemLink> */}
                   </ul>
                 </SectionMenu>
               </NavItem>
@@ -264,8 +259,6 @@ export const NavSide: FC = () => {
               <NavItemLink id="item-156" href="/entrant/faq">
                 Часто запитують
               </NavItemLink>
-              {/* <NavItemLink id="item-175" href="/entrant/list">Рейтинговий список вступників</NavItemLink> */}
-              {/* <NavItemLink id="item-176" href="/entrant/apply">Подати заявку на вступ</NavItemLink> */}
             </ul>
           </NavItem>
         </SectionMenu>
@@ -387,7 +380,6 @@ export const NavSide: FC = () => {
               <NavItemLink id="item-174" href="/other/schedule">
                 Розклад занять
               </NavItemLink>
-              {/* <NavItemLink id="item-158" href="/other/juridical-help">Юридична клініка</NavItemLink> */}
               <NavItemLink id="item-157" href="/other/gallery">
                 Фотоархів
               </NavItemLink>
@@ -422,12 +414,6 @@ export const NavSide: FC = () => {
             </ul>
           </NavItem>
         </SectionMenu>
-
-        {/* <SectionMenu match='/sitemap'>
-        <NavItem match='/sitemap' id="item-106">
-          <NavItemLink id="item-107" href="/sitemap">Мапа сайту</NavItemLink>
-        </NavItem>
-        </SectionMenu> */}
       </ul>
     </div>
   )
