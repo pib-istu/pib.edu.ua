@@ -8,7 +8,7 @@ export default () => (
       <div className={styles.action}>
         <a className={styles.actionTitle} href="/pib#courses">
           Спеціальності
-        </a>{' '}
+        </a>
         <p className={styles.actionText}>
           Пропонуємо <span className="bold">6 спеціальностей</span>, за якими
           здійснюється підготовка фахівців у ПІБ МНТУ
@@ -24,7 +24,7 @@ export default () => (
       <div className={`${styles.action} ${styles.juridicalHelp}`}>
         <a className={styles.actionTitle} href="/other/juridical-help">
           Юридична допомога
-        </a>{' '}
+        </a>
         <p className={styles.actionText}>
           Потрібна юридична допомога, але ви не маєте змоги звернутися за
           платною допомогою? Скористайтеся послугами безкоштовної юридичної

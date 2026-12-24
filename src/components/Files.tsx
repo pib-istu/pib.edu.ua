@@ -28,7 +28,6 @@ const File: FC<FileProps> = ({ name, ext, url }) => {
 }
 
 export interface FileItem {
-  readonly type: string
   readonly name: string
   readonly ext: string
   readonly url: string

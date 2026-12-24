@@ -15,26 +15,23 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   args: {
     files: [
-      { type: 'file', name: 'Ліцензія', ext: 'pdf', url: '/license.pdf' },
+      { name: 'Ліцензія', ext: 'pdf', url: '/license.pdf' },
       {
-        type: 'file',
         name: 'Розклад занять',
         ext: 'xlsx',
         url: '/schedule.xlsx',
       },
       {
-        type: 'file',
         name: 'Заява на вступ',
         ext: 'doc',
         url: '/application.doc',
       },
       {
-        type: 'file',
         name: 'ПОЛОЖЕННЯ ПРО АНКЕТУВАННЯ (ОПИТУВАННЯ) УЧАСНИКІВ ОСВІТНЬОГО ПРОЦЕСУ ТА ВСІХ ЗАЦІКАВЛЕНИХ ОСІБ ПІБ МНТУ',
         ext: 'pdf',
         url: '/survey.pdf',
       },
-      { type: 'file', name: 'Невідомий тип', ext: 'xyz', url: '/unknown.xyz' },
+      { name: 'Невідомий тип', ext: 'xyz', url: '/unknown.xyz' },
     ],
   },
 }

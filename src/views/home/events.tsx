@@ -1,8 +1,8 @@
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Розклад подій"
-
 import { ArticleHeader } from 'components/ArticleHeader'
 import { PageHeader } from 'components/PageHeader'
 import { WithSidebar } from 'components/WithSidebar'
+
+export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Розклад подій'
 
 export default () => {
   return (

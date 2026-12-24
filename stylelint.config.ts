@@ -2,13 +2,12 @@ import type { Config } from 'stylelint'
 
 export default {
   extends: 'stylelint-config-standard-scss',
-  plugins: ['./stylelint/statePlacement.ts'],
-
-  // The project may have no styles in `src/`
-  allowEmptyInput: true,
+  plugins: ['./stylelint/mobileFirst.ts', './stylelint/statePlacement.ts'],
 
   // Fails on disable comments that no longer suppress anything
   reportNeedlessDisables: true,
+  // An exception needs a reason: `// stylelint-disable-next-line <rule> -- <reason>`
+  reportDescriptionlessDisables: true,
 
   ignoreFiles: ['public/**', 'dist/**', 'storybook-static/**'],
 
@@ -79,9 +78,21 @@ export default {
 
     'color-named': 'never',
     'declaration-no-important': true,
+    'declaration-property-value-disallowed-list': [
+      { cursor: ['not-allowed'] },
+      { message: 'Expected `cursor: default` on disabled elements' },
+    ],
     'font-weight-notation': 'numeric',
     'function-url-no-scheme-relative': true,
     'no-unknown-animations': true,
+    'pib/mobile-first': true,
+    'property-disallowed-list': [
+      ['/^--/'],
+      {
+        message:
+          'Expected plain CSS or a SCSS variable. If only a custom property can do it, disable the rule with the reason',
+      },
+    ],
     'time-min-milliseconds': 100,
     'at-rule-property-required-list': {
       'font-face': ['font-display', 'font-family', 'font-style'],

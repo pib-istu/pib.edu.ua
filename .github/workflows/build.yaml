@@ -19,6 +19,8 @@ concurrency:
   group: ${{ github.event.repository.name }}-build-${{ github.event.pull_request.number }}
   # Don't interrupt a deploy halfway through
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  # Otherwise a newer run, even a dry one, replaces a deploy that waits. GitHub forbids `max` for runs that cancel others
+  queue: ${{ github.event_name == 'pull_request' && 'single' || 'max' }}
 
 jobs:
   build-storybook:
@@ -28,16 +30,19 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v7
+      - &checkout
+        uses: actions/checkout@v7
         timeout-minutes: 5
 
-      - uses: actions/setup-node@v7
+      - &setup-node
+        uses: actions/setup-node@v7
         timeout-minutes: 5
         with:
           node-version-file: .nvmrc
           cache: npm
 
-      - run: npm ci
+      - &install
+        run: npm ci
         timeout-minutes: 5
 
       - name: Find Playwright version
@@ -59,38 +64,61 @@ jobs:
         timeout-minutes: 5
 
       - run: npm run build:storybook
+        # A failed step doesn't hide results of the next ones
+        if: ${{ !cancelled() }}
         timeout-minutes: 5
 
-  run-build:
-    name: Build
-    # A broken story holds back a deploy
-    needs: build-storybook
+  check-code:
+    name: Code
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 20
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v7
-        timeout-minutes: 5
-
-      - uses: actions/setup-node@v7
-        timeout-minutes: 5
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-
-      - run: npm ci
-        timeout-minutes: 5
+      - *checkout
+      - *setup-node
+      - *install
 
       - run: npm run check:types
         timeout-minutes: 5
 
       - run: npm run lint
+        if: ${{ !cancelled() }}
         timeout-minutes: 5
 
       - run: npm run test:unit
+        if: ${{ !cancelled() }}
         timeout-minutes: 5
 
-      - run: npm run build
+  run-build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - *checkout
+      - *setup-node
+      - *install
+
+      - &build
+        run: npm run build
         timeout-minutes: 15
+
+  deploy:
+    name: Deploy
+    # Any failed check holds back a deploy
+    needs: [build-storybook, check-code, run-build]
+    if: github.ref == 'refs/heads/master' || inputs.dry_run
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - *checkout
+      - *setup-node
+      - *install
+
+      # Building again is faster than passing 1.4 GB between jobs
+      - *build
 
       - name: Check deploy settings
         if: github.ref == 'refs/heads/master' || inputs.dry_run

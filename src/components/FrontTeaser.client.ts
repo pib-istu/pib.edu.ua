@@ -6,7 +6,7 @@ if (root) {
   const buttons = root.querySelectorAll('[data-teaser-button]')
 
   const slider = new Slider(root, {
-    interval: 8_000,
+    intervalMs: 8_000,
     // Sine that starts and ends slowly
     easing: 'cubic-bezier(0.364, 0, 0.636, 1)',
     nextFrom: 'bottom',

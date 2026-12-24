@@ -13,11 +13,4 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {
-  parameters: {
-    // @todo Global styles depend on `h4`. Use the next heading level when the page has its own styles, then remove
-    a11y: {
-      config: { rules: [{ id: 'heading-order', enabled: false }] },
-    },
-  },
-}
+export const Default: Story = {}

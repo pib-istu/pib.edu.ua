@@ -3,7 +3,8 @@ import type { FC, PropsWithChildren } from 'react'
 import { PageHeader } from 'components/PageHeader'
 import { WithSidebar } from 'components/WithSidebar'
 import styles from './faq.module.scss'
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Часто запитують"
+
+export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Часто запитують'
 
 interface QuestionProps {
   readonly number: number

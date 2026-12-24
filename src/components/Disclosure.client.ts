@@ -24,10 +24,10 @@ const measure = (element: Element): Size => {
 export class Disclosure {
   readonly button: HTMLElement
   readonly content: HTMLElement
-  readonly #duration: number
+  readonly #durationMs: number
   #animation: Animation | null = null
 
-  constructor(button: HTMLElement, duration: number) {
+  constructor(button: HTMLElement, durationMs: number) {
     const id = button.getAttribute('aria-controls') ?? ''
     const content = document.getElementById(id)
 
@@ -35,7 +35,7 @@ export class Disclosure {
 
     this.button = button
     this.content = content
-    this.#duration = duration
+    this.#durationMs = durationMs
   }
 
   get isOpen() {
@@ -72,7 +72,7 @@ export class Disclosure {
         { ...to, overflow: 'hidden' },
       ],
       {
-        duration: isMotionReduced ? 0 : this.#duration,
+        duration: isMotionReduced ? 0 : this.#durationMs,
         easing: EASING,
         // Until the handler below runs
         fill: 'forwards',

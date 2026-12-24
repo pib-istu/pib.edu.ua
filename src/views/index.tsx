@@ -6,6 +6,8 @@ import FrontNews from 'components/FrontNews'
 import FrontPhotos from 'components/FrontPhotos'
 import styles from './index.module.scss'
 
+export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Головна'
+
 export default () => {
   return (
     <>

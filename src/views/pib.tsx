@@ -5,7 +5,8 @@ import { CoursesSection } from 'components/CoursesSection'
 import { OverlayLink } from 'components/OverlayLink'
 import ReadyBanner from 'components/ReadyBanner'
 import styles from './pib.module.scss'
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - ПІБ МНТУ"
+
+export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - ПІБ МНТУ'
 
 export default () => {
   return (
@@ -31,7 +32,7 @@ export default () => {
                 <span className={styles.linkTitle}>Історія</span>
                 <br />
                 <span className={styles.linkDescription}>
-                  Як був заносваний ПІБ МНТУ
+                  Як був заснований ПІБ МНТУ
                 </span>
               </a>
             </li>
@@ -59,9 +60,9 @@ export default () => {
       <div className={styles.end} />
       <CoursesSection title="Спеціальності">
         <div className={styles.faculty}>
-          <h2 className={styles.facultyName}>
+          <h3 className={styles.facultyName}>
             Факультет соціально-технічних наук та управління
-          </h2>
+          </h3>
         </div>
         <div className={styles.end} />
         <Courses />

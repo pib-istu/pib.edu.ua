@@ -112,7 +112,7 @@ export default () => (
       <NavSection title="ПІБ МНТУ" to="/pib" match="/pib">
         <NavItem to="/pib/about">Про ПІБ МНТУ</NavItem>
         <NavItem to="/pib/benefits">Чому ПІБ МНТУ</NavItem>
-        <NavItem to="/pib/activity">Наукоа діяльність</NavItem>
+        <NavItem to="/pib/activity">Наукова діяльність</NavItem>
         <NavItem to="/pib/public-info">Публічна інформація</NavItem>
       </NavSection>
       <NavSection title="Абітурієнту" to="/entrant/courses" match="/entrant">
@@ -231,7 +231,7 @@ export default () => (
         match="/contact"
         isSubmenuHidden
       >
-        <NavItem to="/contact/email">Написати email ПІБ МНТУ</NavItem>
+        <NavItem to="/contact/#contacts-top">Написати email ПІБ МНТУ</NavItem>
       </NavSection>
     </ul>
   </nav>

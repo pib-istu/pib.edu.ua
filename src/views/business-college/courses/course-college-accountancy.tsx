@@ -1,11 +1,12 @@
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Облік і оподаткування"
-
 import { ColumnList } from 'components/ColumnList'
 import { Course } from 'components/Course'
 import { PageHeader } from 'components/PageHeader'
 import { SectionHeading } from 'components/SectionHeading'
 import { WithSidebar } from 'components/WithSidebar'
 import illustration from '../../assets/courses/accountancy.jpg?url'
+
+export const title =
+  'ПІБ МНТУ - Полтавський інститут Бізнесу - Бізнес-коледж - Облік і оподаткування'
 
 export default () => (
   <WithSidebar shouldShowSidebar={true}>

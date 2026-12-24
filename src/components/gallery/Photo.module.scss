@@ -1,5 +1,8 @@
+@use '../photoFrame';
+
 .root {
   position: relative;
+  box-sizing: border-box;
   display: flex;
   float: left;
 
@@ -8,9 +11,34 @@
   justify-content: center;
   width: 182px;
   height: 158px;
+  padding: 1px 0 0;
+
+  isolation: isolate;
+
+  &:hover:not(:disabled)::before,
+  &:focus::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -2px 0 auto;
+    margin-inline: auto;
+    width: 166px;
+    height: 144px;
+    border-radius: 2px;
+    background-color: #fff;
+    box-shadow: photoFrame.$glow;
+
+    // The gallery clips the upper edge of the frame at the top of the cell.
+    clip-path: inset(2px -5px -5px);
+  }
 }
 
 .link {
   // The frame has a shadow at the bottom
   margin-bottom: 17px;
+}
+
+.image {
+  // Whole previews of upright photos are higher than the frame
+  max-height: 140px;
 }

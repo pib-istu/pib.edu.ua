@@ -33,7 +33,7 @@ export const Default: Story = {}
 export const Started: Story = {
   play: async ({ canvasElement, canvas }) => {
     const controller = new SliderController(canvasElement, {
-      interval: NEVER,
+      intervalMs: NEVER,
       nextFrom: 'left',
       easing: 'linear',
     })

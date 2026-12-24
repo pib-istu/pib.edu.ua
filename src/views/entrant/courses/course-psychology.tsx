@@ -1,5 +1,3 @@
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Психологія"
-
 import { Course } from 'components/Course'
 import { PageHeader } from 'components/PageHeader'
 import { SectionHeading } from 'components/SectionHeading'
@@ -7,6 +5,8 @@ import { WithSidebar } from 'components/WithSidebar'
 import ReadyBanner from 'components/ReadyBanner'
 import ReadyBanner2 from 'components/ReadyBanner2'
 import illustration from '../../assets/courses/psychology.jpg?url'
+
+export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Психологія'
 
 export default () => {
   return (

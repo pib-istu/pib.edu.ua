@@ -6,7 +6,7 @@ import styles from './Files.module.scss'
 const SCHEDULE_URL = 'https://pib.edu.ua/api/schedule-files/'
 
 /** The endpoint returns `null` when the server has no schedule folder */
-const ScheduleFiles = z.nullable(
+const ScheduleFilesSchema = z.nullable(
   z.array(
     z.object({
       name: z.string(),
@@ -56,7 +56,7 @@ const loadSchedule = async (lists: NodeListOf<Element>) => {
       'Content-Type': 'application/json',
     },
   })
-  const files = ScheduleFiles.parse(await response.json())
+  const files = ScheduleFilesSchema.parse(await response.json())
 
   if (!files) {
     console.error(

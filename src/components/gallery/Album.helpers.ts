@@ -1,42 +1,44 @@
 export interface Photo {
-  readonly large: string
-  readonly medium: string
+  readonly original: string
+  readonly preview: string
+}
+
+interface AlbumUrls {
+  readonly originals: Readonly<Record<string, string>>
+  readonly previews: Readonly<Record<string, string>>
 }
 
 /**
  * Fails the build when the files of an album and its list differ
  *
  * @param album Name of the album's folder, for errors
- * @param urls Result of `import.meta.glob` for the `large` and `medium` folders of the album
+ * @param urls Results of `import.meta.glob` for the album's folder, with `?url` and a preview
  * @param names File names in the order of the album
  */
 export const findPhotos = (
   album: string,
-  urls: Readonly<Record<string, string>>,
+  { originals, previews }: AlbumUrls,
   names: readonly string[],
 ): Photo[] => {
-  const unlisted = new Map(Object.entries(urls))
+  const unlisted = new Set(Object.keys(originals))
 
-  const takeUrl = (path: string) => {
-    const url = unlisted.get(path)
+  const photos = names.map((name) => {
+    const path = `./${name}`
+    const original = originals[path]
+    const preview = previews[path]
 
-    if (!url)
-      throw new Error(
-        `Photo ${path} of album ${album} is ${path in urls ? 'listed twice' : 'missing'}`,
-      )
+    if (!original || !preview)
+      throw new Error(`Photo ${name} of album ${album} is missing`)
 
-    unlisted.delete(path)
-    return url
-  }
+    if (!unlisted.delete(path))
+      throw new Error(`Photo ${name} of album ${album} is listed twice`)
 
-  const photos = names.map((name) => ({
-    large: takeUrl(`./large/${name}`),
-    medium: takeUrl(`./medium/${name}`),
-  }))
+    return { original, preview }
+  })
 
   if (unlisted.size > 0)
     throw new Error(
-      `Unlisted files in album ${album}: ${Array.from(unlisted.keys()).join(', ')}`,
+      `Unlisted files in album ${album}: ${Array.from(unlisted).join(', ')}`,
     )
 
   return photos

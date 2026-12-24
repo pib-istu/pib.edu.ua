@@ -1,8 +1,8 @@
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Новини"
-
 import { ArticleHeader } from 'components/ArticleHeader'
 import { PageHeader } from 'components/PageHeader'
 import { WithSidebar } from 'components/WithSidebar'
+
+export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Новини'
 
 export default () => {
   return (
@@ -67,7 +67,7 @@ export default () => {
         />
         <ArticleHeader
           date="07.01.2017"
-          title="Запрошуемо студентів відвідати конференцію"
+          title="Запрошуємо студентів відвідати конференцію"
           href="/home/news/82-news-2017-01-07"
         />
         <ArticleHeader

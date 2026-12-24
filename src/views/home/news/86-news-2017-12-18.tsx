@@ -1,7 +1,7 @@
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - ЗНО-2018"
-
 import { ArticleHeader } from 'components/ArticleHeader'
 import { WithSidebar } from 'components/WithSidebar'
+
+export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - ЗНО-2018'
 
 export default () => {
   return (
@@ -11,6 +11,7 @@ export default () => {
           date="18.12.2017"
           title="ЗНО-2018"
           href="/home/news/86-news-2017-12-18"
+          level={1}
         />
         <p>Шановні студенти!</p>
         <p>

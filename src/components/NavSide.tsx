@@ -135,7 +135,7 @@ export default () => {
                 Чому ПІБ МНТУ
               </NavItemLink>
               <NavItemLink id="item-151" to="/pib/activity">
-                Наукоа діяльність
+                Наукова діяльність
               </NavItemLink>
               <NavItemLink id="item-151" to="/pib/public-info">
                 Публічна інформація
@@ -412,7 +412,7 @@ export default () => {
               Контакти
             </NavLink>
             <ul>
-              <NavItemLink id="item-207" to="/contact/email">
+              <NavItemLink id="item-207" to="/contact/#contacts-top">
                 Написати email ПІБ МНТУ
               </NavItemLink>
             </ul>

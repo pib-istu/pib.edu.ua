@@ -1,5 +1,3 @@
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Вступ до коледжу"
-
 import {
   EntranceChoice,
   EntranceChoices,
@@ -19,6 +17,9 @@ import relatedCourses from 'components/entrant/entrance/relatedCourses.module.sc
 import { PageHeader } from 'components/PageHeader'
 import { WithSidebar } from 'components/WithSidebar'
 import styles from './entrance.module.scss'
+
+export const title =
+  'ПІБ МНТУ - Полтавський інститут Бізнесу - Вступ до коледжу'
 
 const RULES = [
   {
