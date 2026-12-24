@@ -93,15 +93,26 @@ export default defineConfig(
 
       // Lists on the site end their items with `;`, which looks like a leaked semicolon
       '@eslint-react/jsx-no-leaked-semicolon': 'off',
+
+      // `eslint-plugin-react-hooks` has the same rules
+      '@eslint-react/error-boundaries': 'off',
+      '@eslint-react/exhaustive-deps': 'off',
+      '@eslint-react/purity': 'off',
+      '@eslint-react/rules-of-hooks': 'off',
+      '@eslint-react/set-state-in-effect': 'off',
+      '@eslint-react/set-state-in-render': 'off',
+      '@eslint-react/static-components': 'off',
+      '@eslint-react/unsupported-syntax': 'off',
+      '@eslint-react/use-memo': 'off',
     },
   },
 
   {
     // Legacy scripts and styles rely on `href="#"`, links without `href` and empty `<a id>` anchors
-    // @todo Remove files from the list once their legacy scripts are replaced
+    // @todo Remove files from both lists once their legacy markup is replaced
     files: [
       'src/components/{HeaderPseudo,Nav,NavSide}.tsx',
-      'src/components/entrant/entrance/*.tsx',
+      'src/components/entrant/entrance/EntranceSection[1-3].tsx',
       'src/views/{contact,index,pib}.tsx',
       'src/views/{business-college,entrant}/entrance.tsx',
       'src/views/business-college/about.tsx',
@@ -109,8 +120,18 @@ export default defineConfig(
       'src/views/pib/{about,benefits}.tsx',
     ],
     rules: {
-      'jsx-a11y-x/anchor-has-content': 'off',
       'jsx-a11y-x/anchor-is-valid': 'off',
+    },
+  },
+  {
+    files: [
+      'src/views/{contact,pib}.tsx',
+      'src/views/business-college/about.tsx',
+      'src/views/home/reviews.tsx',
+      'src/views/pib/{about,benefits}.tsx',
+    ],
+    rules: {
+      'jsx-a11y-x/anchor-has-content': 'off',
     },
   },
   {
