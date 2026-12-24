@@ -203,7 +203,7 @@ Styles are global CSS files in `public/assets/pib/css/`, listed in `src/legacyAs
 Vitest runs two projects from `vitest.config.ts`: `unit` in Node.js and `storybook` in Chromium. `test:stories` needs the browser from `npx playwright install --only-shell chromium`.
 
 - **Unit tests** go next to the source file in `<File>.test.ts(x)`. Tests that need a DOM start with `// @vitest-environment jsdom`. Never put tests into `src/pages/`, because Astro turns every file there into a page
-- **Stories** are tests without extra code: each must render without errors and pass accessibility checks. For behaviour that needs a real browser, such as sizes and legacy scripts, add a `play` function. Client scripts load after the component renders, so wait for their effect with `waitFor`
+- **Stories** are tests without extra code: each must render without errors and pass accessibility checks. For behaviour that needs a real browser, such as sizes and legacy scripts, add a `play` function. The client script has already run when `play` starts, but wait for anything it delays with `waitFor`
 - **Test logic and behaviour**: what visitors or other code can notice, not implementation details
 - **Test each decision once**, where it's made. Don't test that React rendered a prop, that a library works or that a constant equals itself. A component that only maps props to markup needs no test file, and coverage is no reason to add one
 - **Mocks are as strict as what they replace.** If the real call rejects unknown input, so does the mock. Otherwise it hides the mistake it should catch

@@ -1,6 +1,4 @@
 import type { Decorator, Preview } from '@storybook/react-vite'
-import { useEffect } from 'react'
-import type { FC } from 'react'
 
 import { PathnameContext } from '../src/PathnameContext'
 import {
@@ -9,24 +7,12 @@ import {
   removeLegacyStylesheets,
 } from './legacyAssets'
 
-const ClientScript: FC<{ readonly load: () => Promise<unknown> }> = ({
-  load,
-}) => {
-  useEffect(() => {
-    // Unlike `console.error`, it also fails the test of the story
-    load().catch(reportError)
-  }, [load])
-
-  return null
-}
-
 const withSite: Decorator = (Story, { parameters }) => {
-  const { pathname = '/', clientScript } = parameters.site ?? {}
+  const { pathname = '/' } = parameters.site ?? {}
 
   return (
     <PathnameContext value={pathname}>
       <Story />
-      {clientScript && <ClientScript load={clientScript} />}
     </PathnameContext>
   )
 }
@@ -51,6 +37,16 @@ export default {
     // Client scripts run once per page and legacy scripts change built-in objects,
     // so whatever renders next needs a fresh page
     return () => location.reload()
+  },
+  // Replaces the default `mount` of `@storybook/react`. Client scripts need the rendered component, and unlike effects,
+  // `mount` is awaited, so an error in a script fails its story
+  mount: (context) => async (ui) => {
+    if (ui) context.originalStoryFn = () => ui
+
+    // Missing in the types of Storybook
+    await (context.renderToCanvas as () => Promise<void>)()
+    await context.parameters.site?.clientScript?.()
+    return context.canvas
   },
   parameters: {
     layout: 'fullscreen',
