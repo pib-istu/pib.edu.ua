@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest'
 
 import { PathnameContext } from '../../PathnameContext'
 import { ROUTES } from '../../routes'
+import { isItemOpen } from './menu'
 import { Nav } from './Nav'
 import navStyles from './Nav.module.scss'
 import { NavSide } from './NavSide'
@@ -36,13 +37,7 @@ describe.each([
     expect(findHrefs(menu, 'a[aria-current="page"]')).toEqual(['/pib/about'])
   })
 
-  it('marks the open page and its section as active', () => {
-    const menu = renderMenu(Menu, '/pib/about')
-
-    expect(findHrefs(menu, `${activeItem} > a`)).toEqual(['/pib', '/pib/about'])
-  })
-
-  it('keeps the section active on pages missing from the menu', () => {
+  it('keeps the parent active on pages missing from the menu', () => {
     const menu = renderMenu(Menu, '/home/news/87-news-2019-01-01')
 
     expect(findHrefs(menu, `${activeItem} > a`)).toEqual(['/home/news'])
@@ -63,17 +58,59 @@ describe.each([
 })
 
 describe('Nav', () => {
+  const findActive = (pathname: string) =>
+    findHrefs(renderMenu(Nav, pathname), `li.${navStyles.isActive} > a`)
+
+  it('marks the open page and its section as active', () => {
+    expect(findActive('/pib/about')).toEqual(['/pib', '/pib/about'])
+  })
+
   it('marks the home item as active only on the home page', () => {
-    expect(
-      findHrefs(renderMenu(Nav, '/'), `li.${navStyles.isActive} > a`),
-    ).toEqual(['/'])
+    expect(findActive('/')).toEqual(['/'])
+    expect(findActive('/home/reviews')).toEqual(['/home/reviews'])
+  })
+
+  it('leaves out items that only the side menu shows', () => {
+    const hrefs = findHrefs(renderMenu(Nav, '/entrant/entrance'), 'a')
+
+    expect(hrefs).toContain('/entrant/entrance')
+    expect(hrefs.filter((href) => href?.startsWith('/media/'))).toEqual([])
   })
 })
 
 describe('NavSide', () => {
-  it('shows only the section of the open page', () => {
-    const menu = renderMenu(NavSide, '/pib/about')
+  it('shows only pages of the open section', () => {
+    expect(findHrefs(renderMenu(NavSide, '/home/news'), 'a')).toEqual([
+      '/home/news',
+      '/home/events',
+      '/home/reviews',
+    ])
+  })
 
-    expect(findHrefs(menu, `.${sideStyles.sectionLink}`)).toEqual(['/pib'])
+  it('opens the submenu of the open page and keeps others closed', () => {
+    const menu = renderMenu(
+      NavSide,
+      '/business-college/courses/course-college-it',
+    )
+
+    // The parent links to another page than the one its items are under
+    expect(findHrefs(menu, `li.${sideStyles.isActive} > a`)).toEqual([
+      '/business-college/about',
+      '/business-college/courses/course-college-it',
+    ])
+    expect(findHrefs(menu, `.${sideStyles.submenu}`)).toHaveLength(1)
+  })
+})
+
+describe('isItemOpen', () => {
+  it.each([
+    { pathname: '/pib', isOpen: true },
+    { pathname: '/pib/about', isOpen: true },
+    { pathname: '/pib-archive', isOpen: false },
+    { pathname: '/', isOpen: false },
+  ])('is $isOpen for /pib on $pathname', ({ pathname, isOpen }) => {
+    expect(isItemOpen({ title: 'ПІБ МНТУ', href: '/pib' }, pathname)).toBe(
+      isOpen,
+    )
   })
 })

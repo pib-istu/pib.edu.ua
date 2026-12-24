@@ -96,21 +96,11 @@ $width: 314px;
 
 .menu {
   width: $width;
-  padding-top: 15px;
+  padding-top: 20px;
 }
 
 .submenu {
   padding: 0 0 10px 7px;
-}
-
-.separator {
-  display: block;
-  margin: 5px;
-}
-
-// Only the pages of a section are visible
-.sectionLink {
-  display: none;
 }
 
 .link {

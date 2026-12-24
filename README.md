@@ -63,7 +63,7 @@ Before committing, run `npm run lint:fix` to format the files and `npm run build
 ### A page
 
 1. Add a view to `src/views/`. It exports a component by default and a `title` that no other page has. Wrap the content in `PageContent` and start it with `PageHeading`, as `src/views/pib/about.tsx` does.
-2. Link it in the menus where it belongs: `Nav.tsx` (top), `NavSide.tsx` (side) and `Footer.tsx` in `src/components/layout/`.
+2. Link it where it belongs: in `MENU` of `src/components/layout/menu.ts`, which the top and the side menus share, and in `Footer.tsx` next to it. A page also gets the side menu of the section that its URL starts with.
 
 ### A news item
 
