@@ -18,17 +18,21 @@ export const EntranceChoice: FC<PropsWithChildren<EntranceChoiceProps>> = ({
   children,
 }) => (
   <li className={styles.item}>
-    <a
-      className={`divslide2 ${styles.link} ${note ? styles.hasNote : ''}`}
-      href="#"
-      data-rel2={`#${sectionId}`}
+    <button
+      type="button"
+      className={`${styles.button} ${note ? styles.hasNote : ''}`}
+      aria-expanded={false}
+      aria-controls={sectionId}
+      data-entrance-choice
     >
-      {children}
-      {note && (
-        <>
-          <br /> <span className={styles.note}>{note}</span>
-        </>
-      )}
-    </a>
+      <span className={styles.label}>
+        {children}
+        {note && (
+          <>
+            <br /> <span className={styles.note}>{note}</span>
+          </>
+        )}
+      </span>
+    </button>
   </li>
 )

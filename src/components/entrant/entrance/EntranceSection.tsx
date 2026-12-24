@@ -11,11 +11,7 @@ export const EntranceSection: FC<PropsWithChildren<Props>> = ({
   id,
   children,
 }) => (
-  <div
-    id={id}
-    className={`toggleDiv2 ${styles.root}`}
-    style={{ display: 'none' }}
-  >
+  <div id={id} className={styles.root} hidden data-shown-without-script>
     <ul>{children}</ul>
   </div>
 )

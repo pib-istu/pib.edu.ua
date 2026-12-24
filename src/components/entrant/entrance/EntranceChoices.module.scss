@@ -3,18 +3,22 @@
   margin: 0 5px 0 10px;
 }
 
-.link {
-  display: block;
-  width: 172px;
-  height: 120px;
+.button {
+  // Browsers center the label of a button vertically, unless the button is a flex container
+  display: flex;
+  flex-direction: column;
+  width: 200px;
+  height: 171px;
   padding: 51px 14px 0;
+  font: inherit;
   color: #aac9ed;
   text-align: center;
-  text-decoration: none;
+  cursor: pointer;
   background: url('./assets/EntranceChoices/choice.jpg') top center no-repeat;
+  border: 0;
+  transition: 120ms ease-in-out;
 
   &.hasNote {
-    height: 152px;
     padding-top: 19px;
   }
 
@@ -23,10 +27,14 @@
     background-image: url('./assets/EntranceChoices/choice-hover.jpg');
   }
 
-  // `accordions.client.ts` sets it
-  &:global(.active) {
+  &[aria-expanded='true'] {
     background-image: url('./assets/EntranceChoices/choice-active.jpg');
   }
+}
+
+.label {
+  // As wide as the button, so the text is in the middle
+  display: block;
 }
 
 .note {

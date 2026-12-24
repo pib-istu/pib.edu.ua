@@ -23,7 +23,7 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   play: async ({ canvas }) => {
     const findTrigger = (name: string | RegExp) =>
-      canvas.getByRole('link', { name })
+      canvas.getByRole('button', { name })
 
     const school = canvas.getByText(/^Особи, які здобули повну загальну/)
     const college = canvas.getByText(/^Випускники вищих .* І-ІІ рівня/)
@@ -58,6 +58,12 @@ export const Default: Story = {
 
     await userEvent.click(findTrigger(/ІІІ-ІУ рівня акредитації/))
     await waitUntilShown(university)
+
+    // The second click comes while the first section still opens
+    await userEvent.click(findTrigger(/^Середніх загальноосвітніх/))
+    await userEvent.click(findTrigger(/ІІІ-ІУ рівня акредитації/))
+    await waitUntilShown(university)
+    await waitUntilHidden(school)
 
     // The story ends with both levels open, so screenshots show their active items
     await userEvent.click(findTrigger(/І-ІІ рівня акредитації/))
