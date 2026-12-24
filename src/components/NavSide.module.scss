@@ -211,23 +211,23 @@ $width: 314px;
       content: '';
       background:
         $stitch,
-        $grain,
+        surface.$shimmer 3px 0 content-box,
         $stripe,
-        linear-gradient(to right, rgb(55 127 224 / 9%) 2px, transparent 6px)
+        linear-gradient(to right, rgb(55 127 224 / 9%) 1px, transparent 4px)
           content-box,
         $light,
         linear-gradient(
-            #226ac4 2px,
-            #1b448c 2px,
-            #16366b 24%,
-            #10284c 50%,
-            #112747 78% 90%,
-            #142e55 calc(100% - 2px)
+            #1f62b6 1.5px,
+            #1a4188 2.5px,
+            #153365 24%,
+            #0f2648 50%,
+            #102544 78% 92%,
+            #132c51 calc(100% - 1px)
           )
           no-repeat content-box,
         linear-gradient(to right, #0b1723 1px, #050c12 1px) padding-box;
       background-blend-mode:
-        normal, overlay, screen, normal, normal, normal, normal;
+        normal, color-dodge, screen, normal, normal, normal, normal;
     }
   }
 
