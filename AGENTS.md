@@ -26,7 +26,7 @@ npm run storybook          # Storybook on port 6006
 npm run build:storybook    # Only to check that it builds
 ```
 
-Prefer npm scripts from `package.json` to running tools directly. `README.md` explains the setup, several copies at once, screenshots, and how to publish a page, a news item or an album.
+Prefer npm scripts from `package.json` to running tools directly. `README.md` explains the setup, several copies at once, and how to publish a page, a news item or an album.
 
 Two TypeScript versions are installed on purpose: `@typescript/native` is TypeScript 7 and checks `.ts` and `.tsx`, while `typescript` stays on version 6 because `@astrojs/check` and `typescript-eslint` don't support 7 yet.
 
@@ -340,8 +340,7 @@ Tests cover only a part of the site. After a change:
 
 1. Run `npm run verify`. While working, its parts are faster on their own.
 2. Open the affected pages from `npm run serve` in a browser and check the console for new errors.
-3. If the look shouldn't change, compare screenshots from before and after, as `README.md` explains.
-4. If you touched shared markup, styles or scripts, also check the home page sliders, the schedule popup in the top bar, the accordions on `/entrant/entrance/` and `/business-college/entrance/`, and the active menu items.
+3. If you touched shared markup, styles or scripts, also check the home page sliders, the schedule popup in the top bar, the accordions on `/entrant/entrance/` and `/business-college/entrance/`, and the active menu items.
 
 ## Git & PR Workflow
 
