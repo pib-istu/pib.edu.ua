@@ -85,6 +85,7 @@ Keep existing URLs, including the trailing slash, `/sitemap.xml` and `/404.html`
 
 - Read files before modifying them and understand the existing code first
 - Use `zod` to validate unknown input, such as API responses. Import `zod/mini` in code for the browser to keep the bundle small
+- Create a story file next to every new component
 - Mark temporary solutions with `@todo` comments explaining why
 - Add a comment explaining the reason for every `preventDefault()` or `stopPropagation()` call
 
@@ -108,7 +109,7 @@ Keep one term per concept everywhere: component, prop, CSS class, element ID, fi
 - **Dumb components** - Presentational components that get everything through props
 - **Proper HTML elements** - `<button>` and `<input>` over divs with handlers
 - **Early returns** - Use them instead of `else if` chains for cleaner control flow
-- **Inline until extraction pays** - A constant, helper, component or file exists because several places need the same behaviour and should change together, or because it is substantial enough to read on its own. Code that only looks alike stays separate, because it usually diverges. A shorter file alone is no reason to extract
+- **Inline until extraction pays** - A constant, helper, component or file exists because several places need the same behaviour and should change together, or because it is substantial enough to read on its own. Code that only looks alike stays separate, because it usually diverges. A unit test or a shorter file alone is no reason to extract
 - **Plain constructs** - Model mutually exclusive steps or modes as one discriminated union, not as overlapping boolean checks. Use a direct expression rather than a generic helper that callers have to unpack
 
 ### Comments
@@ -135,6 +136,17 @@ Keep one term per concept everywhere: component, prop, CSS class, element ID, fi
    */
   ```
 
+- Section dividers are fine in long files with several sections. Style them as Markdown headers:
+
+  ```ts
+  // Section
+  // =======
+
+  // Subsection
+  // ----------
+  ```
+
+- Add a link to a comment only when it points somewhere useful, such as the reason for a fix.
 - If a comment you touch contradicts the code, fix or remove it.
 
 ### TypeScript
@@ -174,29 +186,72 @@ Keep one term per concept everywhere: component, prop, CSS class, element ID, fi
 
 ### Styling
 
-Styles are global CSS files in `public/assets/pib/css/`, listed in `src/legacyAssets.ts`. Stylelint checks CSS and SCSS in `src/`.
+New styles go into SCSS modules, `<Component>.module.scss` next to the component. The global CSS files in `public/assets/pib/css/`, listed in `src/legacyAssets.ts`, are legacy. Stylelint checks CSS and SCSS in `src/`.
 
+- **The component's top element uses the class `.root`** when it has styles
+- **Keep states and variations with the element they change**, using `.parent… &`. This includes hover, focus, active, modifier classes and pseudo-elements:
+
+  ```scss
+  // GOOD: everything about `.preview::after` is in one place
+  .preview {
+    &::after {
+      opacity: 1;
+
+      .root:hover &,
+      .root.isActive & {
+        opacity: 0.5;
+      }
+    }
+  }
+
+  // BAD: styles of `.preview` are scattered in its parent
+  .root {
+    &:hover .preview::after,
+    &.isActive .preview::after {
+      opacity: 0.5;
+    }
+  }
+  ```
+
+- Style variants are modifier classes, such as `.isActive` above
+- **CSS custom properties need a reason.** Use one only when plain CSS can't do the job otherwise: for a value that a script or an inline style sets in the browser, or one that descendants must inherit. Don't use them to pass colors, gradients or sizes of a variant from `.root` to a child, or to name a value used once. Put each changed declaration with the element it changes: `.face { .compact & { … } }`. For a fixed value that several rules share, use a SCSS variable
+- Don't override styles of a child component from its parent
 - Keep selectors simple and flat
 - Use mobile-first media queries (`width >= 600px`, not `width < 600px`)
-- Explain magic numbers with a comment
+- Explain magic numbers with a SCSS variable or a comment
 - Prefer unitless `line-height` (`1.5`, not `24px`), so it scales with font size
 - Use `background-color` (not the `background` shorthand) when setting only a solid color
 - Avoid wildcard selectors (`> *`). Use specific classes instead
 - Don't add CSS properties without a clear purpose
 - **Disabled elements**: Prefer `cursor: default` (not `not-allowed`) and `:disabled` (not a `.disabled` class) for native form elements
+- **Hover on disabled**: Use `&:hover:not(:disabled)`, so hover styles don't apply to disabled elements
+- Static SVG graphics live in `.svg` files next to the component that uses them, even when used once. Don't write them as inline `<svg>` markup or path strings
 
 ### Error Handling
 
-- **Error messages** - Name the condition (`Connection timeout`) or the step that failed. In logs, start with `Failed to X`, not `Unable to X`
+- **Error messages** - Name the condition (`Connection timeout`) or the step that failed
 - **Handle once** - Either log an error or propagate it, not both
 - **Don't discard promises with `void`** - Catch and log instead: `promise.catch((error) => console.error('Failed to load the schedule', error))`
 - **Error variable name** - Use `error`, not `err` or `e`
 
+### Logging
+
+Browser scripts and the build log with `console`.
+
+- **Clear on its own** - A message makes sense without reading the code
+- **Levels** - `error` for a failed operation, `warn` when something is degraded but continues. Expected failures aren't errors
+- **Changes, not state** - Log when something happens or changes, not the current state on every tick or event
+- **Format: "what happened: reason"** - Use a colon only before a reason: `Failed to load the schedule: the server has no folder for it`, but `Opened the schedule`, not `Schedule: opened`. Start failures with `Failed to X`, not `Unable to X`
+- **Tense** - Past for finished actions (`Loaded the schedule`), present participle for running ones (`Loading the schedule`). Describe transitions in plain words: `Slide changed from 1 to 2`, not `Slide: 1 -> 2`
+- **Searchable** - Every message has a static phrase, and the same event always gets the same message. Pass the error and noisy data as separate arguments: `console.error('Failed to load the schedule', error)`
+- **Names** - Call things as their components are called: "schedule" for `Schedule`, not "timetable"
+
 ### Where Code Lives
 
 - **Group by purpose** - A folder holds one feature or concept, and its subfolders hold that concept's parts.
-- **One named thing per file** - A file is named after the one thing it holds or the role it plays: `<Component>.tsx`, `<Component>.client.ts`, `<Component>.helpers.ts`. A lone helper, constant or type doesn't get a file of its own.
+- **One named thing per file** - A file is named after the one thing it holds or the role it plays: `<Component>.tsx`, `<Component>.client.ts`, `<Component>.helpers.ts`. Smaller pieces that several files share go into the shared file their folder already has. A lone helper, constant or type doesn't get a file of its own.
 - **Code lives with what it's about** - A helper, constant or type that only one file uses stays in that file. Code several files share sits at the narrowest scope that holds them.
+- **Follow the existing structure** - New code uses the folders and file names its surroundings already have, where they follow these rules.
 
 ### Linters
 
@@ -218,6 +273,7 @@ Vitest runs two projects from `vitest.config.ts`: `unit` in Node.js and `storybo
 
 - **Unit tests** go next to the source file in `<File>.test.ts(x)`. Tests that need a DOM start with `// @vitest-environment jsdom`. Never put tests into `src/pages/`, because Astro turns every file there into a page
 - **Stories** are tests without extra code: each must render without errors and pass accessibility checks. For behaviour that needs a real browser, such as sizes and legacy scripts, add a `play` function. The client script has already run when `play` starts, but wait for anything it delays with `waitFor`
+- **Check the users of a component too.** After changing one, look at the stories of the components that use it, not only at its own
 - **Test logic and behaviour**: what visitors or other code can notice, not implementation details
 - **Test each decision once**, where it's made. Don't test that React rendered a prop, that a library works or that a constant equals itself. A component that only maps props to markup needs no test file, and coverage is no reason to add one
 - **Mocks are as strict as what they replace.** If the real call rejects unknown input, so does the mock. Otherwise it hides the mistake it should catch

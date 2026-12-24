@@ -64,9 +64,22 @@ export default {
     'selector-max-id': 0,
     'selector-max-universal': 0,
     'selector-max-attribute': 1,
-    'selector-max-pseudo-class': 2,
+    // `:hover:not(:disabled)` counts as three
+    'selector-max-pseudo-class': 3,
     // Keeps selectors flat
     'selector-max-compound-selectors': 3,
+    // States belong to the element they change: `.root:hover &` inside `.title`, not `&:hover .title` inside `.root`.
+    // Matches a class or `&` with a state or a modifier, followed by another class that isn't part of `&`
+    'selector-disallowed-list': [
+      [
+        /(?:&|\.[\w-]+)(?::(?!global|local)|\.|\[)(?:[^\s>+~(]|\([^)]*\))*[\s>+~][^&]*\.[\w-][^&]*$/,
+      ],
+      {
+        splitList: true,
+        message: (selector: string) =>
+          `Expected "${selector}" to be inside the element it changes, as \`.parent… &\``,
+      },
+    ],
     'selector-no-qualifying-type': true,
     'max-nesting-depth': [
       3,
