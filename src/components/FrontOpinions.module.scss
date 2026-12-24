@@ -46,7 +46,7 @@
     );
   }
 
-  &:global(.ice-next)::before {
+  &.next::before {
     transform: scaleX(-1);
   }
 

@@ -1,0 +1,12 @@
+@use 'chevron';
+
+.item {
+  position: relative;
+
+  &::before {
+    @include chevron.mark(14px, #fbd291);
+
+    left: 0;
+    top: 2px;
+  }
+}

@@ -1,11 +1,12 @@
 import clsx from 'clsx'
 
 import chevron from './Chevron.module.scss'
+import styles from './FrontNews.module.scss'
 
 export default () => {
   return (
     <div id="front_news_wrapper">
-      <div className={clsx('slot1', chevron.news)}>
+      <div className="slot1">
         <div className="header">
           <span className="text">Останні новини</span>
           {/* <a className="rss" href="/index.php?option=com_ninjarsssyndicator&feed_id=1&format=raw" title="Стрічка RSS">Стрічка RSS</a> */}
@@ -17,14 +18,14 @@ export default () => {
         </div>
         <div className="content">
           <ul>
-            <li className="ice-item">
+            <li className={clsx('ice-item', styles.item)}>
               <span className="date news">2020-07-19</span>&nbsp;
               <span className="separator">|</span>&nbsp;
               <a href="/home/news/104-news-2020-07-22">
                 <span>Вибори Голови студентської ради міста Полтави</span>
               </a>
             </li>
-            <li className="ice-item">
+            <li className={clsx('ice-item', styles.item)}>
               <span className="date news">2020-07-19</span>&nbsp;
               <span className="separator">|</span>&nbsp;
               <a href="/home/news/103-news-2020-07-21">
@@ -34,28 +35,28 @@ export default () => {
                 </span>
               </a>
             </li>
-            <li className="ice-item">
+            <li className={clsx('ice-item', styles.item)}>
               <span className="date news">2020-07-19</span>&nbsp;
               <span className="separator">|</span>&nbsp;
               <a href="/home/news/102-news-2020-07-20">
                 <span>Похід в Музей військових конфліктів</span>
               </a>
             </li>
-            <li className="ice-item">
+            <li className={clsx('ice-item', styles.item)}>
               <span className="date news">2020-07-19</span>&nbsp;
               <span className="separator">|</span>&nbsp;
               <a href="/home/news/101-news-2020-07-19">
                 <span>Захід до Міжнародного жіночого дня</span>
               </a>
             </li>
-            <li className="ice-item">
+            <li className={clsx('ice-item', styles.item)}>
               <span className="date news">2019-12-09</span>&nbsp;
               <span className="separator">|</span>&nbsp;
               <a href="/home/news/89-news-2019-12-09">
                 <span>Пробне ЗНО-2020</span>
               </a>
             </li>
-            <li className="ice-item">
+            <li className={clsx('ice-item', styles.item)}>
               <span className="date news">2019-07-01</span>&nbsp;
               <span className="separator">|</span>&nbsp;
               <a href="/home/news/88-news-2019-07-01">

@@ -267,7 +267,7 @@ export default () => {
               />
               <button
                 type="button"
-                className={clsx('ice-next', styles.control)}
+                className={clsx('ice-next', styles.control, styles.next)}
                 aria-label="Наступний відгук"
               />
             </div>

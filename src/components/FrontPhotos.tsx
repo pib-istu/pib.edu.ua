@@ -5,7 +5,7 @@ import styles from './FrontPhotos.module.scss'
 
 export default () => {
   return (
-    <div id="front_photo_wrapper" className={styles.root}>
+    <div id="front_photo_wrapper">
       <div className="header">
         Останні фото:
         <br />
@@ -13,7 +13,10 @@ export default () => {
           фотоархів
         </a>
       </div>
-      <div className="mosaic" style={{ float: 'left', width: '121px' }}>
+      <div
+        className={clsx('mosaic', styles.photo)}
+        style={{ float: 'left', width: '121px' }}
+      >
         <a
           className="shadowbox-button-rim"
           title="Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016"
@@ -28,7 +31,10 @@ export default () => {
           />
         </a>
       </div>
-      <div className="mosaic" style={{ float: 'left', width: '121px' }}>
+      <div
+        className={clsx('mosaic', styles.photo)}
+        style={{ float: 'left', width: '121px' }}
+      >
         <a
           className="shadowbox-button-rim"
           title="Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016"
@@ -43,7 +49,10 @@ export default () => {
           />
         </a>
       </div>
-      <div className="mosaic" style={{ float: 'left', width: '121px' }}>
+      <div
+        className={clsx('mosaic', styles.photo)}
+        style={{ float: 'left', width: '121px' }}
+      >
         <a
           className="shadowbox-button-rim"
           title="Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016"
@@ -58,7 +67,10 @@ export default () => {
           />
         </a>
       </div>
-      <div className="mosaic" style={{ float: 'left', width: '121px' }}>
+      <div
+        className={clsx('mosaic', styles.photo)}
+        style={{ float: 'left', width: '121px' }}
+      >
         <a
           className="shadowbox-button-rim"
           title="Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016"
@@ -73,7 +85,10 @@ export default () => {
           />
         </a>
       </div>
-      <div className="mosaic" style={{ float: 'left', width: '121px' }}>
+      <div
+        className={clsx('mosaic', styles.photo)}
+        style={{ float: 'left', width: '121px' }}
+      >
         <a
           className="shadowbox-button-rim"
           title="Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016"

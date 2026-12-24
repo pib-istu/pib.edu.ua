@@ -1,3 +1,7 @@
+import clsx from 'clsx'
+
+import chevron from './Chevron.module.scss'
+
 export default () => {
   return (
     <>
@@ -27,7 +31,13 @@ export default () => {
                 оплату своєї праці. Попит на фахівців з інженерії програмного
                 забезпечення у майбутньому буде тільки зростати!
               </p>
-              <span className="gold underline arrow-gold">
+              <span
+                className={clsx(
+                  'gold underline arrow-gold',
+                  chevron.root,
+                  chevron.gold,
+                )}
+              >
                 Дізнатися більше
               </span>
             </span>
@@ -53,7 +63,13 @@ export default () => {
                 відбулися внаслідок хвороби чи травми, а також до більш повної
                 інтеграції в усі сфери його діяльності.
               </p>
-              <span className="gold underline arrow-gold">
+              <span
+                className={clsx(
+                  'gold underline arrow-gold',
+                  chevron.root,
+                  chevron.gold,
+                )}
+              >
                 Дізнатися більше
               </span>
             </span>
@@ -78,7 +94,13 @@ export default () => {
                 ефективні форми розрахунків та умови платежів; орієнтуватися в
                 оподаткуванні, вміти захищати заощадження від інфляції.
               </p>
-              <span className="gold underline arrow-gold">
+              <span
+                className={clsx(
+                  'gold underline arrow-gold',
+                  chevron.root,
+                  chevron.gold,
+                )}
+              >
                 Дізнатися більше
               </span>
             </span>
@@ -100,7 +122,13 @@ export default () => {
                 процеси і явища, ресурси та ефективність їх використання у всіх
                 секторах економіки.
               </p>
-              <span className="gold underline arrow-gold">
+              <span
+                className={clsx(
+                  'gold underline arrow-gold',
+                  chevron.root,
+                  chevron.gold,
+                )}
+              >
                 Дізнатися більше
               </span>
             </span>
@@ -120,7 +148,13 @@ export default () => {
                 умовах конкуренції та ринкових відносин в підприємствах різних
                 форм господарювання
               </p>
-              <span className="gold underline arrow-gold">
+              <span
+                className={clsx(
+                  'gold underline arrow-gold',
+                  chevron.root,
+                  chevron.gold,
+                )}
+              >
                 Дізнатися більше
               </span>
             </span>
@@ -145,7 +179,13 @@ export default () => {
                 найбільшою загадкою, альфою та омегою, початком та кінцем всього
                 лишається людина.
               </p>
-              <span className="gold underline arrow-gold">
+              <span
+                className={clsx(
+                  'gold underline arrow-gold',
+                  chevron.root,
+                  chevron.gold,
+                )}
+              >
                 Дізнатися більше
               </span>
             </span>

@@ -1,3 +1,6 @@
+import clsx from 'clsx'
+
+import chevron from 'components/Chevron.module.scss'
 import { ActionLink } from 'components/ActionLink'
 import { WithSidebar } from 'components/WithSidebar'
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Бізнес-коледж"
@@ -76,7 +79,13 @@ export default () => {
                     високооплачуваних професій у цивілізованому суспільстві.
                     Кожному потрібен свій юрист, як і свій лікар.
                   </p>
-                  <span className="gold underline arrow-gold">
+                  <span
+                    className={clsx(
+                      'gold underline arrow-gold',
+                      chevron.root,
+                      chevron.gold,
+                    )}
+                  >
                     Дізнатися більше
                   </span>
                 </span>
@@ -98,7 +107,13 @@ export default () => {
                     гармонійний розвиток її функцій і фізичних можливостей,
                     формування важливих рухових здібностей, навичок і вмінь.
                   </p>
-                  <span className="gold underline arrow-gold">
+                  <span
+                    className={clsx(
+                      'gold underline arrow-gold',
+                      chevron.root,
+                      chevron.gold,
+                    )}
+                  >
                     Дізнатися більше
                   </span>
                 </span>
@@ -128,7 +143,13 @@ export default () => {
                     фахівців з інженерії програмного забезпечення у майбутньому
                     буде тільки зростати!
                   </p>
-                  <span className="gold underline arrow-gold">
+                  <span
+                    className={clsx(
+                      'gold underline arrow-gold',
+                      chevron.root,
+                      chevron.gold,
+                    )}
+                  >
                     Дізнатися більше
                   </span>
                 </span>
@@ -153,7 +174,13 @@ export default () => {
                     визначає шлях до економічного процвітання та вибору
                     політичної і економічної стратегії держави.
                   </p>
-                  <span className="gold underline arrow-gold">
+                  <span
+                    className={clsx(
+                      'gold underline arrow-gold',
+                      chevron.root,
+                      chevron.gold,
+                    )}
+                  >
                     Дізнатися більше
                   </span>
                 </span>
@@ -182,7 +209,13 @@ export default () => {
                     орієнтуватися в оподаткуванні, вміти захищати заощадження
                     від інфляції.
                   </p>
-                  <span className="gold underline arrow-gold">
+                  <span
+                    className={clsx(
+                      'gold underline arrow-gold',
+                      chevron.root,
+                      chevron.gold,
+                    )}
+                  >
                     Дізнатися більше
                   </span>
                 </span>
@@ -204,7 +237,13 @@ export default () => {
                     про економічні процеси і явища, ресурси та ефективність їх
                     використання у всіх секторах економіки.
                   </p>
-                  <span className="gold underline arrow-gold">
+                  <span
+                    className={clsx(
+                      'gold underline arrow-gold',
+                      chevron.root,
+                      chevron.gold,
+                    )}
+                  >
                     Дізнатися більше
                   </span>
                 </span>
@@ -228,7 +267,13 @@ export default () => {
                     конкуренції та ринкових відносин в підприємствах різних форм
                     господарювання
                   </p>
-                  <span className="gold underline arrow-gold">
+                  <span
+                    className={clsx(
+                      'gold underline arrow-gold',
+                      chevron.root,
+                      chevron.gold,
+                    )}
+                  >
                     Дізнатися більше
                   </span>
                 </span>

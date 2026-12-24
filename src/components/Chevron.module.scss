@@ -19,17 +19,11 @@
     right: -1px;
     font-size: 18px;
   }
-}
 
-.news {
-  :global(.ice-item) {
-    position: relative;
-
-    &::before {
-      @include chevron.mark(14px, #fbd291);
-
-      left: 0;
-      top: 2px;
-    }
+  &.gold::after {
+    right: -1px;
+    top: 2px;
+    font-size: 18px;
+    color: #fbd291;
   }
 }

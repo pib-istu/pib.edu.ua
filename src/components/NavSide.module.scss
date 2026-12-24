@@ -20,92 +20,90 @@ $stripe: url('./nav-chevron.svg');
 $grain: url('./grain.svg');
 $bevel: linear-gradient(to right, rgb(55 127 224 / 10%) 2px, transparent 2px);
 
-.root {
+.root > li {
   // Only top-level entries extend beyond the menu's right edge.
-  :global(.lvl1) {
-    > ul > li > a {
-      position: relative;
-      isolation: isolate;
+  > ul > li > .link {
+    position: relative;
+    isolation: isolate;
 
-      &::before {
-        opacity: 0;
-        transition:
-          opacity 120ms ease-in-out,
-          box-shadow 120ms ease-in-out,
-          filter 120ms ease-in-out;
-        content: '';
-        position: absolute;
-        z-index: -1;
-        inset: 1px 0 1px 1px;
-        border-radius: 5px 0 0 5px;
-        border: 1px solid #060e16;
-        border-left-color: #0a1827;
-        clip-path: polygon(
-          0 0,
-          calc(100% - 24px) 0,
-          100% 50%,
-          calc(100% - 24px) 100%,
-          0 100%
+    &::before {
+      opacity: 0;
+      transition:
+        opacity 120ms ease-in-out,
+        box-shadow 120ms ease-in-out,
+        filter 120ms ease-in-out;
+      content: '';
+      position: absolute;
+      z-index: -1;
+      inset: 1px 0 1px 1px;
+      border-radius: 5px 0 0 5px;
+      border: 1px solid #060e16;
+      border-left-color: #0a1827;
+      clip-path: polygon(
+        0 0,
+        calc(100% - 24px) 0,
+        100% 50%,
+        calc(100% - 24px) 100%,
+        0 100%
+      );
+      background:
+        $outline, $grain, $bevel,
+        linear-gradient(
+          #174a89 2px,
+          #143461 2px,
+          #10294d 24%,
+          #0d213a 50%,
+          #0d2039 90%,
+          #0e2440 calc(100% - 2px)
         );
-        background:
-          $outline, $grain, $bevel,
-          linear-gradient(
-            #174a89 2px,
-            #143461 2px,
-            #10294d 24%,
-            #0d213a 50%,
-            #0d2039 90%,
-            #0e2440 calc(100% - 2px)
-          );
-        background-blend-mode: normal, normal, overlay, normal, normal;
-      }
+      background-blend-mode: normal, normal, overlay, normal, normal;
+    }
 
+    &:hover:not(:disabled)::before,
+    &:focus::before,
+    &.active::before {
+      opacity: 1;
+    }
+
+    &.active::before {
+      background:
+        $outline, $grain, $bevel,
+        linear-gradient(
+          #1e508a 2px,
+          #193a6c 2px,
+          #132f55 24%,
+          #0f233e 50%,
+          #0e2035 78%,
+          #0f2138 94%,
+          #10243f calc(100% - 2px)
+        );
+    }
+
+    &.active::after {
+      content: '';
+      position: absolute;
+      inset: 2px 2px 2px auto;
+      width: 36px;
+      transition: filter 120ms ease-in-out;
+      background:
+        $grain,
+        #000 $stripe no-repeat;
+      background-blend-mode: overlay, normal;
+      mask: $stripe no-repeat;
+    }
+
+    &.active {
       &:hover:not(:disabled)::before,
-      &:focus::before,
-      &:global(.active)::before {
-        opacity: 1;
+      &:focus::before {
+        filter: brightness(1.09) saturate(1.1);
+        box-shadow:
+          inset 0 17px 16px -14px rgb(52 130 255 / 27%),
+          inset 0 2px rgb(63 167 255 / 16%);
       }
 
-      &:global(.active)::before {
-        background:
-          $outline, $grain, $bevel,
-          linear-gradient(
-            #1e508a 2px,
-            #193a6c 2px,
-            #132f55 24%,
-            #0f233e 50%,
-            #0e2035 78%,
-            #0f2138 94%,
-            #10243f calc(100% - 2px)
-          );
-      }
-
-      &:global(.active)::after {
-        content: '';
-        position: absolute;
-        inset: 2px 2px 2px auto;
-        width: 36px;
-        transition: filter 120ms ease-in-out;
-        background:
-          $grain,
-          #000 $stripe no-repeat;
-        background-blend-mode: overlay, normal;
-        mask: $stripe no-repeat;
-      }
-
-      &:global(.active) {
-        &:hover:not(:disabled)::before,
-        &:focus::before {
-          filter: brightness(1.09) saturate(1.1);
-          box-shadow:
-            inset 0 17px 16px -14px rgb(52 130 255 / 27%),
-            inset 0 2px rgb(63 167 255 / 16%);
-        }
-
-        &:hover:not(:disabled)::after,
-        &:focus::after {
-          filter: brightness(1.29);
-        }
+      &:hover:not(:disabled)::after,
+      &:focus::after {
+        filter: brightness(1.29);
       }
     }
   }

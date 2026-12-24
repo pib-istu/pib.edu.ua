@@ -20,7 +20,7 @@ const NavLink: FC<NavLinkProps> = ({ children, to, ...props }) => {
 
   if (isExternal)
     return (
-      <a {...props} href={to}>
+      <a {...props} className={clsx(styles.link, props.className)} href={to}>
         {children}
       </a>
     )
@@ -33,7 +33,12 @@ const NavLink: FC<NavLinkProps> = ({ children, to, ...props }) => {
     <a
       aria-current={isCurrent ? 'page' : undefined}
       {...props}
-      className={`${isPartiallyCurrent ? 'active' : ''} ${isCurrent ? 'current' : ''} ${props.className ?? ''}`}
+      className={clsx(
+        styles.link,
+        isPartiallyCurrent && ['active', styles.active],
+        isCurrent && 'current',
+        props.className,
+      )}
       href={to}
     >
       {children}
