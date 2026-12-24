@@ -8,7 +8,7 @@ export default () => {
   return (
     <WithSidebar shouldShowSidebar={false}>
       <PageHeader>Контакти </PageHeader>
-      <div className={styles.root}>
+      <div className={styles.content}>
         <div className={styles.main}>
           <div className={`${styles.mainTitle} ${styles.address}`}>Адреса:</div>
           <div className={styles.addressText}>

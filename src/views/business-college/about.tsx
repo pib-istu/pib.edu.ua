@@ -10,7 +10,7 @@ export default () => {
   return (
     <WithSidebar shouldShowSidebar={false}>
       <PageHeader>Полтавський бізнес-коледж </PageHeader>
-      <div className={styles.root}>
+      <div className={styles.content}>
         <div>
           <div className={styles.icon} />
           <p className={`${styles.intro} ${styles.start}`}>

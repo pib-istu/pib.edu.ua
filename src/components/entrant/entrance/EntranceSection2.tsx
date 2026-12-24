@@ -25,9 +25,8 @@ export const EntranceSection2: FC = () => {
         <EntranceDetails
           id="entrance-spec"
           title="Споріднені спеціальності освітньо-кваліфікаційного рівня молодшого спеціаліста"
-          contentClassName={styles.root}
         >
-          <p className="italic">
+          <p className={`italic ${styles.intro}`}>
             Даний перелік містить напрями підготовки для прийому на навчання на
             другий курс (з нормативним терміном навчання на вакантні місця)
             осіб, які здобули освітньо-кваліфікаційний рівень молодшого

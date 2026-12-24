@@ -12,6 +12,8 @@
 
 .schedule {
   position: relative;
+
+  // Hangs out of the bar, over the header that follows it
   z-index: 999;
   display: block;
   float: right;
@@ -31,6 +33,8 @@
   position: absolute;
   top: 40px;
   right: 80px;
+
+  // Over the top menu, which has 5 in its legacy stylesheet
   z-index: 10;
   width: 320px;
 }

@@ -193,9 +193,8 @@ export default () => {
           <EntranceDetails
             id="entrance-spec"
             title="Споріднені професії кваліфікованого робітника"
-            contentClassName={relatedCourses.root}
           >
-            <p className="italic">
+            <p className={`italic ${relatedCourses.intro}`}>
               Перелік спеціальностей для прийому на навчання на перший (зі
               скороченим терміном навчання) або другий курс (з нормативним
               терміном навчання на вакантні місця) осіб, які здобули
