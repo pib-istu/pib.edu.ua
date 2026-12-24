@@ -1,21 +1,5 @@
 /* joomla h2 and other */
 
-h3.highlight {
-  -webkit-border-radius: 3px;
-  -moz-border-radius: 3px;
-  border-radius: 3px;
-  background: url(../img/bg-overlay-37.jpg);
-  padding: 5px;
-  font-size: 15px;
-  font-weight: bold;
-  display: inline-block;
-  margin: 5px 0;
-}
-
-.h3-highlight {
-  padding-left: 10px!important;
-}
-
 .item-separator {
   height: 25px;
 }

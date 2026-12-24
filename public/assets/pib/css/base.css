@@ -1,6 +1,5 @@
 /* css3 transactions */
 
-.button-overlay,
 #phocagallery-categories-detail ul li {
 	-webkit-transition-duration: 120ms;
 	-webkit-transition-timing-function: ease-in-out;
@@ -18,13 +17,6 @@
 /* Resetting elements */
 
 /* Links styling */
-a.arrow-down {
-	background: url(../img/arrow_blue_18px_vert-down.png) right center no-repeat;
-	padding: 0 13px 0 0;
-}
-a.arrow-down.active {
-	background: url(../img/arrow_blue_18px_vert-up.png) right center no-repeat;
-}
 .highlight {
 	-webkit-border-radius: 3px;
 	-moz-border-radius: 3px;

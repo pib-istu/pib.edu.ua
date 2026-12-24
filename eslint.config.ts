@@ -127,10 +127,8 @@ export default defineConfig(
     // @todo Remove files from both lists once their legacy markup is replaced
     files: [
       'src/components/{HeaderPseudo,Nav,NavSide}.tsx',
-      'src/components/entrant/entrance/EntranceSection[1-3].tsx',
-      'src/views/{contact,index,pib}.tsx',
-      'src/views/{business-college,entrant}/entrance.tsx',
-      'src/views/business-college/about.tsx',
+      'src/components/entrant/entrance/Entrance{Choices,Details}.tsx',
+      'src/views/{contact,index}.tsx',
       'src/views/home/reviews.tsx',
       'src/views/pib/{about,benefits}.tsx',
     ],
@@ -140,8 +138,7 @@ export default defineConfig(
   },
   {
     files: [
-      'src/views/{contact,pib}.tsx',
-      'src/views/business-college/about.tsx',
+      'src/views/contact.tsx',
       'src/views/home/reviews.tsx',
       'src/views/pib/{about,benefits}.tsx',
     ],

@@ -1,0 +1,17 @@
+.toggle {
+  padding-right: 13px;
+  margin-left: 30px;
+  color: #fbd291;
+  background: url('./assets/EntranceDetails/arrow-down.png') right center
+    no-repeat;
+
+  &:hover,
+  &:focus {
+    color: #fff;
+  }
+
+  // `accordions.client.ts` sets it
+  &:global(.active) {
+    background-image: url('./assets/EntranceDetails/arrow-up.png');
+  }
+}
