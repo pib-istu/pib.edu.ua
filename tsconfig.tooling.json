@@ -8,6 +8,7 @@
   "include": [
     "*.config.ts",
     "stylelint/*.ts",
+    "vite/*.ts",
     ".storybook/main.ts",
     ".storybook/ScreenshotsReporter.ts",
     ".storybook/*.config.ts"

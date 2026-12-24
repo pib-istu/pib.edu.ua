@@ -4,6 +4,7 @@ import { playwright } from '@vitest/browser-playwright'
 import { defineConfig } from 'vitest/config'
 
 import { ScreenshotsReporter } from './.storybook/ScreenshotsReporter.ts'
+import { photoPreviews } from './vite/photoPreviews.ts'
 
 export default defineConfig(({ mode }) => ({
   test: {
@@ -15,14 +16,15 @@ export default defineConfig(({ mode }) => ({
         resolve: { tsconfigPaths: true },
         test: {
           name: 'unit',
-          include: ['{src,stylelint}/**/*.test.{ts,tsx}'],
+          include: ['{src,stylelint,vite}/**/*.test.{ts,tsx}'],
           unstubGlobals: true,
           restoreMocks: true,
         },
       },
       {
         resolve: { tsconfigPaths: true },
-        plugins: [storybookTest({ configDir: '.storybook' })],
+        // Storybook's plugin doesn't load `.storybook/vite.config.ts`
+        plugins: [photoPreviews(), storybookTest({ configDir: '.storybook' })],
         test: {
           name: 'storybook',
           // `npm run screenshots:*`

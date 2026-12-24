@@ -8,6 +8,7 @@
     "types": ["node", "vite/client"]
   },
   "include": [
+    "src/photoPreviews.d.ts",
     "src/**/*.test.ts",
     "src/**/*.test.tsx",
     "src/**/*.stories.tsx",
