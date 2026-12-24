@@ -240,12 +240,8 @@
 #other_main #pib-buttons-top li.item1 a.pib-about {
 	width: 443px;
 	height: 189px;
-	background: url(../img/b/pib_about.jpg) no-repeat;
 	padding: 28px 0 0;
 }
-	#other_main #pib-buttons-top li.item1:hover a.pib-about, #other_main #pib-buttons-top li.item1:focus a.pib-about {
-		background: url(../img/b/h/pib_about.jpg) no-repeat;
-	}
 #other_main #pib-buttons-top li.item1 a.pib-about .title,
 #other_main #pib-buttons-bottom li .title {
 	font-size: 23px;
@@ -311,18 +307,6 @@
 	line-height: 22px;
 	color: #bed5e9;
 }
-#other_main #pib-buttons-bottom li.item1 a.block {
-	background: url(../img/b/pib_college.jpg) no-repeat;
-}
-	#other_main #pib-buttons-bottom li.item1:hover a.block, #other_main #pib-buttons-bottom li.item1:focus a.block {
-		background: url(../img/b/h/pib_college.jpg) no-repeat;
-	}
-#other_main #pib-buttons-bottom li.item2 a.block {
-	background: url(../img/b/pib_military.jpg) no-repeat;
-}
-	#other_main #pib-buttons-bottom li.item2:hover a.block, #other_main #pib-buttons-bottom li.item2:focus a.block {
-		background: url(../img/b/h/pib_military.jpg) no-repeat;
-	}
 #other_main #pib-buttons-bottom li.item1 {
 	margin: 0 29px 0 0;
 }

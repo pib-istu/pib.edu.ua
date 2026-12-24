@@ -1,3 +1,4 @@
+import InstituteCard from 'components/InstituteCard'
 import { WithSidebar } from 'components/WithSidebar'
 import Courses from 'components/Courses'
 import ReadyBannerFullSize from 'components/ReadyBannerFullSize'
@@ -10,7 +11,7 @@ export default () => {
         <h1 className="text">ПІБ МНТУ </h1>
       </div>
       <ul id="pib-buttons-top">
-        <li className="item1 float-left rlt">
+        <InstituteCard variant="about" className="item1 float-left rlt">
           <a href="/pib/about" className="pib-about unline block">
             <span className="title">Про ПІБ МНТУ</span>
           </a>
@@ -30,7 +31,7 @@ export default () => {
               </a>
             </li>
           </ul>
-        </li>
+        </InstituteCard>
         <li className="item2 float-left">
           <ul>
             <li className="item2-1 button-overlay">
@@ -66,7 +67,7 @@ export default () => {
         </div>
       </div>
       <ul id="pib-buttons-bottom">
-        <li className="item1 float-left">
+        <InstituteCard variant="college" className="item1 float-left">
           <a href="/business-college/about" className="unline block">
             <span className="title">Полтавський бізнес-коледж</span>
             <span className="desc block">
@@ -74,8 +75,8 @@ export default () => {
               інституту телекомунікацій та інформатизації Національного
             </span>
           </a>
-        </li>
-        <li className="item2 float-left">
+        </InstituteCard>
+        <InstituteCard variant="military" className="item2 float-left">
           <a href="/entrant/military" className="unline block">
             <span className="title">Військова Кафедра</span>
             <span className="desc block">
@@ -83,7 +84,7 @@ export default () => {
               військової підготовки Військового інституту йськової йськової{' '}
             </span>
           </a>
-        </li>
+        </InstituteCard>
       </ul>
       <div className="clear-both" />
 

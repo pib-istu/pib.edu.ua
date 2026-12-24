@@ -3,7 +3,7 @@
 export const LEGACY_STYLESHEETS = [
   '/modules/mod_icemegamenu/themes/css3/css/css3_icemegamenu.css?v1',
   '/assets/pib/css/base.css?v8',
-  '/assets/pib/css/other.css?v8',
+  '/assets/pib/css/other.css?v9',
   '/assets/pib/css/joomla.css?v1',
   '/assets/pib/css/ptsans.css',
   '/assets/pib/css/main.css?v2',
