@@ -1,27 +1,23 @@
 @use 'chevron';
-@use 'sass:math';
-
-// Each part has its own alignment on the same 202px diamond grid.
-// Project the horizontal intercept and the one-pixel stroke onto the diagonal.
-@function stripe($angle, $x, $opacity) {
-  $step: math.div(1px, math.sqrt(2));
-  $start: $x * $step;
-
-  @return repeating-linear-gradient(
-    $angle,
-    transparent 0 $start,
-    rgba(#000, $opacity) $start ($start + $step),
-    transparent ($start + $step) (202 * $step)
-  );
-}
+@use '../surface';
 
 .root {
-  background:
-    url('../assets/backgrounds/grain.png'),
-    stripe(135deg, 72.5, 24%) 0 0 / 202px 202px,
-    stripe(45deg, 128.5, 24%) 0 0 / 202px 202px,
-    linear-gradient(#151d1c 60%, #141c1b 68%, #111616 79%);
-  background-blend-mode: overlay, normal, normal, normal;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background:
+      surface.$grain, surface.diamonds(72.5, 128.5, rgb(0 0 0 / 24%)),
+      linear-gradient(#151d1c 60%, #141c1b 68%, #111616 79%), #151d1c;
+    background-blend-mode: overlay, normal, normal, normal;
+
+    @include surface.bleed;
+  }
 }
 
 .upper {
@@ -45,13 +41,15 @@
     top: 0;
     height: 198px;
     background:
-      url('../assets/backgrounds/grain.png'),
-      url('../assets/backgrounds/grain.png') 0 23px,
-      linear-gradient(#13273c, #192e43);
+      surface.$double-grain, linear-gradient(#13273c, #192e43), #13273c;
     background-blend-mode: overlay, soft-light, normal;
+
+    @include surface.bleed;
+
     mask:
       linear-gradient(#000 0 0) top / 100% 192px no-repeat,
-      url('./assets/Footer/FooterEdge.svg') left bottom repeat-x;
+      url('./assets/Footer/footer-edge.svg') left bottom repeat-x;
+    mask-origin: content-box;
   }
 
   &::after {
@@ -63,9 +61,7 @@
       0 0 0 1px rgb(0 0 0 / 21%),
       0 0 10px rgb(0 0 0 / 53%);
     background:
-      url('../assets/backgrounds/grain.png'),
-      stripe(135deg, 52.5, 24%) 0 0 / 202px 202px,
-      stripe(45deg, 126.5, 24%) 0 0 / 202px 202px,
+      surface.$grain, surface.diamonds(52.5, 126.5, rgb(0 0 0 / 24%)),
       linear-gradient(
         #2c4642 1px,
         #2c4340 2px,
@@ -74,7 +70,8 @@
         #141d1c 78px,
         #141d1c 97%,
         #111716
-      );
+      ),
+      #141d1c;
     background-blend-mode: overlay, normal, normal, normal;
   }
 }
@@ -231,20 +228,31 @@
 .bottom {
   height: 105px;
 
-  background:
-    url('../assets/backgrounds/grain.png'),
-    url('../assets/backgrounds/grain.png') 0 23px,
-    stripe(135deg, 110.5, 60%) center top / 202px 202px,
-    stripe(45deg, 104.5, 60%) center top / 202px 202px,
-    linear-gradient(
-      #363b2b 1px,
-      #3b3c2d 2px,
-      #28291f 2px,
-      #25261d 20%,
-      #191913 65%,
-      #171812
-    );
-  background-blend-mode: overlay, overlay, normal, normal, normal;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background:
+      surface.$double-grain,
+      surface.diamonds(110.5, 104.5, rgb(0 0 0 / 60%), center top),
+      linear-gradient(
+        #363b2b 1px,
+        #3b3c2d 2px,
+        #28291f 2px,
+        #25261d 20%,
+        #191913 65%,
+        #171812
+      ),
+      #28291f;
+    background-blend-mode: overlay, overlay, normal, normal, normal;
+
+    @include surface.bleed;
+  }
 }
 
 .bottomWrapper {

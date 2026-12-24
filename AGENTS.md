@@ -202,6 +202,7 @@ Keep one term per concept everywhere: component, prop, CSS class, element ID, fi
 ### Styling
 
 Styles live in SCSS modules, `<Component>.module.scss` next to the component or view. `src/global.scss` is only for what every page needs. Its defaults and text classes are in `@layer global`, so any class of a module overrides them. Stylelint checks CSS and SCSS in `src/`.
+Shared drawing styles live in `_*.scss` partials at the narrowest common scope and are loaded with `@use`.
 
 - **The component's top element uses the class `.root`** when it has styles
 - **Keep states and variations with the element they change**, using `.parent… &`. This includes hover, focus, active, modifier classes and pseudo-elements:

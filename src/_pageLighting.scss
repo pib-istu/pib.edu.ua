@@ -1,27 +1,28 @@
-$grain: url('./assets/backgrounds/grain.png');
+@use 'surface';
 
 // The two-pixel rim is brightest in the middle. Offset the second grain
 // layer by half a tile to keep the specks visible across the light.
 @mixin spill {
   height: 81px;
   background:
-    $grain center top,
-    $grain center 23px,
+    surface.$grain center top,
+    surface.$grain center 23px,
     linear-gradient(to right, #132d51, #1b3d80 36% 62%, #132d51) center top /
       1200px 1px no-repeat,
     linear-gradient(to right, #112844, #193667 36% 62%, #112844) center 1px /
       1200px 1px no-repeat,
     radial-gradient(ellipse 650px 47px at 50% 0, #122543 23%, transparent),
-    linear-gradient(#132f55 1px, #122948 1px 2px, #102237 2px, #0e2034 48px);
+    linear-gradient(#132f55 1px, #122948 1px 2px, #102237 2px, #0e2034 48px),
+    #102237;
   background-blend-mode: overlay, soft-light, normal, normal, normal, normal;
+
+  @include surface.bleed;
 }
 
 @mixin footer-light {
   // Ends at the same level as the bottom fade of the side menu.
   height: 228px;
   background:
-    $grain center bottom,
     linear-gradient(rgb(38 57 77 / 4%), rgb(53 73 101 / 15%)),
-    url('./assets/backgrounds/noise.jpg');
-  background-blend-mode: soft-light, normal, normal;
+    url('./assets/backgrounds/noise.jpg'), #0e2034;
 }

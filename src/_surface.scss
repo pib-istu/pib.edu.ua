@@ -1,0 +1,41 @@
+@use 'sass:math';
+
+$grain: url('./assets/backgrounds/grain.png');
+
+// Offset the second pass by half a tile to pick out more flecks.
+$double-grain:
+  $grain,
+  $grain 0 23px;
+
+// The blend must see an opaque backing even at a fractional device pixel.
+// Paint two extra pixels, then trim it without shifting the grain or the rim.
+@mixin bleed($inline: 0) {
+  margin: -2px (-$inline);
+  padding: 2px $inline;
+  background-origin: content-box;
+  clip-path: inset(2px $inline);
+}
+
+// Project the horizontal intercept and the one-pixel stroke onto the diagonal.
+@function stripe($angle, $x, $ink) {
+  $step: math.div(1px, math.sqrt(2));
+  $start: $x * $step;
+
+  @return repeating-linear-gradient(
+    $angle,
+    transparent 0 $start,
+    $ink $start ($start + $step),
+    transparent ($start + $step) (202 * $step)
+  );
+}
+
+@function diamonds($down, $up, $ink, $position: left top) {
+  @return stripe(135deg, $down, $ink) $position / 202px 202px,
+    stripe(45deg, $up, $ink) $position / 202px 202px;
+}
+
+// Combine the fine grain with a larger field of noise. Their different
+// periods keep the pattern from repeating across a row of the navigator.
+$blue:
+  $grain, linear-gradient(rgb(54 132 210 / 18%) 0 0),
+  url('./assets/backgrounds/noise.jpg');
