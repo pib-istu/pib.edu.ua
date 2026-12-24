@@ -1,14 +1,13 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Новини"
 
+import { PageHeader } from 'components/PageHeader'
 import { WithSidebar } from 'components/WithSidebar'
 
 export default () => {
   return (
     <WithSidebar shouldShowSidebar={true}>
       <div className="blog_blog">
-        <div id="page-header">
-          <h1 className="text">Новини ПІБ МНТУ </h1>
-        </div>
+        <PageHeader>Новини ПІБ МНТУ </PageHeader>
 
         <div className="blog-item-header">
           <div className="date">19.07.2020</div>

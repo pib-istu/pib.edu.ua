@@ -1,5 +1,6 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Відгуки"
 
+import { PageHeader } from 'components/PageHeader'
 import { Opinion } from 'components/Opinion'
 import { WithSidebar } from 'components/WithSidebar'
 import strukPhoto from '../../assets/opinions/V-Struk.jpg?url'
@@ -16,9 +17,7 @@ export default () => {
         href="/modules/mod_icetabs/themes/candy/assets/style.css"
       />
 
-      <div id="page-header">
-        <h1 className="text">Відгуки </h1>
-      </div>
+      <PageHeader>Відгуки </PageHeader>
       <p>Дізнайтеся, що говорять про ПІБ МНТУ наші студенти:</p>
 
       <div

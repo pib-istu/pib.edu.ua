@@ -1,3 +1,4 @@
+import { PageHeader } from 'components/PageHeader'
 import { WithSidebar } from 'components/WithSidebar'
 import album20160607Cover from '../../assets/gallery/32-news-2016-06-07/small/DSC_0001.JPG?url'
 import album20160519Cover from '../../assets/gallery/31-news-2016-05-19/small/img_9645.jpg?url'
@@ -37,9 +38,7 @@ export default () => {
   return (
     <WithSidebar shouldShowSidebar={false}>
       <div id="phocagallery" className="pg-categories-view">
-        <div id="page-header">
-          <h1 className="text">Фотоархів</h1>
-        </div>
+        <PageHeader>Фотоархів</PageHeader>
         <div id="pg-icons" />
         <div style={{ clear: 'both' }} />
         <form

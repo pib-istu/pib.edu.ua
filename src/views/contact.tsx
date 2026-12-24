@@ -1,3 +1,4 @@
+import { PageHeader } from 'components/PageHeader'
 import { WithSidebar } from 'components/WithSidebar'
 import rectorPhoto from './assets/contact/rector.jpg?url'
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Контакти"
@@ -5,9 +6,7 @@ import rectorPhoto from './assets/contact/rector.jpg?url'
 export default () => {
   return (
     <WithSidebar shouldShowSidebar={false}>
-      <div id="page-header">
-        <h1 className="text">Контакти </h1>
-      </div>
+      <PageHeader>Контакти </PageHeader>
       <div className="other-wrapper contacts">
         <div id="contacts-top" className="float-left">
           <div className="header first gold">Адреса:</div>

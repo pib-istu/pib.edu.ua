@@ -1,13 +1,12 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Вступ до коледжу"
 
+import { PageHeader } from 'components/PageHeader'
 import { WithSidebar } from 'components/WithSidebar'
 
 export default () => {
   return (
     <WithSidebar shouldShowSidebar={true}>
-      <div id="page-header">
-        <h1 className="text">Вступ до коледжу </h1>
-      </div>
+      <PageHeader>Вступ до коледжу </PageHeader>
       <div id="intro" className="entrance">
         <div className="illustration float-left" />
         <p>

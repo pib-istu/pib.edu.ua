@@ -1,13 +1,13 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Юридична клініка"
 
+import { PageHeader } from 'components/PageHeader'
+import { SectionHeading } from 'components/SectionHeading'
 import { WithSidebar } from 'components/WithSidebar'
 
 export default () => {
   return (
     <WithSidebar shouldShowSidebar={true}>
-      <div id="page-header">
-        <h1 className="text">Юридична клініка </h1>
-      </div>
+      <PageHeader>Юридична клініка </PageHeader>
       <div className="other-juridical-help">
         <div id="intro" className="other-juridical-help">
           <div className="illustration float-left" />
@@ -41,9 +41,7 @@ export default () => {
           </p>
         </div>
         <div className="clear-both" />
-        <h2 className="dashed bg gold">
-          Метою діяльності юридичної клініки є:
-        </h2>
+        <SectionHeading>Метою діяльності юридичної клініки є:</SectionHeading>
         <ul className="list-dots">
           <li>
             підвищення рівня практичних знань, умінь і навичок студентів
@@ -70,10 +68,10 @@ export default () => {
             студентів-правників у сфері юридичних послуг.
           </li>
         </ul>
-        <h2 className="dashed bg gold">
+        <SectionHeading>
           Наша юридична клініка «ВАШЕ ПРАВО» здійснює свою роботу в наступних
           напрямках:{' '}
-        </h2>
+        </SectionHeading>
         <ul className="list-dots">
           <li>консультування малозабезпечених верств населення; </li>
           <li>складання процесуальних документів; </li>

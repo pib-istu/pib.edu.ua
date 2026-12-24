@@ -1,0 +1,9 @@
+import type { FC, PropsWithChildren } from 'react'
+
+import styles from './PageHeader.module.scss'
+
+export const PageHeader: FC<PropsWithChildren> = ({ children }) => (
+  <div className={styles.root}>
+    <h1 className={styles.title}>{children}</h1>
+  </div>
+)

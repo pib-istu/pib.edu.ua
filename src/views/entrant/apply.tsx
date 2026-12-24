@@ -1,3 +1,4 @@
+import { PageHeader } from 'components/PageHeader'
 import { WithSidebar } from 'components/WithSidebar'
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Подати заявку на вступ"
 
@@ -11,9 +12,7 @@ export default () => {
       <script src="/components/com_chronoforms/js/formcheck/formcheck-max.js"></script>
       <script src="/components/com_chronoforms/js/formcheck/lang/ru.js"></script> */}
 
-      <div id="page-header">
-        <h1 className="text">Подати заявку на вступ</h1>
-      </div>
+      <PageHeader>Подати заявку на вступ</PageHeader>
 
       <p>Дякуємо за вибір ПІБ МНТУ!</p>
       <p>

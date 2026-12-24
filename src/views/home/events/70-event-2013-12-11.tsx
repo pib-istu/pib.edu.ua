@@ -1,14 +1,13 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Конференція на тему «Сучасні тенденції розвитку українського суспільства в ХXІ столітті: погляд молоді»"
 
+import { PageHeader } from 'components/PageHeader'
 import { WithSidebar } from 'components/WithSidebar'
 
 export default () => {
   return (
     <WithSidebar shouldShowSidebar={true}>
       <div className="item-page_blog">
-        <div id="page-header">
-          <h1 className="text">Розклад подій </h1>
-        </div>
+        <PageHeader>Розклад подій </PageHeader>
         <div className="blog-item-header">
           <div className="date">11.12.2013</div>
           <h2>

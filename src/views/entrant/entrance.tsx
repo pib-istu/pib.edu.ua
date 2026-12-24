@@ -1,3 +1,4 @@
+import { PageHeader } from 'components/PageHeader'
 import { EntranceSection1 } from 'components/entrant/entrance/EntranceSection1'
 import { EntranceSection2 } from 'components/entrant/entrance/EntranceSection2'
 import { EntranceSection3 } from 'components/entrant/entrance/EntranceSection3'
@@ -7,9 +8,7 @@ import { WithSidebar } from 'components/WithSidebar'
 export default () => {
   return (
     <WithSidebar shouldShowSidebar={true}>
-      <div id="page-header">
-        <h1 className="text">Вступ до ПІБ МНТУ </h1>
-      </div>
+      <PageHeader>Вступ до ПІБ МНТУ </PageHeader>
       <div id="intro" className="entrance">
         <div className="illustration float-left" />
         <p>

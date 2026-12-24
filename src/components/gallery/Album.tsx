@@ -1,5 +1,6 @@
 import type { FC } from 'react'
 
+import { PageHeader } from '../PageHeader'
 import { WithSidebar } from '../WithSidebar'
 import type { Photo } from './Album.helpers'
 
@@ -23,9 +24,7 @@ export const Album: FC<Props> = ({
 }) => (
   <WithSidebar shouldShowSidebar={false}>
     <div id="phocagallery" className="pg-category-view">
-      <div id="page-header">
-        <h1 className="text">{`Фотоархів - ${title}`}</h1>
-      </div>
+      <PageHeader>{`Фотоархів - ${title}`}</PageHeader>
       <div id="pg-icons" />
       <div style={{ clear: 'both' }} />
       <div id="phocagallery-categories-detail" className="pg-cats-cv">

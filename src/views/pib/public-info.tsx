@@ -1,5 +1,6 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Ліцензія та сертифікати"
 
+import { PageHeader } from 'components/PageHeader'
 import { WithSidebar } from 'components/WithSidebar'
 import { type FileItem, Files } from 'components/Files'
 
@@ -219,9 +220,7 @@ const FILES: readonly FileItem[] = [
 export default () => {
   return (
     <WithSidebar shouldShowSidebar={true}>
-      <div id="page-header">
-        <h1 className="text">Публічна інформація</h1>
-      </div>
+      <PageHeader>Публічна інформація</PageHeader>
       <div className="pib-license">
         <Files files={FILES} />
         <br />

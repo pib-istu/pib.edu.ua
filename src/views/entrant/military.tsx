@@ -1,5 +1,6 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Військова кафедра"
 
+import { PageHeader } from 'components/PageHeader'
 import { WithSidebar } from 'components/WithSidebar'
 import ReadyBanner from 'components/ReadyBanner'
 import studentsPhoto from './assets/military/students.jpg?url'
@@ -8,9 +9,7 @@ import lozaPhoto from './assets/military/loza.jpg?url'
 export default () => {
   return (
     <WithSidebar shouldShowSidebar={true}>
-      <div id="page-header">
-        <h1 className="text">Військова кафедра </h1>
-      </div>
+      <PageHeader>Військова кафедра </PageHeader>
       <a
         style={{}}
         className="thumbnail"
