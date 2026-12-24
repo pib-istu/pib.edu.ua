@@ -24,10 +24,10 @@ export const Default: Story = {
     const next = canvas.getByRole('button', { name: 'Наступний відгук' })
     const previous = canvas.getByRole('button', { name: 'Попередній відгук' })
 
-    // The slider moves on before any click
+    // The slider moves on before any click, but only once, so a slow browser can't miss the second opinion
+    changeAutoplay(NEVER)
     await waitUntilShown(second)
 
-    changeAutoplay(NEVER)
     await userEvent.click(previous)
     await waitUntilShown(first)
 
@@ -40,9 +40,9 @@ export const Default: Story = {
     await userEvent.click(previous)
     await waitUntilShown(last)
 
-    // The second click comes while the first opinion still moves in
-    await userEvent.click(next)
-    await userEvent.click(next)
+    // The second click comes while the first opinion still moves in. `userEvent` can be too slow for that
+    next.click()
+    next.click()
     await waitUntilShown(first)
 
     await userEvent.click(previous)

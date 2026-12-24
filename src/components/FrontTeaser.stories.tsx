@@ -72,11 +72,11 @@ export const Default: Story = {
       await waitForTeaser(name)
     }
 
-    // The slider moves on before any click
+    // The slider moves on before any click, but only once. Otherwise a slow browser could miss the slide,
+    // and autoplay could show a slide instead of a click
+    changeAutoplay(NEVER)
     await waitForTeaser('6 кроків для вступу')
 
-    // Otherwise autoplay could show a slide instead of the click. This click still can't tell, so the last item comes again below
-    changeAutoplay(NEVER)
     await choose('Військова кафедра')
     await checkLinks('Військова кафедра', findPictureUrl('Військова кафедра'))
 
@@ -104,9 +104,11 @@ export const Default: Story = {
     await choose('Військова кафедра')
     // Focus from a script looks like focus from a keyboard, which stops the slider
     findTeaser('Військова кафедра').button.blur()
+    changeAutoplay(NEVER)
     await waitForTeaser('Вступ 2025')
 
     // Visitors who use a keyboard have time to read
+    changeAutoplay(2_000)
     await userEvent.tab()
     await userEvent.tab()
     await userEvent.keyboard('{Enter}')

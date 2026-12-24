@@ -32,7 +32,7 @@ export const NEVER = 3_600_000
 
 /**
  * Sliders wait 8 or 10 seconds between slides, which is long for a test.
- * They keep the interval that they started with until the next click
+ * They keep the interval that they started with until the next slide
  */
 export const changeAutoplay = (interval: number) => {
   spyOn(globalThis, 'setInterval').mockImplementation((handler, delay = 0) =>
@@ -76,6 +76,18 @@ const measure = (element: HTMLElement) => {
   return result
 }
 
+const isAnimated = (element: HTMLElement) => {
+  for (
+    let node: HTMLElement | null = element;
+    node;
+    node = node.parentElement
+  ) {
+    if (node.getAnimations().length > 0) return true
+  }
+
+  return false
+}
+
 /** Waits until a visitor can see the element and animations around it are over */
 export const waitUntilShown = (element: HTMLElement) =>
   waitFor(
@@ -87,6 +99,9 @@ export const waitUntilShown = (element: HTMLElement) =>
         top: element.getBoundingClientRect().top - window.innerHeight / 2,
         behavior: 'instant',
       })
+
+      // A busy browser can draw nothing between two measurements, so a moving element seems to stand still
+      await expect(isAnimated(element)).toBe(false)
 
       const before = measure(element)
 
