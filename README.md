@@ -66,6 +66,21 @@ npm run test:stories                         # Only stories
 
 Tests need no internet: the browser can't reach other hosts, and Storybook uses a local copy of jQuery.
 
+### Screenshots
+
+Changes that shouldn't be visible, such as moving styles, can be checked by comparing screenshots of all stories before and after:
+
+```bash
+git switch master            # Or any other commit to compare with
+npm run screenshots:save     # Takes screenshots of all stories
+git switch my-branch
+npm run screenshots:compare  # Fails for every story that looks different
+```
+
+Each story is captured with the window 1440 pixels wide and 980 pixels wide. The second is what phones use, because pages have no viewport tag. Differences are in `.screenshots/changed/`: `*-actual.png` is the new look and `*-diff.png` marks changed pixels. New stories fail too, because there's nothing to compare them with.
+
+Both commits need the screenshot commands and the same stories. Compare on one computer, because fonts look different on others. That's why screenshots aren't committed and CI doesn't compare them.
+
 ## Deployment
 
 Every push to `master` is built and deployed to production by [GitHub Actions](.github/workflows/build.yaml). Pull requests are only checked, tested and built.

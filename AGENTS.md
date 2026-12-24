@@ -24,6 +24,8 @@ npm test                   # All tests
 npm run test:unit          # Only unit tests
 npm run test:unit:watch    # Unit tests in watch mode
 npm run test:stories       # Only stories, in Chromium
+npm run screenshots:save   # Take screenshots of all stories
+npm run screenshots:compare # Compare all stories with the saved screenshots
 npm run storybook          # Storybook on port 6006
 npm run build:storybook    # Static Storybook in storybook-static/, only to check that it builds
 ```
@@ -300,7 +302,8 @@ Tests cover only a part of the site. After a change:
 
 1. Run `npm run check:types`, `npm run lint`, `npm test` and `npm run build`. If you touched components, stories or styles, also run `npm run build:storybook`.
 2. Open the affected pages from `npm run serve` in a browser and check the console for new errors.
-3. If you touched shared markup, styles or scripts, also check the home page sliders, the schedule popup in the top bar, the accordions on `/entrant/entrance/` and `/business-college/entrance/`, and the active menu items.
+3. If the look shouldn't change, run `npm run screenshots:save` before the change and `npm run screenshots:compare` after it. `README.md` explains the details.
+4. If you touched shared markup, styles or scripts, also check the home page sliders, the schedule popup in the top bar, the accordions on `/entrant/entrance/` and `/business-college/entrance/`, and the active menu items.
 
 ## Git & PR Workflow
 
