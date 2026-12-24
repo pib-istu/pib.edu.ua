@@ -64,7 +64,7 @@ describe('ROUTES', () => {
     ).toEqual(['/pib'])
   })
 
-  it.each(['', "export const title = ''"])(
+  it.each(['', "export const title = ' '"])(
     'names a view that has no title with "%s"',
     async (code) => {
       await expect(
