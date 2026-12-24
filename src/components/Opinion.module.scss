@@ -31,7 +31,7 @@
   position: relative;
   padding-block: 10px;
   border-radius: 10px;
-  background: url('../assets/backgrounds/bubble.jpg') 10px 0;
+  background: url('./assets/backgrounds/bubble.jpg') 10px 0;
 
   &::after {
     content: '';
@@ -50,7 +50,7 @@
   overflow: hidden;
 
   // Restart the grain at the text edge.
-  background-image: url('../assets/backgrounds/bubble.jpg');
+  background-image: url('./assets/backgrounds/bubble.jpg');
 
   // Paragraphs come from the outside
   p {

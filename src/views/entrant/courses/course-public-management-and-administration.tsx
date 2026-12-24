@@ -3,7 +3,7 @@ import { PageHeading } from 'components/PageHeading'
 import { PageContent } from 'components/layout/PageContent'
 import ApplyBanner from 'components/ApplyBanner'
 import CourseActions from 'components/courses/CourseActions'
-import illustration from '../../assets/courses/public-management-and-administration.jpg?url'
+import illustration from './assets/public-management-and-administration.jpg?url'
 
 export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Публічне управління та адміністрування'

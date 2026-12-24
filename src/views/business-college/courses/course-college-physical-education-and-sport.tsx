@@ -2,7 +2,7 @@ import { Course } from 'components/courses/Course'
 import { PageHeading } from 'components/PageHeading'
 import { SectionHeading } from 'components/SectionHeading'
 import { PageContent } from 'components/layout/PageContent'
-import illustration from '../../assets/courses/physical-education-and-sport.jpg?url'
+import illustration from './assets/physical-education-and-sport.jpg?url'
 
 export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Бізнес-коледж - Фізична культура і спорт'

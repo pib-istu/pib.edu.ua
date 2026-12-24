@@ -5,7 +5,7 @@ import { SectionHeading } from 'components/SectionHeading'
 import { PageContent } from 'components/layout/PageContent'
 import ApplyBanner from 'components/ApplyBanner'
 import CourseActions from 'components/courses/CourseActions'
-import illustration from '../../assets/courses/radio-electronic.jpg?url'
+import illustration from './assets/radio-electronic.jpg?url'
 
 export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Телекомунікації та радіотехніка'
