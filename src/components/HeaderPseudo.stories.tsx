@@ -73,8 +73,10 @@ export const Open: Story = {
 
     await userEvent.tab()
     await userEvent.keyboard('{Escape}')
-    await waitUntilHidden(file)
+    // The popup is still closing
+    file.focus()
     await expect(trigger).toHaveFocus()
+    await waitUntilHidden(file)
 
     await userEvent.click(trigger)
 

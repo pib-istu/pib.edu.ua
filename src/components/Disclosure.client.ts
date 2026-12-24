@@ -39,7 +39,7 @@ export class Disclosure {
   }
 
   get isOpen() {
-    return this.button.ariaExpanded === 'true'
+    return this.button.getAttribute('aria-expanded') === 'true'
   }
 
   toggle(isOpen = !this.isOpen) {
@@ -49,8 +49,10 @@ export class Disclosure {
     const from = this.content.hidden ? CLOSED : measure(this.content)
 
     this.#animation?.cancel()
-    this.button.ariaExpanded = String(isOpen)
+    this.button.setAttribute('aria-expanded', String(isOpen))
     this.content.hidden = false
+    // Otherwise focus could move into content that is about to disappear
+    this.content.inert = !isOpen
 
     const to = isOpen ? measure(this.content) : CLOSED
     const isMotionReduced = matchMedia(
