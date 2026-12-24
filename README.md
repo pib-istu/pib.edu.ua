@@ -11,7 +11,7 @@ Use the Node version from `.nvmrc`.
 ```bash
 npm ci
 npm start            # Development server on http://localhost:3000
-npm run build        # Production build into `dist/`, about 1.4 GB because of `public/`
+npm run build        # Production build into `dist/`, about 1.3 GB because of photos
 npm run serve        # Serve the production build on http://localhost:3000
 npm run check:types  # Check types
 npm run lint         # Check code, styles and formatting
@@ -37,6 +37,15 @@ Run `git config blame.ignoreRevsFile .git-blame-ignore-revs` once, so `git blame
 | `public/`                       | Files copied to the site as they are                                    |
 
 To add a page, add a file to `src/views/`. It exports a component by default and, optionally, a `title`.
+
+### Photos
+
+Albums of the gallery are in `src/assets/gallery/`, one folder with originals for each. The build makes small previews from them, so don't add resized copies.
+
+- **To add a photo**, put it into the folder of its album and add its name to the list in the view of the album, `src/views/other/gallery/category/<album>.tsx`. The list sets the order. Then update the number of photos in `src/views/other/gallery.tsx`.
+- **To add an album**, create a folder and a view with the same name, then add its card to `src/views/other/gallery.tsx`.
+
+The build fails when the list of an album and its files differ. Visitors get originals as they are, so remove the location from new photos first.
 
 Type checks know where each file runs: for example, components can't use `document`, and browser scripts can't use Node.js. `AGENTS.md` lists the TypeScript projects.
 
