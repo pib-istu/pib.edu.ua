@@ -146,14 +146,18 @@ export default () => {
           >
             <ul className="ice-navigator">
               {TEASERS.map((t) => (
-                <NavItem {...t} />
+                <NavItem key={t.heading} {...t} />
               ))}
             </ul>
           </div>
         </div>
         <div className="ice-main-wapper">
-          {TEASERS.map((t, i) => (
-            <Item {...t} style={i === 0 ? { display: 'block' } : undefined} />
+          {TEASERS.map(({ shouldUseSingleLine: _, ...t }, i) => (
+            <Item
+              key={t.heading}
+              {...t}
+              style={i === 0 ? { display: 'block' } : undefined}
+            />
           ))}
         </div>
       </div>
