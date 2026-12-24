@@ -30,6 +30,9 @@ it.each([
   '(min-width: 600px)',
   '(width >= 600px)',
   '(600px <= width)',
+  '(width >= $max-width)',
+  '($min-width <= width)',
+  '(width >= breakpoints.$max-width)',
   '(height < 600px)',
   '(scripting: none)',
 ])('accepts %s', async (query) => {

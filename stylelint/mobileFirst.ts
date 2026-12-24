@@ -8,8 +8,9 @@ const MESSAGES = stylelint.utils.ruleMessages(RULE_NAME, {
     `Expected "${query}" to start from a width, as \`width >= 600px\``,
 })
 
-/** `max-width: 600px`, `width < 600px` and `600px > width` */
-const MAX_WIDTH_REGEX = /max-width|\bwidth\s*<|>=?\s*width\b/
+/** `max-width: 600px`, `width < 600px` and `600px > width`, but not variables such as `$max-width` */
+const MAX_WIDTH_REGEX =
+  /(?<![\w$-])(?:max-width\s*:|width\s*<)|>=?\s*width(?![\w-])/
 
 /**
  * Reports media queries for screens up to some width.

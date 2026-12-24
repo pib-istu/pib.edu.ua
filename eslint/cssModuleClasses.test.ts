@@ -33,6 +33,19 @@ writeFileSync(
   `,
 )
 
+writeFileSync(
+  path.join(root, 'Menu.module.scss'),
+  `
+  .base { top: 0 }
+  .root { composes: base; composes: page from './Page.module.scss' }
+  .root :global(.legacy) .link { top: 0 }
+  :global .old.older { top: 0 }
+  .link[href$='.pdf'], .link:not(.isActive) { top: 0 }
+  @keyframes move { 50.5% { top: 0 } }
+  `,
+)
+writeFileSync(path.join(root, 'Broken.module.scss'), '.root {')
+
 afterAll(() => rmSync(root, { recursive: true }))
 
 RuleTester.describe = describe
@@ -42,6 +55,12 @@ const IMPORT = `import styles from './Card.module.scss';`
 
 new RuleTester().run('css-module-classes', cssModuleClasses, {
   valid: [
+    {
+      name: 'needs neither composed nor global classes',
+      filename: path.join(root, 'Menu.tsx'),
+      code: `import styles from './Menu.module.scss';
+        [styles.root, styles.link, styles['isActive']]`,
+    },
     {
       name: 'uses every class',
       filename: own,
@@ -64,6 +83,31 @@ new RuleTester().run('css-module-classes', cssModuleClasses, {
     },
   ],
   invalid: [
+    {
+      name: 'uses a class that does not exist by its name in quotes',
+      filename: other,
+      code: `${IMPORT} [styles['root'], styles['titel']]`,
+      errors: [{ message: 'Card.module.scss has no class "titel"' }],
+    },
+    {
+      name: 'uses global classes and parts of attributes',
+      filename: other,
+      code: `import styles from './Menu.module.scss';
+        [styles.legacy, styles.old, styles.older, styles.pdf, styles.page]`,
+      errors: 5,
+    },
+    {
+      name: 'imports a file that does not exist',
+      filename: other,
+      code: `import styles from './Missing.module.scss'; styles.root`,
+      errors: [{ message: /^Missing\.module\.scss is unreadable: / }],
+    },
+    {
+      name: 'imports a file with a mistake',
+      filename: other,
+      code: `import styles from './Broken.module.scss'; styles.root`,
+      errors: [{ message: /^Broken\.module\.scss is unreadable: / }],
+    },
     {
       name: 'uses a class that does not exist',
       filename: other,
