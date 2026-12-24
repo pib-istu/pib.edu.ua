@@ -91,6 +91,10 @@ Albums are in `src/assets/gallery/`, one folder of originals for each. The build
 
 To add a photo to an existing album, put it into the folder and add its name to `<album>.photos.ts`. The build fails when the list and the folder differ.
 
+### A review
+
+Put the photo, 149×199 pixels, into `src/assets/opinions/` and add the review to `src/components/opinions.ts`. The home page and `/home/reviews/` both show this list. Pick the largest `textSize` with which the text fits into the slider of the home page.
+
 ## Storybook
 
 Stories live next to their components in `<Component>.stories.tsx`. They get the site's stylesheets, fonts and images, so components look as they do on the site. Two story parameters recreate the page around a component, both inside `parameters.site`:
