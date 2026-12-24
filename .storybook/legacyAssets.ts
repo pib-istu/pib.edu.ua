@@ -10,7 +10,7 @@ const waitForLoad = (element: HTMLLinkElement | HTMLScriptElement) =>
   new Promise<void>((resolve, reject) => {
     element.addEventListener('load', () => resolve())
     element.addEventListener('error', () =>
-      reject(new Error(`Failed to load ${element.outerHTML}`)),
+      reject(new Error(`Broken file ${element.outerHTML}`)),
     )
   })
 

@@ -1,9 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { spyOn, userEvent } from 'storybook/test'
+import { userEvent } from 'storybook/test'
 
 import { waitUntilHidden, waitUntilShown } from '../../.storybook/play'
 import HeaderPseudo from './HeaderPseudo'
-import { createScheduleServer, SCHEDULE_FILES } from './Schedule.fixtures'
 
 const meta = {
   component: HeaderPseudo,
@@ -23,19 +22,7 @@ type Story = StoryObj<typeof meta>
 export const Closed: Story = {}
 
 export const Open: Story = {
-  parameters: {
-    site: {
-      clientScript: async () => {
-        await import('./Schedule.client')
-        await import('./HeaderPseudo.client')
-      },
-    },
-  },
-  beforeEach: () => {
-    spyOn(window, 'fetch').mockImplementation(
-      createScheduleServer(() => Response.json(SCHEDULE_FILES)),
-    )
-  },
+  parameters: { site: { hasClientScript: true } },
   play: async ({ canvas, canvasElement }) => {
     const trigger = canvas.getByRole('link', { name: 'Розклад занять' })
     const hint = canvas.getByText(/Тут Ви можете завжди знайти/)

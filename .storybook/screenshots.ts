@@ -14,16 +14,6 @@ const MISSING_IMAGE = 'front_main_promo_slot2.jpg'
 /** Stories replace it to answer requests of components */
 const nativeFetch = window.fetch.bind(window)
 
-const downloadImage = async (url: string) => {
-  try {
-    const response = await nativeFetch(url)
-
-    return await createImageBitmap(await response.blob())
-  } catch (error) {
-    throw new Error(`Failed to load image ${url}`, { cause: error })
-  }
-}
-
 /** Chromium draws a JPEG a bit differently when it starts before the whole file is there */
 const convertToPng = (bitmap: ImageBitmap) => {
   const canvas = document.createElement('canvas')
@@ -32,6 +22,26 @@ const convertToPng = (bitmap: ImageBitmap) => {
   canvas.height = bitmap.height
   canvas.getContext('2d')?.drawImage(bitmap, 0, 0)
   return canvas.toDataURL()
+}
+
+/** Returns a URL that always looks the same */
+const loadImage = async (url: string) => {
+  try {
+    const response = await nativeFetch(url)
+    const blob = await response.blob()
+
+    if (blob.type !== 'image/svg+xml')
+      return convertToPng(await createImageBitmap(blob))
+
+    // Stays SVG, because as a PNG it would be blurry in other sizes
+    const image = new Image()
+
+    image.src = url
+    await image.decode()
+    return url
+  } catch (error) {
+    throw new Error(`Broken image ${url}`, { cause: error })
+  }
 }
 
 const findBackgroundUrls = () =>
@@ -56,13 +66,13 @@ const waitForImages = async () => {
   await Promise.all([
     ...Array.from(backgroundUrls)
       .filter((url) => !url.endsWith(MISSING_IMAGE))
-      .map(downloadImage),
+      .map(loadImage),
     ...Array.from(document.images, async (image, index) => {
-      const png = convertToPng(await downloadImage(image.src))
+      const url = await loadImage(image.src)
 
       // Every element needs its own URL. When a photo is on the page in two sizes,
       // Chromium sometimes shrinks it from the other size, and it looks a bit different
-      image.src = `${png}#${index}`
+      image.src = `${url}#${index}`
       await image.decode()
     }),
   ])
@@ -81,18 +91,26 @@ afterEach(async ({ task }) => {
   stopTimers()
   await waitForImages()
 
-  for (const [name, width] of Object.entries(VIEWPORTS)) {
+  const { file } = task
+  const root = file.filepath.slice(0, -file.name.length)
+  const story = task.name.replaceAll(' ', '-')
+
+  for (const [viewport, width] of Object.entries(VIEWPORTS)) {
     await page.viewport(width, 900)
     await document.fonts.ready
-    // The frame cuts off what doesn't fit
-    await page.viewport(
-      width,
-      Math.max(900, document.documentElement.scrollHeight),
-    )
+
+    const { scrollWidth, scrollHeight } = document.documentElement
+
+    await page.viewport(width, Math.max(900, scrollHeight))
     window.scrollTo(0, 0)
     await expect(document.documentElement).toMatchScreenshot(
-      `${task.name}-${name}`,
+      `${story}-${viewport}`,
       { timeout: 30_000 },
+    )
+
+    // Content wider than the page is cut off in the screenshot, but phones zoom out to show all of it
+    await expect(`Page width: ${scrollWidth}px\n`).toMatchFileSnapshot(
+      `${root}.screenshots/reference/${file.name}/${story}-${viewport}.txt`,
     )
   }
 }, 120_000)

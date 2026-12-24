@@ -44,10 +44,10 @@ React runs only during the build, so hooks such as `useEffect` and event handler
 
 Stories live next to their components in `<Component>.stories.tsx`. They get the site's stylesheets, fonts and images, so components look as they do on the site. Two story parameters recreate the page around a component, both inside `parameters.site`:
 
-| Parameter      | Purpose                                                                                        |
-| -------------- | ---------------------------------------------------------------------------------------------- |
-| `pathname`     | Current path, for menus: `'/pib/about'`                                                        |
-| `clientScript` | Browser behaviour: `() => import('./FrontTeaser.client')`. Legacy scripts are loaded before it |
+| Parameter         | Purpose                                                                                       |
+| ----------------- | --------------------------------------------------------------------------------------------- |
+| `pathname`        | Current path, for menus: `'/pib/about'`                                                       |
+| `hasClientScript` | Runs browser scripts as on the site: legacy ones and then `src/client.ts`. Requests are faked |
 
 Helpers for stories are in `.storybook/`: `decorators.tsx` recreates the frame of a page around a component, and `play.ts` has steps for `play` functions, such as waiting until a visitor can see an element.
 
@@ -76,9 +76,18 @@ git switch master            # Or any other commit to compare with
 npm run screenshots:save     # Takes screenshots of all stories
 git switch my-branch
 npm run screenshots:compare  # Fails for every story that looks different
+
+# Only one story file, which is faster while you're fixing it
+npm run screenshots:compare -- src/components/Nav.stories.tsx
 ```
 
-Each story is captured with the window 1440 pixels wide and 980 pixels wide. The second is what phones use, because pages have no viewport tag. Differences are in `.screenshots/changed/`: `*-actual.png` is the new look and `*-diff.png` marks changed pixels. New stories fail too, because there's nothing to compare them with.
+Each story is captured with the window 1440 pixels wide and 980 pixels wide. The second is what phones use, because pages have no viewport tag. Differences are in `.screenshots/changed/`: `*-actual.png` is the new look and `*-diff.png` marks changed pixels. Every run clears them first.
+
+The comparison also fails when:
+
+- A story is new or missing
+- An image doesn't load
+- The width of the page changes, because phones zoom out to show content that is wider than the page
 
 Both commits need the screenshot commands and the same stories. Compare on one computer, because fonts look different on others. That's why screenshots aren't committed and CI doesn't compare them.
 

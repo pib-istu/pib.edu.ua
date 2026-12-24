@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import FrontHeader from './FrontHeader'
+import { Open } from './Nav.stories'
 
 const meta = {
   component: FrontHeader,
@@ -24,3 +25,5 @@ type Story = StoryObj<typeof meta>
 
 /** Before the slider starts. `FrontTeaser` has a story with a working one */
 export const Default: Story = {}
+
+export const OpenMenu: Story = { play: Open.play }
