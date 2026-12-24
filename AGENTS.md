@@ -297,7 +297,6 @@ Browser scripts and the build log with `console`.
 ESLint and Stylelint check many of the rules above.
 
 - Fix violations instead of disabling rules. If a rule doesn't fit the project, turn it off in the config with a reason
-- `eslint.config.ts` turns off some accessibility rules for listed files with legacy markup. Remove a file from the list when its markup is fixed, and don't add new ones
 
 ## Storybook
 

@@ -209,15 +209,6 @@ export default defineConfig(
   },
 
   {
-    // Links to `#` and links without `href`
-    // @todo Remove files from the list once their legacy markup is replaced
-    files: ['src/components/layout/{Nav,NavSide}.tsx'],
-    rules: {
-      'jsx-a11y-x/anchor-is-valid': 'off',
-    },
-  },
-
-  {
     // The Astro parser doesn't support type-aware rules with `projectService`
     files: ['**/*.astro'],
     extends: [
