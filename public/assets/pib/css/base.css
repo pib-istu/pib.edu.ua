@@ -5,11 +5,6 @@
 #front_action_wrapper a.button,
 .button-overlay,
 #other_main ul.pib-courses li a,
-#icemegamenu li a.iceMenuTitle,
-#icemegamenu li a.iceMenuTitle span,
-div.icemegamenu #icemegamenu ul.icesubMenu li.active a span,
-div.icemegamenu #icemegamenu ul.icesubMenu li.active ul a,
-div.icemegamenu #icemegamenu ul.icesubMenu li.active ul a span,
 #phocagallery-categories-detail ul li {
 	-webkit-transition-duration: 120ms;
 	-webkit-transition-timing-function: ease-in-out;
@@ -299,11 +294,4 @@ table tr.second, table td.second {
 
 .spec .top_course_image_wrapper img {
 	max-height: 200px;
-}
-
-div.icemegamenu #icemegamenu ul.icesubMenu #iceMenu_219.parent ul{
-	display: none;
-	visibility: hidden;}
-div.icemegamenu #icemegamenu ul.icesubMenu #iceMenu_219.parent {
-	background: none;
 }

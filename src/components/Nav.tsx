@@ -7,6 +7,7 @@ import type {
 } from 'react'
 
 import { PathnameContext } from '../PathnameContext'
+import styles from './Nav.module.scss'
 
 type NavLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   readonly to: string
@@ -84,7 +85,7 @@ const NavItemLink: FC<NavItemLinkProps> = ({ children, ...props }) => {
 
 export default () => {
   return (
-    <div className="icemegamenu" id="menu_header">
+    <div className={`icemegamenu ${styles.root}`} id="menu_header">
       <ul id="icemegamenu">
         <NavItem
           match="/"
@@ -498,7 +499,7 @@ export default () => {
                   <NavItem
                     match="/business-college/entrance"
                     id="iceMenu_219"
-                    className="iceMenuLiLevel_2 parent"
+                    className="iceMenuLiLevel_2"
                   >
                     <NavLink
                       to="/business-college/entrance"
@@ -509,7 +510,7 @@ export default () => {
                       </span>
                     </NavLink>
                     <ul
-                      className="icesubMenu sub_level_2"
+                      className={`icesubMenu sub_level_2 ${styles.hiddenSubmenu}`}
                       style={{ width: '280px' }}
                     >
                       <li>
