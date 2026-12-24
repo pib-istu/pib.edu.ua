@@ -1,13 +1,15 @@
-export interface Article {
+export interface Article<
+  Section extends 'news' | 'events' = 'news' | 'events',
+> {
   /** Address of its own page */
-  readonly href: string
+  readonly href: `/home/${Section}/${string}`
   /** `YYYY-MM-DD` */
   readonly date: string
   readonly title: string
 }
 
 /** In the order of the archive, `/home/news/` */
-export const NEWS: readonly Article[] = [
+export const NEWS: readonly Article<'news'>[] = [
   {
     href: '/home/news/104-news-2020-07-22',
     date: '2020-07-19',
@@ -101,7 +103,7 @@ export const NEWS: readonly Article[] = [
 ]
 
 /** In the order of the archive, `/home/events/` */
-export const EVENTS: readonly Article[] = [
+export const EVENTS: readonly Article<'events'>[] = [
   {
     href: '/home/events/70-event-2013-12-11',
     date: '2013-12-11',
@@ -116,10 +118,14 @@ export const EVENTS: readonly Article[] = [
 ]
 
 /** Data of a news item or an event for its own page */
-export const findArticle = (href: string): Article => {
-  const article = [...NEWS, ...EVENTS].find((item) => item.href === href)
+export const findArticle = (href: Article['href']): Article => {
+  const [article, duplicate] = [...NEWS, ...EVENTS].filter(
+    (item) => item.href === href,
+  )
 
   if (!article) throw new Error(`Article ${href} is not in articles.ts`)
+
+  if (duplicate) throw new Error(`Article ${href} is in articles.ts twice`)
 
   return article
 }

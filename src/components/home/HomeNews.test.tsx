@@ -8,16 +8,24 @@ vi.mock(import('../articles'), async (importOriginal) => ({
   ...(await importOriginal()),
   NEWS: [
     ...[8, 9, 10, 11, 12].map((number) => ({
-      href: `/home/news/${number}-news`,
+      href: `/home/news/${number}-news` as const,
       date: '2020-07-19',
       title: `News ${number}`,
     })),
-    { href: '/home/news/7-news', date: '2020-01-01', title: 'a'.repeat(101) },
-    { href: '/home/news/6-news', date: '2019-01-01', title: 'Old news' },
+    {
+      href: '/home/news/7-news' as const,
+      date: '2020-01-01',
+      title: 'a'.repeat(101),
+    },
+    {
+      href: '/home/news/6-news' as const,
+      date: '2019-01-01',
+      title: 'Old news',
+    },
   ],
   EVENTS: [
     {
-      href: '/home/events/1-event',
+      href: '/home/events/1-event' as const,
       date: '2013-12-11',
       title: 'b'.repeat(100),
     },
