@@ -19,6 +19,8 @@ concurrency:
   group: ${{ github.event.repository.name }}-build-${{ github.event.pull_request.number }}
   # Don't interrupt a deploy halfway through
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  # Otherwise a newer run, even a dry one, replaces a deploy that waits. GitHub forbids `max` for runs that cancel others
+  queue: ${{ github.event_name == 'pull_request' && 'single' || 'max' }}
 
 jobs:
   build-storybook:
