@@ -60,12 +60,12 @@ Merging to `master` publishes the changes. Nothing reminds you to link a new pag
 
 ### A page
 
-1. Add a view to `src/views/`. It exports a component by default and, optionally, a `title`.
+1. Add a view to `src/views/`. It exports a component by default and a `title` that no other page has.
 2. Link it in the menus where it belongs: `Nav.tsx` (top), `NavSide.tsx` (side) and `Footer.tsx` in `src/components/`.
 
 ### A news item
 
-1. Copy a view in `src/views/home/news/` and name it `<next number>-news-<date>.tsx`. Its photos go into `assets/<name of the view>/` next to it.
+1. Copy a view in `src/views/home/news/` and name it `<next number>-news-<date>.tsx`. Give it its own `title`. Its photos go into `assets/<name of the view>/` next to it, and their names into the list in the view.
 2. Add it to the top of `src/views/home/news.tsx`, the archive.
 3. Add it to the top of `src/components/FrontNews.tsx`, the home page, and remove the oldest one there.
 
