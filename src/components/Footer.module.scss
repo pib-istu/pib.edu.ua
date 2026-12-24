@@ -26,6 +26,7 @@
 .upper {
   position: relative;
   isolation: isolate;
+
   // Stop the panel shadow at the gold strip and the page edges.
   overflow: clip;
 
