@@ -1,5 +1,6 @@
 import { Album } from 'components/gallery/Album'
 import { findPhotos } from 'components/gallery/Album.helpers'
+import { PHOTO_NAMES } from './30-news-2013-09-02.photos'
 
 export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Фотоархів - День знань 2013'
@@ -21,7 +22,7 @@ export const PHOTOS = findPhotos(
       eager: true,
     }),
   },
-  ['img_3545.jpg', 'img_3541.jpg', 'img_3526.jpg', 'img_3524.jpg'],
+  PHOTO_NAMES,
 )
 
 export default () => <Album title="День знань 2013" photos={PHOTOS} />
