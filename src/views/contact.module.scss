@@ -1,0 +1,234 @@
+.root {
+  padding: 0 37px;
+}
+
+// Address, phones and email
+// =========================
+
+.main {
+  float: left;
+  width: 468px;
+}
+
+.mainTitle {
+  color: #fbd291;
+
+  &.address {
+    padding: 12px 0 35px;
+  }
+
+  &.phone {
+    padding: 35px 0 19px;
+  }
+
+  &.fax {
+    padding: 19px 0 18px;
+  }
+}
+
+.addressText {
+  font-weight: 700;
+  text-align: center;
+}
+
+@mixin highlight {
+  background-image: url('../assets/backgrounds/overlay-37.jpg');
+  border-radius: 3px;
+
+  &:hover,
+  &:focus {
+    background-image: url('../assets/backgrounds/overlay-63.jpg');
+  }
+}
+
+.addressLink {
+  @include highlight;
+
+  padding: 10px 20px;
+  text-decoration: none;
+}
+
+.phones {
+  display: flex;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+  color: #f69a0b;
+  text-align: right;
+}
+
+.faxNumber {
+  height: 68px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+}
+
+.cityCode {
+  font-size: 15px;
+}
+
+.email {
+  text-align: center;
+}
+
+.emailBox {
+  @include highlight;
+
+  padding: 11px 0;
+}
+
+.emailLink {
+  padding: 11px 15px 11px 50px;
+  color: #fbd291;
+  background: url('./assets/contact/email.png') 15px center no-repeat;
+
+  &:hover,
+  &:focus {
+    color: #fff;
+  }
+}
+
+// Map
+// ===
+
+.mapWrapper {
+  float: right;
+}
+
+.map {
+  @include highlight;
+
+  padding: 7px;
+}
+
+.mapLink {
+  display: block;
+  padding: 5px 5px 0;
+  font-size: 14px;
+  color: #4d76a4;
+  text-align: right;
+}
+
+.clear {
+  clear: both;
+}
+
+// Other contacts
+// ==============
+
+.other {
+  padding-bottom: 30px;
+  overflow: auto;
+}
+
+.item {
+  float: left;
+  width: 430px;
+
+  &.departments,
+  &.requisites {
+    padding-right: 41px;
+  }
+}
+
+.title {
+  margin: 40px 0 22px;
+  font-size: 15px;
+  font-weight: 400;
+  color: #fbd291;
+  border-bottom: 1px dashed #737873;
+
+  .payment & {
+    margin-bottom: 19px;
+  }
+}
+
+.table {
+  border: 0;
+
+  .departments &,
+  .requisites & {
+    margin-left: 28px;
+  }
+
+  .hours & {
+    margin: 65px 0 0 55px;
+  }
+}
+
+.row {
+  background-image: url('../assets/backgrounds/overlay-24.jpg');
+
+  &:nth-child(even) {
+    background-image: url('../assets/backgrounds/overlay-7.jpg');
+  }
+}
+
+// Corners of the table
+$radius: 5px;
+
+.label {
+  padding: 14px 0 14px 19px;
+
+  .row:first-child & {
+    border-top-left-radius: $radius;
+  }
+
+  .row:last-child & {
+    border-bottom-left-radius: $radius;
+  }
+
+  .departments & {
+    width: 41%;
+  }
+
+  .hours & {
+    width: 46%;
+    color: #8dc4ff;
+  }
+
+  .payment & {
+    width: 42%;
+  }
+}
+
+.value {
+  padding: 14px 0 14px 19px;
+  color: #fff;
+
+  .row:first-child & {
+    border-top-right-radius: $radius;
+  }
+
+  .row:last-child & {
+    border-bottom-right-radius: $radius;
+  }
+
+  .hours & {
+    color: #b2d2f3;
+  }
+}
+
+.dim {
+  color: #3e6087;
+}
+
+.lunchBreak {
+  padding-top: 14px;
+  padding-bottom: 0;
+  font-size: 14px;
+  color: #b2d2f3;
+  text-align: center;
+}
+
+.requisitesNote {
+  padding: 10px 25px 0 45px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.bank {
+  padding: 15px 0;
+}

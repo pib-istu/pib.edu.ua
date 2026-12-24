@@ -3,27 +3,6 @@
 /* Resetting elements */
 
 /* Links styling */
-.highlight {
-	-webkit-border-radius: 3px;
-	-moz-border-radius: 3px;
-	border-radius: 3px;
-	background: url(../img/bg-overlay-37.jpg) transparent!important;
-	padding: 0px 6px 2px 6px;
-	text-decoration: none;
-}
-a.highlight:hover, a.highlight:focus {
-	background: url(../img/bg-overlay-63.jpg)!important;
-}
-span.highlight:hover, span.highlight:focus {
-	background: url(../img/bg-overlay-63.jpg)!important;
-}
-div.highlight {
-	margin: 30px 30px 14px;
-	padding: 15px;
-}
-div.highlight.blue {
-	border-left: 3px solid #03AA96
-}
 
 /* Text styling */
 .underline {
@@ -47,9 +26,6 @@ div.highlight.blue {
 }
 .uppercase {
 	text-transform: uppercase;
-}
-h2.dashed {
-	border-bottom: 1px dashed #737873;
 }
 
 .text-blue {
@@ -84,42 +60,6 @@ h2.dashed {
 	clear: both;
 }
 /* tables styling */
-
-table tr:first-child td:first-child {
-	-moz-border-radius-topleft:5px;
-	-webkit-border-top-left-radius:5px;
-	border-top-left-radius:5px;
-}
-table tr:first-child td:last-child {
-	-moz-border-radius-topright:5px;
-	-webkit-border-top-right-radius:5px;
-	border-top-right-radius:5px;
-}
-table tr:last-child td:first-child,
-table td.last-left {
-	-moz-border-radius-bottomleft:5px;
-	-webkit-border-bottom-left-radius:5px;
-	border-bottom-left-radius:5px;
-}
-table tr:last-child td:last-child {
-	-moz-border-radius-bottomright:5px;
-	-webkit-border-bottom-right-radius:5px;
-	border-bottom-right-radius:5px;
-}
-table tr.header {
-	background: url(../img/bg-overlay-63.jpg);
-	vertical-align: middle;
-	text-align: center;
-	height: 60px;
-	font-weight: bold;
-	color: #578EC7;
-}
-table tr.first, table td.first {
-	background: url(../img/bg-overlay-7.jpg);
-}
-table tr.second, table td.second {
-	background: url(../img/bg-overlay-24.jpg);
-}
 
 .img_float_left {
 	float: left;

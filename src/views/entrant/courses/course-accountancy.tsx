@@ -94,7 +94,7 @@ export default () => {
           <li>методист;</li>
           <li>молодший науковий співробітник.</li>
         </ul>
-        <div className="clear-both" />
+        <div style={{ clear: 'both' }} />
         <SectionHeading>
           Якості, що забезпечують успішність виконання професійної діяльності
           фахівця за напрямом «Облік і оподаткування»:
@@ -123,7 +123,7 @@ export default () => {
           </li>
           <li>технічна підготовка.</li>
         </ColumnList>
-        <div className="clear-both" />
+        <div style={{ clear: 'both' }} />
         <SectionHeading>
           Перелік основних дисциплін навчального плану МНТУ за напрямом «Облік і
           оподаткування»:

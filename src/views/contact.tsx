@@ -1,56 +1,51 @@
 import { PageHeader } from 'components/PageHeader'
 import { WithSidebar } from 'components/WithSidebar'
 import rectorPhoto from './assets/contact/rector.jpg?url'
+import styles from './contact.module.scss'
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Контакти"
 
 export default () => {
   return (
     <WithSidebar shouldShowSidebar={false}>
       <PageHeader>Контакти </PageHeader>
-      <div className="other-wrapper contacts">
-        <div id="contacts-top" className="float-left">
-          <div className="header first gold">Адреса:</div>
-          <div className="adress bold center">
+      <div className={styles.root}>
+        <div className={styles.main}>
+          <div className={`${styles.mainTitle} ${styles.address}`}>Адреса:</div>
+          <div className={styles.addressText}>
             <a
               href="https://maps.google.com/maps?f=q&source=embed&hl=en&geocode=&q=%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D0%B0+%D1%81%D0%B5%D0%BD%D0%BD%D0%BD%D0%B0%D1%8F+7&aq=&sll=49.588267,34.551417&sspn=0.183173,0.308647&t=m&ie=UTF8&view=map&cid=16253679154153765982&hq=%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D0%B0+%D1%81%D0%B5%D0%BD%D0%BD%D0%BD%D0%B0%D1%8F+7&hnear=&ll=49.588236,34.539428&spn=0.009487,0.017939&z=15&iwloc=A"
               target="_blank"
               title="показати на мапі"
-              className="highlight"
+              className={styles.addressLink}
             >
               36039, м. Полтава, вул. Сінна,7
             </a>
           </div>
-          <div className="header second gold">Телефон:</div>
-          <div
-            className="phone orange right bold"
-            style={{
-              display: 'flex',
-              justifyContent: 'center',
-            }}
-          >
+          <div className={`${styles.mainTitle} ${styles.phone}`}>Телефон:</div>
+          <div className={styles.phones}>
             <div>
-              <span className="city-code">+38 050</span> 15-57-774
+              <span className={styles.cityCode}>+38 050</span> 15-57-774
               <br />
-              <span className="city-code">+38 (0532)</span> 50-81-78
+              <span className={styles.cityCode}>+38 (0532)</span> 50-81-78
               <br />
-              <span className="city-code">+38 (0532)</span> 50-81-05
+              <span className={styles.cityCode}>+38 (0532)</span> 50-81-05
             </div>
           </div>
-          <div className="header third gold">Факс:</div>
-          <div className="fax center bold">
-            <span className="city-code">(0532)</span> 50-81-79
+          <div className={`${styles.mainTitle} ${styles.fax}`}>Факс:</div>
+          <div className={styles.faxNumber}>
+            <span className={styles.cityCode}>(0532)</span> 50-81-79
           </div>
           <style>{'.drop-element { display: none; }'}</style>
-          <div className="email center">
-            <span className="highlight">
-              <a href="mailto:info@pib.edu.ua" className="gold">
+          <div className={styles.email}>
+            <span className={styles.emailBox}>
+              <a href="mailto:info@pib.edu.ua" className={styles.emailLink}>
                 info@pib.edu.ua
               </a>
             </span>
           </div>
         </div>
-        <div className="float-right">
-          <div className="thumb border">
+        <div className={styles.mapWrapper}>
+          <div className={styles.map}>
             <iframe
               title="ПІБ МНТУ на мапі"
               width={419}
@@ -61,124 +56,128 @@ export default () => {
               marginWidth={0}
               src="https://maps.google.com/maps?f=q&source=s_q&hl=en&geocode=&q=%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D0%B0+%D1%81%D0%B5%D0%BD%D0%BD%D0%BD%D0%B0%D1%8F+7&aq=&sll=49.588267,34.551417&sspn=0.183173,0.308647&t=m&ie=UTF8&view=map&cid=16253679154153765982&hq=%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D0%B0+%D1%81%D0%B5%D0%BD%D0%BD%D0%BD%D0%B0%D1%8F+7&hnear=&ll=49.588236,34.539428&spn=0.009487,0.017939&z=15&iwloc=A&output=embed"
             />
-            <span>
+            <span className={styles.mapLink}>
               <a
                 href="https://maps.google.com/maps?f=q&source=embed&hl=en&geocode=&q=%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D0%B0+%D1%81%D0%B5%D0%BD%D0%BD%D0%BD%D0%B0%D1%8F+7&aq=&sll=49.588267,34.551417&sspn=0.183173,0.308647&t=m&ie=UTF8&view=map&cid=16253679154153765982&hq=%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D0%B0+%D1%81%D0%B5%D0%BD%D0%BD%D0%BD%D0%B0%D1%8F+7&hnear=&ll=49.588236,34.539428&spn=0.009487,0.017939&z=15&iwloc=A"
-                className="external gold underline italic"
+                className="external gold italic"
               >
                 показати на мапі
               </a>
             </span>
           </div>
         </div>
-        <div className="clear-both" />
-        <ul id="contacts-other">
-          <li className="item1 float-left">
-            <h2 className="dashed gold">Відділи ПІБ МНТУ</h2>
+        <div className={styles.clear} />
+        <ul className={styles.other}>
+          <li className={`${styles.item} ${styles.departments}`}>
+            <h2 className={styles.title}>Відділи ПІБ МНТУ</h2>
             <table
               width={388}
-              style={{ border: 0 }}
+              className={styles.table}
               cellSpacing={0}
               cellPadding={0}
             >
               <tbody>
-                <tr className="second">
-                  <td className="td1">Приймальня ректора:</td>
-                  <td className="td2 center">50-81-78, 50-81-79</td>
+                <tr className={styles.row}>
+                  <td className={styles.label}>Приймальня ректора:</td>
+                  <td className={`${styles.value} center`}>
+                    50-81-78, 50-81-79
+                  </td>
                 </tr>
-                <tr className="first">
-                  <td className="td1">Бухгалтерія:</td>
-                  <td className="td2 center">50-81-04</td>
+                <tr className={styles.row}>
+                  <td className={styles.label}>Бухгалтерія:</td>
+                  <td className={`${styles.value} center`}>50-81-04</td>
                 </tr>
-                <tr className="second">
-                  <td className="td1">Відділ кадрів:</td>
-                  <td className="td2 center">50-81-03</td>
+                <tr className={styles.row}>
+                  <td className={styles.label}>Відділ кадрів:</td>
+                  <td className={`${styles.value} center`}>50-81-03</td>
                 </tr>
-                <tr className="first">
-                  <td className="td1">Навчальний відділ:</td>
-                  <td className="td2 center">61-08-92</td>
+                <tr className={styles.row}>
+                  <td className={styles.label}>Навчальний відділ:</td>
+                  <td className={`${styles.value} center`}>61-08-92</td>
                 </tr>
-                <tr className="second">
-                  <td className="td1">Бібліотека:</td>
-                  <td className="td2 center">50-67-83</td>
+                <tr className={styles.row}>
+                  <td className={styles.label}>Бібліотека:</td>
+                  <td className={`${styles.value} center`}>50-67-83</td>
                 </tr>
-                <tr className="first">
-                  <td className="td1">Приймальна комісія:</td>
-                  <td className="td2 center">50-81-05</td>
+                <tr className={styles.row}>
+                  <td className={styles.label}>Приймальна комісія:</td>
+                  <td className={`${styles.value} center`}>50-81-05</td>
                 </tr>
               </tbody>
             </table>
           </li>
-          <li className="item2 float-left">
-            <h2 className="dashed gold">Години праці</h2>
+          <li className={`${styles.item} ${styles.hours}`}>
+            <h2 className={styles.title}>Години праці</h2>
             <table
               width={320}
-              style={{ border: 0 }}
+              className={styles.table}
               cellSpacing={0}
               cellPadding={0}
             >
               <tbody>
-                <tr className="second">
-                  <td className="td1">Понеділок‑Четверг:</td>
-                  <td className="td2 center bold">
-                    8:30 <span className="dim">–</span> 17:30
+                <tr className={styles.row}>
+                  <td className={styles.label}>Понеділок‑Четверг:</td>
+                  <td className={`${styles.value} center bold`}>
+                    8:30 <span className={styles.dim}>–</span> 17:30
                   </td>
                 </tr>
-                <tr className="first">
-                  <td className="td1">П`ятниця:</td>
-                  <td className="td2 center bold">
-                    8:30 <span className="dim">–</span> 16:30
+                <tr className={styles.row}>
+                  <td className={styles.label}>П`ятниця:</td>
+                  <td className={`${styles.value} center bold`}>
+                    8:30 <span className={styles.dim}>–</span> 16:30
                   </td>
                 </tr>
-                <tr className="second">
-                  <td className="td1">Субота, Неділя:</td>
-                  <td className="td2 center bold">
-                    <span className="dim">Вихідний</span>
+                <tr className={styles.row}>
+                  <td className={styles.label}>Субота, Неділя:</td>
+                  <td className={`${styles.value} center bold`}>
+                    <span className={styles.dim}>Вихідний</span>
                   </td>
                 </tr>
               </tbody>
             </table>
-            <p className="center">
-              <span className="bold dim">Обідня перерва:</span> 12:00{' '}
-              <span className="dim">–</span> 13:00
+            <p className={styles.lunchBreak}>
+              <span className={`${styles.dim} bold`}>Обідня перерва:</span>{' '}
+              12:00 <span className={styles.dim}>–</span> 13:00
             </p>
           </li>
-          <li className="item3 float-left">
+          <li className={`${styles.item} ${styles.requisites}`}>
             <a id="req" />
-            <h2 className="dashed gold">Реквізити</h2>
+            <h2 className={styles.title}>Реквізити</h2>
             <table
               width={388}
-              style={{ border: 0 }}
+              className={styles.table}
               cellSpacing={0}
               cellPadding={0}
             >
               <tbody>
-                <tr className="second">
-                  <td className="td1">Назва організації:</td>
-                  <td className="td2">ПІБ МНТУ</td>
+                <tr className={styles.row}>
+                  <td className={styles.label}>Назва організації:</td>
+                  <td className={styles.value}>ПІБ МНТУ</td>
                 </tr>
-                <tr className="first">
-                  <td className="td1">Юридична адреса:</td>
-                  <td className="td2">36039, м. Полтава, вул. Сінна, 7</td>
+                <tr className={styles.row}>
+                  <td className={styles.label}>Юридична адреса:</td>
+                  <td className={styles.value}>
+                    36039, м. Полтава, вул. Сінна, 7
+                  </td>
                 </tr>
-                <tr className="second">
-                  <td className="td1">Телефон:</td>
-                  <td className="td2">(0532) 50-81-04 </td>
+                <tr className={styles.row}>
+                  <td className={styles.label}>Телефон:</td>
+                  <td className={styles.value}>(0532) 50-81-04 </td>
                 </tr>
-                <tr className="first">
-                  <td className="td1">Код ЄДРПОУ:</td>
-                  <td className="td2">25733656</td>
+                <tr className={styles.row}>
+                  <td className={styles.label}>Код ЄДРПОУ:</td>
+                  <td className={styles.value}>25733656</td>
                 </tr>
               </tbody>
             </table>
-            <p className="center">
+            <p className={styles.requisitesNote}>
               Дізнатися інші реквізити можливо в{' '}
               <span className="bold">бухгалтерії</span> за телефоном{' '}
               <span className="bold">50-81-04</span>
             </p>
           </li>
-          <li className="item4 float-left">
-            <h2 className="dashed gold">Ректор ПІБ МНТУ</h2>
+          <li className={`${styles.item} ${styles.payment}`}>
+            <h2 className={styles.title}>Ректор ПІБ МНТУ</h2>
             <p>
               Лавриненко Сергій Іванович
               <br />
@@ -190,8 +189,11 @@ export default () => {
               style={{ maxWidth: '100%' }}
             />
           </li>
-          <li className="item4 float-left" style={{ paddingRight: '40px' }}>
-            <h2 className="dashed gold">
+          <li
+            className={`${styles.item} ${styles.payment}`}
+            style={{ paddingRight: '40px' }}
+          >
+            <h2 className={styles.title}>
               Прийом платежів (для студентів інституту)
             </h2>
             <p>
@@ -215,34 +217,38 @@ export default () => {
             </p>
             <table
               width={430}
-              style={{ border: 0 }}
+              className={styles.table}
               cellSpacing={0}
               cellPadding={0}
             >
               <tbody>
-                <tr className="second">
-                  <td className="td1">Назва організації:</td>
-                  <td className="td2">ПІБ МНТУ</td>
+                <tr className={styles.row}>
+                  <td className={styles.label}>Назва організації:</td>
+                  <td className={styles.value}>ПІБ МНТУ</td>
                 </tr>
-                <tr className="first">
-                  <td className="td1">Юридична адреса:</td>
-                  <td className="td2">36039, м. Полтава, вул. Сінна, 7</td>
+                <tr className={styles.row}>
+                  <td className={styles.label}>Юридична адреса:</td>
+                  <td className={styles.value}>
+                    36039, м. Полтава, вул. Сінна, 7
+                  </td>
                 </tr>
-                <tr className="second">
-                  <td className="td1">Код ЄДРПОУ:</td>
-                  <td className="td2">25733656</td>
+                <tr className={styles.row}>
+                  <td className={styles.label}>Код ЄДРПОУ:</td>
+                  <td className={styles.value}>25733656</td>
                 </tr>
-                <tr className="first">
-                  <td className="td1">П.І.Б:</td>
-                  <td className="td2">П.І.Б студента (повністю), група</td>
+                <tr className={styles.row}>
+                  <td className={styles.label}>П.І.Б:</td>
+                  <td className={styles.value}>
+                    П.І.Б студента (повністю), група
+                  </td>
                 </tr>
-                <tr className="second">
-                  <td className="td1">Призначення платежу:</td>
-                  <td className="td2">за навчання</td>
+                <tr className={styles.row}>
+                  <td className={styles.label}>Призначення платежу:</td>
+                  <td className={styles.value}>за навчання</td>
                 </tr>
               </tbody>
             </table>
-            <p className="last">
+            <p className={styles.bank}>
               Для банку{' '}
               <a
                 href="https://online.ukrsibbank.com/ibank/"
@@ -255,22 +261,24 @@ export default () => {
             </p>
             <table
               width={430}
-              style={{ border: 0 }}
+              className={styles.table}
               cellSpacing={0}
               cellPadding={0}
             >
               <tbody>
-                <tr className="second">
-                  <td className="td1">Р\р:</td>
-                  <td className="td2">UA913510050000026000236957700</td>
+                <tr className={styles.row}>
+                  <td className={styles.label}>Р\р:</td>
+                  <td className={styles.value}>
+                    UA913510050000026000236957700
+                  </td>
                 </tr>
-                <tr className="first">
-                  <td className="td1">МФО:</td>
-                  <td className="td2">351005</td>
+                <tr className={styles.row}>
+                  <td className={styles.label}>МФО:</td>
+                  <td className={styles.value}>351005</td>
                 </tr>
               </tbody>
             </table>
-            <p className="last">
+            <p className={styles.bank}>
               Для банку{' '}
               <a
                 href="http://old.privatbank.ua/info/index1.stm?fileName=d6_6_1_1ar.html"
@@ -283,24 +291,26 @@ export default () => {
             </p>
             <table
               width={430}
-              style={{ border: 0 }}
+              className={styles.table}
               cellSpacing={0}
               cellPadding={0}
             >
               <tbody>
-                <tr className="second">
-                  <td className="td1">Р\р:</td>
-                  <td className="td2">UA163314010000026006173764001</td>
+                <tr className={styles.row}>
+                  <td className={styles.label}>Р\р:</td>
+                  <td className={styles.value}>
+                    UA163314010000026006173764001
+                  </td>
                 </tr>
-                <tr className="first">
-                  <td className="td1">МФО:</td>
-                  <td className="td2">331401</td>
+                <tr className={styles.row}>
+                  <td className={styles.label}>МФО:</td>
+                  <td className={styles.value}>331401</td>
                 </tr>
               </tbody>
             </table>
           </li>
-          <li className="item4 float-left">
-            <h2 className="dashed gold">
+          <li className={`${styles.item} ${styles.payment}`}>
+            <h2 className={styles.title}>
               Прийом платежів (для студентів колледжу)
             </h2>
             <p>
@@ -324,34 +334,38 @@ export default () => {
             </p>
             <table
               width={430}
-              style={{ border: 0 }}
+              className={styles.table}
               cellSpacing={0}
               cellPadding={0}
             >
               <tbody>
-                <tr className="second">
-                  <td className="td1">Назва організації:</td>
-                  <td className="td2">ПІБ МНТУ</td>
+                <tr className={styles.row}>
+                  <td className={styles.label}>Назва організації:</td>
+                  <td className={styles.value}>ПІБ МНТУ</td>
                 </tr>
-                <tr className="first">
-                  <td className="td1">Юридична адреса:</td>
-                  <td className="td2">36039, м. Полтава, вул. Сінна, 7</td>
+                <tr className={styles.row}>
+                  <td className={styles.label}>Юридична адреса:</td>
+                  <td className={styles.value}>
+                    36039, м. Полтава, вул. Сінна, 7
+                  </td>
                 </tr>
-                <tr className="second">
-                  <td className="td1">Код ЄДРПОУ:</td>
-                  <td className="td2">25733656</td>
+                <tr className={styles.row}>
+                  <td className={styles.label}>Код ЄДРПОУ:</td>
+                  <td className={styles.value}>25733656</td>
                 </tr>
-                <tr className="first">
-                  <td className="td1">П.І.Б:</td>
-                  <td className="td2">П.І.Б студента (повністю), група</td>
+                <tr className={styles.row}>
+                  <td className={styles.label}>П.І.Б:</td>
+                  <td className={styles.value}>
+                    П.І.Б студента (повністю), група
+                  </td>
                 </tr>
-                <tr className="second">
-                  <td className="td1">Призначення платежу:</td>
-                  <td className="td2">за навчання</td>
+                <tr className={styles.row}>
+                  <td className={styles.label}>Призначення платежу:</td>
+                  <td className={styles.value}>за навчання</td>
                 </tr>
               </tbody>
             </table>
-            <p className="last">
+            <p className={styles.bank}>
               Для банку{' '}
               <a
                 href="https://online.ukrsibbank.com/ibank/"
@@ -364,22 +378,24 @@ export default () => {
             </p>
             <table
               width={430}
-              style={{ border: 0 }}
+              className={styles.table}
               cellSpacing={0}
               cellPadding={0}
             >
               <tbody>
-                <tr className="second">
-                  <td className="td1">Р\р:</td>
-                  <td className="td2">UA383510050000026002591683900</td>
+                <tr className={styles.row}>
+                  <td className={styles.label}>Р\р:</td>
+                  <td className={styles.value}>
+                    UA383510050000026002591683900
+                  </td>
                 </tr>
-                <tr className="first">
-                  <td className="td1">МФО:</td>
-                  <td className="td2">351005</td>
+                <tr className={styles.row}>
+                  <td className={styles.label}>МФО:</td>
+                  <td className={styles.value}>351005</td>
                 </tr>
               </tbody>
             </table>
-            <p className="last">
+            <p className={styles.bank}>
               Для банку{' '}
               <a
                 href="http://old.privatbank.ua/info/index1.stm?fileName=d6_6_1_1ar.html"
@@ -392,18 +408,20 @@ export default () => {
             </p>
             <table
               width={430}
-              style={{ border: 0 }}
+              className={styles.table}
               cellSpacing={0}
               cellPadding={0}
             >
               <tbody>
-                <tr className="second">
-                  <td className="td1">Р\р:</td>
-                  <td className="td2">UA133314010000026004054611554</td>
+                <tr className={styles.row}>
+                  <td className={styles.label}>Р\р:</td>
+                  <td className={styles.value}>
+                    UA133314010000026004054611554
+                  </td>
                 </tr>
-                <tr className="first">
-                  <td className="td1">МФО:</td>
-                  <td className="td2">331401</td>
+                <tr className={styles.row}>
+                  <td className={styles.label}>МФО:</td>
+                  <td className={styles.value}>331401</td>
                 </tr>
               </tbody>
             </table>
