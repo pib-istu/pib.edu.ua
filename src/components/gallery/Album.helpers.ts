@@ -22,7 +22,7 @@ export const findPhotos = (
 
     if (!url)
       throw new Error(
-        `Failed to build album ${album}: ${path} is ${path in urls ? 'listed twice' : 'missing'}`,
+        `Photo ${path} of album ${album} is ${path in urls ? 'listed twice' : 'missing'}`,
       )
 
     unlisted.delete(path)
@@ -36,7 +36,7 @@ export const findPhotos = (
 
   if (unlisted.size > 0)
     throw new Error(
-      `Failed to build album ${album}: unlisted files ${Array.from(unlisted.keys()).join(', ')}`,
+      `Unlisted files in album ${album}: ${Array.from(unlisted.keys()).join(', ')}`,
     )
 
   return photos

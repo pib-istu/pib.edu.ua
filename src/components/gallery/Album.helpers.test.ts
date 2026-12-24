@@ -24,19 +24,19 @@ describe('findPhotos', () => {
 
       expect(() =>
         findPhotos('10-military', otherUrls, ['1.jpg', '2.jpg']),
-      ).toThrow(`album 10-military: ${path} is missing`)
+      ).toThrow(`Photo ${path} of album 10-military is missing`)
     },
   )
 
   it('fails when a photo is listed twice', () => {
     expect(() =>
       findPhotos('10-military', urls, ['1.jpg', '2.jpg', '1.jpg']),
-    ).toThrow('album 10-military: ./large/1.jpg is listed twice')
+    ).toThrow('Photo ./large/1.jpg of album 10-military is listed twice')
   })
 
   it('fails when a file is not in the list', () => {
     expect(() => findPhotos('10-military', urls, ['1.jpg'])).toThrow(
-      'album 10-military: unlisted files ./large/2.jpg, ./medium/2.jpg',
+      'Unlisted files in album 10-military: ./large/2.jpg, ./medium/2.jpg',
     )
   })
 })
