@@ -42,8 +42,8 @@ To add a page, add a file to `src/views/`. It exports a component by default and
 
 Albums of the gallery are in `src/assets/gallery/`, one folder with originals for each. The build makes small previews from them, so don't add resized copies.
 
-- **To add a photo**, put it into the folder of its album and add its name to the list in the view of the album, `src/views/other/gallery/category/<album>.tsx`. The list sets the order. Then update the number of photos in `src/views/other/gallery.tsx`.
-- **To add an album**, create a folder and a view with the same name, then add its card to `src/views/other/gallery.tsx`.
+- **To add a photo**, put it into the folder of its album and add its name to `src/views/other/gallery/category/<album>.photos.ts`. The list sets the order.
+- **To add an album**, name everything after it: a folder in `src/assets/gallery/`, a view `src/views/other/gallery/category/<album>.tsx` and a list of photos `<album>.photos.ts` next to it. The easiest way is to copy another album. Then add its card to `src/views/other/gallery.tsx`, with a cover imported as `<photo>.jpg?square-preview`.
 
 The build fails when the list of an album and its files differ. Visitors get originals as they are, so remove the location from new photos first.
 

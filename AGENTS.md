@@ -82,10 +82,11 @@ Photos of the gallery are about 1 GB, `public/` is about 250 MB, and every build
 
 - Images live in an `assets` folder next to the components that use them, or in the closest folder that holds all of these components. Name them in Latin letters without spaces.
 - **Import images with `?url`**: `import logo from './assets/Header/logo.png?url'`. It gives a URL string everywhere, while Astro turns an import without `?url` into an object, so ESLint rejects it. A wrong path fails the build. Use the same import for links to full-size images.
-- **Gallery albums** are in `src/assets/gallery/`, named like their view. They hold only originals, which open when a visitor clicks a photo. The view lists file names in the order of the album. The build fails if a file is missing, listed twice or isn't in the list.
+- **Gallery albums** are in `src/assets/gallery/`, named like their view. They hold only originals, which open when a visitor clicks a photo. `<album>.photos.ts` next to the view lists file names in the order of the album. The build fails if a file is missing, listed twice or isn't in the list. The list has its own file because `src/views/other/gallery.tsx` counts photos with it. If it imported the view instead, its story would load every photo.
 - **Previews of photos aren't in the repository.** `vite/photoPreviews.ts` makes them from originals: `photo.jpg?preview` is 162×140 pixels for album pages and news, `photo.jpg?square-preview` is 121×121 for album covers and the home page. Both are cropped around the centre. A build takes a few seconds to make them all, so there's no cache. Tools that load images need this plugin in their Vite config, otherwise they show originals instead of previews.
-- **To add a photo**, put the original into the folder of its album, add its name to the list in the view, and update `photoCount` in `src/views/other/gallery.tsx`.
-- **To add an album**, create its folder and a view in `src/views/other/gallery/category/` with the same name, using another album as an example. Then add an `AlbumCard` with a `?square-preview` cover to `src/views/other/gallery.tsx`.
+- **`sharp` must stay on the version that Astro installs** (`npm ls sharp`). Update it only together with Astro, otherwise two versions are installed.
+- **To add a photo**, put the original into the folder of its album and add its name to `<album>.photos.ts`.
+- **To add an album**, create its folder, and a view and a list in `src/views/other/gallery/category/` with the same name, using another album as an example. Then add an `AlbumCard` with a `?square-preview` cover to `src/views/other/gallery.tsx`.
 - Visitors can download originals with everything stored in them. Remove the location from new photos before adding them.
 - `public/` keeps documents and images that nothing uses.
 
