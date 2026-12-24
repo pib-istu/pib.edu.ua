@@ -35,9 +35,6 @@ describe('every page', () => {
 
         return new Set(names.values()).size !== names.size
       }).map(({ pathname }) => pathname),
-    ).toEqual([
-      // @todo Number the photos of `FrontPhotos`, then remove
-      '/',
-    ])
+    ).toEqual([])
   })
 })

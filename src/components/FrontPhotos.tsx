@@ -10,6 +10,16 @@ import photo0057Original from '../assets/gallery/32-news-2016-06-07/DSC_0057.JPG
 import photo0057Preview from '../assets/gallery/32-news-2016-06-07/DSC_0057.JPG?square-preview'
 import styles from './FrontPhotos.module.scss'
 
+const TITLE =
+  'Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016'
+const PHOTOS = [
+  { original: photo0001Original, preview: photo0001Preview },
+  { original: photo0040Original, preview: photo0040Preview },
+  { original: photo0043Original, preview: photo0043Preview },
+  { original: photo0048Original, preview: photo0048Preview },
+  { original: photo0057Original, preview: photo0057Preview },
+]
+
 export default () => {
   return (
     <div id="front_photo_wrapper" className={styles.root}>
@@ -20,71 +30,17 @@ export default () => {
           фотоархів
         </a>
       </div>
-      <div className={styles.photo}>
-        <a
-          title="Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016"
-          href={photo0001Original}
-        >
-          <img
-            src={photo0001Preview}
-            alt="Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016"
-            width={121}
-            height={121}
-          />
-        </a>
-      </div>
-      <div className={styles.photo}>
-        <a
-          title="Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016"
-          href={photo0040Original}
-        >
-          <img
-            src={photo0040Preview}
-            alt="Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016"
-            width={121}
-            height={121}
-          />
-        </a>
-      </div>
-      <div className={styles.photo}>
-        <a
-          title="Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016"
-          href={photo0043Original}
-        >
-          <img
-            src={photo0043Preview}
-            alt="Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016"
-            width={121}
-            height={121}
-          />
-        </a>
-      </div>
-      <div className={styles.photo}>
-        <a
-          title="Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016"
-          href={photo0048Original}
-        >
-          <img
-            src={photo0048Preview}
-            alt="Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016"
-            width={121}
-            height={121}
-          />
-        </a>
-      </div>
-      <div className={styles.photo}>
-        <a
-          title="Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016"
-          href={photo0057Original}
-        >
-          <img
-            src={photo0057Preview}
-            alt="Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016"
-            width={121}
-            height={121}
-          />
-        </a>
-      </div>
+      {PHOTOS.map(({ original, preview }, index) => {
+        const name = `${TITLE}, фото ${index + 1}`
+
+        return (
+          <div className={styles.photo} key={original}>
+            <a title={name} href={original}>
+              <img src={preview} alt={name} width={121} height={121} />
+            </a>
+          </div>
+        )
+      })}
       <div style={{ clear: 'both' }} />
     </div>
   )
