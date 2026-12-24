@@ -4,4 +4,5 @@ import { defineConfig } from 'astro/config'
 export default defineConfig({
   integrations: [react()],
   server: { port: 3000 },
+  build: { assets: 'assets' },
 })
