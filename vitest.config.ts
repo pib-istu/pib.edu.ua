@@ -3,8 +3,13 @@ import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
 import { playwright } from '@vitest/browser-playwright'
 import { defineConfig } from 'vitest/config'
 
+import { ScreenshotsReporter } from './.storybook/ScreenshotsReporter.ts'
+
 export default defineConfig(({ mode }) => ({
   test: {
+    ...(mode === 'screenshots' && {
+      reporters: ['default', new ScreenshotsReporter()],
+    }),
     projects: [
       {
         resolve: { tsconfigPaths: true },
