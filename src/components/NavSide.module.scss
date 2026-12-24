@@ -159,6 +159,10 @@ $width: 314px;
       border-block-color: Canvas;
     }
 
+    .isActive > & {
+      border-top-left-radius: 6px;
+    }
+
     .submenu & {
       display: none;
     }
@@ -196,21 +200,22 @@ $width: 314px;
     .isActive > & {
       opacity: 1;
       background-blend-mode:
-        normal, overlay, normal, normal, normal, normal, normal;
+        normal, overlay, normal, normal, normal, normal, normal, normal;
       background:
         $stitch,
         $grain,
         $stripe,
         radial-gradient(
-            ellipse 2px 85% at 1px 0,
+            ellipse 2px 80% at 1.25px 0,
             rgb(58 136 247 / 13%),
             transparent
           )
           content-box,
         $light,
         linear-gradient(
-            #1e508b 2px,
-            #193b6c 2px,
+            #133054,
+            #1e508b 0.5px 1.5px,
+            #193b6c 2.5px,
             #143056 24%,
             #112644 50%,
             #10243c 78%,
@@ -219,6 +224,13 @@ $width: 314px;
             #0b182c
           )
           no-repeat content-box,
+        // Continue the reflection half a pixel onto the outline at high density.
+        linear-gradient(
+            transparent 0.5px,
+            rgb(37 83 152 / 36%) 1px,
+            transparent 1px
+          )
+          padding-box,
         $outline;
     }
   }
