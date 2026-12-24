@@ -13,12 +13,13 @@ export const DocumentList: FC<PropsWithChildren> = ({ children }) => (
   <ul className={`list-dots ${styles.list}`}>{children}</ul>
 )
 
-export const PersonalDocumentsNote: FC = () => (
+export const PersonalDocumentsNote: FC = () =>
+  // Prettier would join the space with the text, and the bold part would move by half a pixel
+  // prettier-ignore
   <p className={styles.personal}>
     Паспорт, військовий квиток (свідоцтво) та документи, які надають право на
-    пільги, абітурієнтами <span className="bold">подаються особисто</span>
+    пільги, абітурієнтами{' '}<span className="bold">подаються особисто</span>
   </p>
-)
 
 /** Who can enter without certificates of the independent assessment */
 export const HealthExemption: FC = () => (

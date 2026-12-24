@@ -136,8 +136,8 @@ export default () => {
               </tbody>
             </table>
             <p className={styles.lunchBreak}>
-              <span className={`${styles.dim} bold`}>Обідня перерва:</span>{' '}
-              12:00 <span className={styles.dim}>–</span> 13:00
+              <span className={`${styles.dim} bold`}>Обідня перерва:</span>
+              {' 12:00'} <span className={styles.dim}>–</span> 13:00
             </p>
           </li>
           <li className={`${styles.item} ${styles.requisites}`}>
