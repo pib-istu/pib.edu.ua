@@ -5,9 +5,11 @@ $rim:
   inset 0 -1px rgb(255 255 255 / 7%);
 $litRim:
   inset 0 1px rgb(255 255 255 / 50%),
-  inset 1px 0 rgb(255 215 83 / 40%),
-  inset -1px 0 rgb(255 215 83 / 36%),
+  inset 1px 0 rgb(255 215 119 / 55%),
+  inset -1px 0 rgb(255 215 119 / 50%),
   inset 0 -1px rgb(255 215 83 / 19%),
+  inset 7px 0 7px -6px rgb(255 188 0 / 40%),
+  inset -7px 0 7px -6px rgb(255 188 0 / 40%),
   inset 0 0 7px rgb(255 161 0 / 24%);
 
 .root {
@@ -47,7 +49,9 @@ $litRim:
   position: relative;
   isolation: isolate;
   top: 0;
-  transition: top 120ms ease-in-out;
+  transition:
+    top 120ms ease-in-out,
+    color 120ms ease-in-out;
   color: #140d00;
   text-shadow:
     0 0 3px rgb(255 255 255 / 35%),
@@ -75,9 +79,9 @@ $litRim:
     opacity: 0;
     transition: opacity 120ms ease-in-out;
     background-image: linear-gradient(
-      #efb600,
-      #de8e00 15%,
-      #c76100 51%,
+      #ecb000,
+      #db8700 15%,
+      #c55f00 51%,
       #b24000 87%,
       #c43e00
     );
@@ -87,6 +91,11 @@ $litRim:
   .root:hover:not(:disabled) &::before,
   .root:focus &::before {
     opacity: 1;
+  }
+
+  .root:hover:not(:disabled) &,
+  .root:focus & {
+    color: #0e0900;
   }
 
   .root:active & {
@@ -107,7 +116,6 @@ $litRim:
     box-shadow:
       0 1px #170c01,
       $rim;
-    color: rgb(20 13 0 / 91%);
   }
 
   .compact &::before {
@@ -123,7 +131,14 @@ $litRim:
   .split &,
   .splitOffset & {
     padding-right: 21px;
-    color: rgb(20 13 0 / 76%);
+    color: rgb(20 13 0 / 83%);
+  }
+
+  .split:hover:not(:disabled) &,
+  .split:focus &,
+  .splitOffset:hover:not(:disabled) &,
+  .splitOffset:focus & {
+    color: rgb(14 9 0 / 87%);
   }
 
   .splitOffset & {
