@@ -60,33 +60,29 @@ const SectionMenu: FC<PropsWithChildren<Matcher>> = ({
   return hasMatch ? <>{children}</> : null
 }
 
-type NavItemProps = HTMLAttributes<HTMLLIElement> & Matcher
-
-const NavItem: FC<NavItemProps> = ({ children, ...props }) => {
-  const { match, shouldBeExact = false, ...rest } = props
+const NavItem: FC<PropsWithChildren<Matcher>> = ({
+  children,
+  match,
+  shouldBeExact = false,
+}) => {
   const pathname = use(PathnameContext)
   const hasMatch = shouldBeExact
     ? pathname === match
     : pathname.startsWith(match)
 
-  return (
-    <li {...rest} className={hasMatch ? styles.isActive : undefined}>
-      {children}
-    </li>
-  )
+  return <li className={hasMatch ? styles.isActive : undefined}>{children}</li>
 }
 
 type NavItemLinkProps = HTMLAttributes<HTMLAnchorElement> & {
-  readonly id: string
   readonly href: string
   readonly target?: string
 }
 
 const NavItemLink: FC<NavItemLinkProps> = ({ children, ...props }) => {
-  const { id, href, ...linkProps } = props
+  const { href, ...linkProps } = props
 
   return (
-    <NavItem match={href} id={id}>
+    <NavItem match={href}>
       <NavLink {...linkProps} href={href}>
         {children}
       </NavLink>
@@ -99,49 +95,37 @@ export const NavSide: FC = () => {
     <div className={styles.root}>
       <ul className={styles.menu}>
         <SectionMenu match="/home">
-          <NavItem match="/" shouldBeExact={true} id="item-101">
+          <NavItem match="/" shouldBeExact={true}>
             <NavLink className={styles.sectionLink} href="/">
               Головна
             </NavLink>
             <ul>
-              <li id="item-179">
+              <li>
                 <span className={styles.separator}> </span>
               </li>
-              <NavItemLink id="item-137" href="/home/news">
-                Новини
-              </NavItemLink>
-              <NavItemLink id="item-138" href="/home/events">
-                Розклад подій
-              </NavItemLink>
-              <NavItemLink id="item-139" href="/home/reviews">
-                Відгуки
-              </NavItemLink>
+              <NavItemLink href="/home/news">Новини</NavItemLink>
+              <NavItemLink href="/home/events">Розклад подій</NavItemLink>
+              <NavItemLink href="/home/reviews">Відгуки</NavItemLink>
             </ul>
           </NavItem>
         </SectionMenu>
 
         <SectionMenu match="/pib">
-          <NavItem match="/pib" id="item-102">
+          <NavItem match="/pib">
             <NavLink className={styles.sectionLink} href="/pib">
               ПІБ МНТУ
             </NavLink>
             <ul>
-              <li id="item-180">
+              <li>
                 <span className={styles.separator}> </span>
               </li>
-              <NavItemLink id="item-148" href="/pib/about">
-                Про ПІБ МНТУ
-              </NavItemLink>
-              <NavItemLink id="item-149" href="/pib/benefits">
-                Чому ПІБ МНТУ
-              </NavItemLink>
-              <NavItemLink id="item-151" href="/pib/activity">
-                Наукова діяльність
-              </NavItemLink>
-              <NavItemLink id="item-151" href="/pib/public-info">
+              <NavItemLink href="/pib/about">Про ПІБ МНТУ</NavItemLink>
+              <NavItemLink href="/pib/benefits">Чому ПІБ МНТУ</NavItemLink>
+              <NavItemLink href="/pib/activity">Наукова діяльність</NavItemLink>
+              <NavItemLink href="/pib/public-info">
                 Публічна інформація
               </NavItemLink>
-              <li id="item-193">
+              <li>
                 <span className={styles.separator}> </span>
               </li>
             </ul>
@@ -149,80 +133,59 @@ export const NavSide: FC = () => {
         </SectionMenu>
 
         <SectionMenu match="/entrant">
-          <NavItem match="/entrant" id="item-103">
+          <NavItem match="/entrant">
             <NavLink className={styles.sectionLink} href="/entrant/courses">
               Абітурієнту
             </NavLink>
             <ul>
-              <li id="item-181">
+              <li>
                 <span className={styles.separator}> </span>
               </li>
-              <NavItem match="/entrant/courses" id="item-140">
+              <NavItem match="/entrant/courses">
                 <NavLink href="/entrant/courses">Спеціальності</NavLink>
                 <SectionMenu match="/entrant/courses">
                   <ul className={styles.submenu}>
-                    <NavItemLink
-                      id="item-224"
-                      href="/entrant/courses/course-psychology"
-                    >
+                    <NavItemLink href="/entrant/courses/course-psychology">
                       Психологія
                     </NavItemLink>
-                    <NavItemLink
-                      id="item-191"
-                      href="/entrant/courses/course-it"
-                    >
+                    <NavItemLink href="/entrant/courses/course-it">
                       Інженерія програмного забезпечення
                     </NavItemLink>
-                    <NavItemLink
-                      id="item-187"
-                      href="/entrant/courses/course-health"
-                    >
+                    <NavItemLink href="/entrant/courses/course-health">
                       Фізична терапія, ерготерапія
                     </NavItemLink>
-                    <NavItemLink
-                      id="item-188"
-                      href="/entrant/courses/course-finance"
-                    >
+                    <NavItemLink href="/entrant/courses/course-finance">
                       Фінанси, банківська справа та страхування
                     </NavItemLink>
-                    <NavItemLink
-                      id="item-192"
-                      href="/entrant/courses/course-accountancy"
-                    >
+                    <NavItemLink href="/entrant/courses/course-accountancy">
                       Облік і оподаткування
                     </NavItemLink>
-                    <NavItemLink
-                      id="item-201"
-                      href="/entrant/courses/course-management"
-                    >
+                    <NavItemLink href="/entrant/courses/course-management">
                       Менеджмент
                     </NavItemLink>
                   </ul>
                 </SectionMenu>
               </NavItem>
-              <NavItemLink id="item-147" href="/entrant/military">
+              <NavItemLink href="/entrant/military">
                 Військова кафедра
               </NavItemLink>
-              <NavItem match="/entrant/entrance" id="item-152">
+              <NavItem match="/entrant/entrance">
                 <NavLink href="/entrant/entrance">Вступ до ПІБ МНТУ</NavLink>
                 <SectionMenu match="/entrant/entrance">
                   <ul className={styles.submenu}>
                     <NavItemLink
-                      id="item-155"
                       href="https://mon.gov.ua/ua/osvita/visha-osvita/vstupna-kampaniya-2022/umovi-prijomu-dlya-zdobuttya-vishoyi-osviti-2022-roku"
                       target="_blank"
                     >
                       Умови прийому МОН
                     </NavItemLink>
                     <NavItemLink
-                      id="item-183"
                       href="/media/docs/public-info/Правила прийому ПІБ МНТУ 2022.pdf"
                       target="_blank"
                     >
                       Правила прийому ПІБ МНТУ
                     </NavItemLink>
                     <NavItemLink
-                      id="item-235"
                       href="/media/docs/entrant/Список рекомендованих до зарахування на 2 курс денна форма.pdf"
                       target="_blank"
                     >
@@ -230,7 +193,6 @@ export const NavSide: FC = () => {
                       форма)
                     </NavItemLink>
                     <NavItemLink
-                      id="item-235"
                       href="/media/docs/entrant/Список рекомендованих до зарахування на 3 курс денна форма.pdf"
                       target="_blank"
                     >
@@ -238,7 +200,6 @@ export const NavSide: FC = () => {
                       форма)
                     </NavItemLink>
                     <NavItemLink
-                      id="item-235"
                       href="/media/docs/entrant/Список рекомендованих до зарахування на основі ПЗСО денна форма.pdf"
                       target="_blank"
                     >
@@ -246,7 +207,6 @@ export const NavSide: FC = () => {
                       форма)
                     </NavItemLink>
                     <NavItemLink
-                      id="item-235"
                       href="/media/docs/entrant/Список рекомендованих до зарахування на основі ПЗСО заочна форма.pdf"
                       target="_blank"
                     >
@@ -256,15 +216,13 @@ export const NavSide: FC = () => {
                   </ul>
                 </SectionMenu>
               </NavItem>
-              <NavItemLink id="item-156" href="/entrant/faq">
-                Часто запитують
-              </NavItemLink>
+              <NavItemLink href="/entrant/faq">Часто запитують</NavItemLink>
             </ul>
           </NavItem>
         </SectionMenu>
 
         <SectionMenu match="/business-college">
-          <NavItem match="/business-college" id="item-146">
+          <NavItem match="/business-college">
             <NavLink
               className={styles.sectionLink}
               href="/business-college/about"
@@ -272,90 +230,62 @@ export const NavSide: FC = () => {
               Бізнес-коледж
             </NavLink>
             <ul>
-              <li id="item-162">
+              <li>
                 <span className={styles.separator}> </span>
               </li>
-              <NavItem match="/business-college/courses" id="item-218">
+              <NavItem match="/business-college/courses">
                 <NavLink href="/business-college/about">Спеціальності</NavLink>
                 <SectionMenu match="/business-college/courses">
                   <ul className={styles.submenu}>
-                    <NavItemLink
-                      id="item-202"
-                      href="/business-college/courses/course-college-physical-education-and-sport"
-                    >
+                    <NavItemLink href="/business-college/courses/course-college-physical-education-and-sport">
                       Фізична культура і спорт
                     </NavItemLink>
-                    <NavItemLink
-                      id="item-227"
-                      href="/business-college/courses/course-college-law"
-                    >
+                    <NavItemLink href="/business-college/courses/course-college-law">
                       Право
                     </NavItemLink>
-                    <NavItemLink
-                      id="item-228"
-                      href="/business-college/courses/course-college-accountancy"
-                    >
+                    <NavItemLink href="/business-college/courses/course-college-accountancy">
                       Облік і оподаткування
                     </NavItemLink>
-                    <NavItemLink
-                      id="item-229"
-                      href="/business-college/courses/course-college-finance"
-                    >
+                    <NavItemLink href="/business-college/courses/course-college-finance">
                       Фінанси, банківська справа та страхування
                     </NavItemLink>
-                    <NavItemLink
-                      id="item-230"
-                      href="/business-college/courses/course-college-management"
-                    >
+                    <NavItemLink href="/business-college/courses/course-college-management">
                       Менеджмент
                     </NavItemLink>
-                    <NavItemLink
-                      id="item-231"
-                      href="/business-college/courses/course-college-it"
-                    >
+                    <NavItemLink href="/business-college/courses/course-college-it">
                       Інженерія програмного забезпечення
                     </NavItemLink>
-                    <NavItemLink
-                      id="item-232"
-                      href="/business-college/courses/course-college-petroleum-engineering-and-technology"
-                    >
+                    <NavItemLink href="/business-college/courses/course-college-petroleum-engineering-and-technology">
                       Нафтогазова інженерія та технології
                     </NavItemLink>
                   </ul>
                 </SectionMenu>
               </NavItem>
-              <NavItemLink id="item-220" href="/business-college/about">
+              <NavItemLink href="/business-college/about">
                 Про коледж
               </NavItemLink>
-              <NavItem match="/business-college/entrance" id="item-219">
+              <NavItem match="/business-college/entrance">
                 <NavLink href="/business-college/entrance">
                   Вступ до коледжу
                 </NavLink>
                 <SectionMenu match="/business-college/entrance">
                   <ul className={styles.submenu}>
                     <NavItemLink
-                      id="item-234"
                       href="/media/docs/dod3pbk.pdf?v2"
                       target="_blank"
                     >
                       Перелік конкурсних предметів ПБК 2020
                     </NavItemLink>
-                    <NavItemLink
-                      id="item-238"
-                      href="/media/docs/dod4.pdf"
-                      target="_blank"
-                    >
+                    <NavItemLink href="/media/docs/dod4.pdf" target="_blank">
                       Перелік документiв для вступу ПБК 2020
                     </NavItemLink>
                     <NavItemLink
-                      id="item-235"
                       href="/media/docs/Правила прийому ПБК ПІБ МНТУ 2022.pdf"
                       target="_blank"
                     >
                       Правила прийому ПБК МНТУ
                     </NavItemLink>
                     <NavItemLink
-                      id="item-235"
                       href="/media/docs/business-college/Список рекомендованих до зарахування 2022.pdf"
                       target="_blank"
                     >
@@ -369,33 +299,23 @@ export const NavSide: FC = () => {
         </SectionMenu>
 
         <SectionMenu match="/other">
-          <NavItem match="/other" id="item-104">
+          <NavItem match="/other">
             <a className={styles.sectionLink} href="#">
               Студенту
             </a>
             <ul>
-              <li id="item-182">
+              <li>
                 <span className={styles.separator}> </span>
               </li>
-              <NavItemLink id="item-174" href="/other/schedule">
-                Розклад занять
-              </NavItemLink>
-              <NavItemLink id="item-157" href="/other/gallery">
-                Фотоархів
-              </NavItemLink>
-              <NavItemLink
-                id="item-160"
-                href="/other/pbc-student-self-governance"
-              >
+              <NavItemLink href="/other/schedule">Розклад занять</NavItemLink>
+              <NavItemLink href="/other/gallery">Фотоархів</NavItemLink>
+              <NavItemLink href="/other/pbc-student-self-governance">
                 Студентське самоврядування коледжу
               </NavItemLink>
-              <NavItemLink
-                id="item-160"
-                href="/other/pib-student-self-governance"
-              >
+              <NavItemLink href="/other/pib-student-self-governance">
                 Студентське самоврядування інституту
               </NavItemLink>
-              <NavItemLink id="item-160" href="/other/ombudsman">
+              <NavItemLink href="/other/ombudsman">
                 Офіс студентського омбудсмена
               </NavItemLink>
             </ul>
@@ -403,12 +323,12 @@ export const NavSide: FC = () => {
         </SectionMenu>
 
         <SectionMenu match="/contact">
-          <NavItem match="/contact" id="item-106">
+          <NavItem match="/contact">
             <NavLink className={styles.sectionLink} href="/contact">
               Контакти
             </NavLink>
             <ul>
-              <NavItemLink id="item-207" href="/contact/#contacts-top">
+              <NavItemLink href="/contact/#contacts-top">
                 Написати email ПІБ МНТУ
               </NavItemLink>
             </ul>
