@@ -148,18 +148,6 @@
 		width: 650px;
 		padding-left: 11px;
 	}
-		#other_content #footer_upper .header {
-			font-size: 18px;
-			color: #fff;
-			border-bottom: 1px dashed #838c96;
-			font-weight: bold;
-			height: 25px;
-		}
-			#other_content #footer_upper .header .text {
-				display: block;
-				float: left;
-				padding-left: 1px;
-			}
 		#other_content .content {
 			padding-top: 15px;
 		}
@@ -353,25 +341,10 @@ a.button-apply {
 	background: url(../img/pib-dashes.png) center repeat-x;
 	overflow: auto;
 }
-#other_main .pib-faculty.second {
-	margin-top: 40px;
-}
 #other_main .pib-faculty h2 {
 	font-size: 23px;
 	padding: 0 14px 0 0;
 	margin: 0;
-}
-#other_main .pib-faculty span {
-	font-size: 12px;
-	padding: 0 10px 0 0;
-}
-#other_main .pib-faculty span a {
-	padding: 5px 15px 5px 10px;
-}
-#other_main .pib-faculty div.noise-bg {
-	padding: 3px 10px 3px 14px;
-	font-size: 14px;
-	color: #7183A0;
 }
 #other_main ul.pib-courses {
 	padding: 0 0 0 14px;
@@ -400,14 +373,6 @@ a.button-apply {
 	border-bottom: 1px dashed #5d4e2d;
 	text-decoration: none;
 }
-#other_main ul.pib-courses .course span.spec {
-	margin-top: 10px;
-	color: #7183A0;;
-	font-size: 14px;
-}
-	#other_main ul.pib-courses .course span.spec .bold {
-	color: #AF1212;
-	}
 #other_main ul.pib-courses .course-desc {
 	width: 545px;
 	color: #bed5e9;
@@ -415,55 +380,10 @@ a.button-apply {
 
 		   /* PIB->Spec page styling */
 
-#other_main #pib-spec #intro-img {
-	margin: 0px 0px 15px;
-	-webkit-border-radius: 3px;
-	-moz-border-radius: 3px;
-	border-radius: 3px;
-	width: 650px;
-	height: 350px;
-}
-	#other_main #pib-spec #intro-img.management-sob {
-		background: url(../img/ills/header_course-manag-sob.jpg);
-	}
-	#other_main #pib-spec #intro-img.religion {
-		background: url(../img/ills/header_course-rel.jpg);
-	}
-
 #other_main #pib-spec {
 	padding: 0 0 30px;
 	overflow: auto;
 }
-		#other_main #pib-spec div.highlight p {
-			padding: 0;
-		}
-#other_main #pib-spec ul.info {
-	margin: 20px 40px 0;
-	overflow: auto;
-	font-size: 14px;
-}
-	#other_main #pib-spec ul.info .header {
-		padding: 8px 0;
-		margin: 0;
-	}
-		#other_main #pib-spec ul.info .desc {
-			padding: 2px 15px;
-			background: none;
-		}
-		#other_main #pib-spec ul.info ul.years {
-			overflow: auto;
-			margin: 0 0 10px;
-		}
-			#other_main #pib-spec ul.info ul.years .years {
-				width: 60px;
-			}
-				#other_main #pib-spec ul.info ul.years .years span {
-					color: #8DC4FF;
-				}
-			#other_main #pib-spec ul.info ul.years .desc {
-				width: 430px;
-				padding: 0;
-			}
 #other_main #pib-spec ul.course,
 #other_main #pib-spec ul.spec {
 	padding: 0;
@@ -486,13 +406,6 @@ a.button-apply {
 		color: #3E6087;
 		font-size: 14px;
 	}
-	#other_main #pib-spec ul .spec {
-		width: 114px;
-		padding: 8px 0;
-		margin: 0;
-		color: #AF1212;
-		font-size: 14px;
-	}
 	#other_main #pib-spec ul .desc {
 		margin: 0;
 		background: url(../img/bg-overlay-63.jpg) transparent;
@@ -502,10 +415,6 @@ a.button-apply {
 		padding: 12px 10px;
 		font-size: 17px;
 		color: #8DC4FF;
-	}
-	#other_main #pib-spec ul.spec .desc {
-		width: 436px;
-		padding: 8px 10px;
 	}
 #other_main #pib-spec p.first {
 	padding-top: 11px;
@@ -652,14 +561,6 @@ a.button-apply {
 
 		   /* PIB->License page styling */
 
-#other_main .pib-license div.center span {
-	padding: 20px 0;
-}
-#other_main .pib-license div.center a {
-	padding: 20px 32px 18px 20px;
-	background-position: 242px center;
-}
-
 		   /* PIB->Benefits page styling */
 
 #other_main .pib-benefits ul.benefits{
@@ -699,16 +600,6 @@ a.button-apply {
 	font-style: italic;
 	padding: 0 20px 15px;
 }
-#other_main .pib-benefits div.button {
-	padding: 60px 0 30px;
-}
-	#other_main .pib-benefits div.center span {
-		padding: 20px 0;
-	}
-	#other_main .pib-benefits div.center a {
-		padding: 20px 32px 18px 20px;
-		background-position: 208px center;
-	}
 		   /* Entrant->Entrance page styling */
 
 #other_main #intro.entrance .illustration {
@@ -788,13 +679,9 @@ a.button-apply {
 	#other_main li.entrance-terms a.divslide3 {
 		margin: 0 0 0 30px;
 	}
-		#other_main #entrance-cert,
-		#other_main #entrance-cert2,
 		#other_main #entrance-spec {
 			padding: 20px 0 0;
 		}
-			#other_main #entrance-cert p,
-			#other_main #entrance-cert2 p,
 			#other_main #entrance-spec p.post {
 				padding: 15px 20px 0;
 				font-size: 14px;
@@ -803,28 +690,21 @@ a.button-apply {
 			padding: 20px 0;
 		}
 
-#other_main #entrance-item1 li.entrance-terms table tr.header td.course,
-#other_main #entrance-item2 li.entrance-terms table tr.header td.course {
+#other_main #entrance-item1 li.entrance-terms table tr.header td.course {
 	padding: 0;
 	vertical-align: middle;
 }
 #other_main #entrance-item1 li.entrance-terms table tr.header td.item,
-#other_main #entrance-item1 li.entrance-terms table tr.header td.score,
-#other_main #entrance-item1 li.entrance-terms table tr.header td.course,
-#other_main #entrance-item2 li.entrance-terms table tr.header td.item,
-#other_main #entrance-item2 li.entrance-terms table tr.header td.score,
-#other_main #entrance-item2 li.entrance-terms table tr.header td.course {
+#other_main #entrance-item1 li.entrance-terms table tr.header td.course {
 	color: #578ec7;
 }
-#other_main #entrance-item1 li.entrance-terms table tr td.course,
-#other_main #entrance-item2 li.entrance-terms table tr td.course {
+#other_main #entrance-item1 li.entrance-terms table tr td.course {
 	width: 40%;
 	padding: 10px 20px 10px 20px;
 	color: #F69A0B;
 	vertical-align: top;
 }
-#other_main #entrance-item1 li.entrance-terms table tr td.item,
-#other_main #entrance-item2 li.entrance-terms table tr td.item {
+#other_main #entrance-item1 li.entrance-terms table tr td.item {
 	width: 40%;
 	padding: 10px 15px;
 	-moz-border-radius-bottomleft:3px;
@@ -835,24 +715,9 @@ a.button-apply {
    border-top-left-radius:3px;
    font-size: 14px;
 }
-#other_main #entrance-item1 li.entrance-terms table tr td.score,
-#other_main #entrance-item2 li.entrance-terms table tr td.score {
-	width: 20%;
-	text-align: center;
-}
-#other_main #entrance-item1 li.entrance-terms table tr td.item,
-#other_main #entrance-item1 li.entrance-terms table tr td.score,
-#other_main #entrance-item2 li.entrance-terms table tr td.item,
-#other_main #entrance-item2 li.entrance-terms table tr td.score {
+#other_main #entrance-item1 li.entrance-terms table tr td.item {
 	color: #BED5E9;
 }
-#other_main #entrance-item1 li.entrance-terms table td.profile,
-#other_main #entrance-item2 li.entrance-terms table td.profile {
-	font-weight: bold;
-	background: url(../img/bg-overlay-63.jpg);
-}
-#other_main #entrance-item1 li.entrance-terms table span.code,
-#other_main #entrance-item2 li.entrance-terms table span.code,
 #other_main #entrance-item3 li.entrance-terms table span.code {
 	color: #60481a;
 }
@@ -863,8 +728,7 @@ a.button-apply {
 #other_main #entrance-item3 li.entrance-terms table tr.header td.spec,
 #other_main #entrance-item3 li.entrance-terms table tr.header td.bachelor,
 #other_main #entrance-item3 li.entrance-terms table tr.header td.course,
-#other_main #entrance-item3 li.entrance-terms table tr.header td.period,
-#other_main #entrance-item3 li.entrance-terms table tr.header td.places {
+#other_main #entrance-item3 li.entrance-terms table tr.header td.period {
 	color: #578ec7;
 	padding: 15px 10px;
 	font-size: 12px;
@@ -876,9 +740,6 @@ a.button-apply {
 }
 #other_main #entrance-item3 li.entrance-terms table td.course-bachelor {
 	width: 50%;
-}
-#other_main #entrance-item3 li.entrance-terms table td.places.center {
-	font-size: 13px;
 }
 #other_main #entrance-item3 li.entrance-terms table tr.header td.period .form {
 	font-size: 10px;
@@ -979,14 +840,6 @@ a.button-apply {
 
 		   /* Entrant->List page styling */
 
-#other_main .etrant-list .last {
-	height: 30px;
-}
-#other_main .etrant-list p.center {
-	color: #369;
-	font-size: 18px;
-}
-
 		   /* Other->Juridical-help page styling */
 
 #other_main #intro.other-juridical-help .illustration {
@@ -1052,9 +905,6 @@ width: 468px;
 #other_main #contacts-top .phone {
 	font-size: 20px;
 }
-	#other_main #contacts-top .phone .second {
-		padding: 0 0 0 51px;
-	}
 #other_main #contacts-top .fax {
 	font-size: 18px;
 	height: 68px;
