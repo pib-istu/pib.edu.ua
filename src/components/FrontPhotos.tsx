@@ -1,10 +1,14 @@
+import clsx from 'clsx'
+
+import chevron from './Chevron.module.scss'
+
 export default () => {
   return (
     <div id="front_photo_wrapper">
       <div className="header">
         Останні фото:
         <br />
-        <a className="link" href="/other/gallery">
+        <a className={clsx('link', chevron.root)} href="/other/gallery">
           фотоархів
         </a>
       </div>

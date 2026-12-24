@@ -1,5 +1,7 @@
+import clsx from 'clsx'
 import type { FC, HTMLAttributes } from 'react'
 
+import chevron from './Chevron.module.scss'
 import styles from './FrontTeaser.module.scss'
 
 interface NavItemProps {
@@ -67,7 +69,9 @@ const Item: FC<ItemProps> = ({
         >
           <h3 className="ice-title dashed gold">{heading}</h3>
           {children}
-          <span className="ice-readmore">Дізнатися&nbsp;більше</span>
+          <span className={clsx('ice-readmore', chevron.root, chevron.white)}>
+            Дізнатися&nbsp;більше
+          </span>
         </a>
       </div>
     </div>

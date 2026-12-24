@@ -1,0 +1,28 @@
+@use 'chevron';
+
+.item {
+  &::before {
+    @include chevron.mark;
+
+    // IceMegaMenu insets the link 15px from the list item.
+    left: 15px;
+    top: 3px;
+  }
+
+  &:hover:not(:disabled)::before {
+    color: #fff;
+  }
+
+  &.branch::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    right: 19px;
+    top: 5px;
+    width: 14px;
+    height: 14px;
+    background-color: rgb(255 255 255 / 20%);
+    clip-path: polygon(0 0, 50% 0, 100% 50%, 50% 100%, 0 100%, 50% 50%);
+    filter: blur(1px);
+  }
+}

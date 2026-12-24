@@ -166,9 +166,6 @@ ul.actions a {
 .finder .search-results .result-title a {
   padding: 20px 0 10px 20px;
   color: #fbd291;
-  background: url(../img/arrow_18px_blue.png);
-  background-position: 10px 26px;
-  background-repeat: no-repeat;
 }
 
 .finder #search-results .search-pagination {
@@ -219,9 +216,6 @@ ul.actions a {
 }
 
 #footer_twitter li {
-  background-image: url(../img/arrow_white_14px.png);
-  background-position: left 5px;
-  background-repeat: no-repeat;
   padding-left: 12px;
 }
 
@@ -390,9 +384,6 @@ ul.actions a {
 #phocagallery-categories-detail ul a {
   display: block;
   padding: 15px 26px 15px 35px;
-  background: url(../img/arrow_18px_blue.png);
-  background-position: 21px 20px;
-  background-repeat: no-repeat;
   color: #FBD291;
   text-decoration: none;
 }
@@ -404,9 +395,6 @@ ul.actions a {
 
 #phocagallery-categories-detail ul a:hover,
 #phocagallery-categories-detail ul a:focus {
-  background: url(../img/arrow_18px_blue.png);
-  background-position: 21px 20px;
-  background-repeat: no-repeat;
   color: #FFF;
 }
 

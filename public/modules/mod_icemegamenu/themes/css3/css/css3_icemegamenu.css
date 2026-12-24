@@ -57,7 +57,7 @@ div.icemegamenu {
 
 
 div.icemegamenu ul#icemegamenu li.parent a.iceMenuTitle span:after {
-  content: '»';
+  content: '»' / '';
   font-size: 15px;
   margin-left: 8px;
   z-index: 999;
@@ -207,10 +207,6 @@ div.icemegamenu ul#icemegamenu .icesubMenu li a.iceMenuTitle span.icemega_title 
 
       ul#icemegamenu .icesubMenu a {
       font-size: 14px !important;
-      background:url(../img/arrow_blue_14px_transp.png) no-repeat 0% 7px !important;
-      }
-      ul#icemegamenu .icesubMenu a:hover, ul#icemegamenu #iceMenu_435 a:focus {
-        background:url(../img/arrow_white_14px.png) no-repeat 0% 7px !important;
       }
 
        /* separators*/
@@ -332,16 +328,6 @@ div.icemegamenu ul#icemegamenu .icesubMenu li a.iceMenuTitle span.icemega_title 
 					font-family:Verdana, Geneva, sans-serif;}
 					div.icemegamenu #icemegamenu ul.icesubMenu li a.iceMenuTitle span.icemega_desc:after {
 						display:none}
-
-
-
-				/* when is parent */
-				div.icemegamenu #icemegamenu ul.icesubMenu li.parent {
-					background: url(../images/arrow.png) no-repeat 93% 45%}
-
-						div.icemegamenu #icemegamenu ul.icesubMenu li#iceMenu_152.parent {
-							background: none;}
-
 
 				/* when is active */
 				div.icemegamenu #icemegamenu ul.icesubMenu li.active a.iceMenuTitle {}

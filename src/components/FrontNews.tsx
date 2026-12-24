@@ -1,12 +1,16 @@
+import clsx from 'clsx'
+
+import chevron from './Chevron.module.scss'
+
 export default () => {
   return (
     <div id="front_news_wrapper">
-      <div className="slot1">
+      <div className={clsx('slot1', chevron.news)}>
         <div className="header">
           <span className="text">Останні новини</span>
           {/* <a className="rss" href="/index.php?option=com_ninjarsssyndicator&feed_id=1&format=raw" title="Стрічка RSS">Стрічка RSS</a> */}
           <span className="all">
-            <a className="link" href="/home/news">
+            <a className={clsx('link', chevron.root)} href="/home/news">
               архів новин
             </a>
           </span>
@@ -71,7 +75,7 @@ export default () => {
         <div className="header">
           <span className="text">Найближчі події</span>
           <span className="all">
-            <a className="link" href="/home/events">
+            <a className={clsx('link', chevron.root)} href="/home/events">
               архів подій
             </a>
           </span>

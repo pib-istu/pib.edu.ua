@@ -1,3 +1,7 @@
+import clsx from 'clsx'
+
+import chevron from './Chevron.module.scss'
+
 const CURRENT_YEAR = new Date().getFullYear()
 
 export default () => {
@@ -27,7 +31,10 @@ export default () => {
                     школи, традицій європейського гуманізму.
                   </p>
                   <p className="last">
-                    <a className="link" href="/pib/about">
+                    <a
+                      className={clsx('link', chevron.root, chevron.white)}
+                      href="/pib/about"
+                    >
                       Детальніше
                     </a>
                   </p>

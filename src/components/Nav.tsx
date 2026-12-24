@@ -1,3 +1,4 @@
+import clsx from 'clsx'
 import { use } from 'react'
 import type {
   AnchorHTMLAttributes,
@@ -6,6 +7,7 @@ import type {
   HTMLAttributes,
 } from 'react'
 
+import styles from './Nav.module.scss'
 import { PathnameContext } from '../PathnameContext'
 
 type NavLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
@@ -74,7 +76,7 @@ const NavItemLink: FC<NavItemLinkProps> = ({ children, ...props }) => {
     props
 
   return (
-    <NavItem match={to} id={id} className={className}>
+    <NavItem match={to} id={id} className={clsx(className, styles.item)}>
       <NavLink {...linkProps} to={to} className={linkClassName}>
         <span className={spanClassName}>{children}</span>
       </NavLink>
@@ -231,7 +233,11 @@ export default () => {
                   <NavItem
                     match="/entrant/courses"
                     id="iceMenu_140"
-                    className="iceMenuLiLevel_2 parent"
+                    className={clsx(
+                      'iceMenuLiLevel_2 parent',
+                      styles.item,
+                      styles.branch,
+                    )}
                   >
                     <NavLink to="/entrant/courses" className=" iceMenuTitle">
                       <span className="icemega_title icemega_nosubtitle">
@@ -321,7 +327,7 @@ export default () => {
                   <NavItem
                     match="/entrant/entrance"
                     id="iceMenu_152"
-                    className="iceMenuLiLevel_2 parent"
+                    className={clsx('iceMenuLiLevel_2 parent', styles.item)}
                   >
                     <NavLink to="/entrant/entrance" className=" iceMenuTitle">
                       <span className="icemega_title icemega_nosubtitle">
@@ -401,7 +407,11 @@ export default () => {
                   <NavItem
                     match="/business-college/courses"
                     id="iceMenu_218"
-                    className="iceMenuLiLevel_2 parent"
+                    className={clsx(
+                      'iceMenuLiLevel_2 parent',
+                      styles.item,
+                      styles.branch,
+                    )}
                   >
                     <NavLink
                       to="/business-college/about"
@@ -498,7 +508,11 @@ export default () => {
                   <NavItem
                     match="/business-college/entrance"
                     id="iceMenu_219"
-                    className="iceMenuLiLevel_2 parent"
+                    className={clsx(
+                      'iceMenuLiLevel_2 parent',
+                      styles.item,
+                      styles.branch,
+                    )}
                   >
                     <NavLink
                       to="/business-college/entrance"

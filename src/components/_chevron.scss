@@ -1,0 +1,13 @@
+// The empty text alternative keeps these decorative glyphs out of link names.
+@mixin mark($size: 14px, $color: #cedcef) {
+  content: '»' / '';
+  position: absolute;
+  pointer-events: none;
+  color: $color;
+  font:
+    400 $size 'PT Sans',
+    sans-serif;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  text-decoration: none;
+}

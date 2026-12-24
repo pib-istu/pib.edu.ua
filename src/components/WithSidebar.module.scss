@@ -1,0 +1,41 @@
+@use 'chevron';
+
+.root {
+  :global(.arrow-gold) {
+    position: relative;
+
+    &::after {
+      @include chevron.mark(18px, #fbd291);
+
+      right: -1px;
+      top: 2px;
+    }
+  }
+
+  :global(.arrow-down) {
+    position: relative;
+
+    &::after {
+      @include chevron.mark(18px);
+
+      right: 0;
+      bottom: 0;
+      transform: rotate(90deg);
+    }
+
+    &:global(.active)::after {
+      transform: rotate(-90deg);
+    }
+  }
+
+  :global(.pg-cats-cv) a {
+    position: relative;
+
+    &::before {
+      @include chevron.mark(18px);
+
+      left: 21px;
+      top: 14px;
+    }
+  }
+}

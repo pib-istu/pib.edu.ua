@@ -158,7 +158,9 @@ export default () => {
             <a className="link" href="/entrant/entrance">
               Вступ до ПІБ МНТУ
             </a>
-            <span className="arrow">&nbsp;»</span>
+            <span aria-hidden="true" className="arrow">
+              &nbsp;»
+            </span>
             <ActionLink variant="wide" className="button" href="/entrant/apply">
               Подати заявку на вступ
             </ActionLink>

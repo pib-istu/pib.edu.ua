@@ -1,3 +1,6 @@
+import clsx from 'clsx'
+
+import chevron from './Chevron.module.scss'
 import styles from './FrontOpinions.module.scss'
 
 export default () => {
@@ -256,15 +259,15 @@ export default () => {
               </div>
               <div className="clear-both" />
             </div>
-            <div className={`ice-buttons-control ${styles.controls}`}>
+            <div className={clsx('ice-buttons-control', styles.controls)}>
               <button
                 type="button"
-                className={`ice-previous ${styles.control}`}
+                className={clsx('ice-previous', styles.control)}
                 aria-label="Попередній відгук"
               />
               <button
                 type="button"
-                className={`ice-next ${styles.control}`}
+                className={clsx('ice-next', styles.control)}
                 aria-label="Наступний відгук"
               />
             </div>
@@ -295,10 +298,17 @@ export default () => {
           </li>
         </ul>
         <p style={{ paddingBottom: '10px', paddingTop: '9px' }}>
-          <a href="/home/reviews">Всі відгуки</a>
+          <a className={clsx(chevron.root, chevron.large)} href="/home/reviews">
+            Всі відгуки
+          </a>
         </p>
         <p>
-          <a href="/home/reviews/#comment">Залишити відгук</a>
+          <a
+            className={clsx(chevron.root, chevron.large)}
+            href="/home/reviews/#comment"
+          >
+            Залишити відгук
+          </a>
         </p>
       </div>
     </div>

@@ -10,17 +10,11 @@
 #front_news_wrapper .header .all a.link,
 #front_news_wrapper .content a.link.mag,
 #front_photo_wrapper .header a.link {
-  background: url(../img/arrow_blue_14px.png);
-  background-position: right 7px;
-  background-repeat: no-repeat;
   font-size: 14px;
   padding-right: 10px;
 }
 
 #front_opinions_wrapper .slot2 a {
-  background: url(../img/arrow_18px_blue.png);
-  background-position: right 8px;
-  background-repeat: no-repeat;
   font-size: 16px;
   padding-right: 12px;
 }
@@ -500,11 +494,6 @@ ul.front_promo a.slot_6:focus {
   /* width: 268px; */
 }
 
-#front_news_wrapper .slot1 li {
-  background-image: url(../img/arrow_gold_14px.png);
-  background-position: left 6px;
-  background-repeat: no-repeat;
-}
 
 #front_news_wrapper .slot1 li,
 #front_news_wrapper .slot2 li {
