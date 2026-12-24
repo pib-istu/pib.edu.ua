@@ -1,0 +1,83 @@
+$grain: url('/assets/pib/img/front_op_bg.jpg');
+
+.root {
+  // Only top-level entries extend beyond the menu's right edge.
+  :global(.lvl1 > ul > li) > a {
+    position: relative;
+    isolation: isolate;
+
+    &:hover:not(:disabled)::before,
+    &:focus::before,
+    &:global(.active)::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      inset: 1px 2px 1px 1px;
+      border-radius: 5px 0 0 5px;
+      border: 1px solid #060e16;
+      clip-path: polygon(
+        0 0,
+        calc(100% - 24px) 0,
+        100% 50%,
+        calc(100% - 24px) 100%,
+        0 100%
+      );
+      background-image:
+        linear-gradient(
+          #174887db,
+          #174681db 2%,
+          #133360db 5%,
+          #102a4ddb 24%,
+          #0d223ddb 50%,
+          #0d2038db 78%,
+          #0e2542db
+        ),
+        $grain;
+    }
+
+    &:global(.active)::before {
+      background-image:
+        linear-gradient(
+          #1d4b84db,
+          #1e4b83db 2%,
+          #183867db 5%,
+          #132d51db 24%,
+          #0f233edb 50%,
+          #0e2037db 78%,
+          #10253fdb
+        ),
+        $grain;
+    }
+
+    &:global(.active)::after {
+      content: '';
+      position: absolute;
+      inset: 2px 2px 2px auto;
+      width: 34px;
+      clip-path: polygon(0 0, 10px 0, 100% 50%, 10px 100%, 0 100%, 24px 50%);
+      background-image: linear-gradient(#89b1d6, #506e8f, #344f6d);
+    }
+
+    &:global(.active) {
+      &:hover:not(:disabled)::before,
+      &:focus::before {
+        background-image:
+          linear-gradient(
+            #2266bcdb,
+            #2263b7db 2%,
+            #1a4187db 5%,
+            #143367db 24%,
+            #0f2749db 50%,
+            #0f2340db 78%,
+            #102a4fdb
+          ),
+          $grain;
+      }
+
+      &:hover:not(:disabled)::after,
+      &:focus::after {
+        background-image: linear-gradient(#c6e7ff, #638abc, #3c597e);
+      }
+    }
+  }
+}

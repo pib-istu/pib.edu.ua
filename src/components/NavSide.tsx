@@ -1,3 +1,4 @@
+import clsx from 'clsx'
 import { use } from 'react'
 import type {
   AnchorHTMLAttributes,
@@ -7,6 +8,8 @@ import type {
 } from 'react'
 
 import { PathnameContext } from '../PathnameContext'
+
+import styles from './NavSide.module.scss'
 
 type NavLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   readonly to: string
@@ -95,7 +98,7 @@ const NavItemLink: FC<NavItemLinkProps> = ({ children, ...props }) => {
 export default () => {
   return (
     <div className="bottom_end">
-      <ul className="menu" id="other_menu">
+      <ul className={clsx('menu', styles.root)} id="other_menu">
         <Loc match="/home">
           <NavItem
             match="/"
