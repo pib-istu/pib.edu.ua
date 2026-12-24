@@ -41,22 +41,8 @@ export default {
       { ignorePseudoClasses: ['global', 'local'] },
     ],
 
-    // Reports unrelated selectors that never match the same element
-    'no-descending-specificity': null,
     // Class names of CSS Modules are camelCase, legacy ones are kebab-case and snake_case
     'selector-class-pattern': null,
-    // Same convention as class names of CSS Modules
-    'keyframes-name-pattern': [
-      '^[a-z][a-zA-Z0-9]*$',
-      { message: 'Expected keyframe name "%s" to be camelCase' },
-    ],
-    'custom-property-pattern': null,
-    'declaration-block-no-redundant-longhand-properties': null,
-    // Allows flat selectors and the `.parent &` pattern
-    'scss/selector-nest-combinators': null,
-    // Empty `//` lines separate paragraphs inside a comment block
-    'scss/comment-no-empty': null,
-    'scss/dollar-variable-pattern': null,
 
     // ======================================
     // Selectors
