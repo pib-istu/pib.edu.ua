@@ -19,8 +19,6 @@ npm run lint:fix     # Fix what can be fixed automatically
 npm run storybook    # Storybook on http://localhost:6006
 ```
 
-Run `git config blame.ignoreRevsFile .git-blame-ignore-revs` once, so `git blame` skips commits that only change formatting. GitHub does it on its own.
-
 ## Structure
 
 | Path                            | Purpose                                                                 |
