@@ -1,5 +1,3 @@
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Вибори Голови студентської ради міста Полтави"
-
 import photoBox from 'components/gallery/photoBox.module.scss'
 import { ArticleHeader } from 'components/ArticleHeader'
 import { WithSidebar } from 'components/WithSidebar'
@@ -9,6 +7,9 @@ import photo0161 from './assets/104-news-2020-07-22/DSC_0161.JPG?url'
 import photo0164 from './assets/104-news-2020-07-22/DSC_0164.JPG?url'
 import photo0636 from './assets/104-news-2020-07-22/DSC_0636.JPG?url'
 import photo2725 from './assets/104-news-2020-07-22/IMG_2725.JPG?url'
+
+export const title =
+  'ПІБ МНТУ - Полтавський інститут Бізнесу - Вибори Голови студентської ради міста Полтави'
 
 export default () => {
   return (

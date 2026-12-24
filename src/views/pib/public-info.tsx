@@ -1,8 +1,9 @@
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Ліцензія та сертифікати"
-
 import { PageHeader } from 'components/PageHeader'
 import { WithSidebar } from 'components/WithSidebar'
 import { type FileItem, Files } from 'components/Files'
+
+export const title =
+  'ПІБ МНТУ - Полтавський інститут Бізнесу - Публічна інформація'
 
 const FILES: readonly FileItem[] = [
   {

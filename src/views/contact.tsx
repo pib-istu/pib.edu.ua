@@ -2,7 +2,8 @@ import { PageHeader } from 'components/PageHeader'
 import { WithSidebar } from 'components/WithSidebar'
 import rectorPhoto from './assets/contact/rector.jpg?url'
 import styles from './contact.module.scss'
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Контакти"
+
+export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Контакти'
 
 export default () => {
   return (

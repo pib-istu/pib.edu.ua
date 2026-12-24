@@ -1,11 +1,12 @@
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Військова кафедра"
-
 import { PageHeader } from 'components/PageHeader'
 import { WithSidebar } from 'components/WithSidebar'
 import ReadyBanner from 'components/ReadyBanner'
 import studentsPhoto from './assets/military/students.jpg?url'
 import lozaPhoto from './assets/military/loza.jpg?url'
 import styles from './military.module.scss'
+
+export const title =
+  'ПІБ МНТУ - Полтавський інститут Бізнесу - Військова кафедра'
 
 export default () => {
   return (

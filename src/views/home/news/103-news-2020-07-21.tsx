@@ -1,5 +1,3 @@
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Проведення свята для дітей в реабілітаційному центрі з ураженнями нервової системи"
-
 import photoBox from 'components/gallery/photoBox.module.scss'
 import { ArticleHeader } from 'components/ArticleHeader'
 import { WithSidebar } from 'components/WithSidebar'
@@ -22,6 +20,9 @@ import photo20191220105150 from './assets/103-news-2020-07-21/20191220_105150.jp
 import photo20191220105216 from './assets/103-news-2020-07-21/20191220_105216.jpg?url'
 import photo20191220105305 from './assets/103-news-2020-07-21/20191220_105305.jpg?url'
 import photo20191220105356 from './assets/103-news-2020-07-21/20191220_105356.jpg?url'
+
+export const title =
+  'ПІБ МНТУ - Полтавський інститут Бізнесу - Проведення свята для дітей в реабілітаційному центрі з ураженнями нервової системи'
 
 export default () => {
   return (

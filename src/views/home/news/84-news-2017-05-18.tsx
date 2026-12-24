@@ -1,7 +1,8 @@
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Результати науково-практичної конференції «Актуальні проблеми розвитку сучасної науки»"
-
 import { ArticleHeader } from 'components/ArticleHeader'
 import { WithSidebar } from 'components/WithSidebar'
+
+export const title =
+  'ПІБ МНТУ - Полтавський інститут Бізнесу - Результати науково-практичної конференції «Актуальні проблеми розвитку сучасної науки»'
 
 export default () => {
   return (

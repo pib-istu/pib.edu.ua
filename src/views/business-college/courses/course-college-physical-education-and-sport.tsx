@@ -1,10 +1,11 @@
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Фізична культура і спорт"
-
 import { Course } from 'components/Course'
 import { PageHeader } from 'components/PageHeader'
 import { SectionHeading } from 'components/SectionHeading'
 import { WithSidebar } from 'components/WithSidebar'
 import illustration from '../../assets/courses/physical-education-and-sport.jpg?url'
+
+export const title =
+  'ПІБ МНТУ - Полтавський інститут Бізнесу - Бізнес-коледж - Фізична культура і спорт'
 
 export default () => (
   <WithSidebar shouldShowSidebar={true}>

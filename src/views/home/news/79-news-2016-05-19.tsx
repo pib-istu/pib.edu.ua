@@ -1,9 +1,10 @@
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Конференція 2016 «Актуальні проблеми розвитку сучасної науки»"
-
 import { ArticleHeader } from 'components/ArticleHeader'
 import { NewsPhotos } from 'components/gallery/NewsPhotos'
 import { WithSidebar } from 'components/WithSidebar'
 import { PHOTOS } from '../../other/gallery/category/31-news-2016-05-19'
+
+export const title =
+  'ПІБ МНТУ - Полтавський інститут Бізнесу - Конференція 2016 «Актуальні проблеми розвитку сучасної науки»'
 
 export default () => {
   return (

@@ -17,10 +17,7 @@ export const getStaticPaths = () =>
 type Props = InferGetStaticPropsType<typeof getStaticPaths>
 
 const { pathname, view } = Astro.props
-const {
-  default: View,
-  title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Головна',
-} = view
+const { default: View, title } = view
 ---
 
 <!doctype html>

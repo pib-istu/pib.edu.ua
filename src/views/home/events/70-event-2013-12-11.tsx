@@ -1,8 +1,9 @@
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Конференція на тему «Сучасні тенденції розвитку українського суспільства в ХXІ столітті: погляд молоді»"
-
 import { ArticleHeader } from 'components/ArticleHeader'
 import { PageHeader } from 'components/PageHeader'
 import { WithSidebar } from 'components/WithSidebar'
+
+export const title =
+  'ПІБ МНТУ - Полтавський інститут Бізнесу - Конференція на тему «Сучасні тенденції розвитку українського суспільства в ХXІ столітті: погляд молоді»'
 
 export default () => {
   return (

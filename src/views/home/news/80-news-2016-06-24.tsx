@@ -1,5 +1,3 @@
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Акредитація спеціальності «Розробка програмного забезпечення»"
-
 import { ArticleHeader } from 'components/ArticleHeader'
 import { WithSidebar } from 'components/WithSidebar'
 import scan1 from './assets/80-news-2016-06-24/scan-1.jpg?url'
@@ -23,6 +21,9 @@ import scan18 from './assets/80-news-2016-06-24/scan-18.jpg?url'
 import scan19 from './assets/80-news-2016-06-24/scan-19.jpg?url'
 import scan20 from './assets/80-news-2016-06-24/scan-20.jpg?url'
 import scan21 from './assets/80-news-2016-06-24/scan-21.jpg?url'
+
+export const title =
+  'ПІБ МНТУ - Полтавський інститут Бізнесу - Акредитація спеціальності «Розробка програмного забезпечення»'
 
 export default () => {
   return (

@@ -1,9 +1,9 @@
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Про ПІБ МНТУ"
-
 import { PageHeader } from 'components/PageHeader'
 import { WithSidebar } from 'components/WithSidebar'
 import ReadyBanner from 'components/ReadyBanner'
 import styles from './about.module.scss'
+
+export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Про ПІБ МНТУ'
 
 export default () => {
   return (

@@ -1,8 +1,8 @@
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - ЗНО-2019"
-
 import { HighlightLink } from 'components/HighlightLink'
 import { ArticleHeader } from 'components/ArticleHeader'
 import { WithSidebar } from 'components/WithSidebar'
+
+export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - ЗНО-2019'
 
 export default () => {
   return (

@@ -1,9 +1,10 @@
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Юридична клініка"
-
 import { PageHeader } from 'components/PageHeader'
 import { SectionHeading } from 'components/SectionHeading'
 import { WithSidebar } from 'components/WithSidebar'
 import styles from './juridical-help.module.scss'
+
+export const title =
+  'ПІБ МНТУ - Полтавський інститут Бізнесу - Юридична клініка'
 
 export default () => {
   return (

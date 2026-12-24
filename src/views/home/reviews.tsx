@@ -1,5 +1,3 @@
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Відгуки"
-
 import { PageHeader } from 'components/PageHeader'
 import { Opinion } from 'components/Opinion'
 import { WithSidebar } from 'components/WithSidebar'
@@ -9,6 +7,8 @@ import lavkaPhoto from '../../assets/opinions/I-Lavka.jpg?url'
 import gromikPhoto from '../../assets/opinions/Y-Gromik.jpg?url'
 import nechupienkoPhoto from '../../assets/opinions/E-Nechupienko.jpg?url'
 import styles from './reviews.module.scss'
+
+export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Відгуки'
 
 export default () => {
   return (

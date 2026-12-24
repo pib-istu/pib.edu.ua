@@ -1,9 +1,9 @@
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - День знань 2013"
-
 import { ArticleHeader } from 'components/ArticleHeader'
 import { NewsPhotos } from 'components/gallery/NewsPhotos'
 import { WithSidebar } from 'components/WithSidebar'
 import { PHOTOS } from '../../other/gallery/category/30-news-2013-09-02'
+
+export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - День знань 2013'
 
 export default () => {
   return (

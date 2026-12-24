@@ -1,5 +1,3 @@
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Захід до Міжнародного жіночого дня"
-
 import photoBox from 'components/gallery/photoBox.module.scss'
 import { ArticleHeader } from 'components/ArticleHeader'
 import { WithSidebar } from 'components/WithSidebar'
@@ -8,6 +6,9 @@ import photo9508 from './assets/101-news-2020-07-19/IMG_9508.JPG?url'
 import photo9543 from './assets/101-news-2020-07-19/IMG_9543.JPG?url'
 import photo9561 from './assets/101-news-2020-07-19/IMG_9561.JPG?url'
 import photo9572 from './assets/101-news-2020-07-19/IMG_9572.JPG?url'
+
+export const title =
+  'ПІБ МНТУ - Полтавський інститут Бізнесу - Захід до Міжнародного жіночого дня'
 
 export default () => {
   return (

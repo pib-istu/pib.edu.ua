@@ -1,5 +1,3 @@
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Похід в Музей військових конфліктів"
-
 import photoBox from 'components/gallery/photoBox.module.scss'
 import { ArticleHeader } from 'components/ArticleHeader'
 import { WithSidebar } from 'components/WithSidebar'
@@ -18,6 +16,9 @@ import photo12 from './assets/102-news-2020-07-20/12.jpg?url'
 import photo13 from './assets/102-news-2020-07-20/13.jpg?url'
 import photo14 from './assets/102-news-2020-07-20/14.jpg?url'
 import photo15 from './assets/102-news-2020-07-20/15.jpg?url'
+
+export const title =
+  'ПІБ МНТУ - Полтавський інститут Бізнесу - Похід в Музей військових конфліктів'
 
 export default () => {
   return (
