@@ -7,13 +7,16 @@ if (button) {
 
   button.addEventListener('click', () => popup.toggle())
 
-  document.addEventListener('click', ({ target }) => {
+  const closeFromOutside = ({ target }: Event) => {
     const isInside =
       target instanceof Node &&
       (button.contains(target) || popup.content.contains(target))
 
     if (!isInside) popup.toggle(false)
-  })
+  }
+
+  document.addEventListener('click', closeFromOutside)
+  document.addEventListener('focusin', closeFromOutside)
 
   document.addEventListener('keydown', ({ key }) => {
     if (key !== 'Escape' || !popup.isOpen) return

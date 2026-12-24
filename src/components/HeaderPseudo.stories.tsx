@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect, fn, userEvent } from 'storybook/test'
+import { expect, fn, userEvent, within } from 'storybook/test'
 
 import { waitUntilHidden, waitUntilShown } from '../../.storybook/play'
 import HeaderPseudo from './HeaderPseudo'
@@ -69,6 +69,22 @@ export const Open: Story = {
     await new Promise((resolve) => setTimeout(resolve, 500))
     observer.disconnect()
     await expect(onHide).not.toHaveBeenCalled()
+    await waitUntilShown(file)
+
+    // Focus moves on from the last link. Outside of a full header, nothing else can get it
+    const lastLink = within(popup ?? canvasElement)
+      .getAllByRole('link')
+      .at(-1)
+    const outside = document.createElement('button')
+
+    canvasElement.append(outside)
+    lastLink?.focus()
+    await waitUntilShown(file)
+    await userEvent.tab()
+    await waitUntilHidden(file)
+    outside.remove()
+
+    await userEvent.click(trigger)
     await waitUntilShown(file)
 
     await userEvent.tab()

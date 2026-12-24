@@ -50,6 +50,13 @@ export class Disclosure {
 
     this.#animation?.cancel()
     this.button.setAttribute('aria-expanded', String(isOpen))
+
+    // Browsers from 2022 can't keep focus out of content that is still closing
+    if (!isOpen && !('inert' in HTMLElement.prototype)) {
+      this.content.hidden = true
+      return
+    }
+
     this.content.hidden = false
     // Otherwise focus could move into content that is about to disappear
     this.content.inert = !isOpen
