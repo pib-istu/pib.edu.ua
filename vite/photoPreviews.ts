@@ -1,4 +1,5 @@
-import { basename, relative } from 'node:path'
+import { existsSync } from 'node:fs'
+import { parse, relative } from 'node:path'
 import sharp from 'sharp'
 import type { Plugin } from 'vite'
 
@@ -12,13 +13,23 @@ const SIZES = {
 
 const IMPORT_REGEX = /^(?<file>[^?]+)\?(?<size>preview|square-preview)$/
 
-const createPreview = (file: string, size: keyof typeof SIZES) =>
+interface Preview {
+  readonly file: string
+  readonly size: keyof typeof SIZES
+}
+
+const createPreview = ({ file, size }: Preview) =>
   sharp(file)
     // Browsers apply the rotation stored in the original too
     .autoOrient()
     .resize({ ...SIZES[size], fit: 'cover' })
     .jpeg({ quality: 80 })
     .toBuffer()
+    .catch((error: unknown) => {
+      throw new Error(`Unreadable photo ${file}: ${String(error)}`, {
+        cause: error,
+      })
+    })
 
 /**
  * Makes small copies of photos: `import preview from './photo.jpg?preview'` gives the URL of one.
@@ -28,7 +39,7 @@ const createPreview = (file: string, size: keyof typeof SIZES) =>
  */
 export const photoPreviews = (): Plugin => {
   /** Previews that the development server creates when a browser asks for them */
-  const previews = new Map<string, () => Promise<Buffer>>()
+  const previews = new Map<string, Preview>()
   let isBuild = false
   let root = ''
   let base = ''
@@ -56,35 +67,40 @@ export const photoPreviews = (): Plugin => {
         if (isBuild) {
           const reference = this.emitFile({
             type: 'asset',
-            name: basename(file),
+            name: `${parse(file).name}.jpg`,
             originalFileName: `${path}?${size}`,
-            source: await createPreview(file, size),
+            source: await createPreview({ file, size }),
           })
 
-          // Vite replaces it with the final URL, as in its own modules of assets
-          return `export default "__VITE_ASSET__${reference}__"`
+          return `export default import.meta.ROLLUP_FILE_URL_${reference}`
         }
 
         const url = encodeURI(`${base}@photo-previews/${size}/${path}`)
 
-        previews.set(url, () => createPreview(file, size))
+        previews.set(url, { file, size })
         return `export default ${JSON.stringify(url)}`
       },
     },
 
     configureServer({ middlewares }) {
       middlewares.use((request, response, next) => {
-        const create = previews.get(request.url ?? '')
+        const [url = ''] = request.url?.split('?') ?? []
+        const preview = previews.get(url)
 
-        if (!create) {
+        if (!preview) {
           next()
           return
         }
 
+        if (!existsSync(preview.file)) {
+          response.writeHead(404).end()
+          return
+        }
+
         response.setHeader('Cache-Control', 'no-cache')
-        create()
-          .then((preview) =>
-            response.setHeader('Content-Type', 'image/jpeg').end(preview),
+        createPreview(preview)
+          .then((data) =>
+            response.setHeader('Content-Type', 'image/jpeg').end(data),
           )
           .catch((error: unknown) => {
             console.error('Failed to create a preview', error)

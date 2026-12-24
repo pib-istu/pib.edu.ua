@@ -2,7 +2,7 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import sharp from 'sharp'
-import { build, createServer } from 'vite'
+import { build, createServer, type ViteDevServer } from 'vite'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
 import { photoPreviews } from './photoPreviews'
@@ -116,31 +116,83 @@ describe('photoPreviews', () => {
     )
   })
 
-  it('creates previews on request in development', async () => {
-    const server = await createServer({
-      root,
-      configFile: false,
-      logLevel: 'error',
-      plugins: [photoPreviews()],
-      server: { port: 0, ws: false, watch: null },
-    })
+  it('names previews of other formats after the format of the preview', async () => {
+    await writeFile(
+      path.join(root, 'photo.png'),
+      await sharp(await createRotatedPhoto())
+        .png()
+        .toBuffer(),
+    )
+    await writeFile(
+      path.join(root, 'entry.js'),
+      `export { default } from './photo.png?preview'`,
+    )
 
-    try {
+    const files = await buildFiles()
+
+    expect(files.map(({ fileName }) => path.extname(fileName))).toContain(
+      '.jpg',
+    )
+    expect(files.map(({ fileName }) => path.extname(fileName))).not.toContain(
+      '.png',
+    )
+  })
+
+  it('names the photo that is corrupt', async () => {
+    await writeFile(path.join(root, 'photo (1).jpg'), 'Not a photo')
+
+    await expect(buildFiles()).rejects.toThrow(
+      /Unreadable photo .*photo \(1\)\.jpg/,
+    )
+  })
+
+  describe('in development', () => {
+    const PHOTO = '100% (1).jpg'
+    let server: ViteDevServer
+    let url: URL
+
+    beforeEach(async () => {
+      await writeFile(path.join(root, PHOTO), await createRotatedPhoto())
+      await writeFile(
+        path.join(root, 'entry.js'),
+        `export { default as preview } from './${PHOTO}?preview'`,
+      )
+      server = await createServer({
+        root,
+        configFile: false,
+        logLevel: 'error',
+        plugins: [photoPreviews()],
+        server: { port: 0, ws: false, watch: null },
+      })
       await server.listen()
 
       const { preview } = await server.ssrLoadModule('/entry.js')
-      const response = await fetch(
-        new URL(String(preview), server.resolvedUrls?.local[0]),
-      )
 
-      expect(response.headers.get('Content-Type')).toBe('image/jpeg')
-      expect(await readPreview(await response.bytes())).toEqual({
-        size: [162, 140],
-        top: 'red',
-        bottom: 'blue',
-      })
-    } finally {
-      await server.close()
-    }
+      url = new URL(String(preview), server.resolvedUrls?.local[0])
+    })
+
+    afterEach(() => server.close())
+
+    it.each(['', '?t=1'])(
+      'creates a preview on request with "%s"',
+      async (query) => {
+        const response = await fetch(`${url.href}${query}`)
+
+        expect(response.headers.get('Content-Type')).toBe('image/jpeg')
+        expect(await readPreview(await response.bytes())).toEqual({
+          size: [162, 140],
+          top: 'red',
+          bottom: 'blue',
+        })
+      },
+    )
+
+    it('has no preview of a removed photo', async () => {
+      expect((await fetch(url)).status).toBe(200)
+
+      await rm(path.join(root, PHOTO))
+
+      expect((await fetch(url)).status).toBe(404)
+    })
   })
 })
