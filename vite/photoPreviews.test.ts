@@ -56,7 +56,8 @@ describe('photoPreviews', () => {
     await writeFile(
       path.join(root, 'entry.js'),
       `export { default as preview } from './photo (1).jpg?preview'
-      export { default as square } from './photo (1).jpg?square-preview'`,
+      export { default as square } from './photo (1).jpg?square-preview'
+      export { default as page } from './photo (1).jpg?page-preview'`,
     )
   })
 
@@ -101,9 +102,10 @@ describe('photoPreviews', () => {
       expect.arrayContaining([
         { size: [162, 140], top: 'red', bottom: 'blue' },
         { size: [121, 121], top: 'red', bottom: 'blue' },
+        { size: [155, 213], top: 'red', bottom: 'blue' },
       ]),
     )
-    expect(previews).toHaveLength(2)
+    expect(previews).toHaveLength(3)
 
     for (const { url } of previews) expect(code.join('\n')).toContain(url)
   })

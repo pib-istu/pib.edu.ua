@@ -1,8 +1,8 @@
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - ЗНО-2019"
-
 import { HighlightLink } from 'components/HighlightLink'
 import { ArticleHeader } from 'components/ArticleHeader'
 import { WithSidebar } from 'components/WithSidebar'
+
+export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - ЗНО-2019'
 
 export default () => {
   return (
@@ -12,6 +12,7 @@ export default () => {
           date="01.01.2019"
           title="ЗНО-2019"
           href="/home/news/87-news-2019-01-01"
+          level={1}
         />
         <p>Шановні студенти!</p>
         <p>Надаємо загальну інформацію щодо ЗНО-2019.</p>

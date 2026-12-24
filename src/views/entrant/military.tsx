@@ -1,5 +1,3 @@
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Військова кафедра"
-
 import { PageHeader } from 'components/PageHeader'
 import { WithSidebar } from 'components/WithSidebar'
 import ReadyBanner from 'components/ReadyBanner'
@@ -7,15 +5,15 @@ import studentsPhoto from './assets/military/students.jpg?url'
 import lozaPhoto from './assets/military/loza.jpg?url'
 import styles from './military.module.scss'
 
+export const title =
+  'ПІБ МНТУ - Полтавський інститут Бізнесу - Військова кафедра'
+
 export default () => {
   return (
     <WithSidebar shouldShowSidebar={true}>
       <PageHeader>Військова кафедра </PageHeader>
       <a
-        style={{}}
-        className="thumbnail"
         href={studentsPhoto}
-        rel="lightbox[11]"
         title="Студенти військової кафедри"
         target="_blank"
       >
@@ -46,7 +44,9 @@ export default () => {
         <span className="bold">молодший лейтенант запасу</span>.
       </p>
       <div className={styles.requirements}>
-        <h3>Студентам до початку конкурсного відбору необхідно:</h3>
+        <h2 className={styles.requirementsTitle}>
+          Студентам до початку конкурсного відбору необхідно:
+        </h2>
         <ul className={`list-dots ${styles.requirementList}`}>
           <li>
             подати заяву на ім’я декана факультету (директора інституту) про
@@ -75,10 +75,7 @@ export default () => {
       </div>
       <div className={styles.portrait}>
         <a
-          style={{}}
-          className="thumbnail"
           href={lozaPhoto}
-          rel="lightbox[11]"
           title="Голова Факультету військової підготовки, полковник Лоза Олександр Михайлович"
           target="_blank"
         >

@@ -4,7 +4,8 @@ import { PageHeader } from 'components/PageHeader'
 import ReadyBanner from 'components/ReadyBanner'
 import { WithSidebar } from 'components/WithSidebar'
 import styles from './about.module.scss'
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Бізнес-коледж"
+
+export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Бізнес-коледж'
 
 export default () => {
   return (

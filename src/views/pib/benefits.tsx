@@ -1,5 +1,3 @@
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Чому ПІБ МНТУ"
-
 import type { FC, PropsWithChildren } from 'react'
 
 import { PageHeader } from 'components/PageHeader'
@@ -7,6 +5,8 @@ import { WithSidebar } from 'components/WithSidebar'
 import { QuoteMark } from 'components/QuoteMark'
 import ReadyBanner from 'components/ReadyBanner'
 import styles from './benefits.module.scss'
+
+export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Чому ПІБ МНТУ'
 
 interface BenefitProps {
   /** Links from other pages lead to it */
@@ -25,8 +25,9 @@ const Benefit: FC<PropsWithChildren<BenefitProps>> = ({
     <ul className={styles.benefit}>
       <li className={`${styles.icon} ${iconClassName}`} />
       <li className={styles.description}>
-        <a id={id} />
-        <h2 className={styles.title}>{title}</h2>
+        <h2 id={id} className={styles.title}>
+          {title}
+        </h2>
         {children}
       </li>
     </ul>

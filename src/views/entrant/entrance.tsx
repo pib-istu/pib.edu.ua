@@ -9,7 +9,9 @@ import { EntranceSection1 } from 'components/entrant/entrance/EntranceSection1'
 import { EntranceSection2 } from 'components/entrant/entrance/EntranceSection2'
 import { EntranceSection3 } from 'components/entrant/entrance/EntranceSection3'
 import { WithSidebar } from 'components/WithSidebar'
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Абітурієнту"
+
+export const title =
+  'ПІБ МНТУ - Полтавський інститут Бізнесу - Вступ до ПІБ МНТУ'
 
 export default () => {
   return (

@@ -79,7 +79,7 @@ export default () => {
             <Opinion
               photoSrc={lavkaPhoto}
               photoTitle='Лавка Ірина, ПАТ " Альфа-банк", спеціаліст відділу забезпечення продаж '
-              photoAlt="Лавка Ірина, ПАТ "
+              photoAlt='Лавка Ірина, ПАТ " Альфа-банк", спеціаліст відділу забезпечення продаж'
               isCompact
               author={
                 <>

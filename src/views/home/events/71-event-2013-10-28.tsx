@@ -1,8 +1,9 @@
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Тиждень іноземної мови"
-
 import { ArticleHeader } from 'components/ArticleHeader'
 import { PageHeader } from 'components/PageHeader'
 import { WithSidebar } from 'components/WithSidebar'
+
+export const title =
+  'ПІБ МНТУ - Полтавський інститут Бізнесу - Тиждень іноземної мови'
 
 export default () => {
   return (

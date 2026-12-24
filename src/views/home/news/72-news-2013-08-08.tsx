@@ -1,9 +1,10 @@
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Чемпіонат світу з  підводного спорту 2013"
-
 import { ArticleHeader } from 'components/ArticleHeader'
 import { NewsPhotos } from 'components/gallery/NewsPhotos'
 import { WithSidebar } from 'components/WithSidebar'
 import { PHOTOS } from '../../other/gallery/category/29-news-2013-08-08'
+
+export const title =
+  'ПІБ МНТУ - Полтавський інститут Бізнесу - Чемпіонат світу з підводного спорту 2013'
 
 export default () => {
   return (
@@ -13,6 +14,7 @@ export default () => {
           date="08.08.2013"
           title="Чемпіонат світу з підводного спорту 2013"
           href="/home/news/72-news-2013-08-08"
+          level={1}
         />
         <p>
           8-9 серпня 2013 року в м. Казань (Росія) на{' '}

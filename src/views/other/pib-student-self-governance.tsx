@@ -1,8 +1,9 @@
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Студентське самоврядування"
-
 import { PageHeader } from 'components/PageHeader'
 import { WithSidebar } from 'components/WithSidebar'
 import { PersonCards } from 'components/other/PersonCards'
+
+export const title =
+  'ПІБ МНТУ - Полтавський інститут Бізнесу - Студентське самоврядування інституту'
 
 const PERSONS = [
   {
