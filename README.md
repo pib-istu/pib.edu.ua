@@ -19,7 +19,7 @@ Then:
 
 ```bash
 npm start            # Development server on http://localhost:3000
-npm run build        # Production build into `dist/`, about 1.4 GB because of photos. Fails on broken links
+npm run build        # Production build into `dist/`, large because of photos. Fails on broken links
 npm run serve        # Serve the production build on http://localhost:3000
 npm run check:types  # Check types
 npm run lint         # Check code, styles and formatting
@@ -27,8 +27,6 @@ npm run lint:fix     # Fix what can be fixed automatically
 npm test             # Run all tests
 npm run storybook    # Storybook on http://localhost:6006
 ```
-
-Run `git config blame.ignoreRevsFile .git-blame-ignore-revs` once, so `git blame` skips commits that only change formatting. GitHub does it on its own.
 
 ### Several copies at once
 

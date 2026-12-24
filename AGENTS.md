@@ -45,7 +45,7 @@ Two TypeScript versions are installed on purpose: `@typescript/native` is TypeSc
 - `site` and `browser` can't import files of other projects. If both need a file, add it to `include` of `tsconfig.browser.json`, so it's checked in both environments
 - ESLint fails on a TypeScript file that belongs to no project. Tool configs are written in TypeScript where the tool can load it
 
-Photos of the gallery are about 1 GB, `public/` is about 250 MB, and every build copies both to `dist/`. Don't keep extra copies of `dist/`. Linters skip `public/`.
+Photos of the gallery and `public/` are large, and every build copies both to `dist/`. Don't keep extra copies of `dist/`. Linters skip `public/`.
 
 ## Architecture
 
@@ -289,7 +289,7 @@ ESLint and Stylelint check many of the rules above. They also check that `styles
 - `parameters.site.pathname` sets the current path, and `parameters.site.hasClientScript` runs `src/client.ts` after the component renders
 - Put at most one story with `hasClientScript` in a file, and put it last, because the client script runs once per page and Vitest uses one page per file
 - Steps for `play` functions are in `.storybook/play.ts`. `waitUntilShown` also waits until an animation is over and checks that nothing covers the element, so prefer it to `toBeVisible`. `forceHover` shows `:hover` styles, which `userEvent.hover` doesn't
-- Stories of whole pages live next to the view. Add one only for markup or styles that no other story has
+- Stories are for components. A whole page gets one, next to its view, only when the story has steps that need the page, such as opening its accordions
 
 ## Testing
 
