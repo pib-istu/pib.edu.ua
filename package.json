@@ -19,8 +19,6 @@
     "test:unit": "vitest run --project unit",
     "test:unit:watch": "vitest --project unit",
     "test:stories": "vitest run --project storybook",
-    "screenshots:save": "vitest run --mode screenshots --project storybook --update=all",
-    "screenshots:compare": "vitest run --mode screenshots --project storybook --update=none",
     "storybook": "storybook dev --port 6006",
     "build:storybook": "storybook build"
   },
