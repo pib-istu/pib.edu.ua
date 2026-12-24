@@ -38,6 +38,27 @@ export const Keyboard: Story = {
   },
 }
 
+/** The pointer rests on the next section, whose submenu opens in the same place */
+export const KeyboardAndPointer: Story = {
+  parameters: { site: { pathname: '/pib/about' } },
+  play: async ({ canvas }) => {
+    forceHover(canvas.getByText('Бізнес-коледж'))
+
+    // Focus opens the submenu with the next item
+    for (const name of ['Абітурієнту', 'Спеціальності', 'Психологія']) {
+      const [item] = canvas.getAllByText(name)
+
+      if (!item) throw new Error(`No item "${name}"`)
+
+      await waitUntilShown(item)
+      item.closest('a')?.focus()
+    }
+
+    // Still visible after its submenu and the hovered one are open
+    await waitUntilShown(canvas.getByText('Психологія'))
+  },
+}
+
 /** The third level is open, so the first and the second are too. The current page is next to the hovered item */
 export const Open: Story = {
   parameters: { site: { pathname: '/entrant/courses/course-psychology' } },

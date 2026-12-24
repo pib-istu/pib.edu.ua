@@ -38,7 +38,7 @@
     position: absolute;
     right: 17px;
     bottom: 14px;
-    z-index: -999;
+    z-index: -1;
     width: 60%;
     height: 1px;
     content: '';
@@ -99,9 +99,16 @@
 // Submenus
 // ========
 
+@mixin open($padding-top) {
+  padding-top: $padding-top;
+  margin-top: 0;
+  visibility: visible;
+  opacity: 1;
+}
+
 .submenu {
   position: absolute;
-  z-index: 9999;
+  z-index: 1;
   width: 280px;
   padding-bottom: 10px;
   visibility: hidden;
@@ -124,19 +131,24 @@
     background-color: #140000;
   }
 
-  .section:hover > &,
-  .section:has(:focus-visible) > & {
-    padding-top: 18px;
-    margin-top: 0;
-    visibility: visible;
-    opacity: 1;
+  .section:hover > & {
+    @include open(18px);
   }
 
-  .item:hover > &,
+  .item:hover > & {
+    @include open(4px);
+  }
+
+  // Apart from hover, because browsers from 2022 don't know `:has()` and skip the whole rule
+  .section:has(:focus-visible) > & {
+    // Over the submenu of another section, which opens under a resting pointer
+    z-index: 2;
+
+    @include open(18px);
+  }
+
   .item:has(:focus-visible) > & {
-    padding-top: 4px;
-    visibility: visible;
-    opacity: 1;
+    @include open(4px);
   }
 
   // Triangle that points at the menu bar

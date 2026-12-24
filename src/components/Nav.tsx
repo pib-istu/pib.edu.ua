@@ -102,7 +102,7 @@ const NavGroup: FC<NavParentProps> = (props) => {
 }
 
 export default () => (
-  <div className={styles.root}>
+  <nav className={styles.root} aria-label="Головне меню">
     <ul className={styles.list}>
       <NavSection title="Головна" to="/" match="/" shouldBeExact>
         <NavItem to="/home/news">Новини</NavItem>
@@ -234,5 +234,5 @@ export default () => (
         <NavItem to="/contact/email">Написати email ПІБ МНТУ</NavItem>
       </NavSection>
     </ul>
-  </div>
+  </nav>
 )
