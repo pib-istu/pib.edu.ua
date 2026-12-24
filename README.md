@@ -14,7 +14,12 @@ npm start            # Development server on http://localhost:3000
 npm run build        # Production build into `dist/`, about 1.4 GB because of `public/`
 npm run serve        # Serve the production build on http://localhost:3000
 npm run check:types  # Check types
+npm run lint         # Check code, styles and formatting
+npm run lint:fix     # Fix what can be fixed automatically
+npm run storybook    # Storybook on http://localhost:6006
 ```
+
+Run `git config blame.ignoreRevsFile .git-blame-ignore-revs` once, so `git blame` skips commits that only change formatting. GitHub does it on its own.
 
 ## Structure
 
@@ -31,6 +36,17 @@ To add a page, add a file to `src/views/`. It exports a component by default and
 
 React runs only during the build, so hooks such as `useEffect` and event handlers do nothing on the site. Put browser behaviour into a `*.client.ts` file next to the component and import it in `src/client.ts`.
 
+## Storybook
+
+Stories live next to their components in `<Component>.stories.tsx`. They get the site's stylesheets, fonts and images, so components look as they do on the site. Two story parameters recreate the page around a component:
+
+| Parameter      | Purpose                                                                                        |
+| -------------- | ---------------------------------------------------------------------------------------------- |
+| `pathname`     | Current path, for menus: `'/pib/about'`                                                        |
+| `clientScript` | Browser behaviour: `() => import('./FrontTeaser.client')`. Legacy scripts are loaded before it |
+
+Storybook is only for development and isn't published. `npm run build:storybook` skips photos and documents from `public/`; if a component needs another folder there, add it to `.storybook/main.ts`.
+
 ## Deployment
 
-Every push to `master` is built and deployed to production by [GitHub Actions](.github/workflows/build.yaml). Pull requests are only built.
+Every push to `master` is built and deployed to production by [GitHub Actions](.github/workflows/build.yaml). Pull requests are only checked and built.

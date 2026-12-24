@@ -17,13 +17,18 @@ npm run serve              # Serve the production build on port 3000
 npm run check:types        # All type checks
 npm run check:types:ts     # Only `.ts` and `.tsx`, with TypeScript 7
 npm run check:types:astro  # Only what `astro check` covers, with TypeScript 6
+npm run lint               # ESLint, Stylelint and Prettier
+npm run lint:fix           # The same, with automatic fixes
+npm run format             # Only Prettier
+npm run storybook          # Storybook on port 6006
+npm run build:storybook    # Static Storybook in storybook-static/, only to check that it builds
 ```
 
 Prefer npm scripts from `package.json` to running tools directly.
 
-Two TypeScript versions are installed on purpose: `@typescript/native` is TypeScript 7 and checks the code, while `typescript` stays on version 6 because `@astrojs/check` doesn't support 7 yet.
+Two TypeScript versions are installed on purpose: `@typescript/native` is TypeScript 7 and checks the code, while `typescript` stays on version 6 because `@astrojs/check` and `typescript-eslint` don't support 7 yet.
 
-`public/` is about 1.4 GB and every build copies it to `dist/`. Don't keep extra copies of `dist/`.
+`public/` is about 1.4 GB and every build copies it to `dist/`. Don't keep extra copies of `dist/`. Linters skip `public/`.
 
 ## Architecture
 
@@ -35,17 +40,19 @@ Two TypeScript versions are installed on purpose: `@typescript/native` is TypeSc
 | `src/routes.ts`             | List of views, used for pages and the sitemap                           |
 | `src/client.ts`             | Entry of the browser bundle                                             |
 | `src/pages/[...path].astro` | HTML document of every page                                             |
+| `src/legacyAssets.ts`       | Global stylesheets and legacy scripts, for the site and Storybook       |
 | `src/legacy.d.ts`           | Types of globals that scripts in `public/` create                       |
 | `public/`                   | Files copied to the site as they are                                    |
 
 - **Write TSX, not `.astro`.** `src/pages/[...path].astro` is the only `.astro` file. It exists because Astro can't route to `.tsx` and adds bundled scripts and styles only to a document written in `.astro`.
 - **A view** exports a component by default and, optionally, `title` and `Head`, a component with extra elements for `<head>`.
 - **Hooks with effects or state and event handlers do nothing**, because components never run in the browser. Put behaviour into `<Component>.client.ts` next to the component and import it in `src/client.ts`. Every page loads that bundle, so check that the elements exist before using them. An error in one module stops the modules after it. Only jQuery comes from a CDN and can be missing, so use it as `window.jQuery?.()`.
+- **Stories and tests** (`*.stories.tsx`, `*.test.tsx`) are excluded from pages in `src/routes.ts`.
 - **The current path** comes from `PathnameContext` and has no trailing slash, like links in the menus. Pages are built with the active links already marked.
 
 ### Legacy Code
 
-- The order of scripts and stylesheets in `[...path].astro` matters. MooTools owns `$` and jQuery is only available as `jQuery`.
+- The order of scripts and stylesheets in `src/legacyAssets.ts` and `[...path].astro` matters. MooTools owns `$` and jQuery is only available as `jQuery`.
 - Scripts in `public/` find elements by ID and class, for example `#icetabs92`, `.ice-main-item`, `.divslide` and `.toggleDiv`. Search `public/` before renaming an ID or a class.
 - Browsers cache CSS and JS for a year. After changing a file in `public/` that pages load, add or increase the `?v` in its URL.
 - Files without references in the code may still have links from other sites. Don't delete or rename anything in `public/media` or `public/images` unless asked to.
@@ -149,10 +156,10 @@ Keep one term per concept everywhere: component, prop, CSS class, element ID, fi
 
 ### Styling
 
-Styles are global CSS files in `public/assets/pib/css/`, listed in `src/pages/[...path].astro`.
+Styles are global CSS files in `public/assets/pib/css/`, listed in `src/legacyAssets.ts`. Stylelint checks CSS and SCSS in `src/`.
 
 - Keep selectors simple and flat
-- Use mobile-first media queries (`min-width`, not `max-width`)
+- Use mobile-first media queries (`width >= 600px`, not `width < 600px`)
 - Explain magic numbers with a comment
 - Prefer unitless `line-height` (`1.5`, not `24px`), so it scales with font size
 - Use `background-color` (not the `background` shorthand) when setting only a solid color
@@ -173,11 +180,24 @@ Styles are global CSS files in `public/assets/pib/css/`, listed in `src/pages/[.
 - **One named thing per file** - A file is named after the one thing it holds or the role it plays: `<Component>.tsx`, `<Component>.client.ts`, `<Component>.helpers.ts`. A lone helper, constant or type doesn't get a file of its own.
 - **Code lives with what it's about** - A helper, constant or type that only one file uses stays in that file. Code several files share sits at the narrowest scope that holds them.
 
+### Linters
+
+- Fix violations instead of disabling rules. If a rule doesn't fit the project, turn it off in the config with a reason
+- `eslint.config.ts` turns off some accessibility rules for listed files with legacy markup. Remove a file from the list when its markup is fixed, and don't add new ones
+
+## Storybook
+
+- Put stories next to the component in `<Component>.stories.tsx`. `.storybook/preview.tsx` adds the site's stylesheets
+- Many styles depend on the parent's ID. Recreate that parent in a decorator, as in `Nav.stories.tsx`
+- `parameters.pathname` sets the current path
+- `parameters.clientScript` runs `<Component>.client.ts` after the component renders, with legacy scripts loaded before it. The page reloads when such a story closes, because client scripts run once per page
+- Stylesheets that only some pages add, such as slider themes, belong in the story's decorator
+
 ## Verifying Changes
 
-There are no automated tests. After a change:
+There are no automated tests yet. After a change:
 
-1. Run `npm run check:types` and `npm run build`.
+1. Run `npm run check:types`, `npm run lint` and `npm run build`. If you touched components, stories or styles, also run `npm run build:storybook`.
 2. Open the affected pages from `npm run serve` in a browser and check the console for new errors.
 3. If you touched shared markup, styles or scripts, also check the home page sliders, the schedule popup in the top bar, the accordions on `/entrant/entrance/` and `/business-college/entrance/`, and the active menu items.
 
@@ -198,7 +218,7 @@ There are no automated tests. After a change:
 ### Pull Requests
 
 - Keep them small and focused. Don't mix features with refactoring
-- CI checks types and builds every pull request. Merging to `master` deploys to production
+- CI checks types, lints and builds the site and Storybook for every pull request. Merging to `master` deploys to production
 - The description is a self-contained, high-level summary:
 
   - **What changed**: the effect on the site, not code mechanics
