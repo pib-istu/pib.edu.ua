@@ -31,40 +31,43 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-/** Slides move in and out of the frame, so only the shown one is aligned with it */
-const findShownTitle = (canvasElement: HTMLElement) => {
-  const frame = canvasElement.querySelector('.ice-main-wapper')
-  const slides = Array.from(canvasElement.querySelectorAll('.ice-main-item'))
-  const shownSlide = slides.find(
-    (slide) =>
-      slide.getBoundingClientRect().top === frame?.getBoundingClientRect().top,
-  )
-
-  return shownSlide?.querySelector('h3')?.textContent
-}
-
 export const Default: Story = {
   play: async ({ canvas, canvasElement }) => {
-    const getNavItem = (name: string) =>
-      canvas.getByRole('heading', { level: 4, name })
+    const frame = canvasElement.querySelector('.ice-main-wapper')
+    const slides = Array.from(canvasElement.querySelectorAll('.ice-main-item'))
+    const [first, second] = canvas
+      .getAllByRole('listitem')
+      .map((navItem, index) => ({ navItem, slide: slides[index] }))
 
-    const waitForSlide = (name: string) =>
+    if (!first || !second) throw new Error('The slider needs two slides')
+
+    /** Slides move in and out of the frame, so only the shown one fills it */
+    const findShownSlides = () => {
+      const area = JSON.stringify(frame?.getBoundingClientRect())
+
+      return slides.filter(
+        (slide) => JSON.stringify(slide.getBoundingClientRect()) === area,
+      )
+    }
+
+    const waitForSlide = ({ navItem, slide }: typeof first) =>
       waitFor(
         async () => {
-          await expect(getNavItem(name).closest('li')).toHaveClass('active')
-          await expect(findShownTitle(canvasElement)).toBe(name)
+          await expect(navItem).toHaveClass('active')
+          await expect(findShownSlides()).toEqual([slide])
+          await expect(slide).toBeVisible()
         },
         // The slider starts 2 seconds after its script loads, and slides change on their own every 8 seconds
         { timeout: 5_000 },
       )
 
-    await waitForSlide('Вступ 2025')
+    await waitForSlide(first)
 
-    await userEvent.click(getNavItem('6 кроків для вступу'))
-    await waitForSlide('6 кроків для вступу')
+    await userEvent.click(second.navItem)
+    await waitForSlide(second)
 
     // Back to the first slide, so the story ends as it starts
-    await userEvent.click(getNavItem('Вступ 2025'))
-    await waitForSlide('Вступ 2025')
+    await userEvent.click(first.navItem)
+    await waitForSlide(first)
   },
 }
