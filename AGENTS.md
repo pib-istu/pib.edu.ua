@@ -42,7 +42,7 @@ Two TypeScript versions are installed on purpose: `@typescript/native` is TypeSc
 | `tsconfig.browser.json` | `src/client.ts`, `*.client.ts` and files they share with views | The DOM and legacy globals       |
 | `tsconfig.astro.json`   | `src/pages/`, `src/middleware.ts`                              | Node.js, Astro's modules         |
 | `tsconfig.test.json`    | Unit tests, stories, `.storybook/`                             | The DOM, Node.js, legacy globals |
-| `tsconfig.tooling.json` | `*.config.ts`, `.storybook/main.ts`                            | Node.js                          |
+| `tsconfig.tooling.json` | `*.config.ts`, `stylelint/`, Node.js files of `.storybook/`    | Node.js                          |
 
 - Components can use neither the DOM nor Node.js, because they render in Node.js during the build and in a browser in Storybook
 - `site` and `browser` can't import files of other projects. If both need a file, add it to `include` of `tsconfig.browser.json`, so it's checked in both environments
@@ -88,7 +88,9 @@ Keep existing URLs, including the trailing slash, `/sitemap.xml` and `/404.html`
 - Read files before modifying them and understand the existing code first
 - Use `zod` to validate unknown input, such as API responses. Import `zod/mini` in code for the browser to keep the bundle small
 - Create a story file next to every new component
-- Mark temporary solutions with `@todo` comments explaining why
+- Check a pattern in legacy code before copying it: much of it doesn't follow these rules
+- Keep changes within the task's scope
+- Give temporary solutions and workarounds a `@todo` comment with the reason, the intended fix and when to remove them
 - Add a comment explaining the reason for every `preventDefault()` or `stopPropagation()` call
 
 ### When Removing Code
@@ -104,6 +106,7 @@ Keep one term per concept everywhere: component, prop, CSS class, element ID, fi
 - Introduce security vulnerabilities (XSS, injection, OWASP top 10)
 - Skip TypeScript types or use `any` without justification
 - Commit `.env` files or secrets. The repository is public
+- Commit changes of instruction files, such as `AGENTS.md`, unless asked to
 - Push directly to `master`: it deploys to production
 
 ### Prefer
@@ -168,7 +171,8 @@ Keep one term per concept everywhere: component, prop, CSS class, element ID, fi
   ```
 
 - **`const` arrow functions** - Write `const foo = () => {}`, not `function foo() {}`. Use `function` only where an arrow can't work (own `this`, generators, overloads).
-- **Classes for state and values** - State with a lifecycle (changing fields, timers, listeners) is a class, not module-level `let` variables or a factory returning closures. A small utility around one timer can stay a function. Decoded API data stays plain, and a class is not a namespace for static functions.
+- **Classes for state and values** - State with a lifecycle (changing fields, timers, listeners) is a class, not module-level `let` variables or a factory returning closures. A small utility around one timer can stay a function. A function that works on a class's own data and rules is its method, while a decision of the caller stays with the caller. Decoded API data stays plain, and a class is not a namespace for static functions.
+- **Clean up timers and listeners** - Remove them when an interaction ends or starts again, so a late callback can't change a newer one.
 
 ### Naming
 
@@ -216,7 +220,7 @@ New styles go into SCSS modules, `<Component>.module.scss` next to the component
   ```
 
 - Style variants are modifier classes, such as `.isActive` above
-- **CSS custom properties need a reason.** Use one only when plain CSS can't do the job otherwise: for a value that a script or an inline style sets in the browser, or one that descendants must inherit. Don't use them to pass colors, gradients or sizes of a variant from `.root` to a child, or to name a value used once. Put each changed declaration with the element it changes: `.face { .compact & { … } }`. For a fixed value that several rules share, use a SCSS variable
+- **CSS custom properties need a reason.** Use one only when plain CSS can't do the job otherwise: for a value that a script or an inline style sets in the browser, or one that descendants must inherit. Don't use them to pass colors, gradients or sizes of a variant from `.root` to a child, or to name a value used once. Put each changed declaration with the element it changes: `.face { .root.isCompact & { … } }`. For a fixed value that several rules share, use a SCSS variable
 - Don't override styles of a child component from its parent
 - Keep selectors simple and flat
 - Use mobile-first media queries (`width >= 600px`, not `width < 600px`)
@@ -227,13 +231,13 @@ New styles go into SCSS modules, `<Component>.module.scss` next to the component
 - Don't add CSS properties without a clear purpose
 - **Disabled elements**: Prefer `cursor: default` (not `not-allowed`) and `:disabled` (not a `.disabled` class) for native form elements
 - **Hover on disabled**: Use `&:hover:not(:disabled)`, so hover styles don't apply to disabled elements
-- Static SVG graphics live in `.svg` files next to the component that uses them, even when used once. Don't write them as inline `<svg>` markup or path strings
+- Static SVG graphics live in `.svg` files next to the component that uses them, even when used once. Don't write them as inline `<svg>` markup or path strings. Style them through classes inside the `.svg` file, and don't create a component that only draws one
 
 ### Error Handling
 
-- **Error messages** - Name the condition (`Connection timeout`) or the step that failed
+- **Error messages** - Name the condition (`Connection timeout`) or the step that failed. Don't start them with `Failed to`, because the log message already says that
 - **Handle once** - Either log an error or propagate it, not both
-- **Don't discard promises with `void`** - Catch and log instead: `promise.catch((error) => console.error('Failed to load the schedule', error))`
+- **Don't discard promises with `void`** - Catch and log instead: `promise.catch((error) => console.error('Failed to load the schedule', error))`. `void` is fine in tests and stories
 - **Error variable name** - Use `error`, not `err` or `e`
 
 ### Logging
@@ -241,9 +245,10 @@ New styles go into SCSS modules, `<Component>.module.scss` next to the component
 Browser scripts and the build log with `console`.
 
 - **Clear on its own** - A message makes sense without reading the code
-- **Levels** - `error` for a failed operation, `warn` when something is degraded but continues. Expected failures aren't errors
+- **Levels** - `error` for a failed operation, `warn` when something is degraded but continues, `info` for significant changes that help to understand a later failure. Expected failures aren't errors
 - **Changes, not state** - Log when something happens or changes, not the current state on every tick or event
 - **Format: "what happened: reason"** - Use a colon only before a reason: `Failed to load the schedule: the server has no folder for it`, but `Opened the schedule`, not `Schedule: opened`. Start failures with `Failed to X`, not `Unable to X`
+- **Actions and events** - Start with the verb for what the code does (`Opened the schedule`) and with the subject for what happens to it (`Slide changed from 1 to 2`)
 - **Tense** - Past for finished actions (`Loaded the schedule`), present participle for running ones (`Loading the schedule`). Describe transitions in plain words: `Slide changed from 1 to 2`, not `Slide: 1 -> 2`
 - **Searchable** - Every message has a static phrase, and the same event always gets the same message. Pass the error and noisy data as separate arguments: `console.error('Failed to load the schedule', error)`
 - **Names** - Call things as their components are called: "schedule" for `Schedule`, not "timetable"
@@ -253,6 +258,7 @@ Browser scripts and the build log with `console`.
 - **Group by purpose** - A folder holds one feature or concept, and its subfolders hold that concept's parts.
 - **One named thing per file** - A file is named after the one thing it holds or the role it plays: `<Component>.tsx`, `<Component>.client.ts`, `<Component>.helpers.ts`. Smaller pieces that several files share go into the shared file their folder already has. A lone helper, constant or type doesn't get a file of its own.
 - **Code lives with what it's about** - A helper, constant or type that only one file uses stays in that file. Code several files share sits at the narrowest scope that holds them.
+- **Match the code's scope** - Code that knows nothing about a feature is shared, such as `src/components/`. Code that fits one feature stays in its folder, including a component whose look suits only that feature.
 - **Follow the existing structure** - New code uses the folders and file names its surroundings already have, where they follow these rules.
 
 ### Linters
@@ -265,8 +271,8 @@ Browser scripts and the build log with `console`.
 - Put stories next to the component in `<Component>.stories.tsx`. `.storybook/preview.tsx` adds the site's stylesheets
 - Many styles depend on the parent's ID. Recreate that parent with a decorator from `.storybook/decorators.tsx`. They must match the markup of `App.tsx` and `OtherHeader.tsx`
 - `parameters.site.pathname` sets the current path
-- `parameters.site.clientScript` runs `<Component>.client.ts` after the component renders, with legacy scripts loaded before it. The page reloads when such a story closes, because client scripts run once per page
-- Behaviour tests of a component with a `clientScript` need one story per file. Vitest can't reload the page, so the client script runs only for the first story in a file
+- `parameters.site.hasClientScript` runs `src/client.ts` after the component renders, with legacy scripts loaded before it, as on the site. The page reloads when such a story closes, because client scripts run once per page
+- Put at most one story with `hasClientScript` in a file, and put it last. Vitest uses one page per file without reloading it, so the client script runs only once and legacy scripts stay loaded for the stories after it
 - Steps for `play` functions are in `.storybook/play.ts`. `waitUntilShown` also waits until an animation is over and checks that nothing covers the element, so prefer it to `toBeVisible`. `forceHover` shows `:hover` styles, which `userEvent.hover` doesn't
 - Stories of whole pages live next to the view. Add one only for markup or styles that no other story has
 - Stylesheets that only some pages add, such as slider themes, belong in the story's decorator
@@ -280,7 +286,7 @@ Vitest runs two projects from `vitest.config.ts`: `unit` in Node.js and `storybo
 - **Check the users of a component too.** After changing one, look at the stories of the components that use it, not only at its own
 - **Test logic and behaviour**: what visitors or other code can notice, not implementation details
 - **Test each decision once**, where it's made. Don't test that React rendered a prop, that a library works or that a constant equals itself. A component that only maps props to markup needs no test file, and coverage is no reason to add one
-- **Mocks are as strict as what they replace.** If the real call rejects unknown input, so does the mock. Otherwise it hides the mistake it should catch
+- **Mocks are as strict as what they replace.** If the real call rejects unknown input, so does the mock. Otherwise it hides the mistake it should catch. Take the accepted values from the real source where the test can read it
 - **Sample data** that several tests or stories share goes into `<Owner>.fixtures.ts` next to them
 - **No outside services.** The browser in tests reaches only `localhost`, and unit tests stub `fetch`. If a legacy script comes from a CDN, add its local copy to `.storybook/legacyAssets.ts`
 - **Break the code once** to see that a new test fails
@@ -330,6 +336,7 @@ Tests cover only a part of the site. After a change:
   - **Technical details**: only for decisions that aren't obvious from the diff, tricky edge cases or non-obvious implications
   - **Testing**: how the change was checked
   - **Scope boundaries**: what's intentionally left out or deferred
+  - **Review focus**: parts that need a careful look
   - **Visuals**: screenshots for visible changes
 
 - Update the title and description when pushing changes that affect the scope. Read the current description again before editing, so you don't override someone's edits
