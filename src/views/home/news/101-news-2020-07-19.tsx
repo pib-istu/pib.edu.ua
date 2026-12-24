@@ -1,27 +1,35 @@
 import { ArticleHeader } from 'components/ArticleHeader'
+import { findPhotos } from 'components/gallery/Album.helpers'
 import { NewsPhotos } from 'components/gallery/NewsPhotos'
 import { WithSidebar } from 'components/WithSidebar'
-import photo9494 from './assets/101-news-2020-07-19/IMG_9494.JPG?url'
-import preview9494 from './assets/101-news-2020-07-19/IMG_9494.JPG?whole-preview'
-import photo9508 from './assets/101-news-2020-07-19/IMG_9508.JPG?url'
-import preview9508 from './assets/101-news-2020-07-19/IMG_9508.JPG?whole-preview'
-import photo9543 from './assets/101-news-2020-07-19/IMG_9543.JPG?url'
-import preview9543 from './assets/101-news-2020-07-19/IMG_9543.JPG?whole-preview'
-import photo9561 from './assets/101-news-2020-07-19/IMG_9561.JPG?url'
-import preview9561 from './assets/101-news-2020-07-19/IMG_9561.JPG?whole-preview'
-import photo9572 from './assets/101-news-2020-07-19/IMG_9572.JPG?url'
-import preview9572 from './assets/101-news-2020-07-19/IMG_9572.JPG?whole-preview'
 
 export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Захід до Міжнародного жіночого дня'
 
-const PHOTOS = [
-  { original: photo9494, preview: preview9494 },
-  { original: photo9508, preview: preview9508 },
-  { original: photo9543, preview: preview9543 },
-  { original: photo9561, preview: preview9561 },
-  { original: photo9572, preview: preview9572 },
-]
+const PHOTOS = findPhotos(
+  '101-news-2020-07-19',
+  {
+    originals: import.meta.glob<string>('./*', {
+      base: './assets/101-news-2020-07-19',
+      query: '?url',
+      import: 'default',
+      eager: true,
+    }),
+    previews: import.meta.glob<string>('./*', {
+      base: './assets/101-news-2020-07-19',
+      query: '?whole-preview',
+      import: 'default',
+      eager: true,
+    }),
+  },
+  [
+    'IMG_9494.JPG',
+    'IMG_9508.JPG',
+    'IMG_9543.JPG',
+    'IMG_9561.JPG',
+    'IMG_9572.JPG',
+  ],
+)
 
 export default () => {
   return (

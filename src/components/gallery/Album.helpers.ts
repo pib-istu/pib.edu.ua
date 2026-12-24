@@ -12,7 +12,7 @@ interface AlbumUrls {
  * Fails the build when the files of an album and its list differ
  *
  * @param album Name of the album's folder, for errors
- * @param urls Results of `import.meta.glob` for the album's folder, with `?url` and `?preview`
+ * @param urls Results of `import.meta.glob` for the album's folder, with `?url` and a preview
  * @param names File names in the order of the album
  */
 export const findPhotos = (
