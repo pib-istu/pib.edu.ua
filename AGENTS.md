@@ -6,7 +6,7 @@ This file provides guidance to AI coding agents when working with code in this r
 
 Public website of the Poltava Institute of Business (pib.edu.ua): about 90 static pages in Ukrainian, ported from Joomla 2.5. Astro builds them from React components written in TSX. All content is written by hand in TSX; there is no CMS.
 
-React runs only at build time. The browser gets plain HTML, legacy scripts from `public/` and one small bundle built from `src/client.ts`.
+React runs only at build time. The browser gets plain HTML and one small bundle built from `src/client.ts`.
 
 ## Development Commands
 
@@ -36,13 +36,13 @@ Two TypeScript versions are installed on purpose: `@typescript/native` is TypeSc
 
 `tsconfig.json` only lists the projects below, so `check:types:ts` needs `tsc --build`. Shared options are in `tsconfig.base.json`. The configs only check types: Astro, Vite and Storybook do the building.
 
-| Project                 | Files                                                          | Can use                          |
-| ----------------------- | -------------------------------------------------------------- | -------------------------------- |
-| `tsconfig.site.json`    | Everything in `src/` that isn't listed below                   | Neither the DOM nor Node.js      |
-| `tsconfig.browser.json` | `src/client.ts`, `*.client.ts` and files they share with views | The DOM and legacy globals       |
-| `tsconfig.astro.json`   | `src/pages/`, `src/middleware.ts`                              | Node.js, Astro's modules         |
-| `tsconfig.test.json`    | Unit tests, stories, `.storybook/`                             | The DOM, Node.js, legacy globals |
-| `tsconfig.tooling.json` | `*.config.ts`, `stylelint/`, Node.js files of `.storybook/`    | Node.js                          |
+| Project                 | Files                                                          | Can use                     |
+| ----------------------- | -------------------------------------------------------------- | --------------------------- |
+| `tsconfig.site.json`    | Everything in `src/` that isn't listed below                   | Neither the DOM nor Node.js |
+| `tsconfig.browser.json` | `src/client.ts`, `*.client.ts` and files they share with views | The DOM                     |
+| `tsconfig.astro.json`   | `src/pages/`, `src/middleware.ts`                              | Node.js, Astro's modules    |
+| `tsconfig.test.json`    | Unit tests, stories, `.storybook/`                             | The DOM, Node.js            |
+| `tsconfig.tooling.json` | `*.config.ts`, `stylelint/`, Node.js files of `.storybook/`    | Node.js                     |
 
 - Components can use neither the DOM nor Node.js, because they render in Node.js during the build and in a browser in Storybook
 - `site` and `browser` can't import files of other projects. If both need a file, add it to `include` of `tsconfig.browser.json`, so it's checked in both environments
@@ -60,22 +60,21 @@ Two TypeScript versions are installed on purpose: `@typescript/native` is TypeSc
 | `src/routes.ts`             | List of views, used for pages and the sitemap                           |
 | `src/client.ts`             | Entry of the browser bundle                                             |
 | `src/pages/[...path].astro` | HTML document of every page                                             |
-| `src/legacyAssets.ts`       | Global stylesheets and legacy scripts, for the site and Storybook       |
-| `src/legacy.d.ts`           | Types of globals that scripts in `public/` create                       |
+| `src/global.scss`           | Fonts and default styles of elements                                    |
 | `src/assets/`               | Images that both components and views use, and all gallery photos       |
 | `public/`                   | Files copied to the site as they are                                    |
 
 - **Write TSX, not `.astro`.** `src/pages/[...path].astro` is the only `.astro` file. It exists because Astro can't route to `.tsx` and adds bundled scripts and styles only to a document written in `.astro`.
-- **A view** exports a component by default and, optionally, `title` and `Head`, a component with extra elements for `<head>`.
-- **Hooks with effects or state and event handlers do nothing**, because components never run in the browser. Put behaviour into `<Component>.client.ts` next to the component and import it in `src/client.ts`. Every page loads that bundle, so check that the elements exist before using them. An error in one module stops the modules after it. Only jQuery comes from a CDN and can be missing, so use it as `window.jQuery?.()`.
+- **A view** exports a component by default and, optionally, `title`.
+- **Hooks with effects or state and event handlers do nothing**, because components never run in the browser. Put behaviour into `<Component>.client.ts` next to the component and import it in `src/client.ts`. Every page loads that bundle, so check that the elements exist before using them. An error in one module stops the modules after it.
+- **Scripts find elements by `data-` attributes**, such as `data-teaser`, never by classes or by IDs written in the script. Styles don't use these attributes. Name them after what the element is, not after what the script does. State lives in attributes that assistive technology knows, such as `aria-expanded`, `aria-current`, `hidden` and `inert`, and both scripts and styles may use them.
+- **Content stays reachable without scripts.** Mark content that a script opens with `data-shown-without-script`, and the document shows it when `src/client.ts` can't run or breaks.
 - **Stories and tests** (`*.stories.tsx`, `*.test.tsx`) are excluded from pages in `src/routes.ts`.
 - **The current path** comes from `PathnameContext` and has no trailing slash, like links in the menus. Pages are built with the active links already marked.
 
-### Legacy Code
+### Files in `public/`
 
-- The order of scripts and stylesheets in `src/legacyAssets.ts` and `[...path].astro` matters. MooTools owns `$` and jQuery is only available as `jQuery`.
-- Scripts in `public/` find elements by ID and class, for example `#icetabs92`, `.ice-main-item`, `.divslide` and `.toggleDiv`. Search `public/` before renaming an ID or a class.
-- Browsers cache CSS and JS for a year. After changing a file in `public/` that pages load, add or increase the `?v` in its URL.
+- Pages load no scripts, styles or images of components from `public/`, only documents and a few photos. Keep it so.
 - Files without references in the code may still have links from other sites. Don't delete or rename anything in `public/media` or `public/images` unless asked to.
 
 ### Images
@@ -83,7 +82,7 @@ Two TypeScript versions are installed on purpose: `@typescript/native` is TypeSc
 - Images live in an `assets` folder next to the components that use them, or in the closest folder that holds all of these components. Name them in Latin letters without spaces.
 - **Import images with `?url`**: `import logo from './assets/Header/logo.png?url'`. It gives a URL string everywhere, while Astro turns an import without `?url` into an object, so ESLint rejects it. A wrong path fails the build. Use the same import for links to full-size images.
 - **Gallery albums** are in `src/assets/gallery/`, named like their view and split by size: `large` for links, `medium` for album pages, `small` for covers. The view lists file names in the order of the album. The build fails if a file is missing, listed twice or isn't in the list.
-- `public/` keeps documents, images of legacy CSS and scripts, and images that nothing uses.
+- `public/` keeps documents and images that nothing uses.
 
 ### URLs
 
@@ -107,7 +106,7 @@ Check if removed functions, constants and types are used elsewhere and clean the
 
 ### When Renaming
 
-Keep one term per concept everywhere: component, prop, CSS class, element ID, file name. TypeScript doesn't read CSS or the scripts in `public/`, so a rename that stops at type-checked files compiles and then fails in the browser. Search for the raw string across every file type before calling the rename done.
+Keep one term per concept everywhere: component, prop, CSS class, element ID, file name. TypeScript doesn't read CSS or `data-` attributes that scripts look for, so a rename that stops at type-checked files compiles and then fails in the browser. Search for the raw string across every file type before calling the rename done.
 
 ### Never Do
 
@@ -200,7 +199,7 @@ Keep one term per concept everywhere: component, prop, CSS class, element ID, fi
 
 ### Styling
 
-New styles go into SCSS modules, `<Component>.module.scss` next to the component. The global CSS files in `public/assets/pib/css/`, listed in `src/legacyAssets.ts`, are legacy. Stylelint checks CSS and SCSS in `src/`.
+New styles go into SCSS modules, `<Component>.module.scss` next to the component. `src/global.scss` has only fonts and defaults of elements. Stylelint checks CSS and SCSS in `src/`.
 
 - **The component's top element uses the class `.root`** when it has styles
 - **Keep states and variations with the element they change**, using `.parent… &`. This includes hover, focus, active, modifier classes and pseudo-elements:
@@ -279,24 +278,23 @@ Browser scripts and the build log with `console`.
 - Put stories next to the component in `<Component>.stories.tsx`. `.storybook/preview.tsx` adds the site's stylesheets
 - Many styles depend on the parent's ID. Recreate that parent with a decorator from `.storybook/decorators.tsx`. They must match the markup of `App.tsx` and `OtherHeader.tsx`
 - `parameters.site.pathname` sets the current path
-- `parameters.site.hasClientScript` runs `src/client.ts` after the component renders, with legacy scripts loaded before it, as on the site. The page reloads when such a story closes, because client scripts run once per page
-- Put at most one story with `hasClientScript` in a file, and put it last. Vitest uses one page per file without reloading it, so the client script runs only once and legacy scripts stay loaded for the stories after it
+- `parameters.site.hasClientScript` runs `src/client.ts` after the component renders, as on the site. The page reloads when such a story closes, because client scripts run once per page
+- Put at most one story with `hasClientScript` in a file, and put it last. Vitest uses one page per file without reloading it, so the client script runs only once
 - Steps for `play` functions are in `.storybook/play.ts`. `waitUntilShown` also waits until an animation is over and checks that nothing covers the element, so prefer it to `toBeVisible`. `forceHover` shows `:hover` styles, which `userEvent.hover` doesn't
 - Stories of whole pages live next to the view. Add one only for markup or styles that no other story has
-- Stylesheets that only some pages add, such as slider themes, belong in the story's decorator
 
 ## Testing
 
 Vitest runs two projects from `vitest.config.ts`: `unit` in Node.js and `storybook` in Chromium. `test:stories` needs the browser from `npx playwright install --only-shell chromium`.
 
 - **Unit tests** go next to the source file in `<File>.test.ts(x)`. Tests that need a DOM start with `// @vitest-environment jsdom`. Never put tests into `src/pages/`, because Astro turns every file there into a page
-- **Stories** are tests without extra code: each must render without errors and pass accessibility checks. For behaviour that needs a real browser, such as sizes and legacy scripts, add a `play` function. The client script has already run when `play` starts, but wait for anything it delays with `waitFor`
+- **Stories** are tests without extra code: each must render without errors and pass accessibility checks. For behaviour that needs a real browser, such as sizes and animations, add a `play` function. The client script has already run when `play` starts, but wait for anything it delays with `waitFor`
 - **Check the users of a component too.** After changing one, look at the stories of the components that use it, not only at its own
 - **Test logic and behaviour**: what visitors or other code can notice, not implementation details
 - **Test each decision once**, where it's made. Don't test that React rendered a prop, that a library works or that a constant equals itself. A component that only maps props to markup needs no test file, and coverage is no reason to add one
 - **Mocks are as strict as what they replace.** If the real call rejects unknown input, so does the mock. Otherwise it hides the mistake it should catch. Take the accepted values from the real source where the test can read it
 - **Sample data** that several tests or stories share goes into `<Owner>.fixtures.ts` next to them
-- **No outside services.** The browser in tests reaches only `localhost`, and unit tests stub `fetch`. If a legacy script comes from a CDN, add its local copy to `.storybook/legacyAssets.ts`
+- **No outside services.** The browser in tests reaches only `localhost`, and unit tests stub `fetch`.
 - **Break the code once** to see that a new test fails
 
 ### Accessibility Checks

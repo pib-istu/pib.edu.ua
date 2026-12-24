@@ -7,3 +7,6 @@ import 'components/FrontOpinions.client'
 import 'components/entrant/entrance/EntranceChoices.client'
 import 'components/entrant/entrance/EntranceDetails.client'
 import 'components/Footer.client'
+
+// Has to stay last: without it, `pages/[...path].astro` decides that the script is broken and shows closed content
+document.documentElement.dataset.hasClientScript = ''

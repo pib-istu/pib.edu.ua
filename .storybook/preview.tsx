@@ -6,20 +6,7 @@ import {
   SCHEDULE_FILES,
 } from '../src/components/Schedule.fixtures'
 import { PathnameContext } from '../src/PathnameContext'
-import {
-  loadLegacyScripts,
-  loadStylesheets,
-  removeStylesheets,
-  waitForStylesheets,
-} from './legacyAssets'
-
-const stopNavigation = (event: MouseEvent) => {
-  const isLink = event.target instanceof Element && event.target.closest('a')
-
-  // When the script that handles a link is broken, the click would leave the story,
-  // and the test would lose its connection instead of failing
-  if (isLink) event.preventDefault()
-}
+import { loadStylesheet, removeStylesheet } from './stylesheet'
 
 const withSite: Decorator = (Story, { parameters }) => {
   const { pathname = '/' } = parameters.site ?? {}
@@ -43,9 +30,6 @@ export default {
     context.mount = async (...args) => {
       const canvas = await mount(...args)
 
-      // On the site a stylesheet inside a page holds back the scripts after it, and sliders measure sizes when they start
-      await waitForStylesheets(context.canvasElement)
-
       // The same entry as on the site, so a module missing there fails the stories that need it
       if (hasClientScript) await import('../src/client')
 
@@ -55,13 +39,10 @@ export default {
     // Same as in `src/pages/[...path].astro`. Fonts and hyphenation depend on it
     document.documentElement.lang = 'uk-ua'
 
-    await loadStylesheets()
+    await loadStylesheet()
 
     // Otherwise the site's styles would also change docs pages
-    if (!hasClientScript) return removeStylesheets
-
-    await loadLegacyScripts()
-    window.addEventListener('click', stopNavigation)
+    if (!hasClientScript) return removeStylesheet
 
     // The client script requests the schedule on every page
     spyOn(window, 'fetch').mockImplementation(
@@ -69,10 +50,9 @@ export default {
     )
 
     // Vitest gives every file its own page and fails if a test reloads it
-    if ('__vitest_browser__' in window) return removeStylesheets
+    if ('__vitest_browser__' in window) return removeStylesheet
 
-    // The client script runs once per page and legacy scripts change built-in objects,
-    // so whatever renders next needs a fresh page
+    // The client script runs once per page, so whatever renders next needs a fresh page
     return () => location.reload()
   },
   parameters: {

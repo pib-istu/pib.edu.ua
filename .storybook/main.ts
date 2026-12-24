@@ -1,8 +1,5 @@
 import type { StorybookConfig } from '@storybook/react-vite'
 
-/** What components need from `public/`, without photos and documents, which take 1.3 GB */
-const PUBLIC_PATHS = ['assets', 'components', 'media/system', 'modules']
-
 export default {
   stories: ['../src/**/*.stories.tsx'],
   addons: [
@@ -15,8 +12,4 @@ export default {
     options: { builder: { viteConfigPath: '.storybook/vite.config.ts' } },
   },
   core: { disableTelemetry: true },
-  staticDirs: PUBLIC_PATHS.map((path) => ({
-    from: `../public/${path}`,
-    to: `/${path}`,
-  })),
 } satisfies StorybookConfig

@@ -8,9 +8,6 @@ const VIEWPORTS = {
   phone: 980,
 }
 
-/** The home page refers to this background, but the site doesn't have it */
-const MISSING_IMAGE = 'front_main_promo_slot2.jpg'
-
 /** Stories replace it to answer requests of components */
 const nativeFetch = window.fetch.bind(window)
 
@@ -64,9 +61,7 @@ const waitForImages = async () => {
   const backgroundUrls = new Set(findBackgroundUrls())
 
   await Promise.all([
-    ...Array.from(backgroundUrls)
-      .filter((url) => !url.endsWith(MISSING_IMAGE))
-      .map(loadImage),
+    ...Array.from(backgroundUrls).map(loadImage),
     ...Array.from(document.images, async (image, index) => {
       const url = await loadImage(image.src)
 

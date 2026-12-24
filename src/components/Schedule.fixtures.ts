@@ -1,6 +1,3 @@
-/** MooTools replaces it with its own class when legacy scripts load */
-const NativeRequest = Request
-
 export const SCHEDULE_URL = 'https://pib.edu.ua/api/schedule-files/'
 
 export const SCHEDULE_FILES = [
@@ -27,7 +24,7 @@ export const createScheduleServer =
   (input, init) =>
     // Errors thrown here become rejections, as in the real `fetch`
     new Promise((resolve) => {
-      const { method, url } = new NativeRequest(input, init)
+      const { method, url } = new Request(input, init)
 
       if (method !== 'GET' || url !== SCHEDULE_URL)
         throw new TypeError(`Unexpected request: ${method} ${url}`)

@@ -3,7 +3,7 @@ import { expect, spyOn, waitFor } from 'storybook/test'
 
 const HOVER_CLASS = 'is-hovered'
 
-/** Animations take less than a second and the teaser starts after two, but CI and busy computers are slow */
+/** Animations take less than a second, but CI and busy computers are slow */
 const TIMEOUT = 10_000
 
 const repeatHoverRules = (parent: CSSStyleSheet | CSSGroupingRule) => {
@@ -54,8 +54,8 @@ export const forceHover = (element: Element) => {
 
 /** Shows everything that waits for a click, without the scripts that open it */
 export const showHidden = (root: HTMLElement) => {
-  root.querySelectorAll<HTMLElement>('[style]').forEach((element) => {
-    if (element.style.display === 'none') element.style.display = ''
+  root.querySelectorAll<HTMLElement>('[hidden]').forEach((element) => {
+    element.hidden = false
   })
 }
 

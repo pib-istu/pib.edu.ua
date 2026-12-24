@@ -10,12 +10,7 @@ export default {
   // Fails on disable comments that no longer suppress anything
   reportNeedlessDisables: true,
 
-  ignoreFiles: [
-    // Legacy styles, copied to the site as they are
-    'public/**',
-    'dist/**',
-    'storybook-static/**',
-  ],
+  ignoreFiles: ['public/**', 'dist/**', 'storybook-static/**'],
 
   rules: {
     // ======================================
@@ -43,7 +38,7 @@ export default {
 
     // Reports unrelated selectors that never match the same element
     'no-descending-specificity': null,
-    // Class names of CSS Modules are camelCase, legacy ones are kebab-case and snake_case
+    // Class names of CSS Modules are camelCase, and those of plain content in `global.scss` are kebab-case
     'selector-class-pattern': null,
     // Same convention as class names of CSS Modules
     'keyframes-name-pattern': [

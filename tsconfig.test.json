@@ -12,7 +12,6 @@
     "src/**/*.test.tsx",
     "src/**/*.stories.tsx",
     "src/**/*.fixtures.ts",
-    "src/legacy.d.ts",
     ".storybook/**/*"
   ],
   "exclude": [
