@@ -8,9 +8,9 @@ import { LEGACY_SCRIPTS, LEGACY_STYLESHEETS } from '../legacyAssets'
 import { ROUTES } from '../routes'
 
 export const getStaticPaths = () =>
-  ROUTES.map(({ path, view }) => ({
+  ROUTES.map(({ path, pathname, view }) => ({
     params: { path: path || undefined },
-    props: { pathname: `/${path}`, view },
+    props: { pathname, view },
   }))
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>
