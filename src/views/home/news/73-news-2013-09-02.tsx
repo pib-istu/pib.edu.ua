@@ -1,20 +1,18 @@
 import { ArticleHeader } from 'components/ArticleHeader'
+import { findArticle } from 'components/articles'
 import { NewsPhotos } from 'components/gallery/NewsPhotos'
 import { PageContent } from 'components/layout/PageContent'
 import { PHOTOS } from '../../other/gallery/category/30-news-2013-09-02'
 
-export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - День знань 2013'
+const ARTICLE = findArticle('/home/news/73-news-2013-09-02')
+
+export const title = `ПІБ МНТУ - Полтавський інститут Бізнесу - ${ARTICLE.title}`
 
 export default () => {
   return (
     <PageContent hasSidebar={true}>
       <div>
-        <ArticleHeader
-          date="02.09.2013"
-          title="День знань 2013"
-          href="/home/news/73-news-2013-09-02"
-          level={1}
-        />
+        <ArticleHeader {...ARTICLE} level={1} />
         <p>
           <b>Вітаємо з початком нового навчального року</b>
         </p>
@@ -47,7 +45,7 @@ export default () => {
             і надійних друзів!
           </b>
         </p>
-        <NewsPhotos title="День знань 2013" photos={PHOTOS} />
+        <NewsPhotos title={ARTICLE.title} photos={PHOTOS} />
         <div style={{ clear: 'both' }}> </div>
       </div>
     </PageContent>

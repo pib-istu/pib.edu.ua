@@ -67,18 +67,17 @@ Before committing, run `npm run lint:fix` to format the files and `npm run build
 
 ### A news item
 
-1. Copy `src/views/home/news/101-news-2020-07-19.tsx` in the same folder and name the copy `<next number>-news-<date>.tsx`.
-2. Put the photos into `src/views/home/news/assets/<name of the view>/`, without their location.
-3. Change everything in the copy that belongs to the old item:
-   - `title` of the page, which no other page may have
+1. Add it to the top of `NEWS` in `src/components/articles.ts`. `href` is the URL of its page, `/home/news/<next number>-news-<date>`. The archive shows all news, and the home page shows six with the highest numbers.
+2. Copy `src/views/home/news/101-news-2020-07-19.tsx` in the same folder and name the copy like the end of `href`.
+3. Put the photos into `src/views/home/news/assets/<name of the view>/`, without their location.
+4. Change everything in the copy that belongs to the old item:
+   - the address in `findArticle`. The build fails if `NEWS` doesn't have it
    - the album name, both `base` folders and the file names in `findPhotos`. The names set the order of photos
-   - `date`, `title` and `href` of `ArticleHeader`. `href` is the page's own URL, `/home/news/<name of the view>`
-   - the text and `title` of `NewsPhotos`
+   - the text
 
    Without photos, remove `PHOTOS`, `<NewsPhotos>` and their two imports.
 
-4. Add an `ArticleHeader` with the same `date`, `title` and `href` to the top of `src/views/home/news.tsx`, the archive.
-5. Add it to the top of the list in `src/components/home/HomeNews.tsx`, the home page, and remove the oldest one there.
+An event is the same, but with `EVENTS` and `src/views/home/events/`.
 
 ### An album
 

@@ -1,10 +1,12 @@
 import { ArticleHeader } from 'components/ArticleHeader'
+import { findArticle } from 'components/articles'
 import { findPhotos } from 'components/gallery/Album.helpers'
 import { NewsPhotos } from 'components/gallery/NewsPhotos'
 import { PageContent } from 'components/layout/PageContent'
 
-export const title =
-  'ПІБ МНТУ - Полтавський інститут Бізнесу - Похід в Музей військових конфліктів'
+const ARTICLE = findArticle('/home/news/102-news-2020-07-20')
+
+export const title = `ПІБ МНТУ - Полтавський інститут Бізнесу - ${ARTICLE.title}`
 
 const PHOTOS = findPhotos(
   '102-news-2020-07-20',
@@ -45,20 +47,12 @@ export default () => {
   return (
     <PageContent hasSidebar={true}>
       <div>
-        <ArticleHeader
-          date="19.07.2020"
-          title="Похід в Музей військових конфліктів"
-          href="/home/news/102-news-2020-07-20"
-          level={1}
-        />
+        <ArticleHeader {...ARTICLE} level={1} />
         <p>
           17 лютого 2020 року студенти Полтавського інституту бізнесу та
           Полтавського бізнес-коледжу відвідали Музей військових конфліктів.
         </p>
-        <NewsPhotos
-          title="Похід в Музей військових конфліктів"
-          photos={PHOTOS}
-        />
+        <NewsPhotos title={ARTICLE.title} photos={PHOTOS} />
         <div style={{ clear: 'both' }}> </div>
         <div style={{ height: '25px' }} />
       </div>

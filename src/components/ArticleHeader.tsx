@@ -1,11 +1,9 @@
 import type { FC } from 'react'
 
+import type { Article } from './articles'
 import styles from './ArticleHeader.module.scss'
 
-interface Props {
-  readonly date: string
-  readonly title: string
-  readonly href: string
+interface Props extends Article {
   /** 1 on the article's own page, where nothing else is the main heading */
   readonly level?: 1 | 2
 }
@@ -16,7 +14,7 @@ export const ArticleHeader: FC<Props> = ({ date, title, href, level = 2 }) => {
 
   return (
     <div>
-      <div className={styles.date}>{date}</div>
+      <div className={styles.date}>{date.split('-').reverse().join('.')}</div>
       <Heading className={styles.title}>
         <a href={href} className={styles.link}>
           {title}

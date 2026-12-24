@@ -1,21 +1,18 @@
 import { ArticleHeader } from 'components/ArticleHeader'
+import { findArticle } from 'components/articles'
 import { NewsPhotos } from 'components/gallery/NewsPhotos'
 import { PageContent } from 'components/layout/PageContent'
 import { PHOTOS } from '../../other/gallery/category/31-news-2016-05-19'
 
-export const title =
-  'ПІБ МНТУ - Полтавський інститут Бізнесу - Конференція 2016 «Актуальні проблеми розвитку сучасної науки»'
+const ARTICLE = findArticle('/home/news/79-news-2016-05-19')
+
+export const title = `ПІБ МНТУ - Полтавський інститут Бізнесу - ${ARTICLE.title}`
 
 export default () => {
   return (
     <PageContent hasSidebar={true}>
       <div>
-        <ArticleHeader
-          date="19.05.2016"
-          title="Конференція 2016 «Актуальні проблеми розвитку сучасної науки»"
-          href="/home/news/79-news-2016-05-19"
-          level={1}
-        />
+        <ArticleHeader {...ARTICLE} level={1} />
         <p>
           19 травня 2016 року у Полтавському інституті бізнесу відбулася
           науково-практична конференція «Актуальні проблеми розвитку сучасної
@@ -36,10 +33,7 @@ export default () => {
           підприємницької діяльності; перспективи економічного розвитку України
           тощо.
         </p>
-        <NewsPhotos
-          title="Конференція 2016 «Актуальні проблеми розвитку сучасної науки»"
-          photos={PHOTOS}
-        />
+        <NewsPhotos title={ARTICLE.title} photos={PHOTOS} />
         <div style={{ clear: 'both' }}> </div>
       </div>
     </PageContent>

@@ -1,19 +1,17 @@
 import { HighlightLink } from 'components/HighlightLink'
 import { ArticleHeader } from 'components/ArticleHeader'
+import { findArticle } from 'components/articles'
 import { PageContent } from 'components/layout/PageContent'
 
-export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - ЗНО-2019'
+const ARTICLE = findArticle('/home/news/87-news-2019-01-01')
+
+export const title = `ПІБ МНТУ - Полтавський інститут Бізнесу - ${ARTICLE.title}`
 
 export default () => {
   return (
     <PageContent hasSidebar={true}>
       <div>
-        <ArticleHeader
-          date="01.01.2019"
-          title="ЗНО-2019"
-          href="/home/news/87-news-2019-01-01"
-          level={1}
-        />
+        <ArticleHeader {...ARTICLE} level={1} />
         <p>Шановні студенти!</p>
         <p>Надаємо загальну інформацію щодо ЗНО-2019.</p>
         <p>

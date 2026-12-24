@@ -1,19 +1,16 @@
 import { ArticleHeader } from 'components/ArticleHeader'
+import { findArticle } from 'components/articles'
 import { PageContent } from 'components/layout/PageContent'
 
-export const title =
-  'ПІБ МНТУ - Полтавський інститут Бізнесу - Висновок експертної комісії щодо акредитації бакалаврів напряму «Програмна інженерія»'
+const ARTICLE = findArticle('/home/news/83-news-2017-06-26')
+
+export const title = `ПІБ МНТУ - Полтавський інститут Бізнесу - ${ARTICLE.title}`
 
 export default () => {
   return (
     <PageContent hasSidebar={true}>
       <div>
-        <ArticleHeader
-          date="26.06.2017"
-          title="Висновок експертної комісії щодо акредитації бакалаврів напряму «Програмна інженерія»"
-          href="/home/news/83-news-2017-06-26"
-          level={1}
-        />
+        <ArticleHeader {...ARTICLE} level={1} />
         <p>
           В Полтавському інститутті бізнесу у період з 21 по 23 червня 2017 року
           працювала експертна комісія щодо акредитаційної експертизи з

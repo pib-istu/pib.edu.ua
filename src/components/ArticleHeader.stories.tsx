@@ -8,7 +8,7 @@ const meta = {
   component: ArticleHeader,
   decorators: [withContent],
   args: {
-    date: '11.12.2013',
+    date: '2013-12-11',
     title:
       'Конференція на тему «Сучасні тенденції розвитку українського суспільства в ХXІ столітті: погляд молоді»',
     href: '/home/events/70-event-2013-12-11',

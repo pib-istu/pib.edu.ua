@@ -1,19 +1,16 @@
 import { ArticleHeader } from 'components/ArticleHeader'
+import { findArticle } from 'components/articles'
 import { PageContent } from 'components/layout/PageContent'
 
-export const title =
-  'ПІБ МНТУ - Полтавський інститут Бізнесу - Висновок експертної комісії щодо акредитації за освітньо-кваліфікаційним рівнем «молодший спеціаліст» за програмою «Фізичне виховання та реабілітація»'
+const ARTICLE = findArticle('/home/news/88-news-2019-07-01')
+
+export const title = `ПІБ МНТУ - Полтавський інститут Бізнесу - ${ARTICLE.title}`
 
 export default () => {
   return (
     <PageContent hasSidebar={true}>
       <div>
-        <ArticleHeader
-          date="01.07.2019"
-          title="Висновок експертної комісії щодо акредитації за освітньо-кваліфікаційним рівнем «молодший спеціаліст» за програмою «Фізичне виховання та реабілітація»"
-          href="/home/news/88-news-2019-07-01"
-          level={1}
-        />
+        <ArticleHeader {...ARTICLE} level={1} />
         <p>
           З 24 по 26 червня 2019 року у Полтавському бізнес-коледжі Приватного
           вищого навчального закладу «Міжнародний науково-технічний університет
