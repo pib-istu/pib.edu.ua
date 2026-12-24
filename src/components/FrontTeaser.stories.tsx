@@ -21,7 +21,7 @@ const meta = {
     ),
   ],
   parameters: {
-    clientScript: () => import('./FrontTeaser.client'),
+    site: { clientScript: () => import('./FrontTeaser.client') },
     docs: { story: { height: '700px' } },
   },
 } satisfies Meta<typeof FrontTeaser>

@@ -38,7 +38,7 @@ React runs only during the build, so hooks such as `useEffect` and event handler
 
 ## Storybook
 
-Stories live next to their components in `<Component>.stories.tsx`. They get the site's stylesheets, fonts and images, so components look as they do on the site. Two story parameters recreate the page around a component:
+Stories live next to their components in `<Component>.stories.tsx`. They get the site's stylesheets, fonts and images, so components look as they do on the site. Two story parameters recreate the page around a component, both inside `parameters.site`:
 
 | Parameter      | Purpose                                                                                        |
 | -------------- | ---------------------------------------------------------------------------------------------- |

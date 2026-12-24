@@ -21,9 +21,9 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Home: Story = {
-  parameters: { pathname: '/' },
+  parameters: { site: { pathname: '/' } },
 }
 
 export const NestedPage: Story = {
-  parameters: { pathname: '/pib/about' },
+  parameters: { site: { pathname: '/pib/about' } },
 }

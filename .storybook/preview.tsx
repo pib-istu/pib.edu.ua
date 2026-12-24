@@ -9,13 +9,6 @@ import {
   removeLegacyStylesheets,
 } from './legacyAssets'
 
-interface SiteParameters {
-  /** Path of the page around the component, as in `PathnameContext` */
-  readonly pathname?: string
-  /** Imports `<Component>.client.ts`. Legacy scripts load before it, as on the site */
-  readonly clientScript?: () => Promise<unknown>
-}
-
 const ClientScript: FC<{ readonly load: () => Promise<unknown> }> = ({
   load,
 }) => {
@@ -29,7 +22,7 @@ const ClientScript: FC<{ readonly load: () => Promise<unknown> }> = ({
 }
 
 const withSite: Decorator = (Story, { parameters }) => {
-  const { pathname = '/', clientScript }: SiteParameters = parameters
+  const { pathname = '/', clientScript } = parameters.site ?? {}
 
   return (
     <PathnameContext value={pathname}>
@@ -44,7 +37,7 @@ export default {
   decorators: [withSite],
   // Also runs when args change, but the cleanup runs only when the story goes away
   beforeEach: async ({ parameters }) => {
-    const { clientScript }: SiteParameters = parameters
+    const { clientScript } = parameters.site ?? {}
 
     await loadLegacyStylesheets()
 
