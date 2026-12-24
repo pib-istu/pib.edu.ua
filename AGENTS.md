@@ -40,7 +40,7 @@ Two TypeScript versions are installed on purpose: `@typescript/native` is TypeSc
 | `tsconfig.browser.json` | `src/client.ts`, `*.client.ts` and files they share with views | The DOM and legacy globals       |
 | `tsconfig.astro.json`   | `src/pages/`, `src/middleware.ts`                              | Node.js, Astro's modules         |
 | `tsconfig.test.json`    | Unit tests, stories, `.storybook/`                             | The DOM, Node.js, legacy globals |
-| `tsconfig.tooling.json` | `*.config.ts`, `stylelint/`, Node.js files of `.storybook/`    | Node.js                          |
+| `tsconfig.tooling.json` | `*.config.ts`, Node.js files of `.storybook/`                  | Node.js                          |
 
 - Components can use neither the DOM nor Node.js, because they render in Node.js during the build and in a browser in Storybook
 - `site` and `browser` can't import files of other projects. If both need a file, add it to `include` of `tsconfig.browser.json`, so it's checked in both environments
