@@ -6,7 +6,7 @@ export default {
 
   // Fails on disable comments that no longer suppress anything
   reportNeedlessDisables: true,
-  // An exception needs a reason: `/* stylelint-disable-next-line <rule> -- <reason> */`
+  // An exception needs a reason: `// stylelint-disable-next-line <rule> -- <reason>`
   reportDescriptionlessDisables: true,
 
   ignoreFiles: ['public/**', 'dist/**', 'storybook-static/**'],
