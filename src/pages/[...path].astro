@@ -29,31 +29,6 @@ const { default: View, title } = view
       content="Сайт Полтавського інституту Бізнесу Міжнародного науково-технічного університету імені академіка Бугая - все про ПІБ МНТУ для абітурієнтів"
     />
 
-    {/*
-      Social networks and analytics. `is:inline` keeps Astro from bundling and deferring them.
-    */}
-    <script
-      is:inline
-      src="https://connect.facebook.net/ru_RU/all.js?hash=ab35b7708555c021057c617c95543681&amp;ua=modern_es6"
-      crossorigin="anonymous"
-    ></script>
-    <script
-      is:inline
-      id="twitter-wjs"
-      src="//platform.twitter.com/widgets.js"
-    ></script>
-    <script
-      is:inline
-      id="facebook-jssdk"
-      src="//connect.facebook.net/ru_RU/all.js#xfbml=1"
-    ></script>
-    <script is:inline src="https://ssl.google-analytics.com/ga.js"></script>
-    <script
-      is:inline
-      charset="utf-8"
-      src="https://platform.twitter.com/js/button.e24f3bcdec527b80b9c80e88b62047c3.js"
-    ></script>
-
     <title>{title}</title>
 
     {/* Accordions open with `client.ts`. If it can't run or breaks, visitors still need their content */}
@@ -79,38 +54,9 @@ const { default: View, title } = view
           })
       })
     </script>
-
-    {/* prettier-ignore */}
-    <script is:inline>
-      var _gaq = _gaq || [];
-      _gaq.push(['_setAccount', 'UA-38994317-4']);
-      _gaq.push(['_trackPageview']);
-
-      (function() {
-        var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
-        ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
-        var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
-      })();
-    </script>
   </head>
   <body>
     <App pathname={pathname} view={View} />
-
-    {/* prettier-ignore */}
-    <script is:inline>
-      (function(d, s, id) {
-      var js, fjs = d.getElementsByTagName(s)[0];
-      if (d.getElementById(id)) return;
-      js = d.createElement(s); js.id = id;
-      js.src = "//connect.facebook.net/ru_RU/all.js#xfbml=1";
-      fjs.parentNode.insertBefore(js, fjs);
-      }(document, 'script', 'facebook-jssdk'));
-    </script>
-
-    {/* prettier-ignore */}
-    <script is:inline>
-      !function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0];if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src="//platform.twitter.com/widgets.js";fjs.parentNode.insertBefore(js,fjs);}}(document,"script","twitter-wjs");
-    </script>
 
     <script src="../client.ts"></script>
   </body>

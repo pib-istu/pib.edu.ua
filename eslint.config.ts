@@ -231,9 +231,6 @@ export default defineConfig(
     rules: {
       // Astro has no keys
       '@eslint-react/no-missing-key': 'off',
-      // Inline scripts are mostly snippets of analytics and social networks, kept as their vendors wrote them
-      'no-var': 'off',
-      '@typescript-eslint/no-unused-expressions': 'off',
     },
   },
 
