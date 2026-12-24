@@ -25,8 +25,9 @@ const Benefit: FC<PropsWithChildren<BenefitProps>> = ({
     <ul className={styles.benefit}>
       <li className={`${styles.icon} ${iconClassName}`} />
       <li className={styles.description}>
-        <a id={id} />
-        <h2 className={styles.title}>{title}</h2>
+        <h2 id={id} className={styles.title}>
+          {title}
+        </h2>
         {children}
       </li>
     </ul>

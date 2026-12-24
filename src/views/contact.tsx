@@ -142,8 +142,9 @@ export default () => {
             </p>
           </li>
           <li className={`${styles.item} ${styles.requisites}`}>
-            <a id="req" />
-            <h2 className={styles.title}>Реквізити</h2>
+            <h2 id="req" className={styles.title}>
+              Реквізити
+            </h2>
             <table
               width={388}
               className={styles.table}

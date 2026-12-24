@@ -198,8 +198,7 @@ export default () => {
       </div>
 
       <div>
-        <a id="comment" />
-        <h2>Відправити відгук:</h2>
+        <h2 id="comment">Відправити відгук:</h2>
         <p style={{ paddingLeft: '15px', paddingBottom: '12px' }}>
           Будь ласка, надсилайте ваші відгуки разом з фото на{' '}
           <a href="mailto:admin@pib.edu.ua" className="gold">
