@@ -112,7 +112,7 @@ $light: linear-gradient(
   // Optical offsets of the original labels within their frames.
   .compact & {
     height: calc(100% - 1px);
-    padding: 2px 0 0 4px;
+    padding: 2px 0 0 6px;
     background:
       linear-gradient(to right, #e8b34f, #e2a32f 58%, #e4a93a) top / 100% 1px
         no-repeat,
@@ -156,6 +156,14 @@ $light: linear-gradient(
   .wideBacked & {
     padding-top: 2px;
   }
+}
+
+// The larger glyph shares the label's optical center in the original artwork.
+.chevron {
+  position: relative;
+  top: -1px;
+  left: -0.5px;
+  font-size: 18px;
 }
 
 .arrow {

@@ -26,7 +26,11 @@ export const ActionLink: FC<Props> = ({
   >
     <span className={styles.face}>
       {children}
-      {variant === 'compact' && <span aria-hidden="true">&nbsp;»</span>}
+      {variant === 'compact' && (
+        <span aria-hidden="true" className={styles.chevron}>
+          &nbsp;»
+        </span>
+      )}
       {(variant === 'split' || variant === 'splitOffset') && (
         <span aria-hidden="true" className={styles.arrow}>
           &gt;
