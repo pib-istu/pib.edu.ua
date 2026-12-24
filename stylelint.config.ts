@@ -2,7 +2,6 @@ import type { Config } from 'stylelint'
 
 export default {
   extends: 'stylelint-config-standard-scss',
-  plugins: ['./stylelint/mobileFirst.ts'],
 
   // Fails on disable comments that no longer suppress anything
   reportNeedlessDisables: true,
@@ -64,7 +63,9 @@ export default {
     'font-weight-notation': 'numeric',
     'function-url-no-scheme-relative': true,
     'no-unknown-animations': true,
-    'pib/mobile-first': true,
+    // Mobile-first. The list below can't find `width < 600px`, so ranges aren't allowed
+    'media-feature-range-notation': 'prefix',
+    'media-feature-name-disallowed-list': ['max-width'],
     'property-disallowed-list': [
       ['/^--/'],
       {
