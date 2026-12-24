@@ -15,7 +15,7 @@ export default defineConfig(({ mode }) => ({
         resolve: { tsconfigPaths: true },
         test: {
           name: 'unit',
-          include: ['src/**/*.test.{ts,tsx}'],
+          include: ['{src,stylelint}/**/*.test.{ts,tsx}'],
           unstubGlobals: true,
           restoreMocks: true,
         },
