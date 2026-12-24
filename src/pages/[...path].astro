@@ -68,13 +68,17 @@ const {
       </style>
     </noscript>
     <script is:inline>
-      addEventListener('load', () => {
+      // Comes after modules, also after those that didn't load
+      document.addEventListener('DOMContentLoaded', () => {
         if ('hasClientScript' in document.documentElement.dataset) return
 
         document
           .querySelectorAll('[data-shown-without-script]')
           .forEach((element) => {
             element.hidden = false
+            document
+              .querySelector(`[aria-controls="${element.id}"]`)
+              ?.setAttribute('aria-expanded', 'true')
           })
       })
     </script>
