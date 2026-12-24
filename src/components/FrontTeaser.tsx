@@ -1,86 +1,73 @@
-import type { FC, HTMLAttributes } from 'react'
+import type { FC, ReactNode } from 'react'
 
 import admission2025Image from './assets/FrontTeaser/admission-2025.png?url'
 import admission2025StepsImage from './assets/FrontTeaser/admission-2025-steps.png?url'
 import admissionWithoutZnoImage from './assets/FrontTeaser/admission-without-zno.jpg?url'
 import businessCollegeImage from './assets/FrontTeaser/business-college.jpg?url'
 import military2023Image from './assets/FrontTeaser/military-2023.png?url'
+import { Slide, Slider } from './Slider'
 import styles from './FrontTeaser.module.scss'
 
-interface NavItemProps {
+interface TeaserButtonProps {
   imageSrc: string
   heading: string
+  isCurrent: boolean
   shouldUseSingleLine?: boolean
 }
 
-const NavItem: FC<NavItemProps> = ({
+const TeaserButton: FC<TeaserButtonProps> = ({
   imageSrc,
   heading,
+  isCurrent,
   shouldUseSingleLine = true,
 }) => {
   return (
-    <li className={styles.navItem} style={{ width: '322px', height: '74px' }}>
-      <div>
-        <img
-          width="88"
-          height="50"
-          style={{ objectFit: 'cover' }}
-          src={imageSrc}
-          alt=""
-        />
-        <h4
-          className={`ice-title ${shouldUseSingleLine ? 'singleline' : 'doubleline'}`}
-        >
-          {heading}
-        </h4>
-      </div>
-    </li>
+    <button
+      type="button"
+      className={styles.button}
+      aria-current={isCurrent}
+      data-teaser-button
+    >
+      <img className={styles.preview} src={imageSrc} alt="" />
+      <span
+        className={`${styles.buttonTitle} ${shouldUseSingleLine ? styles.isSingleLine : ''}`}
+      >
+        {heading}
+      </span>
+    </button>
   )
 }
 
-interface ItemProps extends HTMLAttributes<HTMLDivElement> {
+interface TeaserProps {
   url: string
   heading: string
   imageSrc: string
   target?: string
+  children?: ReactNode
 }
 
-const Item: FC<ItemProps> = ({
+const Teaser: FC<TeaserProps> = ({
   url,
   imageSrc,
   heading,
   target,
   children,
-  ...props
 }) => {
   return (
-    <div className="ice-main-item" {...props}>
-      <div className="ice-description">
-        <a className="ice-readmore" target={target} href={url} title={heading}>
-          <img
-            width="615"
-            height="353"
-            style={{ objectFit: 'cover' }}
-            src={imageSrc}
-            alt=""
-          />
-        </a>
-        <a
-          className={`ice-description-inside ${styles.description}`}
-          target={target}
-          href={url}
-        >
-          <h3 className={`ice-title ${styles.title}`}>{heading}</h3>
-          {children}
-          <span className={`ice-readmore ${styles.more}`}>
-            Дізнатися&nbsp;більше
-          </span>
-        </a>
-      </div>
-    </div>
+    <Slide>
+      <a target={target} href={url} title={heading}>
+        <img className={styles.picture} src={imageSrc} alt="" />
+      </a>
+      <a className={styles.description} target={target} href={url}>
+        <h3 className={styles.title}>{heading}</h3>
+        {children}
+        <span className={styles.more}>Дізнатися&nbsp;більше</span>
+      </a>
+    </Slide>
   )
 }
 
+/** The list next to the slides has room for five */
 const TEASERS = [
   {
     heading: 'Вступ 2025',
@@ -144,33 +131,25 @@ const TEASERS = [
 
 export default () => {
   return (
-    <div className={styles.root}>
-      <div
-        id="icetabs92"
-        className="ice-tabs-black ice-right-sl-black clearfix"
-        style={{ height: '370px', width: 'auto' }}
-      >
-        <div className="ice-navigator-wrapper">
-          <div
-            className="ice-navigator-outer"
-            style={{ width: '322px', height: '370px' }}
-          >
-            <ul className="ice-navigator">
-              {TEASERS.map((t) => (
-                <NavItem key={t.heading} {...t} />
-              ))}
-            </ul>
-          </div>
-        </div>
-        <div className="ice-main-wapper">
-          {TEASERS.map(({ shouldUseSingleLine: _, ...t }, i) => (
-            <Item
-              key={t.heading}
-              {...t}
-              style={i === 0 ? { display: 'block' } : undefined}
+    <div className={styles.root} data-teaser>
+      <ul className={styles.list}>
+        {TEASERS.map(({ heading, imageSrc, shouldUseSingleLine }, index) => (
+          <li key={heading}>
+            <TeaserButton
+              heading={heading}
+              imageSrc={imageSrc}
+              shouldUseSingleLine={shouldUseSingleLine}
+              isCurrent={index === 0}
             />
+          </li>
+        ))}
+      </ul>
+      <div className={styles.slides}>
+        <Slider>
+          {TEASERS.map(({ shouldUseSingleLine: _, ...teaser }) => (
+            <Teaser key={teaser.heading} {...teaser} />
           ))}
-        </div>
+        </Slider>
       </div>
     </div>
   )

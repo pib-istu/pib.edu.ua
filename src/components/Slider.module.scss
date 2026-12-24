@@ -1,0 +1,30 @@
+.root {
+  position: relative;
+  height: 100%;
+  overflow: auto;
+
+  // Otherwise it would flash before the script starts
+  scrollbar-width: none;
+
+  @media (scripting: none) {
+    scrollbar-width: auto;
+  }
+
+  // The script makes all slides but one inert
+  &:has([inert]) {
+    overflow: hidden;
+  }
+}
+
+.slide {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+
+  // The script shows it while it moves
+  &[inert] {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+  }
+}
