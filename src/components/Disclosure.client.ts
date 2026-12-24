@@ -1,0 +1,80 @@
+type Size = Partial<Record<'height' | 'paddingTop' | 'paddingBottom', string>>
+
+const CLOSED: Size = {
+  height: '0px',
+  paddingTop: '0px',
+  paddingBottom: '0px',
+}
+
+/** Sine that starts and ends slowly */
+const EASING = 'cubic-bezier(0.364, 0, 0.636, 1)'
+
+const measure = (element: Element): Size => {
+  const { height, paddingTop, paddingBottom } = getComputedStyle(element)
+
+  return { height, paddingTop, paddingBottom }
+}
+
+/**
+ * Content that slides open and closed under its button
+ *
+ * The button names the content in `aria-controls` and shows the state in `aria-expanded`.
+ * Closed content is `hidden`.
+ */
+export class Disclosure {
+  readonly button: HTMLElement
+  readonly content: HTMLElement
+  readonly #duration: number
+  #animation: Animation | null = null
+
+  constructor(button: HTMLElement, duration: number) {
+    const id = button.getAttribute('aria-controls') ?? ''
+    const content = document.getElementById(id)
+
+    if (!content) throw new Error(`No element with ID "${id}" to open`)
+
+    this.button = button
+    this.content = content
+    this.#duration = duration
+  }
+
+  get isOpen() {
+    return this.button.ariaExpanded === 'true'
+  }
+
+  toggle(isOpen = !this.isOpen) {
+    if (isOpen === this.isOpen) return
+
+    // The previous animation can still run, so this one starts where it stopped
+    const from = this.content.hidden ? CLOSED : measure(this.content)
+
+    this.#animation?.cancel()
+    this.button.ariaExpanded = String(isOpen)
+    this.content.hidden = false
+
+    const to = isOpen ? measure(this.content) : CLOSED
+    const isMotionReduced = matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+
+    const animation = this.content.animate(
+      [
+        { ...from, overflow: 'hidden' },
+        { ...to, overflow: 'hidden' },
+      ],
+      {
+        duration: isMotionReduced ? 0 : this.#duration,
+        easing: EASING,
+        // Until the handler below runs
+        fill: 'forwards',
+      },
+    )
+
+    // Doesn't run for canceled animations
+    animation.onfinish = () => {
+      this.content.hidden = !isOpen
+      animation.cancel()
+    }
+    this.#animation = animation
+  }
+}

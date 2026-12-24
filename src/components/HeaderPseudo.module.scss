@@ -17,9 +17,13 @@
   float: right;
   width: 156px;
   height: 29px;
+  padding: 0;
   margin-right: 100px;
+  overflow: hidden;
   text-indent: -9999px;
-  background-image: url('./assets/HeaderPseudo/schedule.png');
+  cursor: pointer;
+  background: url('./assets/HeaderPseudo/schedule.png');
+  border: 0;
 
   &:hover,
   &:focus {
