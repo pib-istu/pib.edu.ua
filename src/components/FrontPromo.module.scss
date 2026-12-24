@@ -46,24 +46,37 @@
   &::before {
     inset: 0;
     background:
-      surface.$double-grain,
-      surface.diamonds(183.5, 15.5, rgb(0 3 12 / 39%)),
+      surface.diamonds(184, 16, rgb(0 3 12 / 27%)),
+      // Centre the one-pixel reflection between two half-pixel falloffs.
       linear-gradient(
-        #081220 1px,
-        #2058bf 1px 2px,
-        transparent 2px,
-        transparent calc(100% - 1px),
-        #11295c 0
-      ),
-      linear-gradient(#1f60bc, #13387c 16%, #0b295d 45%, #0e2456 69%, #122a56)
+          #081220 0.5px,
+          #2058bf 1.5px,
+          transparent 2.5px,
+          transparent calc(100% - 1.5px),
+          #11295c calc(100% - 0.5px)
+        ),
+      linear-gradient(#1b4da1, #143577 16%, #0c2859 45%, #0d224d 69%, #10244f)
         left / 1px 100% no-repeat,
-      linear-gradient(#265195, #173a7e 33%, #0e2c5e 65%, #122e60) right / 1px
+      linear-gradient(#254e91, #173775 33%, #102958 65%, #102954) right / 1px
         100% no-repeat,
-      linear-gradient(to left, rgb(31 84 166 / 20%), transparent 26%),
-      linear-gradient(to right, rgb(18 42 79 / 24%), transparent 26%),
+      // The visible seam intersection is 101px below the top tip.
+      surface.$facets -2px -17px,
+      surface.$grain,
       linear-gradient(
-        #12294f,
-        #0e2246 18%,
+        to left,
+        rgb(51 100 200 / 26%),
+        rgb(45 91 169 / 19%) 2px,
+        transparent 26%
+      ),
+      linear-gradient(
+        to right,
+        rgb(43 92 190 / 26%),
+        rgb(23 53 102 / 21%) 2px,
+        transparent 16%
+      ),
+      linear-gradient(
+        #122b56,
+        #0d2042 18%,
         #0b1b3b 33%,
         #081633 50%,
         #08142d 68%,
@@ -71,8 +84,8 @@
         #0a1730
       );
     background-blend-mode:
-      overlay, soft-light, normal, normal, normal, normal, normal, normal,
-      normal, normal;
+      normal, normal, normal, normal, normal, overlay, overlay, normal, normal,
+      normal;
   }
 
   // Leave each dotted separator visible. Only the two outside edges have a shadow.

@@ -19,6 +19,8 @@
   &::before {
     @include pageLighting.spill;
 
+    // Feather the extra flecks into the uninterrupted page texture.
+    mask-image: linear-gradient(#000 60%, transparent);
     top: 0;
   }
 

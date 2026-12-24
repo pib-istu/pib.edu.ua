@@ -13,6 +13,18 @@
 // Big cards
 // =========
 
+$fade: 120ms ease-in-out;
+
+@mixin frame {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 7px 7px 6px;
+  border: 2px solid transparent;
+  border-radius: 5px;
+}
+
 // The stroke follows the light on the face but brightens more on hover.
 @mixin panel($face, $rim, $shade: 16%, $blend: soft-light) {
   background:
@@ -33,42 +45,16 @@
   background-blend-mode: $blend, normal, normal, normal, normal, normal;
 }
 
-@mixin lit-card {
-  @include panel(
-    (#1e438f, #123055 23%, #123158 48%, #0d1d38 82%, #0d1c38),
-    (#2e70d8, #204ab1 6%, #1a3984 37%, #0e1e42 88%),
-    $blend: overlay
-  );
-}
-
-@mixin lit-about {
-  @include panel(
-    (#1f4897, #14325c 25%, #13345f 47%, #0f1f3e 83%, #102043),
-    (#2f78df, #255acb 6%, #2048a6 37%, #112550 96%),
-    3%,
-    overlay
-  );
-}
-
 .card {
   float: left;
   position: relative;
   isolation: isolate;
 
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    pointer-events: none;
-  }
-
   &::before {
+    @include frame;
+
     // The shadow fills the transparent margins without extending past the link.
-    inset: 7px 7px 6px;
     clip-path: inset(-7px -7px -6px);
-    border: 2px solid transparent;
-    border-radius: 5px;
     box-shadow:
       0 1px 0 1px rgb(0 0 0 / 11%),
       0 0 8px rgb(0 0 0 / 53%);
@@ -77,14 +63,6 @@
       (#193460, #112740 21%, #102842 48%, #0c192c 82%, #0c182d),
       (#254e9e, #1b386e 6%, #162c58 37%, #0d1a32 92%)
     );
-  }
-
-  &:hover:not(:disabled)::before {
-    @include lit-card;
-  }
-
-  &:has(.cardLink:focus-visible)::before {
-    @include lit-card;
   }
 
   // The taller panel keeps more light at the sides.
@@ -99,15 +77,11 @@
     );
   }
 
-  &.about:hover:not(:disabled)::before {
-    @include lit-about;
-  }
-
-  &.about:has(.cardLink:focus-visible)::before {
-    @include lit-about;
-  }
-
   &::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
     inset: 0;
     background-repeat: no-repeat;
   }
@@ -144,17 +118,54 @@
   .about & {
     height: 189px;
   }
+
+  // The lit face fades between the base and the illustration, even when
+  // the pointer moves from this link to a smaller one on the same card.
+  &::before {
+    @include frame;
+    @include panel(
+      (#1e438f, #123055 23%, #123158 48%, #0d1d38 82%, #0d1c38),
+      (#2e70d8, #204ab1 6%, #1a3984 37%, #0e1e42 88%),
+      $blend: overlay
+    );
+
+    opacity: 0;
+    transition: opacity $fade;
+
+    .about & {
+      inset-block: 6px;
+
+      @include panel(
+        (#1f4897, #14325c 25%, #13345f 47%, #0f1f3e 83%, #102043),
+        (#2f78df, #255acb 6%, #2048a6 37%, #112550 96%),
+        3%,
+        overlay
+      );
+    }
+
+    .card:hover:not(:disabled) & {
+      opacity: 1;
+    }
+
+    .card:has(:focus-visible) & {
+      opacity: 1;
+    }
+  }
 }
 
 .cardTitle {
+  transition: color $fade;
   padding-bottom: 1px;
   margin-left: 39px;
   font-size: 23px;
   color: #f69a0b;
   border-bottom: 1px dashed #5e502d;
 
-  .card:hover:not(:disabled) &,
-  .cardLink:focus-visible & {
+  .card:hover:not(:disabled) & {
+    color: #fbd291;
+  }
+
+  .card:has(:focus-visible) & {
     color: #fbd291;
   }
 }
@@ -183,6 +194,7 @@
 }
 
 .linkTitle {
+  transition: color $fade;
   font-size: 18px;
   color: #fbd291;
 
@@ -193,6 +205,7 @@
 }
 
 .linkDescription {
+  transition: color $fade;
   color: #578ec7;
 
   .link:hover:not(:disabled) &,

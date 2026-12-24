@@ -11,15 +11,17 @@ $cover-width: 139px;
 }
 
 .cover {
+  $padding: 7px;
+
   box-sizing: border-box;
   float: left;
   width: $cover-width;
-  padding: 7px;
+  padding: $padding;
   line-height: 1;
   text-align: center;
 
-  // Center the 125px frame in 138px even when WebKit rounds the line box down.
-  @include photoFrame.thumbnail(6.5px 0 auto);
+  // Keep the 2px rim above the photo independent of the line box below it.
+  @include photoFrame.thumbnail(($padding - 2px) 0 auto);
 }
 
 .text {

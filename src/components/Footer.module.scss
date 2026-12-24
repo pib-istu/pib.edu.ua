@@ -5,6 +5,7 @@
   position: relative;
   isolation: isolate;
   overflow: clip;
+  background-color: #13263b;
 
   &::before {
     content: '';
@@ -12,14 +13,23 @@
     z-index: -1;
     inset: 0;
 
+    // The blue layer covers this backing except along fractional edge pixels.
+    box-shadow: inset 0 6px #1c2e44;
+
     // The top vertex lands 73px below the sawtooth texture's origin.
     background:
-      surface.$grain,
-      surface.diamonds(72.5, 128.5, rgb(0 0 0 / 24%)),
+      surface.diamonds(73, 129, rgb(0 0 0 / 20%)),
       surface.$facets 0 73px,
-      linear-gradient(#151d1c 60%, #141c1b 68%, #111616 79%),
+      surface.$shimmer,
+      linear-gradient(
+        #141b1a 57%,
+        #141c1b 62%,
+        #131b1a 68%,
+        #121918 73%,
+        #101515 79%
+      ),
       #151d1c;
-    background-blend-mode: overlay, normal, normal, overlay, normal;
+    background-blend-mode: normal, normal, overlay, color-dodge, normal;
 
     @include surface.bleed;
   }
@@ -45,9 +55,11 @@
   &::before {
     top: 0;
     height: 198px;
+
     background:
-      surface.$double-grain, linear-gradient(#13273c, #192e43), #13273c;
-    background-blend-mode: overlay, soft-light, normal;
+      surface.$shimmer, linear-gradient(#040506, #0b0e10), surface.$noise,
+      #13273c;
+    background-blend-mode: color-dodge, screen, normal;
 
     @include surface.bleed;
 
@@ -78,27 +90,34 @@
       $bevel left / 1px 100% no-repeat,
       $bevel right / 1px 100% no-repeat,
       $corner top / 100% 2px no-repeat,
-      radial-gradient(ellipse 160px 72px at top left, #0002, transparent)
+      radial-gradient(ellipse 115px 68px at 0 31px, #0003, transparent)
         no-repeat,
-      radial-gradient(ellipse 160px 72px at top right, #0002, transparent)
+      radial-gradient(ellipse 120px 66px at 100% 31px, #0002, transparent)
         no-repeat,
-      surface.$grain,
-      surface.diamonds(52.5, 126.5, rgb(0 0 0 / 24%)),
+      surface.diamonds(53, 127, rgb(0 0 0 / 20%)),
       // The panel has its own grid, offset from the pattern in the margins.
       surface.$facets 89px -37px,
       linear-gradient(
+          rgb(30 45 44 / 40%) 2px,
+          rgb(21 30 29 / 30%) 60px,
+          transparent 100px
+        )
+        center 2px / 100% 100px no-repeat,
+      surface.$grain,
+      linear-gradient(
         #2c4642 1px,
         #2c4340 2px,
-        #1f2e2c 2px,
-        #1d2b29 28px,
-        #141d1c 78px,
+        #21312e 2px,
+        #1d2a28 26px,
+        #162120 54px,
+        #141d1c 86px,
         #141d1c 97%,
         #111716
       ),
       #141d1c;
     background-blend-mode:
-      normal, normal, normal, normal, normal, overlay, normal, normal, overlay,
-      normal;
+      normal, normal, normal, normal, normal, normal, normal, overlay, normal,
+      overlay, normal;
   }
 }
 
@@ -264,24 +283,22 @@
     z-index: -1;
     inset: 0;
 
-    // The lower strip has a deeper relief. Center the two passes on its top seam.
-    $facets: surface.$facets calc(50% + 6px) -98px;
-
+    // The diamond tips meet six pixels to the right of the page centre.
     background:
-      surface.$double-grain,
-      surface.diamonds(110.5, 104.5, rgb(0 0 0 / 60%), center top), $facets,
-      $facets,
+      surface.diamonds(111, 105, rgb(0 0 0 / 40%), center top),
+      surface.$facets calc(50% + 6px) -98px,
+      surface.$grain,
       linear-gradient(
         #363b2b 1px,
-        #3b3c2d 2px,
+        #3d3d2e 2px,
         #28291f 2px,
-        #25261d 20%,
-        #191913 65%,
-        #171812
+        #28291f 10%,
+        #1f2019 39%,
+        #191a14 62%,
+        #171712
       ),
       #28291f;
-    background-blend-mode:
-      overlay, overlay, normal, normal, overlay, soft-light, normal;
+    background-blend-mode: normal, normal, soft-light, overlay, normal;
 
     @include surface.bleed;
   }
