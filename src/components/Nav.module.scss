@@ -93,7 +93,9 @@
     display: inline-block;
     margin-left: 8px;
     font-size: 15px;
-    content: '»' / '';
+
+    @include chevron.glyph;
+
     transform: rotate(90deg);
   }
 }
@@ -198,6 +200,12 @@
     background-color: rgb(255 255 255 / 20%);
     clip-path: polygon(0 0, 50% 0, 100% 50%, 50% 100%, 0 100%, 50% 50%);
     filter: blur(1px);
+
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+      background-color: linktext;
+      filter: none;
+    }
   }
 }
 

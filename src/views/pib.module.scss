@@ -1,3 +1,5 @@
+@use '../surface';
+
 .top,
 .bottom {
   padding: 0 37px 0 30px;
@@ -14,7 +16,7 @@
 // The stroke follows the light on the face but brightens more on hover.
 @mixin panel($face, $rim, $shade: 16%, $blend: soft-light) {
   background:
-    url('../assets/backgrounds/grain.png') border-box,
+    surface.$grain border-box,
     radial-gradient(ellipse 115px 53px at top left, #040d1833, transparent)
       border-box,
     radial-gradient(ellipse 115px 53px at top right, #040d1833, transparent)
@@ -29,6 +31,23 @@
     linear-gradient($face) padding-box,
     linear-gradient($rim) border-box;
   background-blend-mode: $blend, normal, normal, normal, normal, normal;
+}
+
+@mixin lit-card {
+  @include panel(
+    (#1e438f, #123055 23%, #123158 48%, #0d1d38 82%, #0d1c38),
+    (#2e70d8, #204ab1 6%, #1a3984 37%, #0e1e42 88%),
+    $blend: overlay
+  );
+}
+
+@mixin lit-about {
+  @include panel(
+    (#1f4897, #14325c 25%, #13345f 47%, #0f1f3e 83%, #102043),
+    (#2f78df, #255acb 6%, #2048a6 37%, #112550 96%),
+    3%,
+    overlay
+  );
 }
 
 .card {
@@ -60,13 +79,12 @@
     );
   }
 
-  &:hover:not(:disabled)::before,
-  &:focus::before {
-    @include panel(
-      (#1e438f, #123055 23%, #123158 48%, #0d1d38 82%, #0d1c38),
-      (#2e70d8, #204ab1 6%, #1a3984 37%, #0e1e42 88%),
-      $blend: overlay
-    );
+  &:hover:not(:disabled)::before {
+    @include lit-card;
+  }
+
+  &:has(.cardLink:focus-visible)::before {
+    @include lit-card;
   }
 
   // The taller panel keeps more light at the sides.
@@ -81,18 +99,12 @@
     );
   }
 
-  &.about:hover:not(:disabled)::before,
-  &.about:focus::before {
-    @include panel(
-      (#1f4897, #14325c 25%, #13345f 47%, #0f1f3e 83%, #102043),
-      (#2f78df, #255acb 6%, #2048a6 37%, #112550 96%),
-      3%,
-      overlay
-    );
+  &.about:hover:not(:disabled)::before {
+    @include lit-about;
   }
 
-  &.military::before {
-    filter: brightness(1.018);
+  &.about:has(.cardLink:focus-visible)::before {
+    @include lit-about;
   }
 
   &::after {
@@ -141,7 +153,8 @@
   color: #f69a0b;
   border-bottom: 1px dashed #5e502d;
 
-  .card:hover:not(:disabled) & {
+  .card:hover:not(:disabled) &,
+  .cardLink:focus-visible & {
     color: #fbd291;
   }
 }

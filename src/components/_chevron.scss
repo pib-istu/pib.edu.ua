@@ -1,6 +1,16 @@
+@mixin glyph {
+  content: '»';
+
+  // A separate feature query keeps the fallback in minified styles.
+  @supports (content: '»' / '') {
+    content: '»' / '';
+  }
+}
+
 // The empty text alternative keeps these decorative glyphs out of link names.
 @mixin mark($size: 14px, $color: #cedcef) {
-  content: '»' / '';
+  @include glyph;
+
   position: absolute;
   pointer-events: none;
   color: $color;

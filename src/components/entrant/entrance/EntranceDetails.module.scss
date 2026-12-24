@@ -1,6 +1,6 @@
 @use '../../chevron';
 
-.toggle {
+.root {
   padding: 0;
   margin: 0 0 0 30px;
   font: inherit;
@@ -28,9 +28,9 @@
     right: 0;
     bottom: 0;
     transform: rotate(90deg);
-  }
 
-  .toggle[aria-expanded='true'] &::after {
-    transform: rotate(-90deg);
+    .root[aria-expanded='true'] & {
+      transform: rotate(-90deg);
+    }
   }
 }
