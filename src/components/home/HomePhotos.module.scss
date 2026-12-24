@@ -1,9 +1,10 @@
 @use '../chevron';
 @use '../photoFrame';
+@use '../../sizes';
 
 .root {
   position: relative;
-  width: 975px;
+  width: sizes.$page-width;
   height: 135px;
   padding: 28px 0 29px;
   margin: 0 auto;

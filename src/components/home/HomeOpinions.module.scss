@@ -1,8 +1,9 @@
 @use '../chevron';
+@use '../../sizes';
 
 .root {
   position: relative;
-  width: 975px;
+  width: sizes.$page-width;
   height: 233px;
   margin: 0 auto;
 }

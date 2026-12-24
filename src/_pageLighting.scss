@@ -1,5 +1,9 @@
 @use 'surface';
 
+// The side menu continues both lights of the page and has to end them at the same level
+$top-height: 48px;
+$bottom-height: 228px;
+
 // The two-pixel rim is brightest in the middle. Offset the second grain
 // layer by half a tile to keep the specks visible across the light.
 @mixin spill {
@@ -12,7 +16,12 @@
     linear-gradient(to right, #112844, #193667 36% 62%, #112844) center 1px /
       1200px 1px no-repeat,
     radial-gradient(ellipse 650px 47px at 50% 0, #122543 23%, transparent),
-    linear-gradient(#132f55 1px, #122948 1px 2px, #102237 2px, #0e2034 48px)
+    linear-gradient(
+        #132f55 1px,
+        #122948 1px 2px,
+        #102237 2px,
+        #0e2034 $top-height
+      )
       no-repeat,
     #0e2034;
   background-blend-mode: overlay, soft-light, normal, normal, normal, normal;
@@ -21,8 +30,7 @@
 }
 
 @mixin footer-light {
-  // Ends at the same level as the bottom fade of the side menu.
-  height: 228px;
+  height: $bottom-height;
   background:
     linear-gradient(rgb(38 57 77 / 4%), rgb(53 73 101 / 15%)),
     url('./assets/backgrounds/noise.jpg'), #0e2034;
