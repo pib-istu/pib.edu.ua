@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { withPage } from '../../.storybook/decorators'
 import NavSide from './NavSide'
+import styles from './WithSidebar.module.scss'
 
 const meta = {
   component: NavSide,
@@ -9,11 +10,10 @@ const meta = {
     // The menu takes no space, so without content next to it the page would cut it off
     (Story) => (
       <>
-        <div id="other_menu_wrapper" />
+        <div className={styles.sidebar} />
         <Story />
         <div
-          id="other_content"
-          className="menu-other"
+          className={`${styles.content} ${styles.hasSidebar}`}
           style={{ height: '500px' }}
         />
       </>

@@ -7,31 +7,33 @@ import type {
 } from 'react'
 
 import { PathnameContext } from '../PathnameContext'
+import styles from './NavSide.module.scss'
 
 type NavLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   readonly to: string
 }
 
-const NavLink: FC<NavLinkProps> = ({ children, to, ...props }) => {
+const NavLink: FC<NavLinkProps> = ({
+  children,
+  to,
+  className = styles.link,
+  ...props
+}) => {
   const pathname = use(PathnameContext)
   const isExternal = to.includes('//') || props.target === '_blank'
 
   if (isExternal)
     return (
-      <a {...props} href={to}>
+      <a {...props} className={className} href={to}>
         {children}
       </a>
     )
 
-  const encodedTo = encodeURI(to)
-  const isCurrent = pathname === encodedTo
-  const isPartiallyCurrent = pathname.startsWith(encodedTo)
-
   return (
     <a
-      aria-current={isCurrent ? 'page' : undefined}
+      aria-current={pathname === encodeURI(to) ? 'page' : undefined}
       {...props}
-      className={`${isPartiallyCurrent ? 'active' : ''} ${isCurrent ? 'current' : ''} ${props.className ?? ''}`}
+      className={className}
       href={to}
     >
       {children}
@@ -60,14 +62,14 @@ const Loc: FC<PropsWithChildren<Matcher>> = ({
 type NavItemProps = HTMLAttributes<HTMLLIElement> & Matcher
 
 const NavItem: FC<NavItemProps> = ({ children, ...props }) => {
-  const { match, shouldBeExact = false, className = '', ...rest } = props
+  const { match, shouldBeExact = false, ...rest } = props
   const pathname = use(PathnameContext)
   const hasMatch = shouldBeExact
     ? pathname === match
     : pathname.startsWith(match)
 
   return (
-    <li {...rest} className={`${hasMatch ? 'active' : ''} ${className}`}>
+    <li {...rest} className={hasMatch ? styles.isActive : undefined}>
       {children}
     </li>
   )
@@ -75,16 +77,15 @@ const NavItem: FC<NavItemProps> = ({ children, ...props }) => {
 
 type NavItemLinkProps = HTMLAttributes<HTMLAnchorElement> & {
   readonly id: string
-  readonly className?: string
   readonly to: string
   readonly target?: string
 }
 
 const NavItemLink: FC<NavItemLinkProps> = ({ children, ...props }) => {
-  const { id, className, to, ...linkProps } = props
+  const { id, to, ...linkProps } = props
 
   return (
-    <NavItem match={to} id={id} className={className}>
+    <NavItem match={to} id={id}>
       <NavLink {...linkProps} to={to}>
         {children}
       </NavLink>
@@ -94,19 +95,16 @@ const NavItemLink: FC<NavItemLinkProps> = ({ children, ...props }) => {
 
 export default () => {
   return (
-    <div className="bottom_end">
-      <ul className="menu" id="other_menu">
+    <div className={styles.root}>
+      <ul className={styles.menu}>
         <Loc match="/home">
-          <NavItem
-            match="/"
-            shouldBeExact={true}
-            id="item-101"
-            className="lvl1 deeper parent"
-          >
-            <NavLink to="/">Головна</NavLink>
+          <NavItem match="/" shouldBeExact={true} id="item-101">
+            <NavLink className={styles.sectionLink} to="/">
+              Головна
+            </NavLink>
             <ul>
               <li id="item-179">
-                <span className="separator"> </span>
+                <span className={styles.separator}> </span>
               </li>
               <NavItemLink id="item-137" to="/home/news">
                 Новини
@@ -122,11 +120,13 @@ export default () => {
         </Loc>
 
         <Loc match="/pib">
-          <NavItem match="/pib" id="item-102" className="lvl1 deeper parent">
-            <NavLink to="/pib">ПІБ МНТУ</NavLink>
+          <NavItem match="/pib" id="item-102">
+            <NavLink className={styles.sectionLink} to="/pib">
+              ПІБ МНТУ
+            </NavLink>
             <ul>
               <li id="item-180">
-                <span className="separator"> </span>
+                <span className={styles.separator}> </span>
               </li>
               <NavItemLink id="item-148" to="/pib/about">
                 Про ПІБ МНТУ
@@ -141,31 +141,25 @@ export default () => {
                 Публічна інформація
               </NavItemLink>
               <li id="item-193">
-                <span className="separator"> </span>
+                <span className={styles.separator}> </span>
               </li>
             </ul>
           </NavItem>
         </Loc>
 
         <Loc match="/entrant">
-          <NavItem
-            match="/entrant"
-            id="item-103"
-            className="lvl1 deeper parent"
-          >
-            <NavLink to="/entrant/courses">Абітурієнту</NavLink>
+          <NavItem match="/entrant" id="item-103">
+            <NavLink className={styles.sectionLink} to="/entrant/courses">
+              Абітурієнту
+            </NavLink>
             <ul>
               <li id="item-181">
-                <span className="separator"> </span>
+                <span className={styles.separator}> </span>
               </li>
-              <NavItem
-                match="/entrant/courses"
-                id="item-140"
-                className="deeper parent"
-              >
+              <NavItem match="/entrant/courses" id="item-140">
                 <NavLink to="/entrant/courses">Спеціальності</NavLink>
                 <Loc match="/entrant/courses">
-                  <ul>
+                  <ul className={styles.submenu}>
                     {/* <NavItemLink id="item-185" to="/entrant/courses/course-law">Право</NavItemLink> */}
                     <NavItemLink
                       id="item-224"
@@ -210,14 +204,10 @@ export default () => {
               <NavItemLink id="item-147" to="/entrant/military">
                 Військова кафедра
               </NavItemLink>
-              <NavItem
-                match="/entrant/entrance"
-                id="item-152"
-                className="deeper parent"
-              >
+              <NavItem match="/entrant/entrance" id="item-152">
                 <NavLink to="/entrant/entrance">Вступ до ПІБ МНТУ</NavLink>
                 <Loc match="/entrant/entrance">
-                  <ul>
+                  <ul className={styles.submenu}>
                     <NavItemLink
                       id="item-155"
                       to="https://mon.gov.ua/ua/osvita/visha-osvita/vstupna-kampaniya-2022/umovi-prijomu-dlya-zdobuttya-vishoyi-osviti-2022-roku"
@@ -277,24 +267,21 @@ export default () => {
         </Loc>
 
         <Loc match="/business-college">
-          <NavItem
-            match="/business-college"
-            id="item-146"
-            className="lvl1 deeper parent"
-          >
-            <NavLink to="/business-college/about">Бізнес-коледж</NavLink>
+          <NavItem match="/business-college" id="item-146">
+            <NavLink
+              className={styles.sectionLink}
+              to="/business-college/about"
+            >
+              Бізнес-коледж
+            </NavLink>
             <ul>
               <li id="item-162">
-                <span className="separator"> </span>
+                <span className={styles.separator}> </span>
               </li>
-              <NavItem
-                match="/business-college/courses"
-                id="item-218"
-                className="deeper parent"
-              >
+              <NavItem match="/business-college/courses" id="item-218">
                 <NavLink to="/business-college/about">Спеціальності</NavLink>
                 <Loc match="/business-college/courses">
-                  <ul>
+                  <ul className={styles.submenu}>
                     <NavItemLink
                       id="item-202"
                       to="/business-college/courses/course-college-physical-education-and-sport"
@@ -343,16 +330,12 @@ export default () => {
               <NavItemLink id="item-220" to="/business-college/about">
                 Про коледж
               </NavItemLink>
-              <NavItem
-                match="/business-college/entrance"
-                id="item-219"
-                className="deeper parent"
-              >
+              <NavItem match="/business-college/entrance" id="item-219">
                 <NavLink to="/business-college/entrance">
                   Вступ до коледжу
                 </NavLink>
                 <Loc match="/business-college/entrance">
-                  <ul>
+                  <ul className={styles.submenu}>
                     <NavItemLink
                       id="item-234"
                       to="/media/docs/dod3pbk.pdf?v2"
@@ -389,11 +372,13 @@ export default () => {
         </Loc>
 
         <Loc match="/other">
-          <NavItem match="/other" id="item-104" className="lvl1 deeper parent">
-            <a href="#">Студенту</a>
+          <NavItem match="/other" id="item-104">
+            <a className={styles.sectionLink} href="#">
+              Студенту
+            </a>
             <ul>
               <li id="item-182">
-                <span className="separator"> </span>
+                <span className={styles.separator}> </span>
               </li>
               <NavItemLink id="item-174" to="/other/schedule">
                 Розклад занять
@@ -422,12 +407,10 @@ export default () => {
         </Loc>
 
         <Loc match="/contact">
-          <NavItem
-            match="/contact"
-            id="item-106"
-            className="lvl1 deeper parent"
-          >
-            <NavLink to="/contact">Контакти</NavLink>
+          <NavItem match="/contact" id="item-106">
+            <NavLink className={styles.sectionLink} to="/contact">
+              Контакти
+            </NavLink>
             <ul>
               <NavItemLink id="item-207" to="/contact/email">
                 Написати email ПІБ МНТУ
@@ -437,7 +420,7 @@ export default () => {
         </Loc>
 
         {/* <Loc match='/sitemap'>
-        <NavItem match='/sitemap' id="item-106" className="lvl1 deeper parent">
+        <NavItem match='/sitemap' id="item-106">
           <NavItemLink id="item-107" to="/sitemap">Мапа сайту</NavItemLink>
         </NavItem>
         </Loc> */}
