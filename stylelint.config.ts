@@ -2,7 +2,6 @@ import type { Config } from 'stylelint'
 
 export default {
   extends: 'stylelint-config-standard-scss',
-  plugins: ['./stylelint/statePlacement.ts'],
 
   // The project may have no styles in `src/`
   allowEmptyInput: true,
@@ -30,28 +29,8 @@ export default {
       },
     ],
 
-    // CSS Modules
-    'selector-pseudo-class-no-unknown': [
-      true,
-      { ignorePseudoClasses: ['global', 'local'] },
-    ],
-
-    // Reports unrelated selectors that never match the same element
-    'no-descending-specificity': null,
     // Class names of CSS Modules are camelCase, and those of plain content in `global.scss` are kebab-case
     'selector-class-pattern': null,
-    // Same convention as class names of CSS Modules
-    'keyframes-name-pattern': [
-      '^[a-z][a-zA-Z0-9]*$',
-      { message: 'Expected keyframe name "%s" to be camelCase' },
-    ],
-    'custom-property-pattern': null,
-    'declaration-block-no-redundant-longhand-properties': null,
-    // Allows flat selectors and the `.parent &` pattern
-    'scss/selector-nest-combinators': null,
-    // Empty `//` lines separate paragraphs inside a comment block
-    'scss/comment-no-empty': null,
-    'scss/dollar-variable-pattern': null,
 
     // ======================================
     // Selectors
@@ -64,7 +43,6 @@ export default {
     'selector-max-pseudo-class': 3,
     // Keeps selectors flat
     'selector-max-compound-selectors': 3,
-    'pib/state-placement': true,
     'selector-no-qualifying-type': true,
     'max-nesting-depth': [
       3,
