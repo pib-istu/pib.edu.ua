@@ -251,7 +251,7 @@ Styles live in SCSS modules, `<Component>.module.scss` next to the component or 
 - **Error classes** - A plain `Error` is enough until code has to tell one failure from another. Then create a specific class next to the code that throws it, named after its component: `ScheduleError`, not `HttpError`
 - **Each layer adds new information** - The log message says what the code was trying to do, the error says which step went wrong, and the original error goes into `cause`. Don't repeat one in another
 - **Handle once** - Either log an error or propagate it, not both
-- **Don't discard promises with `void`** - Catch and log instead: `promise.catch((error) => console.error('Failed to load the schedule', error))`. `void` is fine in tests and stories
+- **Don't discard promises with `void`** - Catch and log instead: `promise.catch((error) => console.error('Failed to load the schedule', error))`
 - **Error variable name** - Use `error`, not `err` or `e`
 
 ### Logging

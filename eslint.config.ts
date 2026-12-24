@@ -143,16 +143,6 @@ export default defineConfig(
     },
   },
 
-  {
-    files: ['**/*.{stories,test}.{ts,tsx}', '.storybook/**'],
-    rules: {
-      '@typescript-eslint/no-floating-promises': [
-        'error',
-        { ignoreVoid: true },
-      ],
-    },
-  },
-
   // Types allow these mistakes, because each TypeScript project covers files of both environments
   {
     files: STORYBOOK_BROWSER_FILES,
