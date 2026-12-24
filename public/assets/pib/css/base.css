@@ -142,15 +142,6 @@ table tr.first, table td.first {
 table tr.second, table td.second {
 	background: url(../img/bg-overlay-24.jpg);
 }
-.opinions_quote {
-	float: left;
-	width: 51px;
-	height: 33px;
-	font-size: 120px;
-	line-height: 105px;
-	color: #2c609c;
-	overflow: hidden;
-}
 
 .img_float_left {
 	float: left;

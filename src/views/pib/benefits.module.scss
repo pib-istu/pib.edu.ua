@@ -1,0 +1,66 @@
+.benefit {
+  padding: 10px 0 10px 30px;
+  overflow: auto;
+}
+
+.icon {
+  float: left;
+  width: 60px;
+  height: 56px;
+  margin-top: 4px;
+  background-repeat: no-repeat;
+
+  &.quality {
+    background-image: url('./assets/benefits/quality.png');
+  }
+
+  &.diploma {
+    background-image: url('./assets/benefits/diploma.png');
+  }
+
+  &.professionalism {
+    background-image: url('./assets/benefits/professionalism.png');
+  }
+}
+
+.description {
+  float: left;
+  width: 560px;
+}
+
+.title {
+  margin: 0 0 10px;
+  font-size: 22px;
+  font-weight: 400;
+  color: #f69a0b;
+}
+
+.end {
+  clear: both;
+}
+
+.opinionsTitle {
+  margin: 35px 0;
+  color: #f69a0b;
+  text-align: center;
+}
+
+.author {
+  margin: 25px 0 10px;
+  color: #f69a0b;
+}
+
+.quote {
+  float: left;
+  width: 51px;
+  height: 33px;
+  overflow: hidden;
+  font-size: 120px;
+  line-height: 105px;
+  color: #2c609c;
+}
+
+.opinion {
+  padding: 0 20px 15px;
+  font-style: italic;
+}

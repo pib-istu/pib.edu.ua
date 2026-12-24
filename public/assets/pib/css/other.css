@@ -54,9 +54,6 @@ a.button-apply {
 		   /* PIB->College page styling */
 
 		   /* PIB->About page styling */
-	#other_main .pib-about.last {
-		height: 30px;
-	}
 
 		   /* PIB->Military page styling */
 
@@ -111,44 +108,6 @@ a.button-apply {
 		   /* PIB->License page styling */
 
 		   /* PIB->Benefits page styling */
-
-#other_main .pib-benefits ul.benefits{
-	padding: 10px 0 10px 30px;
-	overflow: auto;
-}
-	#other_main .pib-benefits ul.benefits h2 {
-		margin: 0 0 10px 0;
-		font-size: 22px;
-	}
-	#other_main .pib-benefits ul.benefits li.icon {
-		width: 60px;
-		height: 56px;
-		margin: 4px 0 0;
-	}
-		#other_main .pib-benefits ul.benefits.quality li.icon {
-			background: url(../img/ills/benefits_icon_quality.png) no-repeat top left;
-		}
-		#other_main .pib-benefits ul.benefits.diplom li.icon {
-			background: url(../img/ills/benefits_icon_diplom.png) no-repeat top left;
-		}
-		#other_main .pib-benefits ul.benefits.pro li.icon {
-			background: url(../img/ills/benefits_icon_pro.png) no-repeat top left;
-		}
-	#other_main .pib-benefits ul.benefits li.desc {
-		width: 560px;
-	}
-#other_main .pib-benefits #opinions h2 {
-	margin: 35px 0 35px;
-	padding: 0;
-}
-#other_main .pib-benefits #opinions h3 {
-	color: #F69A0B;
-	margin: 25px 0 10px;
-}
-#other_main .pib-benefits #opinions p {
-	font-style: italic;
-	padding: 0 20px 15px;
-}
 		   /* Entrant->Entrance page styling */
 
 #other_main #intro.entrance .illustration {
