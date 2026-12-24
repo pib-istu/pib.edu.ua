@@ -12,14 +12,14 @@ You need the Node.js version from `.nvmrc`, for example with [nvm](https://githu
 nvm install                                  # Installs and selects the version from `.nvmrc`
 npm ci
 npx playwright install --only-shell chromium # Again after Playwright updates
-npm run verify                               # Everything that CI checks. Passes on a fresh copy
+npm run verify                               # Everything that CI checks
 ```
 
 Then:
 
 ```bash
 npm start            # Development server on http://localhost:3000
-npm run build        # Production build into `dist/`, about 1.4 GB because of photos. Fails on broken links
+npm run build        # Production build into `dist/`, large because of photos
 npm run serve        # Serve the production build on http://localhost:3000
 npm run check:types  # Check types
 npm run lint         # Check code, styles and formatting
@@ -28,11 +28,9 @@ npm test             # Run all tests
 npm run storybook    # Storybook on http://localhost:6006
 ```
 
-Run `git config blame.ignoreRevsFile .git-blame-ignore-revs` once, so `git blame` skips commits that only change formatting. GitHub does it on its own.
-
 ### Several copies at once
 
-To work on several branches at the same time, give each its own folder: `git worktree add ../pib-news my-branch`. Each needs its own `npm ci`, about 0.5 GB, and has its own `dist/`, so delete builds you don't need.
+To work on several branches at the same time, give each its own folder: `git worktree add ../pib-news my-branch`. Each needs its own `npm ci` and has its own `dist/`, so delete builds you don't need.
 
 `npm start` takes the next free port on its own. Choose one for Storybook: `npm run storybook -- --port 6007`.
 
@@ -58,7 +56,7 @@ React runs only during the build, so hooks such as `useEffect` and event handler
 
 Merging to `master` publishes the changes. Nothing reminds you to link a new page, so add it to every list below. The sitemap needs nothing.
 
-Before committing, run `npm run lint:fix` to format the files and `npm run build` to check links and photos.
+Before committing, run `npm run lint:fix` to format the files and `npm run build` to check photos.
 
 ### A page
 

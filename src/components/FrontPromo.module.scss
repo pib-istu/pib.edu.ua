@@ -1,17 +1,93 @@
 @use '../surface';
 
+$panel-width: 315px;
+$panel-height: 122px;
+$icon-space: 75px;
+$icon-shadow: drop-shadow(0 0 3px rgb(0 0 0 / 16%));
+
 .root {
+  isolation: isolate;
   position: absolute;
   top: -65px;
   left: 15px;
-  width: 945px;
+  width: 3 * $panel-width;
   height: 244px;
+
+  // Two pools of light sit over the continuous header shimmer and page grain.
+  background:
+    radial-gradient(ellipse 220px 44px at 43% top, #091c212b, transparent),
+    radial-gradient(ellipse 240px 55px at center 45px, #1d498d10, transparent)
+      left top / 50% 100% repeat-x;
+
+  // Each dark stitch has a reflection one pixel higher on its right.
+  &::before,
+  &::after {
+    $stitch: linear-gradient(
+      transparent -0.5px,
+      #010102 0.5px 1.5px,
+      transparent 2.5px
+    );
+    $reflection: linear-gradient(
+      transparent -0.5px,
+      #163456 0.5px 1.5px,
+      transparent 2.5px
+    );
+
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    width: 2px;
+    height: $panel-height;
+    background:
+      $stitch left top / 1px 4px repeat-y,
+      $reflection right top -1px / 1px 4px repeat-y;
+    mask-image: linear-gradient(transparent, #000 25%, #000 78%, transparent);
+    pointer-events: none;
+  }
+
+  &::before {
+    left: $panel-width - 1px;
+  }
+
+  &::after {
+    left: 2 * $panel-width;
+  }
 }
 
 .promoItem {
+  position: relative;
   float: left;
-  width: 315px;
-  height: 122px;
+  width: $panel-width;
+  height: $panel-height;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: $icon-space;
+    background-repeat: no-repeat;
+  }
+
+  &.quality::before {
+    background-image: url('../assets/benefits/quality.png');
+    background-position: 27px 27px;
+    filter: $icon-shadow;
+  }
+
+  &.diploma::before {
+    background-image: url('../assets/benefits/diploma.png');
+    background-position: 24px 27px;
+
+    // The home page uses a warmer print of the same diploma.
+    filter: saturate(1.25) brightness(0.96);
+  }
+
+  &.professionalism::before {
+    background-image: url('../assets/benefits/professionalism.png');
+    background-position: 25px 26px;
+    filter: drop-shadow(0 5px rgb(0 0 0 / 17%)) $icon-shadow;
+  }
 }
 
 .promoLink {
@@ -19,9 +95,9 @@
   isolation: isolate;
 
   display: block;
-  width: 240px;
-  height: 122px;
-  padding-left: 75px;
+  width: $panel-width - $icon-space;
+  height: $panel-height;
+  padding-left: $icon-space;
   font-size: 17px;
   color: #cedcef;
   text-decoration: none;
@@ -86,17 +162,17 @@
     background-blend-mode:
       normal, normal, normal, normal, normal, overlay, overlay, normal, normal,
       normal;
-  }
 
-  // Leave each dotted separator visible. Only the two outside edges have a shadow.
-  &.quality::before {
-    right: 1px;
-    border-left: 1px solid #091523;
-  }
+    // Leave the stitches visible. Only the two outside edges have a shadow.
+    .quality & {
+      right: 1px;
+      border-left: 1px solid #091523;
+    }
 
-  &.professionalism::before {
-    left: 1px;
-    border-right: 1px solid #091523;
+    .professionalism & {
+      left: 1px;
+      border-right: 1px solid #091523;
+    }
   }
 
   &::after {
@@ -105,18 +181,6 @@
     width: 24px;
     height: 33px;
     background: url('./assets/FrontPromo/chevrons.svg') no-repeat;
-  }
-
-  &.quality {
-    background-image: url('./assets/FrontPromo/promo-1.jpg');
-  }
-
-  &.diploma {
-    background-image: url('./assets/FrontPromo/promo-2.jpg');
-  }
-
-  &.professionalism {
-    background-image: url('./assets/FrontPromo/promo-3.jpg');
   }
 }
 

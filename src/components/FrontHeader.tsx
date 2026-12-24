@@ -15,7 +15,6 @@ const FrontHeader: FC = () => {
         <Nav />
         <FrontTeaser />
       </div>
-      <div className={styles.bottom} />
     </div>
   )
 }
