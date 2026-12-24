@@ -233,60 +233,6 @@ a.button-apply {
 
 		   /* PIB->Spec page styling */
 
-#other_main #pib-spec {
-	padding: 0 0 30px;
-	overflow: auto;
-}
-#other_main #pib-spec ul.course,
-#other_main #pib-spec ul.spec {
-	padding: 0;
-	overflow: auto;
-	background: url(../img/bg-overlay-24.jpg) transparent;
-   -webkit-border-radius: 5px;
-   -moz-border-radius: 5px;
-   border-radius: 5px;
-}
-	#other_main #pib-spec ul.course {
-			margin: 0 0 15px;
-	}
-	#other_main #pib-spec ul.spec {
-			margin: 10px 40px 15px;
-	}
-	#other_main #pib-spec ul .course{
-		width: 114px;
-		padding: 12px 0;
-		margin: 0;
-		color: #3E6087;
-		font-size: 14px;
-	}
-	#other_main #pib-spec ul .desc {
-		margin: 0;
-		background: url(../img/bg-overlay-63.jpg) transparent;
-	}
-	#other_main #pib-spec ul.course .desc {
-		width: 516px;
-		padding: 12px 10px;
-		font-size: 17px;
-		color: #8DC4FF;
-	}
-#other_main #pib-spec p.first {
-	padding-top: 11px;
-}
-#other_main #pib-spec .list-dots.items {
-	width: 280px;
-	font-size: 14px;
-}
-	#other_main #pib-spec .list-dots.items li {
-		padding: 2px 0;
-	}
-	#other_main #pib-spec .list-dots.items.list1 {
-		margin: 0 10px 0 0;
-	}
-#other_main #pib-spec h2.dashed.bg {
-	font-size: 15px;
-	font-weight: normal;
-}
-
 #other_main #pib-course-actions {
   display: flex;
   justify-content: center;

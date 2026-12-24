@@ -1,25 +1,17 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Облік і оподаткування"
 
+import { ColumnList } from 'components/ColumnList'
+import { Course } from 'components/Course'
+import { PageHeader } from 'components/PageHeader'
+import { SectionHeading } from 'components/SectionHeading'
 import { WithSidebar } from 'components/WithSidebar'
 import illustration from '../../assets/courses/accountancy.jpg?url'
 
 export default () => (
   <WithSidebar shouldShowSidebar={true}>
-    <div id="page-header">
-      <h1 className="text">Облік і оподаткування </h1>
-    </div>
-    <div id="pib-spec">
-      <ul className="course">
-        <li className="course float-left bold center">напрям:</li>
-        <li className="desc float-left center">Облік і оподаткування</li>
-      </ul>
-      <ul className="spec">
-        <li className="top_course_image_wrapper">
-          <img src={illustration} alt="" />
-        </li>
-      </ul>
-      <div className="clear-both" />
-      <p className="first">
+    <PageHeader>Облік і оподаткування </PageHeader>
+    <Course name="Облік і оподаткування" imageSrc={illustration}>
+      <p>
         В сучасних умовах облік і аудит - інструменти управління, підвищення
         ефективності господарювання, оскільки забезпечують власників і
         управлінців, фахівців інформацією про економічні процеси і явища,
@@ -45,10 +37,10 @@ export default () => (
         Послуги фахівців з обліку і аудиту вкрай необхідні для становлення
         сучасної системи обліку, контролю та аудиторських перевірок.{' '}
       </p>
-      <h2 className="dashed bg gold">
+      <SectionHeading>
         Функції, які можуть виконувати фахівці зі спеціальності «Облік і
         оподаткування»:
-      </h2>
+      </SectionHeading>
       <p>
         Фахівці здатні виконувати проектні, організаційні, контрольні, методичні
         та технологічні функції, вирішуючи при цьому такі задачі:
@@ -74,10 +66,10 @@ export default () => (
         <li>облік господарських операцій на підприємстві;</li>
         <li>проведення економічного аналізу, контролю, ревізії та аудиту.</li>
       </ul>
-      <h2 className="dashed bg gold">
+      <SectionHeading>
         Посади, які можуть обіймати фахівці зі спеціальності «Облік і
         оподаткування»:
-      </h2>
+      </SectionHeading>
       <p>
         Фахівці з обліку і оподаткування можуть займати різноманітні первинні
         посади, зокрема:
@@ -100,11 +92,11 @@ export default () => (
         <li>молодший науковий співробітник.</li>
       </ul>
       <div className="clear-both" />
-      <h2 className="dashed bg gold">
+      <SectionHeading>
         Якості, що забезпечують успішність виконання професійної діяльності
         фахівця за напрямом «Облік і оподаткування»:
-      </h2>
-      <ul className="list-dots items list1 float-left">
+      </SectionHeading>
+      <ColumnList>
         <li>посидючість;</li>
         <li>терплячість;</li>
         <li>обов'язковість;</li>
@@ -115,8 +107,8 @@ export default () => (
         <li>педантизм у роботі;</li>
         <li>чесність;</li>
         <li>справедливість.</li>
-      </ul>
-      <ul className="list-dots items list2 float-left">
+      </ColumnList>
+      <ColumnList>
         <li>високий рівень розвитку математичних здібностей;</li>
         <li>
           здатність до аналізу, синтезу, узагальнення отриманої інформації;
@@ -125,13 +117,13 @@ export default () => (
         <li>гарний розвиток короткочасної і довгострокової пам'яті;</li>
         <li>здатність тривалий час займатися одноманітним видом діяльності;</li>
         <li>технічна підготовка.</li>
-      </ul>
+      </ColumnList>
       <div className="clear-both" />
-      <h2 className="dashed bg gold">
+      <SectionHeading>
         Перелік основних дисциплін навчального плану МНТУ за напрямом «Облік і
         оподаткування»:
-      </h2>
-      <ul className="list-dots items list1 float-left">
+      </SectionHeading>
+      <ColumnList>
         <li>Історія України;</li>
         <li>Українська та зарубіжна культура;</li>
         <li>Іноземна мова;</li>
@@ -160,8 +152,8 @@ export default () => (
         <li>Основи технічного захисту аудиторської інформації;</li>
         <li>Безпека електронних документів та електронних платежів;</li>
         <li>Облік у торгівлі;</li>
-      </ul>
-      <ul className="list-dots items list2 float-left">
+      </ColumnList>
+      <ColumnList>
         <li>Інформаційні системи обліку;</li>
         <li>Економічна історія;</li>
         <li>Управління матеріальними ресурсами;</li>
@@ -190,7 +182,7 @@ export default () => (
         <li>Управління фінансовими ризиками;</li>
         <li>Управління трудовими ресурсами;</li>
         <li>Аналіз фінансово-господарської діяльності.</li>
-      </ul>
-    </div>
+      </ColumnList>
+    </Course>
   </WithSidebar>
 )

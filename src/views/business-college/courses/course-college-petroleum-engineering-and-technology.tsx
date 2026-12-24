@@ -1,27 +1,15 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Нафтогазова інженерія та технології"
 
+import { Course } from 'components/Course'
+import { PageHeader } from 'components/PageHeader'
 import { WithSidebar } from 'components/WithSidebar'
 import illustration from '../../assets/courses/petroleum-engineering-and-technology.jpg?url'
 
 export default () => (
   <WithSidebar shouldShowSidebar={true}>
-    <div id="page-header">
-      <h1 className="text">Нафтогазова інженерія та технології </h1>
-    </div>
-    <div id="pib-spec">
-      <ul className="course">
-        <li className="course float-left bold center">напрям:</li>
-        <li className="desc float-left center">
-          Нафтогазова інженерія та технології
-        </li>
-      </ul>
-      <ul className="spec">
-        <li className="top_course_image_wrapper">
-          <img src={illustration} alt="" />
-        </li>
-      </ul>
-      <div className="clear-both" />
-      <p className="first">
+    <PageHeader>Нафтогазова інженерія та технології </PageHeader>
+    <Course name="Нафтогазова інженерія та технології" imageSrc={illustration}>
+      <p>
         Жодна сировина не викликає стільки хвилювань та не приносить стільки
         прибутків, як нафта та газ, які є головними енергоносіями. Уміння
         використовувати ці ключові продукти та їх запаси, тримати в руках
@@ -54,6 +42,6 @@ export default () => (
         підвищення ефективності технологічних процесів, їх економічності,
         надійності та безпечності.
       </p>
-    </div>
+    </Course>
   </WithSidebar>
 )

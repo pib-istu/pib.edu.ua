@@ -1,25 +1,20 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Фізична культура і спорт"
 
+import { Course } from 'components/Course'
+import { PageHeader } from 'components/PageHeader'
+import { SectionHeading } from 'components/SectionHeading'
 import { WithSidebar } from 'components/WithSidebar'
 import illustration from '../../assets/courses/physical-education-and-sport.jpg?url'
 
 export default () => (
   <WithSidebar shouldShowSidebar={true}>
-    <div id="page-header">
-      <h1 className="text">Фізична культура і спорт </h1>
-    </div>
-    <div id="pib-spec">
-      <ul className="course">
-        <li className="course float-left bold center">спеціальність:</li>
-        <li className="desc float-left center">Фізична культура і спорт</li>
-      </ul>
-      <ul className="spec">
-        <li className="top_course_image_wrapper">
-          <img src={illustration} alt="" />
-        </li>
-      </ul>
-      <div className="clear-both" />
-      <p className="first">
+    <PageHeader>Фізична культура і спорт </PageHeader>
+    <Course
+      label="спеціальність:"
+      name="Фізична культура і спорт"
+      imageSrc={illustration}
+    >
+      <p>
         Підготовка фахівців з галузі знань{' '}
         <span className="bold">«Освіта» </span>cпеціальності{' '}
         <span className="bold">«Фізична культура і спорт»</span>має на меті
@@ -95,9 +90,9 @@ export default () => (
         коледжу успішно знайти роботу у сфері спорту, організування відпочинку
         та розваг, у сфері освіти і виховання.{' '}
       </p>
-      <h2 className="dashed bg gold">
+      <SectionHeading>
         Вони знайдуть себе і в таких видах діяльності, як:
-      </h2>
+      </SectionHeading>
       <ul className="list-dots">
         <li>
           діяльність професійних спортсменів і суддів, хронометристів,
@@ -116,6 +111,6 @@ export default () => (
         <li>діяльність дошкільних і шкільних навчально-виховних закладів;</li>
         <li>надання послуг, пов'язаних зі спортом та ін.</li>
       </ul>
-    </div>
+    </Course>
   </WithSidebar>
 )

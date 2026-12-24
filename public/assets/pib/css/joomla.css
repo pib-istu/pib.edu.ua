@@ -16,26 +16,6 @@ h3.highlight {
   padding-left: 10px!important;
 }
 
-#page-header {
-  border-bottom: 1px dashed #838C96;
-  height: 25px;
-  margin: 0px;
-  margin: 0px 0px 15px 0px;
-}
-
-#page-header h1 {
-  margin: 0px;
-  font-size: 18px;
-  color: white;
-  font-weight: bold;
-}
-
-#page-header .text {
-  display: block;
-  float: left;
-  padding-left: 1px;
-}
-
 .item-separator {
   height: 25px;
 }

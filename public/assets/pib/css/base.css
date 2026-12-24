@@ -81,13 +81,6 @@ div.highlight.blue {
 h2.dashed {
 	border-bottom: 1px dashed #737873;
 }
-h2.dashed.bg {
-	padding: 11px 12px 9px;
-	background: url(../img/bg-overlay-24.jpg) transparent;
-	-webkit-border-radius: 7px;
-	-moz-border-radius: 7px;
-	border-radius: 7px;
-}
 
 .text-blue {
 	color: #8dc4ff;
@@ -169,17 +162,4 @@ table tr.second, table td.second {
 
 .img_float_left {
 	float: left;
-}
-
-.spec .top_course_image_wrapper {
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	align-content: center;
-	max-height: 200px;
-	padding: 30px;
-}
-
-.spec .top_course_image_wrapper img {
-	max-height: 200px;
 }
