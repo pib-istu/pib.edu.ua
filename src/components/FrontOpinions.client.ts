@@ -1,28 +1,23 @@
-const root = $('icetabs107')
+import { Slider } from './Slider.client'
+
+const root = document.querySelector<HTMLElement>('[data-opinions]')
 
 if (root) {
-  const slider = new IceSlideShow(
-    root.getElement('.ice-main-wapper'),
-    root.getElement('.ice-navigator-outer .ice-navigator'),
-    root.getElement('.ice-navigator-outer'),
-    {
-      fxObject: {
-        transition: Fx.Transitions.Sine.easeOut,
-        duration: 700,
-      },
-      mainItemSelector: 'div.ice-main-item',
-      interval: 10000,
-      direction: 'hrright',
-      navItemHeight: 100,
-      navItemWidth: 290,
-      navItemsDisplay: 3,
-      navPos: '0',
-    },
-  )
-
-  slider.registerButtonsControl('click', {
-    next: root.getElement('.ice-next'),
-    previous: root.getElement('.ice-previous'),
+  const slider = new Slider(root, {
+    interval: 10_000,
+    // Sine that ends slowly
+    easing: 'cubic-bezier(0.366, 0.579, 0.659, 1)',
+    nextFrom: 'left',
   })
-  slider.start(1, root.getElement('.preload'))
+
+  // Clicks while an opinion moves are ignored
+  root.querySelector('[data-opinions-next]')?.addEventListener('click', () => {
+    if (!slider.isMoving) slider.next()
+  })
+  root
+    .querySelector('[data-opinions-previous]')
+    ?.addEventListener('click', () => {
+      if (!slider.isMoving) slider.previous()
+    })
+  slider.play()
 }

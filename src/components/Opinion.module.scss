@@ -1,3 +1,8 @@
+.root {
+  // Keeps margins inside
+  display: flow-root;
+}
+
 .photo {
   float: right;
   width: 149px;

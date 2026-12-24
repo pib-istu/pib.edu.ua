@@ -1,8 +1,9 @@
-import type { FC, HTMLAttributes, ReactNode } from 'react'
+import type { FC, PropsWithChildren, ReactNode } from 'react'
 
 import styles from './Opinion.module.scss'
 
-interface Props extends HTMLAttributes<HTMLDivElement> {
+interface Props {
+  readonly className?: string
   readonly photoSrc: string
   readonly photoAlt: string
   readonly photoTitle?: string
@@ -10,7 +11,7 @@ interface Props extends HTMLAttributes<HTMLDivElement> {
   readonly isCompact?: boolean
 }
 
-export const Opinion: FC<Props> = ({
+export const Opinion: FC<PropsWithChildren<Props>> = ({
   photoSrc,
   photoAlt,
   photoTitle,
@@ -18,11 +19,9 @@ export const Opinion: FC<Props> = ({
   isCompact = false,
   className = '',
   children,
-  ...props
 }) => (
   <div
-    {...props}
-    className={`${className} ${isCompact ? styles.isCompact : ''}`}
+    className={`${styles.root} ${className} ${isCompact ? styles.isCompact : ''}`}
   >
     <div className={styles.photo}>
       <img src={photoSrc} title={photoTitle} alt={photoAlt} />

@@ -4,24 +4,16 @@ import lavkaPhoto from '../assets/opinions/I-Lavka.jpg?url'
 import gromikPhoto from '../assets/opinions/Y-Gromik.jpg?url'
 import nechupienkoPhoto from '../assets/opinions/E-Nechupienko.jpg?url'
 import { Opinion } from './Opinion'
+import { Slide, Slider } from './Slider'
 import styles from './FrontOpinions.module.scss'
 
 export default () => {
   return (
     <div className={styles.root}>
-      <div className={styles.slider}>
-        <div
-          id="icetabs107"
-          className="ice-tabs-white -sl-white"
-          style={{ height: '207px', width: '655px' }}
-        >
-          <div
-            className="ice-main-wapper"
-            style={{ height: '207px', width: '655px' }}
-          >
+      <div className={styles.slider} data-opinions>
+        <Slider>
+          <Slide>
             <Opinion
-              className="ice-main-item"
-              style={{ display: 'block', left: '0px', width: '655px' }}
               photoSrc={strukPhoto}
               photoTitle="Вячеслав Стрюк, начальник відділення ПАТ «КБ «ГЛОБУС»"
               photoAlt="Вячеслав Стрюк, начальник відділення ПАТ «КБ «ГЛОБУС»"
@@ -60,9 +52,9 @@ export default () => {
                 студентів, дати їм знання і навчити працювати!
               </p>
             </Opinion>
+          </Slide>
+          <Slide>
             <Opinion
-              className="ice-main-item"
-              style={{ left: '655px', width: '655px', display: 'block' }}
               photoSrc={shenkoPhoto}
               photoTitle="Іщенко Роман Сергійович, керівник департаменту непрямих продажів Корпорації «SI GROUP»"
               photoAlt="Іщенко Роман Сергійович, керівник департаменту непрямих продажів Корпорації «SI GROUP»"
@@ -82,9 +74,9 @@ export default () => {
                 завжди є позитивною!
               </p>
             </Opinion>
+          </Slide>
+          <Slide>
             <Opinion
-              className="ice-main-item"
-              style={{ left: '655px', width: '655px', display: 'block' }}
               photoSrc={lavkaPhoto}
               photoTitle='Лавка Ірина, ПАТ " Альфа-банк", спеціаліст відділу забезпечення продаж '
               photoAlt="Лавка Ірина, ПАТ "
@@ -123,9 +115,9 @@ export default () => {
                 Дуже вдячна професорсько-викладацькому складу ПІБ МНТУ
               </p>
             </Opinion>
+          </Slide>
+          <Slide>
             <Opinion
-              className="ice-main-item"
-              style={{ left: '655px', width: '655px', display: 'block' }}
               photoSrc={gromikPhoto}
               photoTitle="Громик Юрій Юрійович, головний спеціаліст та інспектор якості, економіст УАР Криничанської райдержадміністрації"
               photoAlt="Громик Юрій Юрійович, головний спеціаліст та інспектор якості, економіст УАР Криничанської райдержадміністрації"
@@ -179,9 +171,9 @@ export default () => {
                 вам свій досвід та мудрість.{' '}
               </p>
             </Opinion>
+          </Slide>
+          <Slide>
             <Opinion
-              className="ice-main-item"
-              style={{ left: '655px', width: '655px', display: 'block' }}
               photoSrc={nechupienkoPhoto}
               photoTitle="Нечупієнко Єлізавета Володимирівна, інспектор Управління Державної казначейської служби України"
               photoAlt="Нечупієнко Єлізавета Володимирівна, інспектор Управління Державної казначейської служби України"
@@ -213,12 +205,20 @@ export default () => {
                 позааудиторної роботи.
               </p>
             </Opinion>
-            <div className="ice-buttons-control">
-              <div className="ice-previous">Previous</div>
-              <div className="ice-next">Next</div>
-            </div>
+          </Slide>
+          <div className={styles.controls}>
+            <button
+              type="button"
+              className={styles.previous}
+              data-opinions-previous
+            >
+              Попередній відгук
+            </button>
+            <button type="button" className={styles.next} data-opinions-next>
+              Наступний відгук
+            </button>
           </div>
-        </div>
+        </Slider>
       </div>
       <div className={styles.aside}>
         <ul className={styles.likes}>
