@@ -5,7 +5,7 @@ import { Slider } from './Slider.client'
 
 const INTERVAL = 8_000
 
-let isMotionReduced = false
+let reducedMotion: EventTarget & { matches: boolean }
 const animate = vi.fn()
 
 const createSlider = () => {
@@ -34,14 +34,14 @@ const createSlider = () => {
 }
 
 beforeEach(() => {
-  isMotionReduced = false
+  reducedMotion = Object.assign(new EventTarget(), { matches: false })
   animate.mockClear()
   vi.useFakeTimers()
   vi.stubGlobal('matchMedia', (query: string) => {
     if (query !== '(prefers-reduced-motion: reduce)')
       throw new Error(`Unknown media query ${query}`)
 
-    return { matches: isMotionReduced }
+    return reducedMotion
   })
   // jsdom has no animations
   Object.assign(Element.prototype, {
@@ -102,6 +102,19 @@ describe('Slider', () => {
     expect(slider.index).toBe(1)
   })
 
+  it('waits under the pointer after a click too', () => {
+    const { slider, frame } = createSlider()
+
+    frame.dispatchEvent(new MouseEvent('mouseenter'))
+    slider.next()
+    vi.advanceTimersByTime(INTERVAL * 2)
+    expect(slider.index).toBe(1)
+
+    frame.dispatchEvent(new MouseEvent('mouseleave'))
+    vi.advanceTimersByTime(INTERVAL)
+    expect(slider.index).toBe(2)
+  })
+
   it('stays on the current slide after a visitor chooses it', () => {
     const { slider } = createSlider()
 
@@ -113,7 +126,7 @@ describe('Slider', () => {
   })
 
   it('changes slides only on request and without animations when visitors prefer less motion', () => {
-    isMotionReduced = true
+    reducedMotion.matches = true
 
     const { slider } = createSlider()
 
@@ -124,5 +137,22 @@ describe('Slider', () => {
     slider.next()
     expect(slider.index).toBe(1)
     expect(animate).not.toHaveBeenCalled()
+  })
+
+  it('stops and starts again when visitors change their preference', () => {
+    const { slider } = createSlider()
+    const change = (isReduced: boolean) => {
+      reducedMotion.matches = isReduced
+      reducedMotion.dispatchEvent(new Event('change'))
+    }
+
+    slider.play()
+    change(true)
+    vi.advanceTimersByTime(INTERVAL * 2)
+    expect(slider.index).toBe(0)
+
+    change(false)
+    vi.advanceTimersByTime(INTERVAL)
+    expect(slider.index).toBe(1)
   })
 })

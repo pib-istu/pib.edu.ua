@@ -12,7 +12,7 @@ if (root) {
     nextFrom: 'bottom',
     onChange: (current) =>
       buttons.forEach((button, index) => {
-        button.ariaCurrent = String(index === current)
+        button.setAttribute('aria-current', String(index === current))
       }),
   })
 

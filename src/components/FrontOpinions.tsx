@@ -206,7 +206,8 @@ export default () => {
               </p>
             </Opinion>
           </Slide>
-          <div className={styles.controls}>
+          {/* They need the script, so it shows them */}
+          <div className={styles.controls} hidden data-opinions-controls>
             <button
               type="button"
               className={styles.previous}

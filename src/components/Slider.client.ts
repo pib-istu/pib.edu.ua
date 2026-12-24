@@ -2,10 +2,10 @@ type Direction = 'next' | 'previous'
 
 const DURATION = 700
 
-/** Values of `translate` outside of the frame, by the side that the next slide comes from */
+/** Arguments of `translate()` outside of the frame, by the side that the next slide comes from */
 const SIDES = {
-  bottom: { next: '0 100%', previous: '0 -100%' },
-  left: { next: '-100% 0', previous: '100% 0' },
+  bottom: { next: '0, 100%', previous: '0, -100%' },
+  left: { next: '-100%, 0', previous: '100%, 0' },
 } as const
 
 interface Options {
@@ -17,19 +17,18 @@ interface Options {
   readonly onChange?: (index: number) => void
 }
 
-const isMotionReduced = () =>
-  matchMedia('(prefers-reduced-motion: reduce)').matches
-
 /** Moves slides of the `Slider` component inside `root`, which can also have controls */
 export class Slider {
   readonly #root: HTMLElement
   readonly #slides: readonly HTMLElement[]
   readonly #options: Options
+  readonly #reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
   #index = 0
+  #isHovered = false
   #timer: ReturnType<typeof setInterval> | undefined
 
   constructor(root: HTMLElement, options: Options) {
-    const frame = root.querySelector('[data-slider]')
+    const frame = root.querySelector<HTMLElement>('[data-slider]')
 
     this.#root = root
     this.#slides = Array.from(
@@ -37,18 +36,26 @@ export class Slider {
     )
     this.#options = options
 
-    this.#slides.forEach((slide, index) => {
-      slide.inert = index !== this.#index
-    })
+    this.#slides.forEach((slide, index) =>
+      this.#setActive(slide, index === this.#index),
+    )
+    frame?.toggleAttribute('data-is-started', true)
 
-    frame?.addEventListener('mouseenter', () => this.#stop())
-    frame?.addEventListener('mouseleave', () => this.play())
+    frame?.addEventListener('mouseenter', () => {
+      this.#isHovered = true
+      this.#stop()
+    })
+    frame?.addEventListener('mouseleave', () => {
+      this.#isHovered = false
+      this.play()
+    })
     root.addEventListener('focusin', () => {
       if (this.#hasKeyboardFocus) this.#stop()
     })
     root.addEventListener('focusout', () => {
-      if (!this.#timer && !frame?.matches(':hover')) this.play()
+      if (!this.#timer) this.play()
     })
+    this.#reducedMotion.addEventListener('change', () => this.play())
   }
 
   get index() {
@@ -64,11 +71,16 @@ export class Slider {
     return this.#root.querySelector(':focus-visible') !== null
   }
 
-  /** Starts to count the time until the next slide from the beginning */
+  /** Starts to count the time until the next slide from the beginning, unless a visitor needs the current one to stay */
   play() {
     this.#stop()
 
-    if (isMotionReduced() || this.#hasKeyboardFocus) return
+    if (
+      this.#isHovered ||
+      this.#hasKeyboardFocus ||
+      this.#reducedMotion.matches
+    )
+      return
 
     this.#timer = setInterval(() => this.next(), this.#options.interval)
   }
@@ -97,10 +109,10 @@ export class Slider {
       direction === 'next' ? [next, previous] : [previous, next]
 
     this.#index = index
-    entering.inert = false
-    leaving.inert = true
-    this.#move(entering, start, '0 0')
-    this.#move(leaving, '0 0', end)
+    this.#setActive(entering, true)
+    this.#setActive(leaving, false)
+    this.#move(entering, start, '0, 0')
+    this.#move(leaving, '0, 0', end)
     this.#options.onChange?.(index)
     this.play()
   }
@@ -110,14 +122,24 @@ export class Slider {
     this.#timer = undefined
   }
 
+  #setActive(slide: HTMLElement, isActive: boolean) {
+    // Styles hide the slide by this attribute, because browsers from 2022 don't know `inert`
+    slide.toggleAttribute('data-is-inactive', !isActive)
+    // Keeps focus out of a slide that is still moving away
+    slide.inert = !isActive
+  }
+
   /** Replaces the previous movement of the slide */
   #move(slide: HTMLElement, from: string, to: string) {
     slide.getAnimations().forEach((animation) => animation.cancel())
 
-    if (isMotionReduced()) return
+    if (this.#reducedMotion.matches) return
 
     slide.animate(
-      { translate: [from, to], visibility: ['visible', 'visible'] },
+      {
+        transform: [`translate(${from})`, `translate(${to})`],
+        visibility: ['visible', 'visible'],
+      },
       { duration: DURATION, easing: this.#options.easing },
     )
   }

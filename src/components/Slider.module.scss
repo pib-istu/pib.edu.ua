@@ -10,8 +10,7 @@
     scrollbar-width: auto;
   }
 
-  // The script makes all slides but one inert
-  &:has([inert]) {
+  &[data-is-started] {
     overflow: hidden;
   }
 }
@@ -22,9 +21,12 @@
   overflow: hidden;
 
   // The script shows it while it moves
-  &[inert] {
+  &[data-is-inactive] {
     position: absolute;
     inset: 0;
     visibility: hidden;
+
+    // Outside of the frame, because transitions of links inside delay the `visibility` that they inherit
+    transform: translateX(100%);
   }
 }

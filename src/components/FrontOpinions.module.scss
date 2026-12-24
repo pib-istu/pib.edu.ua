@@ -17,21 +17,13 @@
   position: absolute;
   bottom: 2px;
   left: 40px;
-  display: none;
+  display: flex;
   justify-content: space-between;
   width: 79px;
   height: 19px;
-  opacity: 0;
-  transition: 500ms ease-out;
 
-  // They need the script, and it makes slides inert
-  .slider:has([inert]) & {
-    display: flex;
-  }
-
-  .slider:hover &,
-  .slider:has(:focus-visible) & {
-    opacity: 1;
+  &[hidden] {
+    display: none;
   }
 }
 
@@ -44,6 +36,13 @@
   text-indent: -9999px;
   cursor: pointer;
   border: 0;
+  opacity: 0;
+  transition: opacity 500ms ease-out;
+
+  .slider:hover &,
+  &:focus-visible {
+    opacity: 1;
+  }
 }
 
 .previous {

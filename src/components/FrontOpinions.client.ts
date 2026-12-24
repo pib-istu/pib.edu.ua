@@ -10,6 +10,8 @@ if (root) {
     nextFrom: 'left',
   })
 
+  root.querySelector('[data-opinions-controls]')?.removeAttribute('hidden')
+
   // Clicks while an opinion moves are ignored
   root.querySelector('[data-opinions-next]')?.addEventListener('click', () => {
     if (!slider.isMoving) slider.next()
