@@ -31,13 +31,13 @@ export default () => {
           <p className={styles.noteText}>студентами старшого курсу</p>
         </div>
         <div className={styles.info}>
-          <h4 className={styles.infoTitle}>графік роботи:</h4>
+          <h2 className={styles.infoTitle}>графік роботи:</h2>
           <p className="center">
             понеділок-середа з 13:00 до 15:00
             <br />
             (упродовж навчального року)
           </p>
-          <h4 className={styles.infoTitle}>адреса клініки:</h4>
+          <h2 className={styles.infoTitle}>адреса клініки:</h2>
           <p className="center">
             м. Полтава, вул. Сінна, 7<br /> кабінет 102 (І поверх)
           </p>

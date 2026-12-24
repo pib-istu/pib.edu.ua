@@ -47,7 +47,9 @@ export default () => {
         <span className="bold">молодший лейтенант запасу</span>.
       </p>
       <div className={styles.requirements}>
-        <h3>Студентам до початку конкурсного відбору необхідно:</h3>
+        <h2 className={styles.requirementsTitle}>
+          Студентам до початку конкурсного відбору необхідно:
+        </h2>
         <ul className={`list-dots ${styles.requirementList}`}>
           <li>
             подати заяву на ім’я декана факультету (директора інституту) про

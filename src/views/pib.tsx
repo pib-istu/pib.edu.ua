@@ -60,9 +60,9 @@ export default () => {
       <div className={styles.end} />
       <CoursesSection title="Спеціальності">
         <div className={styles.faculty}>
-          <h2 className={styles.facultyName}>
+          <h3 className={styles.facultyName}>
             Факультет соціально-технічних наук та управління
-          </h2>
+          </h3>
         </div>
         <div className={styles.end} />
         <Courses />

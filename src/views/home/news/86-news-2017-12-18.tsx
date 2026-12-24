@@ -11,6 +11,7 @@ export default () => {
           date="18.12.2017"
           title="ЗНО-2018"
           href="/home/news/86-news-2017-12-18"
+          level={1}
         />
         <p>Шановні студенти!</p>
         <p>
