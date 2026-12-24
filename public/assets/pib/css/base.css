@@ -56,22 +56,6 @@ div.highlight.blue {
 }
 
 /* Text styling */
-
-.list-dots {
-	list-style: square;
-	line-height: 20px;
-}
-.list-dots li {
-	padding: 0 0 10px 0;
-}
-.list-ordered {
-	list-style: decimal;
-	line-height: 20px;
-	padding: 0 0 0 40px
-}
-.list-ordered li {
-	padding: 0 0 10px 0;
-}
 .underline {
 	text-decoration: underline;
 }

@@ -112,6 +112,11 @@
     font-weight: 700;
   }
 
+  p {
+    padding-bottom: 15px;
+    line-height: 23px;
+  }
+
   td {
     font-family: 'PT Sans', Arial, Helvetica, sans-serif;
     font-size: 15px;
@@ -144,6 +149,24 @@
 
   .orange {
     color: #f69a0b;
+  }
+
+  .list-dots,
+  .list-ordered {
+    padding-left: 40px;
+    line-height: 20px;
+
+    li {
+      padding-bottom: 10px;
+    }
+  }
+
+  .list-dots {
+    list-style: square;
+  }
+
+  .list-ordered {
+    list-style: decimal;
   }
 
   .external {

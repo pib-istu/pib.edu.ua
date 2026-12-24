@@ -1,8 +1,4 @@
-#other_main p {
-		padding: 0 0 15px 0;
-		line-height: 23px;
-	}
-	#other_content .other-wrapper {
+#other_content .other-wrapper {
 		padding: 0 37px;
 	}
 		#other_content .content {
@@ -358,10 +354,6 @@ a.button-apply {
 	}
 
 		   /* PIB->About page styling */
-
-#other_main .list-dots {
-	padding: 0 0 0 40px;
-}
 	#other_main .pib-about.last {
 		height: 30px;
 	}
