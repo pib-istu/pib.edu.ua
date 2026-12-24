@@ -2,6 +2,9 @@
 
 $grain: url('./assets/backgrounds/grain.png');
 
+// The diamonds brighten towards their lower tips, then reset at each seam.
+$facets: url('./assets/backgrounds/facets.svg');
+
 // Offset the second pass by half a tile to pick out more flecks.
 $double-grain:
   $grain,
@@ -10,7 +13,12 @@ $double-grain:
 // The blend must see an opaque backing even at a fractional device pixel.
 // Paint two extra pixels, then trim it without shifting the grain or the rim.
 @mixin bleed($inline: 0, $radius: 0) {
-  margin: -2px (-$inline);
+  margin-block: -2px;
+
+  @if $inline != 0 {
+    margin-inline: -$inline;
+  }
+
   padding: 2px $inline;
   background-origin: content-box;
   clip-path: inset(2px $inline round $radius);

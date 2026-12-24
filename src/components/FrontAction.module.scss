@@ -8,7 +8,8 @@
   // Keep the shadow inside the band even when the page is narrower than its artwork.
   overflow: clip;
 
-  &::before {
+  &::before,
+  &::after {
     z-index: -1;
     content: '';
     position: absolute;
@@ -16,27 +17,42 @@
     width: 975px;
     margin-inline: auto;
     pointer-events: none;
+  }
+
+  // The shadow extends past the clipped face. The two-pixel bevel fades
+  // down the sides as the light from the upper edge falls away.
+  &::before {
     border-radius: 4px;
     box-shadow:
-      inset 0 0 0 1px rgb(52 106 156 / 10%),
       0 0 0 1px rgb(0 0 0 / 31%),
       0 0 8px rgb(0 0 0 / 60%);
+  }
+
+  &::after {
+    $bevel: linear-gradient(rgb(37 93 164 / 17%), rgb(19 53 89 / 2%));
+
     background:
-      surface.$double-grain,
+      $bevel left / 2px 100% no-repeat,
+      $bevel right / 2px 100% no-repeat,
+      surface.$grain,
       linear-gradient(to right, #0d1d2e80, transparent 12% 88%, #0d1d2e80),
-      linear-gradient(#20458c 1px, #1d3977 1px 2px, transparent 2px),
-      radial-gradient(ellipse 180px 143px at center 42%, #102a48, transparent)
+      linear-gradient(#20458c 1px, #1d3977 1px 2px, transparent 2px) no-repeat,
+      radial-gradient(ellipse 177px 143px at center 42%, #102844, transparent)
         center / 316px 100%,
       linear-gradient(
-        #142b55,
-        #112340 13%,
-        #0d2036 23%,
-        #0b1c2f 68%,
-        #091625 86%,
-        #101e3c
-      );
+          #142b55,
+          #112340 13%,
+          #0d2036 23%,
+          #0b1c2f 68%,
+          #091625 86%,
+          #0e1b36
+        )
+        no-repeat,
+      #0e1b36;
     background-blend-mode:
-      soft-light, soft-light, normal, normal, normal, normal;
+      normal, normal, soft-light, normal, normal, normal, normal;
+
+    @include surface.bleed(0, 4px);
   }
 }
 

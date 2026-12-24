@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="202" height="202" viewBox="0 0 202 202">
+  <linearGradient id="facet" x2="0" y2="1">
+    <stop stop-color="#000" stop-opacity=".065"/>
+    <stop offset=".5" stop-color="#000" stop-opacity="0"/>
+    <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+    <stop offset="1" stop-color="#fff" stop-opacity=".065"/>
+  </linearGradient>
+  <style>
+    .diamond { fill: url(#facet) }
+  </style>
+  <path id="tile" class="diamond" d="M0 0 101 101 0 202 -101 101Z"/>
+  <use href="#tile" x="202"/>
+  <use href="#tile" x="101" y="-101"/>
+  <use href="#tile" x="101" y="101"/>
+</svg>
