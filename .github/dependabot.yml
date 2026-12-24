@@ -35,6 +35,7 @@ updates:
           - astro
           - '@astrojs/*'
           - vite
+        exclude-patterns: ['@astrojs/check']
         update-types: [major]
 
       react-major:
