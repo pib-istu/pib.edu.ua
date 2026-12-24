@@ -203,66 +203,6 @@ table tr.second, table td.second {
 	background: url(../img/bg-overlay-24.jpg);
 }
 
-#header_pseudo {
-	height: 18px;
-	margin: 0;
-	background-image: url(../img/header_pseudo_bg.jpg);
-}
-#header_pseudo .wrapper {
-	height: 18px;
-	width: 975px;
-	position: relative;
-	margin: 0 auto;
-}
-#header_pseudo a.schedule {
-	display: block;
-	width: 156px;
-	height: 29px;
-	background: url(../img/b/header_pseudo_schedule.png?v.1);
-	text-indent: -9999px;
-	border: 0px;
-	float: left;
-	z-index: 999;
-	position: relative;
-
-}
-#header_pseudo a.schedule:hover, #header_pseudo a.schedule:focus {
-	background: url(../img/b/h/header_pseudo_schedule.png?v.1);
-}
-
-.tooltip-box {
-	position: absolute;
-	display:none;
-	z-index: 10;
-}
-.tooltip-box .arrow {
-	width: 0px;
-	border-left: 9px solid transparent;
-	border-right: 9px solid transparent;
-	border-bottom: 12px solid rgba(0, 0, 0, 0.8);
-}
-.tooltip-box .box {
-	background: rgba(0, 0, 0, 0.8);
-	-webkit-border-radius: 5px;
-	-moz-border-radius: 5px;
-	border-radius: 5px;
-}
-
-#header_pseudo_schedule_box {
-	width: 320px;
-	top: 40px;
-	right: 80px;
-}
-#header_pseudo_schedule_box .box {
-	padding: 10px 10px 15px 10px;
-}
-#header_pseudo_schedule_box .arrow {
-	margin-left: 205px;
-}
-#header_pseudo_schedule_box ul {
-	padding-left: 10px;
-}
-
 
 #header_logo {
 	height: 71px;

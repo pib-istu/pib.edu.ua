@@ -95,26 +95,6 @@ h3.highlight {
 
 /* mod_easyfolderlisting */
 
-.easyfolderlisting__item {
-  position: relative;
-  /* Hardcoded icon width */
-  padding-left: 21px;
-}
-
-.easyfolderlisting__item + .easyfolderlisting__item {
-  margin-top: 10px;
-}
-
-.easyfolderlisting__icon {
-  position: absolute;
-  left: 0;
-  top: 1px;
-}
-
-.easyfolderlisting__link {
-  text-decoration: none;
-}
-
 /* mod_ice_newsblock */
 
 

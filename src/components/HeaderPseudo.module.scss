@@ -1,0 +1,61 @@
+.root {
+  height: 18px;
+  background-image: url('./assets/HeaderPseudo/background.jpg');
+}
+
+.wrapper {
+  position: relative;
+  width: 975px;
+  height: 18px;
+  margin: 0 auto;
+}
+
+.schedule {
+  position: relative;
+  z-index: 999;
+  display: block;
+  float: right;
+  width: 156px;
+  height: 29px;
+  margin-right: 100px;
+  text-indent: -9999px;
+  background-image: url('./assets/HeaderPseudo/schedule.png');
+
+  &:hover,
+  &:focus {
+    background-image: url('./assets/HeaderPseudo/schedule-hover.png');
+  }
+}
+
+.popup {
+  position: absolute;
+  top: 40px;
+  right: 80px;
+  z-index: 10;
+  width: 320px;
+}
+
+.arrow {
+  width: 0;
+  margin-left: 205px;
+  border-right: 9px solid transparent;
+  border-bottom: 12px solid rgb(0 0 0 / 80%);
+  border-left: 9px solid transparent;
+}
+
+.box {
+  padding: 10px 10px 15px;
+  background-color: rgb(0 0 0 / 80%);
+  border-radius: 5px;
+}
+
+.hint {
+  padding: 0;
+  font-style: italic;
+  line-height: normal;
+  text-align: center;
+}
+
+.files {
+  padding-left: 10px;
+}

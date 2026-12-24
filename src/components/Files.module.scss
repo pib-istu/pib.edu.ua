@@ -1,0 +1,20 @@
+.file {
+  position: relative;
+
+  // Room for the icon
+  padding-left: 21px;
+
+  & + & {
+    margin-top: 10px;
+  }
+}
+
+.icon {
+  position: absolute;
+  top: 1px;
+  left: 0;
+}
+
+.link {
+  text-decoration: none;
+}
