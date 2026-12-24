@@ -1,5 +1,5 @@
-// Unit tests, stories and Storybook's preview. They need both the DOM and Node.js:
-// tests use both, and Storybook's types always add Node.js
+// Unit tests, stories, Storybook's preview and the check of the built site. They need both the DOM and Node.js:
+// tests and the check use both, and Storybook's types always add Node.js
 {
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
@@ -13,7 +13,8 @@
     "src/**/*.test.tsx",
     "src/**/*.stories.tsx",
     "src/**/*.fixtures.ts",
-    ".storybook/**/*"
+    ".storybook/**/*",
+    "scripts/*.ts"
   ],
   "exclude": [
     ".storybook/main.ts",
