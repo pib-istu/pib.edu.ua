@@ -231,7 +231,7 @@ export default () => (
         match="/contact"
         isSubmenuHidden
       >
-        <NavItem to="/contact/email">Написати email ПІБ МНТУ</NavItem>
+        <NavItem to="/contact/#contacts-top">Написати email ПІБ МНТУ</NavItem>
       </NavSection>
     </ul>
   </nav>
