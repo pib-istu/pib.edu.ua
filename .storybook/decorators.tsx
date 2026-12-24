@@ -1,9 +1,9 @@
 // Parents that components have on the site, because they set the width, the background and defaults of text.
-// Must match `App.tsx` and `OtherHeader.tsx`
+// Must match `App.tsx` and `SiteHeader.tsx`
 import type { Decorator } from '@storybook/react-vite'
 
 import pageStyles from '../src/App.module.scss'
-import headerStyles from '../src/components/layout/OtherHeader.module.scss'
+import headerStyles from '../src/components/layout/SiteHeader.module.scss'
 import { PageContent } from '../src/components/layout/PageContent'
 
 /** Header of every page except the home page */

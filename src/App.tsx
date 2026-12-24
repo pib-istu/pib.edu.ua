@@ -1,8 +1,8 @@
 import type { ComponentType, FC } from 'react'
 
-import { FrontHeader } from 'components/layout/FrontHeader'
-import { OtherHeader } from 'components/layout/OtherHeader'
+import { HomeTeaser } from 'components/home/HomeTeaser'
 import { Footer } from 'components/layout/Footer'
+import { SiteHeader } from 'components/layout/SiteHeader'
 import { PathnameContext } from './PathnameContext'
 import styles from './App.module.scss'
 
@@ -15,7 +15,7 @@ export const App: FC<Props> = ({ pathname, view: View }) => {
   if (pathname === '/')
     return (
       <PathnameContext value={pathname}>
-        <FrontHeader />
+        <SiteHeader teaser={<HomeTeaser />} />
         <View />
         <Footer />
       </PathnameContext>
@@ -23,7 +23,7 @@ export const App: FC<Props> = ({ pathname, view: View }) => {
 
   return (
     <PathnameContext value={pathname}>
-      <OtherHeader />
+      <SiteHeader />
       <div className={styles.root}>
         <div className={styles.wrapper}>
           <View />

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, userEvent } from 'storybook/test'
 
 import { changeAutoplay, NEVER, waitUntilShown } from '../../../.storybook/play'
-import headerStyles from '../layout/FrontHeader.module.scss'
+import headerStyles from '../layout/SiteHeader.module.scss'
 import { HomeTeaser } from './HomeTeaser'
 
 const meta = {
@@ -10,7 +10,7 @@ const meta = {
   decorators: [
     // The home page positions the slider inside its header
     (Story) => (
-      <div className={headerStyles.root}>
+      <div className={`${headerStyles.root} ${headerStyles.hasTeaser}`}>
         <div className={headerStyles.wrapper}>
           <Story />
         </div>

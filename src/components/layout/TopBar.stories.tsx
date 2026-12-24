@@ -7,7 +7,7 @@ import {
   waitUntilShown,
 } from '../../../.storybook/play'
 import { TopBar } from './TopBar'
-import headerStyles from './OtherHeader.module.scss'
+import headerStyles from './SiteHeader.module.scss'
 import { SCHEDULE_FILES } from '../Schedule.fixtures'
 
 const meta = {
