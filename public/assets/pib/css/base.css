@@ -203,50 +203,6 @@ table tr.second, table td.second {
 	background: url(../img/bg-overlay-24.jpg);
 }
 
-
-#header_logo {
-	height: 71px;
-	width: 560px;
-	position: absolute;
-	left: 36px;
-	top: 27px;
-	color: #e9ecf0;
-}
-#header_logo .title {
-	font-size: 23px;
-	font-weight: bold;
-	text-transform:uppercase;
-	padding-left: 166px;
-	margin-top: -5px;
-	display: block;
-}
-#header_logo a:hover, #header_logo a:focus  {
-	color: #fff;
-}
-#header_logo .title_sub {
-	font-size: 10px;
-	text-transform:uppercase;
-	padding-left: 15px;
-}
-#header_logo .link {
-	color: #e9ecf0;
-	text-decoration: none;
-}
-#header_contact {
-	height: 71px;
-	position: absolute;
-	right: 101px;
-	top: 42px;
-	color: #f69a0b;
-	font-weight: bold;
-	line-height: 31px;
-}
-.header_contact_phone {
-	font-size: 28px;
-	padding-left: 0px;
-	margin-top: 0px;
-}
-
 .opinions {
 	padding-right:13px;
 	background-image: url(../img/front_op_bg_arrow.jpg);
