@@ -27,8 +27,3 @@
 .content {
   padding-left: 14px;
 }
-
-// Paragraphs come from the outside. `:where` lets their own classes win
-:where(.content) p {
-  padding-bottom: 20px;
-}

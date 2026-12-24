@@ -9,27 +9,28 @@ import { AdmissionExemptions } from '../AdmissionExemptions'
 import { AdmissionSection } from '../AdmissionSection'
 import { AdmissionSectionFooter } from '../AdmissionSectionFooter'
 import { AdmissionTerms } from '../AdmissionTerms'
+import { AdmissionText } from '../AdmissionText'
 
 /** For graduates of universities, which the page calls institutions of accreditation levels III–IV */
 export const UniversityGraduatesSection: FC = () => {
   return (
     <AdmissionSection id="entrance-item2">
       <AdmissionTerms>
-        <p>
+        <AdmissionText>
           ПІБ МНТУ приймає на третій курс осіб, які здобули базову або повну
           вищу освіту, для здобуття ступеня бакалавра за іншим напрямом
           підготовки у межах вакантних місць ліцензованого обсягу.
-        </p>
-        <p>
+        </AdmissionText>
+        <AdmissionText>
           Випускники вищих навчальних закладів IIІ-ІV рівня акредитації, які
           бажають навчатись в ПІБ МНТУ, зараховуються за результатами{' '}
           <span className="bold">фахового вступного випробування</span>.
-        </p>
-        <p style={{ paddingTop: '15px' }}>
+        </AdmissionText>
+        <AdmissionText hasGap>
           Звертаємо Вашу увагу на те, що законодавством України певним
           категоріям громадян надано право на{' '}
           <span className="bold italic">зарахування поза конкурсом</span>.
-        </p>
+        </AdmissionText>
         <AdmissionExemptions id="entrance-comp2" />
       </AdmissionTerms>
       <AdmissionDocuments>

@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { withContent } from '../../../.storybook/decorators'
 import { AdmissionStep } from './AdmissionStep'
+import { AdmissionText } from './AdmissionText'
 
 const meta = {
   component: AdmissionStep,
@@ -17,10 +18,10 @@ const meta = {
     number: 2,
     title: 'Умови вступу:',
     children: (
-      <p>
+      <AdmissionText>
         Випускники вищих навчальних закладів зараховуються за результатами
         фахового вступного випробування.
-      </p>
+      </AdmissionText>
     ),
   },
 } satisfies Meta<typeof AdmissionStep>

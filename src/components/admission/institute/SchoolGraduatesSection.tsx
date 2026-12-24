@@ -10,6 +10,7 @@ import { AdmissionExemptions } from '../AdmissionExemptions'
 import { AdmissionSection } from '../AdmissionSection'
 import { AdmissionSectionFooter } from '../AdmissionSectionFooter'
 import { AdmissionTerms } from '../AdmissionTerms'
+import { AdmissionText } from '../AdmissionText'
 
 const CURRENT_YEAR = new Date().getFullYear()
 
@@ -18,49 +19,49 @@ export const SchoolGraduatesSection: FC = () => {
   return (
     <AdmissionSection id="entrance-item1">
       <AdmissionTerms>
-        <p>
+        <AdmissionText>
           Особи, які здобули повну загальну середню освіту і бажають вступити до
           ПІБ МНТУ:
-        </p>
+        </AdmissionText>
 
         <div className="center">
-          <p>
+          <AdmissionText>
             <span className="bold">
               подають документи, що підтверджують їх право брати участь у
               конкурсі за результатами зовнішнього незалежного оцінювання
             </span>
-          </p>
+          </AdmissionText>
         </div>
         <div className="center">
-          <p>
+          <AdmissionText>
             <span className="italic">або</span>
-          </p>
+          </AdmissionText>
         </div>
         <div className="center">
           {' '}
-          <p>
+          <AdmissionText>
             <span className="bold">
               поступають за результатами вступних іспитів з конкурсних предметів
               в МНТУ
             </span>
-          </p>
+          </AdmissionText>
         </div>
         <div className="center">
-          <p>
+          <AdmissionText>
             <span className="italic">за власним вибором</span>.
-          </p>
+          </AdmissionText>
         </div>
 
-        <p style={{ paddingTop: '15px' }}>
+        <AdmissionText hasGap>
           Вступники мають право подавати сертифікат зовнішнього незалежного
           оцінювання, виданий у <span className="bold">{CURRENT_YEAR}</span>{' '}
           році.
-        </p>
-        <p>
+        </AdmissionText>
+        <AdmissionText>
           Звертаємо Вашу увагу на те, що законодавством України певним
           категоріям громадян надано право на{' '}
           <span className="bold italic">зарахування поза конкурсом</span>.
-        </p>
+        </AdmissionText>
 
         <AdmissionExemptions id="entrance-comp" />
       </AdmissionTerms>
