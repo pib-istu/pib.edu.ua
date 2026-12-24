@@ -1,19 +1,5 @@
 /* css3 transactions */
 
-#phocagallery-categories-detail ul li {
-	-webkit-transition-duration: 120ms;
-	-webkit-transition-timing-function: ease-in-out;
-
-	-moz-transition-duration: 120ms;
-	-moz-transition-timing-function: ease-in-out;
-
-	-o-transition-duration: 120ms;
-	-o-transition-timing-function: ease-in-out;
-
-	transition-duration: 120ms;
-	transition-timing-function: ease-in-out;
-}
-
 /* Resetting elements */
 
 /* Links styling */

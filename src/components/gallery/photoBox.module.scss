@@ -1,0 +1,13 @@
+// A photo of an album. Legacy styles of the gallery do the rest
+
+.root {
+  box-sizing: border-box;
+  padding: 1px 0 0;
+  background-repeat: no-repeat;
+  background-position: center -7px;
+
+  &:hover,
+  &:focus {
+    background-image: url('./assets/photoBox/hover.png');
+  }
+}
