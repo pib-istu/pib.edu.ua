@@ -15,6 +15,7 @@ interface View {
 export const ROUTES = Object.entries(
   import.meta.glob<View>(
     ['./views/**/*.tsx', '!./views/**/*.{stories,test}.tsx'],
+    // With lazy loading, the build puts styles of some views before those of components they use
     { eager: true },
   ),
 )

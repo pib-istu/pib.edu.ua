@@ -81,8 +81,8 @@ Two TypeScript versions are installed on purpose: `@typescript/native` is TypeSc
 ### Images
 
 - Images live in an `assets` folder next to the components that use them, or in the closest folder that holds all of these components. Name them in Latin letters without spaces.
-- **Import images with `?url`**: `import logo from './assets/Header/logo.png?url'`. It gives a URL string everywhere, while Astro turns an import without `?url` into an object. A wrong path fails the build. Use the same import for links to full-size images.
-- **Gallery albums** are in `src/assets/gallery/`, named like their view and split by size: `large` for links, `medium` for album pages, `small` for covers. The view lists file names in the order of the album. A missing file fails the build, but a photo that isn't in the list isn't shown.
+- **Import images with `?url`**: `import logo from './assets/Header/logo.png?url'`. It gives a URL string everywhere, while Astro turns an import without `?url` into an object, so ESLint rejects it. A wrong path fails the build. Use the same import for links to full-size images.
+- **Gallery albums** are in `src/assets/gallery/`, named like their view and split by size: `large` for links, `medium` for album pages, `small` for covers. The view lists file names in the order of the album. The build fails if a file is missing, listed twice or isn't in the list.
 - `public/` keeps documents, images of legacy CSS and scripts, and images that nothing uses.
 
 ### URLs
