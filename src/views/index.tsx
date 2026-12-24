@@ -126,7 +126,11 @@ export default () => {
             <span aria-hidden="true" className="arrow">
               &nbsp;»
             </span>
-            <ActionLink variant="wide" className="button" href="/entrant/apply">
+            <ActionLink
+              variant="wideBacked"
+              className="button"
+              href="/entrant/apply"
+            >
               Подати заявку на вступ
             </ActionLink>
           </div>

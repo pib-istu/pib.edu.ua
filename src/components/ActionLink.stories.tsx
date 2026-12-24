@@ -52,3 +52,12 @@ export const Pressed: Story = {
     })
   },
 }
+
+export const WidePressed: Story = {
+  ...Wide,
+  play: Pressed.play,
+}
+export const WideBackedPressed: Story = {
+  args: { ...Wide.args, variant: 'wideBacked' },
+  play: Pressed.play,
+}

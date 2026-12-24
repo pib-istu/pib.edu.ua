@@ -4,7 +4,7 @@ import type { FC } from 'react'
 import styles from './ActionLink.module.scss'
 
 interface Props {
-  readonly variant: 'compact' | 'split' | 'splitOffset' | 'wide'
+  readonly variant: 'compact' | 'split' | 'splitOffset' | 'wide' | 'wideBacked'
   readonly href: string
   readonly children: string
   readonly title?: string
