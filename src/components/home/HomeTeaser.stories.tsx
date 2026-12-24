@@ -3,7 +3,7 @@ import { expect, userEvent } from 'storybook/test'
 
 import { changeAutoplay, NEVER, waitUntilShown } from '../../../.storybook/play'
 import headerStyles from '../layout/FrontHeader.module.scss'
-import HomeTeaser from './HomeTeaser'
+import { HomeTeaser } from './HomeTeaser'
 
 const meta = {
   component: HomeTeaser,

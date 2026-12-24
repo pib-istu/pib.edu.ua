@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { forceHover } from '../../../.storybook/play'
 import homeStyles from '../../views/index.module.scss'
-import HomePhotos from './HomePhotos'
+import { HomePhotos } from './HomePhotos'
 
 const meta = {
   component: HomePhotos,

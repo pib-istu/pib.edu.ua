@@ -1,6 +1,8 @@
+import type { FC } from 'react'
+
 import styles from './HomeNews.module.scss'
 
-export default () => {
+export const HomeNews: FC = () => {
   return (
     <div className={styles.root}>
       <div className={styles.column}>

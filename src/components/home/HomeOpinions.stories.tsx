@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { userEvent } from 'storybook/test'
 
 import { changeAutoplay, NEVER, waitUntilShown } from '../../../.storybook/play'
-import HomeOpinions from './HomeOpinions'
+import { HomeOpinions } from './HomeOpinions'
 
 const meta = {
   component: HomeOpinions,

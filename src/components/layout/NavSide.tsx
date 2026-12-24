@@ -93,7 +93,7 @@ const NavItemLink: FC<NavItemLinkProps> = ({ children, ...props }) => {
   )
 }
 
-export default () => {
+export const NavSide: FC = () => {
   return (
     <div className={styles.root}>
       <ul className={styles.menu}>

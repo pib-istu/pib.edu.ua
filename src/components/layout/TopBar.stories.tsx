@@ -6,7 +6,7 @@ import {
   waitUntilHidden,
   waitUntilShown,
 } from '../../../.storybook/play'
-import TopBar from './TopBar'
+import { TopBar } from './TopBar'
 import headerStyles from './OtherHeader.module.scss'
 import { SCHEDULE_FILES } from '../Schedule.fixtures'
 

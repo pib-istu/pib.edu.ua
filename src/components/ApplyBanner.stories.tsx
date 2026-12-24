@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { withContent, withWideContent } from '../../.storybook/decorators'
-import ApplyBanner from './ApplyBanner'
+import { ApplyBanner } from './ApplyBanner'
 
 const meta = {
   component: ApplyBanner,

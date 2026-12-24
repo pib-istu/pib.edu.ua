@@ -2,8 +2,8 @@ import { Course } from 'components/courses/Course'
 import { PageHeading } from 'components/PageHeading'
 import { SectionHeading } from 'components/SectionHeading'
 import { PageContent } from 'components/layout/PageContent'
-import ApplyBanner from 'components/ApplyBanner'
-import CourseActions from 'components/courses/CourseActions'
+import { ApplyBanner } from 'components/ApplyBanner'
+import { CourseActions } from 'components/courses/CourseActions'
 import illustration from './assets/health.jpg?url'
 
 export const title =

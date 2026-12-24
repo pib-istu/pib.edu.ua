@@ -1,6 +1,6 @@
 import { PageHeading } from 'components/PageHeading'
 import { PageContent } from 'components/layout/PageContent'
-import ApplyBanner from 'components/ApplyBanner'
+import { ApplyBanner } from 'components/ApplyBanner'
 import studentsPhoto from './assets/military/students.jpg?url'
 import lozaPhoto from './assets/military/loza.jpg?url'
 import styles from './military.module.scss'

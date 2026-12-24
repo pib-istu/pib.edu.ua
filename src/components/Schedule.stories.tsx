@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 
 import { withContent } from '../../.storybook/decorators'
-import Schedule from './Schedule'
+import { Schedule } from './Schedule'
 import { SCHEDULE_FILES } from './Schedule.fixtures'
 
 const meta = {

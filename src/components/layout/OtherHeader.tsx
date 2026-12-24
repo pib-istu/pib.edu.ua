@@ -1,11 +1,11 @@
 import type { FC } from 'react'
 
-import TopBar from './TopBar'
-import SiteBrand from './SiteBrand'
-import Nav from './Nav'
+import { TopBar } from './TopBar'
+import { SiteBrand } from './SiteBrand'
+import { Nav } from './Nav'
 import styles from './OtherHeader.module.scss'
 
-const OtherHeader: FC = () => {
+export const OtherHeader: FC = () => {
   return (
     <div className={styles.root}>
       <TopBar />
@@ -16,5 +16,3 @@ const OtherHeader: FC = () => {
     </div>
   )
 }
-
-export default OtherHeader

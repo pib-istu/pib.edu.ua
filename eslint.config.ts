@@ -61,6 +61,7 @@ export default defineConfig(
       'import-x/export': 'error',
       'import-x/no-mutable-exports': 'error',
       'import-x/no-cycle': 'error',
+      'import-x/no-default-export': 'error',
       'import-x/no-useless-path-segments': 'error',
       'import-x/no-extraneous-dependencies': 'error',
       // `photo.jpg?url` and `photo.jpg?preview` are different URLs
@@ -148,6 +149,19 @@ export default defineConfig(
       '@eslint-react/unsupported-syntax': 'off',
       '@eslint-react/use-memo': 'off',
     },
+  },
+
+  {
+    // The routing and tools read default exports of these files
+    files: [
+      'src/views/**/*.tsx',
+      '**/*.stories.tsx',
+      '**/*.config.ts',
+      '.storybook/{main,preview}.{ts,tsx}',
+      'stylelint/*.ts',
+      '**/*.d.ts',
+    ],
+    rules: { 'import-x/no-default-export': 'off' },
   },
 
   {

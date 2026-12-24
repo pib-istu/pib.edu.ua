@@ -1,3 +1,5 @@
+import type { FC } from 'react'
+
 import strukPhoto from '../../assets/opinions/V-Struk.jpg?url'
 import shenkoPhoto from '../../assets/opinions/R-S-Shenko.jpg?url'
 import lavkaPhoto from '../../assets/opinions/I-Lavka.jpg?url'
@@ -7,7 +9,7 @@ import { Opinion } from '../Opinion'
 import { Slide, Slider } from '../Slider'
 import styles from './HomeOpinions.module.scss'
 
-export default () => {
+export const HomeOpinions: FC = () => {
   return (
     <div id="front_opinions_wrapper" className={styles.root}>
       <div className={styles.slider} data-opinions>

@@ -1,3 +1,5 @@
+import type { FC } from 'react'
+
 import photo0001Original from '../../assets/gallery/32-news-2016-06-07/DSC_0001.JPG?url'
 import photo0001Preview from '../../assets/gallery/32-news-2016-06-07/DSC_0001.JPG?square-preview'
 import photo0040Original from '../../assets/gallery/32-news-2016-06-07/DSC_0040.JPG?url'
@@ -20,7 +22,7 @@ const PHOTOS = [
   { original: photo0057Original, preview: photo0057Preview },
 ]
 
-export default () => {
+export const HomePhotos: FC = () => {
   return (
     <div id="front_photo_wrapper" className={styles.root}>
       <div className={styles.header}>

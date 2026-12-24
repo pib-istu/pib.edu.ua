@@ -129,7 +129,7 @@ const TEASERS = [
   },
 ]
 
-export default () => {
+export const HomeTeaser: FC = () => {
   return (
     <div className={styles.root} data-teaser>
       <ul className={styles.list}>

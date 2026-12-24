@@ -1,7 +1,9 @@
+import type { FC } from 'react'
+
 import logo from './assets/SiteBrand/logo.png?url'
 import styles from './SiteBrand.module.scss'
 
-export default () => {
+export const SiteBrand: FC = () => {
   return (
     <>
       <div className={styles.logo}>

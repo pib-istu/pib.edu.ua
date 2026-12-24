@@ -1,8 +1,8 @@
 import { Course } from 'components/courses/Course'
 import { PageHeading } from 'components/PageHeading'
 import { PageContent } from 'components/layout/PageContent'
-import ApplyBanner from 'components/ApplyBanner'
-import CourseActions from 'components/courses/CourseActions'
+import { ApplyBanner } from 'components/ApplyBanner'
+import { CourseActions } from 'components/courses/CourseActions'
 import illustration from '../../assets/courses/petroleum-engineering-and-technology.jpg?url'
 
 export const title =

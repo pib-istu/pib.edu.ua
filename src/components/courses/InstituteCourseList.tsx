@@ -1,6 +1,8 @@
+import type { FC } from 'react'
+
 import { CourseLink, CourseList } from './CourseList'
 
-export default () => {
+export const InstituteCourseList: FC = () => {
   return (
     <>
       <CourseList>

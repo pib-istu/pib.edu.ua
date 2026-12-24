@@ -1,12 +1,12 @@
 import type { FC } from 'react'
 
-import TopBar from './TopBar'
-import SiteBrand from './SiteBrand'
-import Nav from './Nav'
-import HomeTeaser from '../home/HomeTeaser'
+import { TopBar } from './TopBar'
+import { SiteBrand } from './SiteBrand'
+import { Nav } from './Nav'
+import { HomeTeaser } from '../home/HomeTeaser'
 import styles from './FrontHeader.module.scss'
 
-const FrontHeader: FC = () => {
+export const FrontHeader: FC = () => {
   return (
     <div className={styles.root}>
       <TopBar />
@@ -19,5 +19,3 @@ const FrontHeader: FC = () => {
     </div>
   )
 }
-
-export default FrontHeader

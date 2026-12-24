@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { Open } from './TopBar.stories'
 import { Open as OpenNav } from './Nav.stories'
-import OtherHeader from './OtherHeader'
+import { OtherHeader } from './OtherHeader'
 
 const meta = {
   component: OtherHeader,

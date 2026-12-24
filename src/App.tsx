@@ -1,8 +1,8 @@
 import type { ComponentType, FC } from 'react'
 
-import FrontHeader from 'components/layout/FrontHeader'
-import OtherHeader from 'components/layout/OtherHeader'
-import Footer from 'components/layout/Footer'
+import { FrontHeader } from 'components/layout/FrontHeader'
+import { OtherHeader } from 'components/layout/OtherHeader'
+import { Footer } from 'components/layout/Footer'
 import { PathnameContext } from './PathnameContext'
 import styles from './App.module.scss'
 
@@ -11,7 +11,7 @@ interface Props {
   readonly view: ComponentType
 }
 
-const App: FC<Props> = ({ pathname, view: View }) => {
+export const App: FC<Props> = ({ pathname, view: View }) => {
   if (pathname === '/')
     return (
       <PathnameContext value={pathname}>
@@ -33,5 +33,3 @@ const App: FC<Props> = ({ pathname, view: View }) => {
     </PathnameContext>
   )
 }
-
-export default App

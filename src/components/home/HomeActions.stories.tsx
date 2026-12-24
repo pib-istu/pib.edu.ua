@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import HomeActions from './HomeActions'
+import { HomeActions } from './HomeActions'
 
 const meta = {
   component: HomeActions,

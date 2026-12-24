@@ -3,7 +3,7 @@ import type { FC, PropsWithChildren } from 'react'
 import { PageHeading } from 'components/PageHeading'
 import { PageContent } from 'components/layout/PageContent'
 import { QuoteMark } from 'components/QuoteMark'
-import ApplyBanner from 'components/ApplyBanner'
+import { ApplyBanner } from 'components/ApplyBanner'
 import styles from './benefits.module.scss'
 
 export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Чому ПІБ МНТУ'

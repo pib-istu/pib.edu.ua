@@ -5,9 +5,9 @@ import { describe, expect, it } from 'vitest'
 
 import { PathnameContext } from '../../PathnameContext'
 import { ROUTES } from '../../routes'
-import Nav from './Nav'
+import { Nav } from './Nav'
 import navStyles from './Nav.module.scss'
-import NavSide from './NavSide'
+import { NavSide } from './NavSide'
 import sideStyles from './NavSide.module.scss'
 
 const renderMenu = (Menu: ComponentType, pathname: string) => {

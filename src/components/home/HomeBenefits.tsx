@@ -1,6 +1,8 @@
+import type { FC } from 'react'
+
 import styles from './HomeBenefits.module.scss'
 
-export default () => (
+export const HomeBenefits: FC = () => (
   <ul className={styles.root}>
     <li className={styles.promoItem}>
       <a

@@ -1,7 +1,7 @@
 import { CourseLink, CourseList } from 'components/courses/CourseList'
 import { CoursesSection } from 'components/courses/CoursesSection'
 import { PageHeading } from 'components/PageHeading'
-import ApplyBanner from 'components/ApplyBanner'
+import { ApplyBanner } from 'components/ApplyBanner'
 import { PageContent } from 'components/layout/PageContent'
 import styles from './about.module.scss'
 

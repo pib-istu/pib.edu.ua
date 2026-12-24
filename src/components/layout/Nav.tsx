@@ -101,7 +101,7 @@ const NavGroup: FC<NavParentProps> = (props) => {
   )
 }
 
-export default () => (
+export const Nav: FC = () => (
   <nav className={styles.root} aria-label="Головне меню">
     <ul className={styles.list}>
       <NavSection title="Головна" to="/" match="/" shouldBeExact>

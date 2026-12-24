@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { withContent } from '../../../.storybook/decorators'
-import CourseActions from './CourseActions'
+import { CourseActions } from './CourseActions'
 
 const meta = {
   component: CourseActions,

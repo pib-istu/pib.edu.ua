@@ -1,6 +1,6 @@
 import { PageHeading } from 'components/PageHeading'
 import { PageContent } from 'components/layout/PageContent'
-import ApplyBanner from 'components/ApplyBanner'
+import { ApplyBanner } from 'components/ApplyBanner'
 import styles from './about.module.scss'
 
 export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Про ПІБ МНТУ'

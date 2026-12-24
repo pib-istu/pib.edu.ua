@@ -1,7 +1,9 @@
-import Schedule from '../Schedule'
+import type { FC } from 'react'
+
+import { Schedule } from '../Schedule'
 import styles from './TopBar.module.scss'
 
-export default () => {
+export const TopBar: FC = () => {
   return (
     <div className={styles.root}>
       <div className={styles.wrapper}>

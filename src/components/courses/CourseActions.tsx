@@ -1,7 +1,9 @@
+import type { FC } from 'react'
+
 import { ActionTile } from '../ActionTile'
 import styles from './CourseActions.module.scss'
 
-export default () => {
+export const CourseActions: FC = () => {
   return (
     <ul id="pib-course-actions" className={styles.root}>
       <ActionTile

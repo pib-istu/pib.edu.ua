@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect } from 'storybook/test'
 
 import { forceHover } from '../../../.storybook/play'
-import HomeBenefits from './HomeBenefits'
+import { HomeBenefits } from './HomeBenefits'
 
 const meta = {
   component: HomeBenefits,

@@ -1,3 +1,5 @@
+import type { FC } from 'react'
+
 import cityLibraryBanner from './assets/Footer/city-library.gif?url'
 import youthLibraryBanner from './assets/Footer/youth-library.gif?url'
 import ministryOfEducationBanner from './assets/Footer/ministry-of-education.gif?url'
@@ -9,7 +11,7 @@ import styles from './Footer.module.scss'
 
 const CURRENT_YEAR = new Date().getFullYear()
 
-export default () => {
+export const Footer: FC = () => {
   return (
     <footer className={styles.root}>
       <div className={styles.upper}>

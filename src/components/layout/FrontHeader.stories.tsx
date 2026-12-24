@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { changeAutoplay, NEVER } from '../../../.storybook/play'
-import FrontHeader from './FrontHeader'
+import { FrontHeader } from './FrontHeader'
 import { Open } from './TopBar.stories'
 import { Open as OpenNav } from './Nav.stories'
 

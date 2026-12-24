@@ -3,7 +3,7 @@ import { expect, userEvent } from 'storybook/test'
 
 import { withHeader } from '../../../.storybook/decorators'
 import { forceHover, waitUntilShown } from '../../../.storybook/play'
-import Nav from './Nav'
+import { Nav } from './Nav'
 
 const meta = {
   component: Nav,

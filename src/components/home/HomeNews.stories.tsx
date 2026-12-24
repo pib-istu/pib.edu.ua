@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import homeStyles from '../../views/index.module.scss'
-import HomeNews from './HomeNews'
+import { HomeNews } from './HomeNews'
 
 const meta = {
   component: HomeNews,

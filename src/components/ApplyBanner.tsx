@@ -8,7 +8,7 @@ interface Props {
   readonly isFullSize?: boolean
 }
 
-const ApplyBanner: FC<Props> = ({ isFullSize = false }) => (
+export const ApplyBanner: FC<Props> = ({ isFullSize = false }) => (
   <div
     id={isFullSize ? 'ready-apply' : 'ready-apply-other'}
     className={`${styles.root} ${isFullSize ? styles.isFullSize : ''}`}
@@ -25,5 +25,3 @@ const ApplyBanner: FC<Props> = ({ isFullSize = false }) => (
     </div>
   </div>
 )
-
-export default ApplyBanner
