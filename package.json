@@ -2,10 +2,14 @@
   "name": "pib.edu.ua",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": "^26.15.1"
+  },
   "scripts": {
     "start": "astro dev",
     "build": "astro build && npm run check:site",
     "serve": "astro preview",
+    "verify": "npm run check:types && npm run lint && npm test && npm run build && npm run build:storybook",
     "check:site": "node scripts/checkSite.ts",
     "check:types": "npm run check:types:ts && npm run check:types:astro",
     "check:types:ts": "node node_modules/@typescript/native/bin/tsc --build --noEmit",
