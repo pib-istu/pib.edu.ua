@@ -23,7 +23,16 @@
   float: left;
   width: 5px;
   height: 213px;
-  background-image: url('./assets/FrontNews/divider.jpg');
+
+  // A dark stitch and its one-pixel highlight fade out together at both ends.
+  background:
+    linear-gradient(to right, #020202 1px, #1b4067 1px) 2px 0 / 2px 100%
+      no-repeat,
+    linear-gradient(to right, transparent, #0003 2px, transparent);
+  mask-image:
+    repeating-linear-gradient(transparent 0 2px, #000 2px 4px),
+    linear-gradient(transparent 2%, #000 32% 68%, transparent 98%);
+  mask-composite: intersect;
 }
 
 .header {

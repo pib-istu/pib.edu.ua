@@ -209,7 +209,8 @@
 
 .faculty {
   overflow: auto;
-  background: url('./assets/pib/dashes.png') center repeat-x;
+  background: linear-gradient(to right, #5d4e2d 50%, transparent 50%) center /
+    4px 1px repeat-x;
 }
 
 .facultyName {

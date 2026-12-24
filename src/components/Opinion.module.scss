@@ -4,12 +4,21 @@
 }
 
 .photo {
+  position: relative;
   float: right;
   width: 149px;
   height: 199px;
   padding: 4px;
   margin-left: 16px;
-  background: url('./assets/Opinion/photo-shadow.jpg') no-repeat;
+
+  // Cast from the image edge, inside the portrait's four-pixel gutter.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    pointer-events: none;
+    box-shadow: 0 0 4px rgb(0 0 0 / 47%);
+  }
 }
 
 .bubble {
