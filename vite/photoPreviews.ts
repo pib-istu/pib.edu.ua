@@ -6,15 +6,15 @@ import type { Plugin } from 'vite'
 /** In pixels, by the query of the import */
 const SIZES = {
   /** Photo of an album */
-  preview: { width: 162, height: 140 },
+  preview: { width: 162, height: 140, fit: 'cover' },
   /** Cover of an album and photo on the home page */
-  'square-preview': { width: 121, height: 121 },
-  /** Scan of a document. Has the proportions of a page, so nothing is cut off */
-  'page-preview': { width: 155, height: 213 },
-}
+  'square-preview': { width: 121, height: 121, fit: 'cover' },
+  /** Photo or scan that loses its meaning when cropped. Fits into this size and keeps its proportions */
+  'whole-preview': { width: 162, height: 213, fit: 'inside' },
+} as const
 
 const IMPORT_REGEX =
-  /^(?<file>[^?]+)\?(?<size>preview|square-preview|page-preview)$/
+  /^(?<file>[^?]+)\?(?<size>preview|square-preview|whole-preview)$/
 
 interface Preview {
   readonly file: string
@@ -28,7 +28,7 @@ const createPreview = ({ file, size }: Preview) =>
   sharp(file)
     // Browsers apply the rotation stored in the original too
     .autoOrient()
-    .resize({ ...SIZES[size], fit: 'cover' })
+    .resize(SIZES[size])
     .jpeg({ quality: 80 })
     .toBuffer()
     .catch((error: unknown) => {

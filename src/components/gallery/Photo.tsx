@@ -13,7 +13,7 @@ interface Props {
 export const Photo: FC<Props> = ({ photo: { original, preview }, title }) => (
   <div className={styles.root}>
     <a className={styles.link} title={title} href={original}>
-      <img src={preview} alt={title} />
+      <img className={styles.image} src={preview} alt={title} />
     </a>
   </div>
 )

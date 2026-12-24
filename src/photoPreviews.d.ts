@@ -5,7 +5,7 @@ declare module '*?preview' {
   export default url
 }
 
-declare module '*?page-preview' {
+declare module '*?whole-preview' {
   const url: string
   export default url
 }
