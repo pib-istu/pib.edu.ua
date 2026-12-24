@@ -3,12 +3,13 @@ import type { FC } from 'react'
 import HeaderPseudo from './HeaderPseudo'
 import Header from './Header'
 import Nav from './Nav'
+import styles from './OtherHeader.module.scss'
 
 const OtherHeader: FC = () => {
   return (
-    <div id="other_header">
+    <div className={styles.root}>
       <HeaderPseudo />
-      <div id="other_header_wrapper">
+      <div className={styles.wrapper}>
         <Header />
         <Nav />
       </div>

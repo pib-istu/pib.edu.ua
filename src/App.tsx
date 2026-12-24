@@ -4,6 +4,7 @@ import FrontHeader from 'components/FrontHeader'
 import OtherHeader from 'components/OtherHeader'
 import Footer from 'components/Footer'
 import { PathnameContext } from './PathnameContext'
+import styles from './App.module.scss'
 
 interface Props {
   readonly pathname: string
@@ -23,10 +24,10 @@ const App: FC<Props> = ({ pathname, view: View }) => {
   return (
     <PathnameContext value={pathname}>
       <OtherHeader />
-      <div id="other_main">
-        <div className="top">
-          <div className="bottom">
-            <div className="wrapper">
+      <div id="other_main" className={styles.root}>
+        <div className={styles.top}>
+          <div className={styles.bottom}>
+            <div className={styles.wrapper}>
               <View />
             </div>
           </div>

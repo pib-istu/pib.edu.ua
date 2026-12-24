@@ -32,28 +32,6 @@
   color: #fff;
 }
 
-#front_header {
-  height: 674px;
-  margin: 0;
-  position: relative;
-  background-image: url(../img/front_header_bg.jpg);
-  background-position: bottom;
-}
-
-#front_header_wrapper {
-  height: 575px;
-  width: 975px;
-  position: relative;
-  margin: 0 auto;
-}
-
-#front_header_maintop {
-  background-image: url(../img/front_header_maintop.jpg);
-  background-repeat: no-repeat;
-  background-position: center;
-  height: 38px;
-}
-
 #front_header_teaser {
   width: 945px;
   height: 370px;

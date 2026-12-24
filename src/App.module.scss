@@ -1,0 +1,22 @@
+.root {
+  position: relative;
+  overflow: auto;
+  font-size: 15px;
+  color: #bed5e9;
+  background: url('./assets/App/main-repeat.jpg') top repeat-x;
+}
+
+.top {
+  background: url('./assets/App/main-top.jpg') top no-repeat;
+}
+
+.bottom {
+  background: url('./assets/backgrounds/bottom-fade.jpg') bottom repeat-x;
+}
+
+.wrapper {
+  position: relative;
+  width: 975px;
+  margin: 0 auto;
+  overflow: auto;
+}

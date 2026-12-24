@@ -1,47 +1,4 @@
-#other_header {
-	height: 198px;
-	margin: 0;
-	position:relative;
-	background-image: url(../img/other_header_bg.jpg);
-	background-position: bottom;
-}
-	#other_header_wrapper {
-		height: 180px;
-		width: 975px;
-		position: relative;
-		margin: 0 auto;
-	}
-
-#other_main {
-	margin: 0;
-	position:relative;
-	background-image: url(../img/other_main_top_repeat.jpg);
-	background-position: top;
-	background-repeat: repeat-x;
-	overflow: auto;
-}
-	#other_main .top {
-		background-image: url(../img/other_main_top.jpg);
-		background-repeat: no-repeat;
-		background-position: top center;
-	}
-	#other_main .bottom {
-		background-image: url(../img/footer_upper_bg_top.jpg);
-		background-position: bottom;
-		background-repeat: repeat-x;
-	}
-	#other_main .wrapper {
-		width: 975px;
-		position: relative;
-		margin: 0 auto;
-			overflow: auto;
-	}
-	#other_main {
-		color: #bed5e9;
-		font-size: 15px;
-	}
-
-	#other_main p {
+#other_main p {
 		padding: 0 0 15px 0;
 		line-height: 23px;
 	}
