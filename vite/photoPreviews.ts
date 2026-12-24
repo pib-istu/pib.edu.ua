@@ -9,14 +9,20 @@ const SIZES = {
   preview: { width: 162, height: 140 },
   /** Cover of an album and photo on the home page */
   'square-preview': { width: 121, height: 121 },
+  /** Scan of a document. Has the proportions of a page, so nothing is cut off */
+  'page-preview': { width: 155, height: 213 },
 }
 
-const IMPORT_REGEX = /^(?<file>[^?]+)\?(?<size>preview|square-preview)$/
+const IMPORT_REGEX =
+  /^(?<file>[^?]+)\?(?<size>preview|square-preview|page-preview)$/
 
 interface Preview {
   readonly file: string
   readonly size: keyof typeof SIZES
 }
+
+const isSize = (size: string | undefined): size is Preview['size'] =>
+  size !== undefined && size in SIZES
 
 const createPreview = ({ file, size }: Preview) =>
   sharp(file)
@@ -60,7 +66,7 @@ export const photoPreviews = (): Plugin => {
       async handler(id) {
         const { file, size } = IMPORT_REGEX.exec(id)?.groups ?? {}
 
-        if (!file || (size !== 'preview' && size !== 'square-preview')) return
+        if (!file || !isSize(size)) return
 
         const path = relative(root, file)
 

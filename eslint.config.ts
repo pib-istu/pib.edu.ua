@@ -146,13 +146,6 @@ export default defineConfig(
       'jsx-a11y-x/anchor-has-content': 'off',
     },
   },
-  {
-    // @todo Describe the photos, then remove. An empty `alt` would leave their links without a name
-    files: ['src/views/home/news/10[1-4]-*.tsx'],
-    rules: {
-      'jsx-a11y-x/alt-text': 'off',
-    },
-  },
 
   {
     // The Astro parser doesn't support type-aware rules with `projectService`
