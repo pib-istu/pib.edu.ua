@@ -2,11 +2,8 @@ import styles from './FrontPromo.module.scss'
 
 export default () => (
   <ul className={styles.root}>
-    <li className={styles.promoItem}>
-      <a
-        className={`${styles.promoLink} ${styles.quality}`}
-        href="/pib/benefits/#anchor1"
-      >
+    <li className={`${styles.promoItem} ${styles.quality}`}>
+      <a className={styles.promoLink} href="/pib/benefits/#anchor1">
         <span className={styles.promoTitle}>
           Якість та
           <br />
@@ -18,11 +15,8 @@ export default () => (
         </span>
       </a>
     </li>
-    <li className={styles.promoItem}>
-      <a
-        className={`${styles.promoLink} ${styles.diploma}`}
-        href="/pib/benefits/#anchor2"
-      >
+    <li className={`${styles.promoItem} ${styles.diploma}`}>
+      <a className={styles.promoLink} href="/pib/benefits/#anchor2">
         <span className={styles.promoTitle}>
           Диплом
           <br />
@@ -34,11 +28,8 @@ export default () => (
         </span>
       </a>
     </li>
-    <li className={styles.promoItem}>
-      <a
-        className={`${styles.promoLink} ${styles.professionalism}`}
-        href="/pib/benefits/#anchor3"
-      >
+    <li className={`${styles.promoItem} ${styles.professionalism}`}>
+      <a className={styles.promoLink} href="/pib/benefits/#anchor3">
         <span className={styles.promoTitle}>Професіоналізм</span>
         <br />
         <span className={styles.promoText}>
