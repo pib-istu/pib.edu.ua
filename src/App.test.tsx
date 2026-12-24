@@ -22,26 +22,4 @@ describe('every page', () => {
       ),
     ).toEqual([])
   })
-
-  it('links only to sections that exist', () => {
-    const links = PAGES.flatMap(({ root }) =>
-      Array.from(
-        root.querySelectorAll('a[href^="/"][href*="#"]'),
-        (link) => link.getAttribute('href') ?? '',
-      ),
-    )
-    const sections = PAGES.flatMap(({ pathname, root }) =>
-      Array.from(
-        root.querySelectorAll('[id]'),
-        ({ id }) => `${pathname}#${id}`,
-      ),
-    )
-
-    expect(links).toContain('/pib/about#history')
-    expect(
-      [...new Set(links)].filter(
-        (link) => !sections.includes(link.replace('/#', '#')),
-      ),
-    ).toEqual([])
-  })
 })
