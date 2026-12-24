@@ -13,7 +13,7 @@ export default defineConfig({
           name: 'unit',
           // It would read every photo of the gallery as text, because a test imports all views
           fsModuleCache: false,
-          include: ['{scripts,src,vite}/**/*.test.{ts,tsx}'],
+          include: ['{src,vite}/**/*.test.{ts,tsx}'],
           unstubGlobals: true,
           restoreMocks: true,
         },

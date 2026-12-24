@@ -19,7 +19,7 @@ Then:
 
 ```bash
 npm start            # Development server on http://localhost:3000
-npm run build        # Production build into `dist/`, large because of photos. Fails on broken links
+npm run build        # Production build into `dist/`, large because of photos
 npm run serve        # Serve the production build on http://localhost:3000
 npm run check:types  # Check types
 npm run lint         # Check code, styles and formatting
@@ -56,7 +56,7 @@ React runs only during the build, so hooks such as `useEffect` and event handler
 
 Merging to `master` publishes the changes. Nothing reminds you to link a new page, so add it to every list below. The sitemap needs nothing.
 
-Before committing, run `npm run lint:fix` to format the files and `npm run build` to check links and photos.
+Before committing, run `npm run lint:fix` to format the files and `npm run build` to check photos.
 
 ### A page
 

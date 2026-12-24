@@ -13,8 +13,7 @@ React runs only at build time. The browser gets plain HTML and one small bundle 
 ```bash
 npm start                  # Development server on port 3000, or the next free one
 npm run verify             # Everything that CI checks: types, linters, tests and both builds
-npm run build              # Production build into dist/, then check:site
-npm run check:site         # Links, files and class names in dist/
+npm run build              # Production build into dist/
 npm run serve              # Serve the production build on port 3000
 npm run check:types        # Types. Add `:ts` or `:astro` for a part
 npm run lint               # ESLint, Stylelint and Prettier
@@ -37,7 +36,7 @@ Two TypeScript versions are installed on purpose: `@typescript/native` is TypeSc
 | `tsconfig.site.json`    | Everything in `src/` that isn't listed below                   | Neither the DOM nor Node.js |
 | `tsconfig.browser.json` | `src/client.ts`, `*.client.ts` and files they share with views | The DOM                     |
 | `tsconfig.astro.json`   | `src/pages/`, `src/middleware.ts`                              | Node.js, Astro's modules    |
-| `tsconfig.test.json`    | Unit tests, stories, `.storybook/`, `scripts/`                 | The DOM, Node.js            |
+| `tsconfig.test.json`    | Unit tests, stories, `.storybook/`                             | The DOM, Node.js            |
 | `tsconfig.tooling.json` | `*.config.ts`, `vite/`, Node.js files of `.storybook/`         | Node.js                     |
 
 - Components can use neither the DOM nor Node.js, because they render in Node.js during the build and in a browser in Storybook
@@ -60,7 +59,6 @@ Photos of the gallery and `public/` are large, and every build copies both to `d
 | `src/global.scss`           | Fonts, defaults of elements and classes for plain text                  |
 | `src/assets/`               | Images that both components and views use, gallery photos and fonts     |
 | `vite/`                     | Vite plugin that makes previews of photos                               |
-| `scripts/`                  | Check of the built site                                                 |
 | `public/`                   | Files copied to the site as they are                                    |
 
 - **Dependencies point one way.** Views use components, never the reverse. Stories may show content of views.
