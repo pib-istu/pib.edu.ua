@@ -6,6 +6,7 @@ export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Фотоархів - Пропагуємо здоровий спосіб життя'
 
 const PHOTOS = findPhotos(
+  '15-archive-2010-02-04',
   import.meta.glob<string>('./{large,medium}/*', {
     base: '../../../../assets/gallery/15-archive-2010-02-04',
     query: '?url',

@@ -6,6 +6,7 @@ export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Фотоархів - Які чарівні очі у казок! 2012'
 
 const PHOTOS = findPhotos(
+  '27-archive-2011-10-19',
   import.meta.glob<string>('./{large,medium}/*', {
     base: '../../../../assets/gallery/27-archive-2011-10-19',
     query: '?url',

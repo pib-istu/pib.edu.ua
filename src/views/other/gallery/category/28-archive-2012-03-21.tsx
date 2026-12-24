@@ -6,6 +6,7 @@ export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Фотоархів - Змагання з боулінгу 2012'
 
 const PHOTOS = findPhotos(
+  '28-archive-2012-03-21',
   import.meta.glob<string>('./{large,medium}/*', {
     base: '../../../../assets/gallery/28-archive-2012-03-21',
     query: '?url',

@@ -6,6 +6,7 @@ export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Фотоархів - День юриста 2011'
 
 const PHOTOS = findPhotos(
+  '26-archive-2011-10-07',
   import.meta.glob<string>('./{large,medium}/*', {
     base: '../../../../assets/gallery/26-archive-2011-10-07',
     query: '?url',

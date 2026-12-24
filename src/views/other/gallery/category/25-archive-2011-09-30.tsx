@@ -6,6 +6,7 @@ export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Фотоархів - Екскурсія до Полтавського краєзнавчого музею 2011'
 
 const PHOTOS = findPhotos(
+  '25-archive-2011-09-30',
   import.meta.glob<string>('./{large,medium}/*', {
     base: '../../../../assets/gallery/25-archive-2011-09-30',
     query: '?url',

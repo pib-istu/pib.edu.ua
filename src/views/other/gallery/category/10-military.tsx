@@ -6,6 +6,7 @@ export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Фотоархів - Навчання на військовій кафедрі'
 
 const PHOTOS = findPhotos(
+  '10-military',
   import.meta.glob<string>('./{large,medium}/*', {
     base: '../../../../assets/gallery/10-military',
     query: '?url',

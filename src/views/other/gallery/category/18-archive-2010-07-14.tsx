@@ -6,6 +6,7 @@ export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Фотоархів - День міста 2011'
 
 const PHOTOS = findPhotos(
+  '18-archive-2010-07-14',
   import.meta.glob<string>('./{large,medium}/*', {
     base: '../../../../assets/gallery/18-archive-2010-07-14',
     query: '?url',

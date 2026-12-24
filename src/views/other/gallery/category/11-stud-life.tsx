@@ -6,6 +6,7 @@ export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Фотоархів - Студентське життя'
 
 const PHOTOS = findPhotos(
+  '11-stud-life',
   import.meta.glob<string>('./{large,medium}/*', {
     base: '../../../../assets/gallery/11-stud-life',
     query: '?url',

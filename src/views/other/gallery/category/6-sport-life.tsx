@@ -6,6 +6,7 @@ export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Фотоархів - Спортивне життя'
 
 const PHOTOS = findPhotos(
+  '6-sport-life',
   import.meta.glob<string>('./{large,medium}/*', {
     base: '../../../../assets/gallery/6-sport-life',
     query: '?url',

@@ -7,6 +7,7 @@ export const title =
 
 /** The news about this event shows them too */
 export const PHOTOS = findPhotos(
+  '32-news-2016-06-07',
   import.meta.glob<string>('./{large,medium}/*', {
     base: '../../../../assets/gallery/32-news-2016-06-07',
     query: '?url',

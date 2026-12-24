@@ -6,6 +6,7 @@ export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Фотоархів - Наші активісти'
 
 const PHOTOS = findPhotos(
+  '19-activists',
   import.meta.glob<string>('./{large,medium}/*', {
     base: '../../../../assets/gallery/19-activists',
     query: '?url',

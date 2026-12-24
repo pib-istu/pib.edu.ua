@@ -6,6 +6,7 @@ export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Фотоархів - З вдячністю за подвиг 2011'
 
 const PHOTOS = findPhotos(
+  '17-archive-2010-04-29',
   import.meta.glob<string>('./{large,medium}/*', {
     base: '../../../../assets/gallery/17-archive-2010-04-29',
     query: '?url',

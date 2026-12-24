@@ -6,6 +6,7 @@ export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Фотоархів - 10-річний ювілей! Вручення дипломів 2009'
 
 const PHOTOS = findPhotos(
+  '5-archive-2008-10-15',
   import.meta.glob<string>('./{large,medium}/*', {
     base: '../../../../assets/gallery/5-archive-2008-10-15',
     query: '?url',

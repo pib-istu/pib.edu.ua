@@ -6,6 +6,7 @@ export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Фотоархів - Екскурсія до ботанічного саду ПДПУ ім. В.Г. Короленка 2011'
 
 const PHOTOS = findPhotos(
+  '24-archive-2011-09-14',
   import.meta.glob<string>('./{large,medium}/*', {
     base: '../../../../assets/gallery/24-archive-2011-09-14',
     query: '?url',

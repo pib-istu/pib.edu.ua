@@ -6,6 +6,7 @@ export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Фотоархів - Красуні ПІБ МНТУ'
 
 const PHOTOS = findPhotos(
+  '12-beauty',
   import.meta.glob<string>('./{large,medium}/*', {
     base: '../../../../assets/gallery/12-beauty',
     query: '?url',

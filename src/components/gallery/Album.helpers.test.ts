@@ -11,15 +11,32 @@ describe('findPhotos', () => {
   }
 
   it('keeps the order of names', () => {
-    expect(findPhotos(urls, ['2.jpg', '1.jpg'])).toEqual([
+    expect(findPhotos('10-military', urls, ['2.jpg', '1.jpg'])).toEqual([
       { large: '/large-2.jpg', medium: '/medium-2.jpg' },
       { large: '/large-1.jpg', medium: '/medium-1.jpg' },
     ])
   })
 
-  it.each(['large', 'medium'])('fails without the %s photo', (size) => {
+  it.each(['./large/1.jpg', './medium/1.jpg'] as const)(
+    'fails without %s',
+    (path) => {
+      const { [path]: _url, ...otherUrls } = urls
+
+      expect(() =>
+        findPhotos('10-military', otherUrls, ['1.jpg', '2.jpg']),
+      ).toThrow(`album 10-military: ${path} is missing`)
+    },
+  )
+
+  it('fails when a photo is listed twice', () => {
     expect(() =>
-      findPhotos({ ...urls, [`./${size}/1.jpg`]: '' }, ['1.jpg']),
-    ).toThrow(`./${size}/1.jpg`)
+      findPhotos('10-military', urls, ['1.jpg', '2.jpg', '1.jpg']),
+    ).toThrow('album 10-military: ./large/1.jpg is listed twice')
+  })
+
+  it('fails when a file is not in the list', () => {
+    expect(() => findPhotos('10-military', urls, ['1.jpg'])).toThrow(
+      'album 10-military: unlisted files ./large/2.jpg, ./medium/2.jpg',
+    )
   })
 })

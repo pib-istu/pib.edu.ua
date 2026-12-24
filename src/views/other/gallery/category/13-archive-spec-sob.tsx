@@ -6,6 +6,7 @@ export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Фотоархів - Спеціалізація Безпека підприємницької діяльності'
 
 const PHOTOS = findPhotos(
+  '13-archive-spec-sob',
   import.meta.glob<string>('./{large,medium}/*', {
     base: '../../../../assets/gallery/13-archive-spec-sob',
     query: '?url',

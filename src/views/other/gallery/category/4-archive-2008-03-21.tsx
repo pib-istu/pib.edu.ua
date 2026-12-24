@@ -6,6 +6,7 @@ export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Фотоархів - Вручення дипломів 2008'
 
 const PHOTOS = findPhotos(
+  '4-archive-2008-03-21',
   import.meta.glob<string>('./{large,medium}/*', {
     base: '../../../../assets/gallery/4-archive-2008-03-21',
     query: '?url',

@@ -6,6 +6,7 @@ export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Фотоархів - Поїздка до Диканьки'
 
 const PHOTOS = findPhotos(
+  '14-archive-2010-01-01',
   import.meta.glob<string>('./{large,medium}/*', {
     base: '../../../../assets/gallery/14-archive-2010-01-01',
     query: '?url',

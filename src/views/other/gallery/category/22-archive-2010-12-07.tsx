@@ -6,6 +6,7 @@ export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Фотоархів - Зустріч з отаманом 2010'
 
 const PHOTOS = findPhotos(
+  '22-archive-2010-12-07',
   import.meta.glob<string>('./{large,medium}/*', {
     base: '../../../../assets/gallery/22-archive-2010-12-07',
     query: '?url',

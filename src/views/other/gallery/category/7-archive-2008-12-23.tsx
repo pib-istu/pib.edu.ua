@@ -6,6 +6,7 @@ export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Фотоархів - А так ми танцюємо :)'
 
 const PHOTOS = findPhotos(
+  '7-archive-2008-12-23',
   import.meta.glob<string>('./{large,medium}/*', {
     base: '../../../../assets/gallery/7-archive-2008-12-23',
     query: '?url',

@@ -6,6 +6,7 @@ export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Фотоархів - Свято юридичного факультету 2008'
 
 const PHOTOS = findPhotos(
+  '2-archive-2008-02-13',
   import.meta.glob<string>('./{large,medium}/*', {
     base: '../../../../assets/gallery/2-archive-2008-02-13',
     query: '?url',

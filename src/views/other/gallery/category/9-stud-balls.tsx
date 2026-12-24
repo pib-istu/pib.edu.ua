@@ -6,6 +6,7 @@ export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Фотоархів - Студентські бали'
 
 const PHOTOS = findPhotos(
+  '9-stud-balls',
   import.meta.glob<string>('./{large,medium}/*', {
     base: '../../../../assets/gallery/9-stud-balls',
     query: '?url',

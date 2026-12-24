@@ -6,6 +6,7 @@ export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Фотоархів - Благодійна акція-зустріч з дітьми-сиротами'
 
 const PHOTOS = findPhotos(
+  '21-archive-2010-11-09',
   import.meta.glob<string>('./{large,medium}/*', {
     base: '../../../../assets/gallery/21-archive-2010-11-09',
     query: '?url',
