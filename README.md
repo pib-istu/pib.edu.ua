@@ -35,6 +35,8 @@ Run `git config blame.ignoreRevsFile .git-blame-ignore-revs` once, so `git blame
 
 To add a page, add a file to `src/views/`. It exports a component by default and, optionally, a `title` and a `Head` component with extra elements for `<head>`.
 
+Type checks know where each file runs: for example, components can't use `document`, and browser scripts can't use Node.js. `AGENTS.md` lists the TypeScript projects.
+
 React runs only during the build, so hooks such as `useEffect` and event handlers do nothing on the site. Put browser behaviour into a `*.client.ts` file next to the component and import it in `src/client.ts`.
 
 ## Storybook

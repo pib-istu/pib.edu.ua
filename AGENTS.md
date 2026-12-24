@@ -16,7 +16,7 @@ npm run build              # Production build into dist/
 npm run serve              # Serve the production build on port 3000
 npm run check:types        # All type checks
 npm run check:types:ts     # Only `.ts` and `.tsx`, with TypeScript 7
-npm run check:types:astro  # Only what `astro check` covers, with TypeScript 6
+npm run check:types:astro  # Only `tsconfig.astro.json`, including `.astro`, with TypeScript 6
 npm run lint               # ESLint, Stylelint and Prettier
 npm run lint:fix           # The same, with automatic fixes
 npm run format             # Only Prettier
@@ -31,6 +31,20 @@ npm run build:storybook    # Static Storybook in storybook-static/, only to chec
 Prefer npm scripts from `package.json` to running tools directly.
 
 Two TypeScript versions are installed on purpose: `@typescript/native` is TypeScript 7 and checks the code, while `typescript` stays on version 6 because `@astrojs/check` and `typescript-eslint` don't support 7 yet.
+
+`tsconfig.json` only lists the projects below, so `check:types:ts` needs `tsc --build`. Shared options are in `tsconfig.base.json`. The configs only check types: Astro, Vite and Storybook do the building.
+
+| Project                 | Files                                                          | Can use                          |
+| ----------------------- | -------------------------------------------------------------- | -------------------------------- |
+| `tsconfig.site.json`    | Everything in `src/` that isn't listed below                   | Neither the DOM nor Node.js      |
+| `tsconfig.browser.json` | `src/client.ts`, `*.client.ts` and files they share with views | The DOM and legacy globals       |
+| `tsconfig.astro.json`   | `src/pages/`, `src/middleware.ts`                              | Node.js, Astro's modules         |
+| `tsconfig.test.json`    | Unit tests, stories, `.storybook/`                             | The DOM, Node.js, legacy globals |
+| `tsconfig.tooling.json` | `*.config.ts`, `.storybook/main.ts`                            | Node.js                          |
+
+- Components can use neither the DOM nor Node.js, because they render in Node.js during the build and in a browser in Storybook
+- `site` and `browser` can't import files of other projects. If both need a file, add it to `include` of `tsconfig.browser.json`, so it's checked in both environments
+- ESLint fails on a TypeScript file that belongs to no project. Tool configs are written in TypeScript where the tool can load it
 
 `public/` is about 1.4 GB and every build copies it to `dist/`. Don't keep extra copies of `dist/`. Linters skip `public/`.
 

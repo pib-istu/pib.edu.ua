@@ -1,0 +1,9 @@
+// Astro's own files, which run in Node.js during the build. Its types always add the DOM
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.cache/tsc/astro.tsbuildinfo",
+    "types": ["node", "astro/client"]
+  },
+  "include": [".astro/types.d.ts", "src/pages", "src/middleware.ts"]
+}
