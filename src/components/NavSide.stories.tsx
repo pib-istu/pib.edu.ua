@@ -11,7 +11,6 @@ const meta = {
     // The menu takes no space, so without content next to it the page would cut it off
     (Story) => (
       <>
-        <div className={styles.sidebar} />
         <Story />
         <div
           className={`${styles.content} ${styles.hasSidebar}`}

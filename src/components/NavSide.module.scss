@@ -23,13 +23,66 @@ $width: 314px;
   left: 0;
   width: $width;
   height: 100%;
-  background: url('./assets/NavSide/bottom.jpg') bottom left no-repeat;
+  isolation: isolate;
+
+  // The tabs extend 30px past the seam. The upper and lower lights line up
+  // with the page, while the seam continues down pages of any height.
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    right: 30px;
+    bottom: 0;
+  }
+
+  &::before {
+    left: 0;
+    background:
+      url('../assets/backgrounds/grain.png'),
+      linear-gradient(to left, #ffffff10 1px, #0003 1px, transparent 6px),
+      linear-gradient(to right, transparent 10%, rgb(0 0 0 / 10%)),
+      linear-gradient(#173566 1px, #17305a 1px 2px, #122644 2px, transparent)
+        top / 100% 48px no-repeat,
+      linear-gradient(#0e2033, #13273b) bottom / 100% 228px no-repeat,
+      #0e2034;
+    background-blend-mode: overlay, normal, normal, normal, normal, normal;
+  }
+
+  &::after {
+    width: 2px;
+
+    // The top starts two pixels into the stitch. The original 78px repeat
+    // starts in the centre of the page. The last run starts at the bottom.
+    padding-block: 48px 228px;
+    background:
+      linear-gradient(#1f4579, #1c3e64 48px, #20446a) right / 1px 100% no-repeat,
+      #010102;
+    mask:
+      linear-gradient(
+          rgb(0 0 0 / 55%),
+          #000 40px,
+          #000 calc(100% - 78px),
+          transparent 99%
+        )
+        intersect,
+      repeating-linear-gradient(transparent 0 2px, #000 2px 4px) top / 100% 48px
+        no-repeat,
+      repeating-linear-gradient(
+          transparent 0 1px,
+          #000 1px 3px,
+          transparent 3px 4px
+        )
+        center / 100% 78px repeat-y border-box content-box,
+      repeating-linear-gradient(#000 0 2px, transparent 2px 4px) bottom / 100%
+        228px no-repeat;
+  }
 }
 
 .menu {
   width: $width;
   padding-top: 15px;
-  background: url('./assets/NavSide/top.jpg') top left no-repeat;
 }
 
 .submenu {

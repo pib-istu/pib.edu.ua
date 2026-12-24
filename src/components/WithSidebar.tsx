@@ -8,7 +8,6 @@ export const WithSidebar: FC<
 > = ({ shouldShowSidebar = true, children }) => {
   return (
     <>
-      {shouldShowSidebar && <div className={styles.sidebar} />}
       {shouldShowSidebar && <NavSide />}
       <div
         className={`${styles.content} ${shouldShowSidebar ? styles.hasSidebar : ''}`}
