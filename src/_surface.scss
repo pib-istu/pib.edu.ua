@@ -9,11 +9,11 @@ $double-grain:
 
 // The blend must see an opaque backing even at a fractional device pixel.
 // Paint two extra pixels, then trim it without shifting the grain or the rim.
-@mixin bleed($inline: 0) {
+@mixin bleed($inline: 0, $radius: 0) {
   margin: -2px (-$inline);
   padding: 2px $inline;
   background-origin: content-box;
-  clip-path: inset(2px $inline);
+  clip-path: inset(2px $inline round $radius);
 }
 
 // Project the horizontal intercept and the one-pixel stroke onto the diagonal.

@@ -15,8 +15,7 @@
 
   isolation: isolate;
 
-  &:hover:not(:disabled)::before,
-  &:focus::before {
+  &:is(:hover:not(:disabled), :has(:focus-visible))::before {
     content: '';
     position: absolute;
     z-index: -1;

@@ -18,7 +18,8 @@ $cover-width: 139px;
   line-height: 1;
   text-align: center;
 
-  @include photoFrame.thumbnail;
+  // Center the 125px frame in 138px even when WebKit rounds the line box down.
+  @include photoFrame.thumbnail(6.5px 0 auto);
 }
 
 .text {
