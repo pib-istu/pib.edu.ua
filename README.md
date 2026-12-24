@@ -60,22 +60,31 @@ Merging to `master` publishes the changes. Nothing reminds you to link a new pag
 
 ### A page
 
-1. Add a view to `src/views/`. It exports a component by default and a `title` that no other page has.
+1. Add a view to `src/views/`. It exports a component by default and a `title` that no other page has. Wrap the content in `WithSidebar` and start it with `PageHeader`, as `src/views/pib/about.tsx` does.
 2. Link it in the menus where it belongs: `Nav.tsx` (top), `NavSide.tsx` (side) and `Footer.tsx` in `src/components/`.
 
 ### A news item
 
-1. Copy a view in `src/views/home/news/` and name it `<next number>-news-<date>.tsx`. Give it its own `title`. Its photos go into `assets/<name of the view>/` next to it, and their names into the list in the view.
-2. Add it to the top of `src/views/home/news.tsx`, the archive.
-3. Add it to the top of `src/components/FrontNews.tsx`, the home page, and remove the oldest one there.
+1. Copy `src/views/home/news/101-news-2020-07-19.tsx` in the same folder and name the copy `<next number>-news-<date>.tsx`.
+2. Put the photos into `src/views/home/news/assets/<name of the view>/`, without their location.
+3. Change everything in the copy that belongs to the old item:
+   - `title` of the page, which no other page may have
+   - the album name, both `base` folders and the file names in `findPhotos`. The names set the order of photos
+   - `date`, `title` and `href` of `ArticleHeader`. `href` is the page's own URL, `/home/news/<name of the view>`
+   - the text and `title` of `NewsPhotos`
+
+   Without photos, remove `PHOTOS`, `<NewsPhotos>` and their two imports.
+
+4. Add an `ArticleHeader` with the same `date`, `title` and `href` to the top of `src/views/home/news.tsx`, the archive.
+5. Add it to the top of the list in `src/components/FrontNews.tsx`, the home page, and remove the oldest one there.
 
 ### An album
 
 Albums are in `src/assets/gallery/`, one folder of originals for each. The build makes small previews from them, so don't add resized copies. Visitors get originals as they are, so remove the location from photos first.
 
 1. Put the photos into `src/assets/gallery/<album>/`.
-2. In `src/views/other/gallery/category/`, copy `<album>.tsx` and `<album>.photos.ts` of another album, name both after the folder, and change the folder and the titles inside. The list sets the order of photos.
-3. Add an `AlbumCard` to the top of `src/views/other/gallery.tsx`, with a cover imported as `<photo>.jpg?square-preview`.
+2. In `src/views/other/gallery/category/`, copy `<album>.tsx` and `<album>.photos.ts` of another album and name both after the folder. In the view, change the import of the list, both titles, the album name and both `base` folders. In the list, change the file names, which set the order of photos.
+3. In `src/views/other/gallery.tsx`, import a cover, `<photo>.jpg?square-preview`, and `PHOTO_NAMES` of the album, and add an `AlbumCard` with them to the top.
 4. To show the album on the home page, replace the photos in `src/components/FrontPhotos.tsx`.
 
 To add a photo to an existing album, put it into the folder and add its name to `<album>.photos.ts`. The build fails when the list and the folder differ.

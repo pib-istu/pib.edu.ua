@@ -118,7 +118,7 @@ Keep one term per concept everywhere: component, prop, CSS class, element ID, fi
 - Introduce security vulnerabilities (XSS, injection, OWASP top 10)
 - Skip TypeScript types or use `any` without justification
 - Commit `.env` files or secrets. The repository is public
-- Commit changes of instruction files, such as `AGENTS.md`, unless asked to
+- Stage or commit changes of instruction files, such as `AGENTS.md` and `CLAUDE.md`, unless asked to
 - Push directly to `master`: it deploys to production
 
 ### Prefer
