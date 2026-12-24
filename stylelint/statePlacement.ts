@@ -27,11 +27,14 @@ const isElementPseudoClass = (node: parser.Node) =>
   parser.isPseudoClass(node) && ELEMENT_PSEUDO_CLASSES.includes(node.value)
 
 /** `.button:hover`, `.button[disabled]` and `.button.isActive`, but not `.button` */
-const hasState = (compound: parser.Node[]) =>
+const hasState = (compound: parser.Node[]): boolean =>
   compound.some(
     (node) =>
       node.type === 'attribute' ||
-      (parser.isPseudoClass(node) && !isElementPseudoClass(node)),
+      (parser.isPseudoClass(node) && !isElementPseudoClass(node)) ||
+      (parser.isPseudoClass(node) &&
+        [':is', ':where'].includes(node.value) &&
+        node.nodes.some((inner) => splitIntoCompounds(inner).some(hasState))),
   ) ||
   compound.filter(
     (node) =>
@@ -42,7 +45,8 @@ const hasState = (compound: parser.Node[]) =>
 /** Whether the selector ends with the element of the rule around it, or with a legacy one that has no styles of its own */
 const isInPlace = (compound: parser.Node[]) =>
   compound.some((node) => node.type === 'nesting') ||
-  compound.every((node) => node.value === ':global')
+  (compound.some((node) => node.value === ':global') &&
+    compound.every((node) => node.type === 'pseudo'))
 
 /** Interpolated selectors are known only after Sass runs */
 const parseSelectors = ({ selector }: StyleRule) =>
