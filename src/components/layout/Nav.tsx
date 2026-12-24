@@ -3,11 +3,11 @@ import type { FC, ReactNode } from 'react'
 
 import { PathnameContext } from '../../PathnameContext'
 import { isItemOpen, MENU } from './menu'
-import type { MenuItem } from './menu'
+import type { MenuItem, MenuSection } from './menu'
 import styles from './Nav.module.scss'
 
 interface NavLinkProps {
-  readonly item: MenuItem
+  readonly item: Pick<MenuItem, 'href' | 'target'>
   readonly className: string | undefined
   readonly children: ReactNode
 }
@@ -27,10 +27,6 @@ const NavLink: FC<NavLinkProps> = ({
   </a>
 )
 
-interface NavItemProps {
-  readonly item: MenuItem
-}
-
 const Submenu: FC<{ readonly items: readonly MenuItem[] }> = ({ items }) => (
   <ul className={styles.submenu}>
     {items.map((item) => (
@@ -40,7 +36,7 @@ const Submenu: FC<{ readonly items: readonly MenuItem[] }> = ({ items }) => (
 )
 
 /** Item of a submenu */
-const NavItem: FC<NavItemProps> = ({ item }) => {
+const NavItem: FC<{ readonly item: MenuItem }> = ({ item }) => {
   const { title, hasGap = false, hasItemsOnlyInSide = false } = item
   const items = hasItemsOnlyInSide ? undefined : item.items
   const isOpen = isItemOpen(item, use(PathnameContext))
@@ -58,7 +54,7 @@ const NavItem: FC<NavItemProps> = ({ item }) => {
 }
 
 /** Item of the menu bar */
-const NavSection: FC<NavItemProps> = ({ item }) => {
+const NavSection: FC<{ readonly item: MenuSection }> = ({ item }) => {
   const { title, href, items } = item
   const pathname = use(PathnameContext)
   // The home page isn't a parent of other pages here, although `NavSide` groups some of them under it

@@ -1,10 +1,15 @@
-export interface MenuItem {
+/** Item of the menu bar */
+export interface MenuSection {
   readonly title: string
   readonly href: string
-  readonly target?: '_blank'
   /** Beginning of the paths of its pages, when they aren't under `href` */
   readonly path?: string
   readonly items?: readonly MenuItem[]
+}
+
+/** Item of a submenu */
+export interface MenuItem extends MenuSection {
+  readonly target?: '_blank'
   /** Only `NavSide` shows its `items` */
   readonly hasItemsOnlyInSide?: boolean
   /** Space above the item in `Nav` */
@@ -12,7 +17,7 @@ export interface MenuItem {
 }
 
 /** Sections of the site and their pages. `Nav` shows all of them, `NavSide` only the open section */
-export const MENU: readonly MenuItem[] = [
+export const MENU: readonly MenuSection[] = [
   {
     title: 'Головна',
     href: '/',
@@ -201,6 +206,6 @@ export const MENU: readonly MenuItem[] = [
 
 /** Whether the page is the one of the item, or is under it */
 export const isItemOpen = (
-  { href, path = href }: MenuItem,
+  { href, path = href }: MenuSection,
   pathname: string,
 ): boolean => pathname === path || pathname.startsWith(`${path}/`)
