@@ -35,22 +35,33 @@
       $bevel left / 2px 100% no-repeat,
       $bevel right / 2px 100% no-repeat,
       surface.$grain,
-      linear-gradient(to right, #0d1d2e80, transparent 12% 88%, #0d1d2e80),
-      linear-gradient(#20458c 1px, #1d3977 1px 2px, transparent 2px) no-repeat,
-      radial-gradient(ellipse 177px 143px at center 42%, #102844, transparent)
+      // Shade the outer corners. Each column has a separate pool of light.
+      linear-gradient(to right, #142c55, #20458c 16% 84%, #142c55) top / 100%
+        1px no-repeat,
+      linear-gradient(to right, #132b50, #1d3977 16% 84%, #132b50) 0 1px / 100%
+        1px no-repeat,
+      radial-gradient(ellipse 100px 55px at top left, #0002, transparent),
+      radial-gradient(ellipse 100px 55px at top right, #0002, transparent),
+      radial-gradient(ellipse 145px 54px at bottom left, #0004, transparent),
+      radial-gradient(ellipse 145px 54px at bottom right, #0004, transparent),
+      radial-gradient(
+          ellipse 165px 188px at center 36%,
+          rgb(33 89 153 / 18%) 15%,
+          transparent
+        )
         center / 316px 100%,
       linear-gradient(
-          #142b55,
-          #112340 13%,
-          #0d2036 23%,
-          #0b1c2f 68%,
-          #091625 86%,
+          #10254a,
+          #0d2036 20% 43%,
+          #0c1d31 64%,
+          #091827 84%,
           #0e1b36
         )
         no-repeat,
       #0e1b36;
     background-blend-mode:
-      normal, normal, soft-light, normal, normal, normal, normal;
+      normal, normal, soft-light, normal, normal, normal, normal, normal,
+      normal, normal, normal;
 
     @include surface.bleed(0, 4px);
   }
@@ -74,8 +85,8 @@
     width: 2px;
     background:
       linear-gradient(#000 2px, transparent 2px) left top / 1px 4px repeat-y,
-      linear-gradient(#193457 2px, transparent 2px) right 3px / 1px 4px repeat-y;
-    mask-image: linear-gradient(transparent, #000 14% 75%, transparent);
+      linear-gradient(#142e4b 2px, transparent 2px) right 3px / 1px 4px repeat-y;
+    mask-image: linear-gradient(transparent, #000 14% 62%, transparent);
   }
 
   &::before {
