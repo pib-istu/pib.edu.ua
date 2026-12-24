@@ -11,10 +11,15 @@
     position: absolute;
     z-index: -1;
     inset: 0;
+
+    // The top vertex lands 73px below the sawtooth texture's origin.
     background:
-      surface.$grain, surface.diamonds(72.5, 128.5, rgb(0 0 0 / 24%)),
-      linear-gradient(#151d1c 60%, #141c1b 68%, #111616 79%), #151d1c;
-    background-blend-mode: overlay, normal, normal, normal;
+      surface.$grain,
+      surface.diamonds(72.5, 128.5, rgb(0 0 0 / 24%)),
+      surface.$facets 0 73px,
+      linear-gradient(#151d1c 60%, #141c1b 68%, #111616 79%),
+      #151d1c;
+    background-blend-mode: overlay, normal, normal, overlay, normal;
 
     @include surface.bleed;
   }
@@ -53,6 +58,15 @@
   }
 
   &::after {
+    // The top rim loses light at both corners, then runs down each side.
+    $bevel: linear-gradient(rgb(128 188 179 / 6%), rgb(128 188 179 / 4%));
+    $corner: linear-gradient(
+      to right,
+      #0003,
+      transparent 38px calc(100% - 38px),
+      #0003
+    );
+
     top: 9px;
     bottom: 0;
     width: 975px;
@@ -61,18 +75,30 @@
       0 0 0 1px rgb(0 0 0 / 21%),
       0 0 10px rgb(0 0 0 / 53%);
     background:
-      surface.$grain, surface.diamonds(52.5, 126.5, rgb(0 0 0 / 24%)),
+      $bevel left / 1px 100% no-repeat,
+      $bevel right / 1px 100% no-repeat,
+      $corner top / 100% 2px no-repeat,
+      radial-gradient(ellipse 160px 72px at top left, #0002, transparent)
+        no-repeat,
+      radial-gradient(ellipse 160px 72px at top right, #0002, transparent)
+        no-repeat,
+      surface.$grain,
+      surface.diamonds(52.5, 126.5, rgb(0 0 0 / 24%)),
+      // The panel has its own grid, offset from the pattern in the margins.
+      surface.$facets 89px -37px,
       linear-gradient(
         #2c4642 1px,
         #2c4340 2px,
         #1f2e2c 2px,
-        #1b2725 30px,
+        #1d2b29 28px,
         #141d1c 78px,
         #141d1c 97%,
         #111716
       ),
       #141d1c;
-    background-blend-mode: overlay, normal, normal, normal;
+    background-blend-mode:
+      normal, normal, normal, normal, normal, overlay, normal, normal, overlay,
+      normal;
   }
 }
 
@@ -237,9 +263,14 @@
     position: absolute;
     z-index: -1;
     inset: 0;
+
+    // The lower strip has a deeper relief. Center the two passes on its top seam.
+    $facets: surface.$facets calc(50% + 6px) -98px;
+
     background:
       surface.$double-grain,
-      surface.diamonds(110.5, 104.5, rgb(0 0 0 / 60%), center top),
+      surface.diamonds(110.5, 104.5, rgb(0 0 0 / 60%), center top), $facets,
+      $facets,
       linear-gradient(
         #363b2b 1px,
         #3b3c2d 2px,
@@ -249,7 +280,8 @@
         #171812
       ),
       #28291f;
-    background-blend-mode: overlay, overlay, normal, normal, normal;
+    background-blend-mode:
+      overlay, overlay, normal, normal, overlay, soft-light, normal;
 
     @include surface.bleed;
   }

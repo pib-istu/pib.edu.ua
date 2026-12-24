@@ -71,6 +71,8 @@
     color 120ms ease-in-out,
     padding-top 120ms ease-in-out;
   align-items: center;
+
+  // Spread the uppercase label by about one pixel across the tab.
   letter-spacing: 0.08px;
   text-shadow: 0 1px 1px rgb(0 0 0 / 55%);
   white-space: nowrap;
@@ -82,11 +84,14 @@
   margin-inline: 8px 4px;
   color: #e4e4e4;
   -webkit-font-smoothing: antialiased;
+
+  // A fractional stroke restores weight on 1× displays without closing the counters.
   -webkit-text-stroke: 0.16px;
   border: 1px solid rgb(0 0 0 / 28%);
   border-top: 0;
   border-radius: 0 0 6px 6px;
 
+  // Center the bright bottom hairline half a pixel above the dark outline.
   @include paint-tab(
     rgb(255 10 22 / 47%),
     #650811,

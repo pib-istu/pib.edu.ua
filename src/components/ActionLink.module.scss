@@ -1,5 +1,9 @@
 @use 'sass:color';
 
+$pressed-edge: #170c01;
+
+// The reflections stay yellow and orange on both faces. Only the underlying
+// amber gradient and its rim change with the variant.
 // The reflected light fades faster across the face than down the sides.
 $light:
   radial-gradient(
@@ -76,7 +80,7 @@ $light:
   -webkit-font-smoothing: antialiased;
 
   &:active {
-    box-shadow: inset 0 2px #170c01;
+    box-shadow: inset 0 2px $pressed-edge;
   }
 
   &.compact {
@@ -120,7 +124,7 @@ $light:
   border: 1px solid #170e00;
   border-radius: 4px;
   box-shadow:
-    0 2px #170c01,
+    0 2px $pressed-edge,
     inset 0 -1px rgb(255 255 255 / 7%);
 
   // Cross-fade the two gradients without fading the label or the outside edge.
@@ -163,20 +167,31 @@ $light:
     @include face(#db8c00, #c36600, #ac4200, #e8b34f);
 
     box-shadow:
-      0 1px #170c01,
+      0 1px $pressed-edge,
       inset 0 -1px rgb(255 255 255 / 6%);
   }
 
   .split & {
-    // Leave room for the arrow and lift the label to its optical center.
     padding-right: 35px;
-    padding-bottom: 2px;
     color: rgb(20 13 0 / 83%);
+
+    @supports not (text-box: trim-both cap alphabetic) {
+      padding-bottom: 2px;
+    }
   }
 
   .split:hover:not(:disabled) &,
   .split:focus & {
     color: rgb(14 9 0 / 87%);
+  }
+}
+
+// Align the ink independently of the different line metrics in installed
+// and web versions of PT Sans. The compact label shares a line with its arrow.
+.label {
+  .split &,
+  .wide & {
+    text-box: trim-both cap alphabetic;
   }
 }
 
@@ -193,7 +208,7 @@ $light:
   width: 31px;
   text-align: center;
   font-size: 22px;
-  height: 36px;
+  inset-block: 0;
   line-height: 1.73;
   font-weight: 400;
   color: rgb(0 0 0 / 48%);

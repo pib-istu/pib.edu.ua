@@ -1,9 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="202" height="202" viewBox="0 0 202 202">
   <style>
     .seam { fill: none; stroke: #000; stroke-width: .8 }
-    .light { fill: white; opacity: .055 }
   </style>
-  <path class="light" d="M0 0H202L101 101ZM0 202H202L101 101Z"/>
   <path class="seam" opacity=".19" d="M0 0 202 202"/>
   <path class="seam" opacity=".26" d="M0 202 202 0"/>
 </svg>

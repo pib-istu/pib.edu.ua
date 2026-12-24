@@ -36,12 +36,13 @@ $lit-tint: #fcfbfc;
     position: absolute;
     z-index: -1;
     inset: 0 0 15px;
-    border-radius: 4px;
     transition: background-color 120ms ease-in-out;
     background:
       surface.$grain,
       #c5c6c7 url('../../../assets/backgrounds/noise.jpg');
     background-blend-mode: overlay, hard-light;
+
+    @include surface.bleed(2px, 4px);
   }
 
   &:hover:not(:disabled)::before,

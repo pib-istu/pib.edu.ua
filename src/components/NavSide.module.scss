@@ -139,6 +139,7 @@ $width: 314px;
     z-index: -1;
     inset: 0 0 0 1px;
     border-block: 1px solid transparent;
+
     padding: 1px;
     border-radius: 7px 0 0 7px;
     clip-path: polygon(
@@ -151,6 +152,11 @@ $width: 314px;
     );
     opacity: 0;
     transition: opacity 120ms ease-in-out;
+
+    // System colours turn transparent borders into partial outlines.
+    @media (forced-colors: active) {
+      display: none;
+    }
 
     .submenu & {
       display: none;
@@ -172,7 +178,7 @@ $width: 314px;
           #0d2039 90%,
           #0e2440 calc(100% - 2px)
         )
-        content-box,
+        no-repeat content-box,
       #060e16 padding-box;
     background-blend-mode: normal, normal, overlay, normal, normal, normal;
 
@@ -195,18 +201,16 @@ $width: 314px;
             #0f2139 94%,
             #10243f calc(100% - 2px)
           )
-          content-box,
+          no-repeat content-box,
         #060e16 padding-box;
     }
   }
 
-  // A second pass brings out the same bright grains while the light fades in.
   &::after {
     .isActive > & {
       content: '';
       background:
         $stitch,
-        $grain,
         $grain,
         $stripe,
         $bevel,
@@ -220,10 +224,10 @@ $width: 314px;
             #0f2443 90%,
             #10294d calc(100% - 2px)
           )
-          content-box,
+          no-repeat content-box,
         #050c12 padding-box;
       background-blend-mode:
-        normal, overlay, soft-light, screen, normal, normal, normal, normal;
+        normal, overlay, screen, normal, normal, normal, normal;
     }
   }
 

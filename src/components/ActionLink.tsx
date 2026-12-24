@@ -24,7 +24,7 @@ export const ActionLink: FC<Props> = ({
     aria-label={title}
   >
     <span className={styles.face}>
-      {children}
+      <span className={styles.label}>{children}</span>
       {variant === 'compact' && (
         <span aria-hidden="true" className={styles.chevron}>
           &nbsp;»
