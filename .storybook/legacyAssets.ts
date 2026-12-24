@@ -23,6 +23,7 @@ const createScript = (src: string) => {
   script.src = src
   // Keeps the order
   script.async = false
+  script.dataset.legacy = ''
   return script
 }
 
@@ -43,16 +44,37 @@ export const removeLegacyStylesheets = () => {
     .forEach((link) => link.remove())
 }
 
+/** Like on the site, components have to work without scripts from a CDN */
+const waitForScript = async (script: HTMLScriptElement) => {
+  try {
+    await waitForLoad(script)
+  } catch (error) {
+    if (new URL(script.src).origin === location.origin) throw error
+
+    console.warn(error)
+  }
+}
+
 export const loadLegacyScripts = async () => {
-  if ('MooTools' in window) return
+  // The last step below, so it means that everything is ready
+  if ('$defined' in window) return
+
+  // A failed attempt leaves some scripts behind, and they can't load twice in the right order
+  if (document.querySelector('script[data-legacy]')) {
+    location.reload()
+    // Nothing should render until the page is gone
+    return new Promise<never>(() => {})
+  }
 
   const scripts = LEGACY_SCRIPTS.map(createScript)
-  const loading = Promise.all(scripts.map(waitForLoad))
+  const loading = Promise.all(scripts.map(waitForScript))
 
   document.head.append(...scripts)
   await loading
 
-  // Must match the inline scripts in `src/pages/[...path].astro`
+  window.jQuery?.noConflict()
+
+  // Must match the inline script in `src/pages/[...path].astro`
   Object.assign(window, {
     $defined: (value: unknown) => value != undefined,
     $clear: (timer: number) => {
@@ -62,5 +84,4 @@ export const loadLegacyScripts = async () => {
     $extend: (target: object, source: object) =>
       Object.assign(target, source, { appended: true }),
   })
-  window.jQuery?.noConflict()
 }
