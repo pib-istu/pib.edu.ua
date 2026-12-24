@@ -11,7 +11,7 @@ Use the Node version from `.nvmrc`.
 ```bash
 npm ci
 npm start            # Development server on http://localhost:3000
-npm run build        # Production build into `dist/`, about 1.4 GB because of `public/`
+npm run build        # Production build into `dist/`, large because of `public/`
 npm run serve        # Serve the production build on http://localhost:3000
 npm run check:types  # Check types
 ```
