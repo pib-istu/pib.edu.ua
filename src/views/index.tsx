@@ -1,3 +1,4 @@
+import { ApplyButton } from 'components/ApplyButton'
 import FrontOpinions from 'components/FrontOpinions'
 import FrontNews from 'components/FrontNews'
 import FrontPhotos from 'components/FrontPhotos'
@@ -161,9 +162,7 @@ export default () => {
               Вступ до ПІБ МНТУ
             </a>
             <span className={styles.actionArrow}>&nbsp;»</span>
-            <a className={styles.actionButton} href="/entrant/apply">
-              Подати заявку на вступ
-            </a>
+            <ApplyButton className={styles.applyButton} />
           </div>
         </div>
       </div>

@@ -252,19 +252,12 @@
       background-image: url('./assets/home/juridical-help-button-hover.png');
     }
   }
+}
 
-  .apply & {
-    top: 227px;
-    left: 677px;
-    width: 239px;
-    height: 48px;
-    background-image: url('../assets/buttons/apply.png');
-
-    &:hover,
-    &:focus {
-      background-image: url('../assets/buttons/apply-hover.png');
-    }
-  }
+.applyButton {
+  position: absolute;
+  top: 227px;
+  left: 677px;
 }
 
 // News and photos
