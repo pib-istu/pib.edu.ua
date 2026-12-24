@@ -1,5 +1,6 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Конференція на тему «Сучасні тенденції розвитку українського суспільства в ХXІ столітті: погляд молоді»"
 
+import { BlogDate } from 'components/BlogDate'
 import { WithSidebar } from 'components/WithSidebar'
 
 export default () => {
@@ -10,7 +11,7 @@ export default () => {
           <h1 className="text">Розклад подій </h1>
         </div>
         <div className="blog-item-header">
-          <div className="date">11.12.2013</div>
+          <BlogDate>11.12.2013</BlogDate>
           <h2>
             {' '}
             <a href="/home/events/70-event-2013-12-11">

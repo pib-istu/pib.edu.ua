@@ -1,3 +1,6 @@
+import clsx from 'clsx'
+
+import gallery from 'components/Gallery.module.scss'
 import { WithSidebar } from 'components/WithSidebar'
 
 export { default as Head } from 'components/GalleryLegacyStyles'
@@ -16,13 +19,16 @@ export default () => {
         <div id="phocagallery-categories-detail" className="pg-cats-cv">
           <ul>
             <li>
-              <a href="/other/gallery">До фотоархіву</a>&nbsp;
+              <a className={gallery.back} href="/other/gallery">
+                До фотоархіву
+              </a>
+              &nbsp;
             </li>
           </ul>
         </div>
         <div className="phoca-hr" />
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -48,7 +54,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -74,7 +80,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -100,7 +106,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -126,7 +132,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -152,7 +158,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -178,7 +184,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -204,7 +210,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -230,7 +236,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -256,7 +262,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -282,7 +288,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -308,7 +314,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -334,7 +340,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -360,7 +366,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -386,7 +392,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -412,7 +418,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -438,7 +444,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -464,7 +470,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -490,7 +496,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -516,7 +522,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -542,7 +548,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -568,7 +574,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -594,7 +600,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -620,7 +626,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -646,7 +652,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -672,7 +678,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -698,7 +704,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -724,7 +730,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -750,7 +756,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -776,7 +782,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -802,7 +808,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -828,7 +834,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -854,7 +860,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -880,7 +886,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -906,7 +912,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -932,7 +938,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -958,7 +964,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -984,7 +990,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -1010,7 +1016,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -1036,7 +1042,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -1062,7 +1068,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -1088,7 +1094,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -1114,7 +1120,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -1140,7 +1146,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -1166,7 +1172,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -1192,7 +1198,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -1218,7 +1224,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -1244,7 +1250,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -1270,7 +1276,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -1296,7 +1302,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -1322,7 +1328,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -1348,7 +1354,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -1374,7 +1380,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -1400,7 +1406,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -1426,7 +1432,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -1452,7 +1458,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -1478,7 +1484,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -1504,7 +1510,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -1530,7 +1536,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -1556,7 +1562,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -1582,7 +1588,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -1608,7 +1614,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -1634,7 +1640,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -1660,7 +1666,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -1686,7 +1692,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -1712,7 +1718,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -1738,7 +1744,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -1764,7 +1770,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -1790,7 +1796,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -1816,7 +1822,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -1842,7 +1848,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -1868,7 +1874,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -1894,7 +1900,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -1920,7 +1926,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -1946,7 +1952,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -1972,7 +1978,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -1998,7 +2004,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -2024,7 +2030,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -2050,7 +2056,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -2076,7 +2082,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -2102,7 +2108,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -2128,7 +2134,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -2154,7 +2160,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -2180,7 +2186,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -2206,7 +2212,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div
@@ -2232,7 +2238,7 @@ export default () => {
           </div>
         </div>
         <div
-          className="phocagallery-box-file pg-box-image"
+          className={clsx('phocagallery-box-file pg-box-image', gallery.photo)}
           style={{ height: '158px', width: '182px' }}
         >
           <div

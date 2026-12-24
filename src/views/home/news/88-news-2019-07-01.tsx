@@ -1,5 +1,6 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Висновок експертної комісії щодо акредитації за освітньо-кваліфікаційним рівнем «молодший спеціаліст» за програмою «Фізичне виховання та реабілітація»"
 
+import { BlogDate } from 'components/BlogDate'
 import { WithSidebar } from 'components/WithSidebar'
 
 export default () => {
@@ -7,7 +8,7 @@ export default () => {
     <WithSidebar shouldShowSidebar={true}>
       <div className="item-page_blog">
         <div className="blog-item-header">
-          <div className="date">01.07.2019</div>
+          <BlogDate>01.07.2019</BlogDate>
           <h2>
             {' '}
             <a href="/home/news/88-news-2019-07-01">

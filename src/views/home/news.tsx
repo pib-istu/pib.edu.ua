@@ -1,5 +1,6 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Новини"
 
+import { BlogDate } from 'components/BlogDate'
 import { WithSidebar } from 'components/WithSidebar'
 
 export default () => {
@@ -11,7 +12,7 @@ export default () => {
         </div>
 
         <div className="blog-item-header">
-          <div className="date">19.07.2020</div>
+          <BlogDate>19.07.2020</BlogDate>
           <h2>
             {' '}
             <a href="/home/news/104-news-2020-07-22">
@@ -21,7 +22,7 @@ export default () => {
           <div className="clear-both" />
         </div>
         <div className="blog-item-header">
-          <div className="date">19.07.2020</div>
+          <BlogDate>19.07.2020</BlogDate>
           <h2>
             {' '}
             <a href="/home/news/103-news-2020-07-21">
@@ -32,7 +33,7 @@ export default () => {
           <div className="clear-both" />
         </div>
         <div className="blog-item-header">
-          <div className="date">19.07.2020</div>
+          <BlogDate>19.07.2020</BlogDate>
           <h2>
             {' '}
             <a href="/home/news/101-news-2020-07-19">
@@ -42,7 +43,7 @@ export default () => {
           <div className="clear-both" />
         </div>
         <div className="blog-item-header">
-          <div className="date">19.07.2020</div>
+          <BlogDate>19.07.2020</BlogDate>
           <h2>
             {' '}
             <a href="/home/news/102-news-2020-07-20">
@@ -52,7 +53,7 @@ export default () => {
           <div className="clear-both" />
         </div>
         <div className="blog-item-header">
-          <div className="date">09.12.2019</div>
+          <BlogDate>09.12.2019</BlogDate>
           <h2>
             {' '}
             <a href="/home/news/89-news-2019-12-09">Пробне ЗНО-2020</a>
@@ -60,7 +61,7 @@ export default () => {
           <div className="clear-both" />
         </div>
         <div className="blog-item-header">
-          <div className="date">01.07.2019</div>
+          <BlogDate>01.07.2019</BlogDate>
           <h2>
             {' '}
             <a href="/home/news/88-news-2019-07-01">
@@ -72,7 +73,7 @@ export default () => {
           <div className="clear-both" />
         </div>
         <div className="blog-item-header">
-          <div className="date">01.01.2019</div>
+          <BlogDate>01.01.2019</BlogDate>
           <h2>
             {' '}
             <a href="/home/news/87-news-2019-01-01">ЗНО-2019</a>
@@ -80,7 +81,7 @@ export default () => {
           <div className="clear-both" />
         </div>
         <div className="blog-item-header">
-          <div className="date">26.07.2017</div>
+          <BlogDate>26.07.2017</BlogDate>
           <h2>
             {' '}
             <a href="/home/news/85-news-2017-07-26">
@@ -90,7 +91,7 @@ export default () => {
           <div className="clear-both" />
         </div>
         <div className="blog-item-header">
-          <div className="date">18.12.2017</div>
+          <BlogDate>18.12.2017</BlogDate>
           <h2>
             {' '}
             <a href="/home/news/86-news-2017-12-18">ЗНО-2018</a>
@@ -98,7 +99,7 @@ export default () => {
           <div className="clear-both" />
         </div>
         <div className="blog-item-header">
-          <div className="date">26.06.2017</div>
+          <BlogDate>26.06.2017</BlogDate>
           <h2>
             {' '}
             <a href="/home/news/83-news-2017-06-26">
@@ -109,7 +110,7 @@ export default () => {
           <div className="clear-both" />
         </div>
         <div className="blog-item-header">
-          <div className="date">18.05.2017</div>
+          <BlogDate>18.05.2017</BlogDate>
           <h2>
             {' '}
             <a href="/home/news/84-news-2017-05-18">
@@ -120,7 +121,7 @@ export default () => {
           <div className="clear-both" />
         </div>
         <div className="blog-item-header">
-          <div className="date">07.01.2017</div>
+          <BlogDate>07.01.2017</BlogDate>
           <h2>
             {' '}
             <a href="/home/news/82-news-2017-01-07">
@@ -130,7 +131,7 @@ export default () => {
           <div className="clear-both" />
         </div>
         <div className="blog-item-header">
-          <div className="date">07.06.2016</div>
+          <BlogDate>07.06.2016</BlogDate>
           <h2>
             {' '}
             <a href="/home/news/81-news-2016-06-07">
@@ -141,7 +142,7 @@ export default () => {
           <div className="clear-both" />
         </div>
         <div className="blog-item-header">
-          <div className="date">24.06.2016</div>
+          <BlogDate>24.06.2016</BlogDate>
           <h2>
             {' '}
             <a href="/home/news/80-news-2016-06-24">
@@ -151,7 +152,7 @@ export default () => {
           <div className="clear-both" />
         </div>
         <div className="blog-item-header">
-          <div className="date">19.05.2016</div>
+          <BlogDate>19.05.2016</BlogDate>
           <h2>
             {' '}
             <a href="/home/news/79-news-2016-05-19">
@@ -161,7 +162,7 @@ export default () => {
           <div className="clear-both" />
         </div>
         <div className="blog-item-header">
-          <div className="date">02.09.2013</div>
+          <BlogDate>02.09.2013</BlogDate>
           <h2>
             {' '}
             <a href="/home/news/73-news-2013-09-02">День знань 2013</a>
@@ -169,7 +170,7 @@ export default () => {
           <div className="clear-both" />
         </div>
         <div className="blog-item-header">
-          <div className="date">08.08.2013</div>
+          <BlogDate>08.08.2013</BlogDate>
           <h2>
             {' '}
             <a href="/home/news/72-news-2013-08-08">

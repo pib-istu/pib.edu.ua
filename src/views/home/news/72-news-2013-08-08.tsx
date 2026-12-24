@@ -1,5 +1,9 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Чемпіонат світу з  підводного спорту 2013"
 
+import clsx from 'clsx'
+
+import gallery from 'components/Gallery.module.scss'
+import { BlogDate } from 'components/BlogDate'
 import { WithSidebar } from 'components/WithSidebar'
 
 export { default as Head } from 'components/GalleryLegacyStyles'
@@ -9,7 +13,7 @@ export default () => {
     <WithSidebar shouldShowSidebar={true}>
       <div className="item-page_blog">
         <div className="blog-item-header">
-          <div className="date">08.08.2013</div>
+          <BlogDate>08.08.2013</BlogDate>
           <h2>
             {' '}
             <a href="/home/news/72-news-2013-08-08">
@@ -40,7 +44,7 @@ export default () => {
         </p>
         <div className="phocagallery">
           <div
-            className="phocagallery-box-file pgplugin1"
+            className={clsx('phocagallery-box-file pgplugin1', gallery.photo)}
             style={{
               height: '158px',
               width: '182px',
@@ -78,7 +82,7 @@ export default () => {
             </div>
           </div>
           <div
-            className="phocagallery-box-file pgplugin1"
+            className={clsx('phocagallery-box-file pgplugin1', gallery.photo)}
             style={{
               height: '158px',
               width: '182px',
@@ -116,7 +120,7 @@ export default () => {
             </div>
           </div>
           <div
-            className="phocagallery-box-file pgplugin1"
+            className={clsx('phocagallery-box-file pgplugin1', gallery.photo)}
             style={{
               height: '158px',
               width: '182px',
@@ -154,7 +158,7 @@ export default () => {
             </div>
           </div>
           <div
-            className="phocagallery-box-file pgplugin1"
+            className={clsx('phocagallery-box-file pgplugin1', gallery.photo)}
             style={{
               height: '158px',
               width: '182px',
@@ -192,7 +196,7 @@ export default () => {
             </div>
           </div>
           <div
-            className="phocagallery-box-file pgplugin1"
+            className={clsx('phocagallery-box-file pgplugin1', gallery.photo)}
             style={{
               height: '158px',
               width: '182px',
@@ -230,7 +234,7 @@ export default () => {
             </div>
           </div>
           <div
-            className="phocagallery-box-file pgplugin1"
+            className={clsx('phocagallery-box-file pgplugin1', gallery.photo)}
             style={{
               height: '158px',
               width: '182px',
@@ -268,7 +272,7 @@ export default () => {
             </div>
           </div>
           <div
-            className="phocagallery-box-file pgplugin1"
+            className={clsx('phocagallery-box-file pgplugin1', gallery.photo)}
             style={{
               height: '158px',
               width: '182px',
@@ -306,7 +310,7 @@ export default () => {
             </div>
           </div>
           <div
-            className="phocagallery-box-file pgplugin1"
+            className={clsx('phocagallery-box-file pgplugin1', gallery.photo)}
             style={{
               height: '158px',
               width: '182px',
@@ -344,7 +348,7 @@ export default () => {
             </div>
           </div>
           <div
-            className="phocagallery-box-file pgplugin1"
+            className={clsx('phocagallery-box-file pgplugin1', gallery.photo)}
             style={{
               height: '158px',
               width: '182px',

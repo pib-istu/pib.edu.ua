@@ -1,5 +1,6 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Тиждень іноземної мови"
 
+import { BlogDate } from 'components/BlogDate'
 import { WithSidebar } from 'components/WithSidebar'
 
 export default () => {
@@ -10,7 +11,7 @@ export default () => {
           <h1 className="text">Розклад подій </h1>
         </div>
         <div className="blog-item-header">
-          <div className="date">28.10.2013</div>
+          <BlogDate>28.10.2013</BlogDate>
           <h2>
             {' '}
             <a href="/home/events/71-event-2013-10-28">

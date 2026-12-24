@@ -1,5 +1,6 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Розклад подій"
 
+import { BlogDate } from 'components/BlogDate'
 import { WithSidebar } from 'components/WithSidebar'
 
 export default () => {
@@ -11,7 +12,7 @@ export default () => {
         </div>
 
         <div className="blog-item-header">
-          <div className="date">11.12.2013</div>
+          <BlogDate>11.12.2013</BlogDate>
           <h2>
             {' '}
             <a href="/home/events/70-event-2013-12-11">
@@ -22,7 +23,7 @@ export default () => {
           <div className="clear-both" />
         </div>
         <div className="blog-item-header">
-          <div className="date">28.10.2013</div>
+          <BlogDate>28.10.2013</BlogDate>
           <h2>
             {' '}
             <a href="/home/events/71-event-2013-10-28">

@@ -1,5 +1,9 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - День знань 2013"
 
+import clsx from 'clsx'
+
+import gallery from 'components/Gallery.module.scss'
+import { BlogDate } from 'components/BlogDate'
 import { WithSidebar } from 'components/WithSidebar'
 
 export { default as Head } from 'components/GalleryLegacyStyles'
@@ -9,7 +13,7 @@ export default () => {
     <WithSidebar shouldShowSidebar={true}>
       <div className="item-page_blog">
         <div className="blog-item-header">
-          <div className="date">02.09.2013</div>
+          <BlogDate>02.09.2013</BlogDate>
           <h2>
             {' '}
             <a href="/home/news/73-news-2013-09-02">День знань 2013</a>
@@ -50,7 +54,7 @@ export default () => {
         </p>
         <div className="phocagallery">
           <div
-            className="phocagallery-box-file pgplugin1"
+            className={clsx('phocagallery-box-file pgplugin1', gallery.photo)}
             style={{
               height: '158px',
               width: '182px',
@@ -88,7 +92,7 @@ export default () => {
             </div>
           </div>
           <div
-            className="phocagallery-box-file pgplugin1"
+            className={clsx('phocagallery-box-file pgplugin1', gallery.photo)}
             style={{
               height: '158px',
               width: '182px',
@@ -126,7 +130,7 @@ export default () => {
             </div>
           </div>
           <div
-            className="phocagallery-box-file pgplugin1"
+            className={clsx('phocagallery-box-file pgplugin1', gallery.photo)}
             style={{
               height: '158px',
               width: '182px',
@@ -164,7 +168,7 @@ export default () => {
             </div>
           </div>
           <div
-            className="phocagallery-box-file pgplugin1"
+            className={clsx('phocagallery-box-file pgplugin1', gallery.photo)}
             style={{
               height: '158px',
               width: '182px',

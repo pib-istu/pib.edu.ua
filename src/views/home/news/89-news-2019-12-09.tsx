@@ -1,5 +1,6 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Пробне ЗНО-2020"
 
+import { BlogDate } from 'components/BlogDate'
 import { WithSidebar } from 'components/WithSidebar'
 
 export default () => {
@@ -7,7 +8,7 @@ export default () => {
     <WithSidebar shouldShowSidebar={true}>
       <div className="item-page_blog">
         <div className="blog-item-header">
-          <div className="date">09.12.2019</div>
+          <BlogDate>09.12.2019</BlogDate>
           <h2>
             {' '}
             <a href="/home/news/89-news-2019-12-09">Пробне ЗНО-2020</a>
