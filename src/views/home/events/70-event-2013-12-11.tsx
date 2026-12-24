@@ -5,7 +5,7 @@ import { PageContent } from 'components/layout/PageContent'
 
 const ARTICLE = findArticle('/home/events/70-event-2013-12-11')
 
-export const title = `ПІБ МНТУ - Полтавський інститут Бізнесу - ${ARTICLE.title}`
+export const title = `ПІБ МНТУ - Полтавський інститут бізнесу - ${ARTICLE.title}`
 
 export default () => {
   return (

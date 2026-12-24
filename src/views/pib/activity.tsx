@@ -2,7 +2,7 @@ import { PageHeading } from 'components/PageHeading'
 import { PageContent } from 'components/layout/PageContent'
 
 export const title =
-  'ПІБ МНТУ - Полтавський інститут Бізнесу - Наукова діяльність'
+  'ПІБ МНТУ - Полтавський інститут бізнесу - Наукова діяльність'
 
 export default () => {
   return (

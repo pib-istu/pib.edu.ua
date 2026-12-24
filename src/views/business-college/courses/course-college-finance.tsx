@@ -5,7 +5,7 @@ import { PageContent } from 'components/layout/PageContent'
 import illustration from '../../assets/courses/finance.jpg?url'
 
 export const title =
-  'ПІБ МНТУ - Полтавський інститут Бізнесу - Бізнес-коледж - Фінанси, банківська справа та страхування'
+  'ПІБ МНТУ - Полтавський інститут бізнесу - Бізнес-коледж - Фінанси, банківська справа та страхування'
 
 export default () => (
   <PageContent hasSidebar={true}>

@@ -3,7 +3,7 @@ import { PageHeading } from 'components/PageHeading'
 import { PageContent } from 'components/layout/PageContent'
 
 export const title =
-  'ПІБ МНТУ - Полтавський інститут Бізнесу - Подати заявку на вступ'
+  'ПІБ МНТУ - Полтавський інститут бізнесу - Подати заявку на вступ'
 
 export default () => {
   return (

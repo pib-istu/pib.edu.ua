@@ -20,7 +20,7 @@ import { PageContent } from 'components/layout/PageContent'
 import styles from './entrance.module.scss'
 
 export const title =
-  'ПІБ МНТУ - Полтавський інститут Бізнесу - Вступ до коледжу'
+  'ПІБ МНТУ - Полтавський інститут бізнесу - Вступ до коледжу'
 
 const RULES = [
   {
@@ -41,7 +41,7 @@ export default () => {
       </AdmissionIntro>
       <AdmissionStepHeader
         number={1}
-        title="Будь-ласка, вкажіть випускником якого навчального закладу Ви є:"
+        title="Будь ласка, вкажіть, випускником якого навчального закладу Ви є:"
       />
       <AdmissionChoices>
         <AdmissionChoice sectionId="entrance-item1">

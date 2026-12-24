@@ -13,7 +13,7 @@ export const SiteBrand: FC = () => {
         <br />
         <span className={styles.title}>
           <a className={styles.link} href="/" title="На головну">
-            Полтавський інститут Бізнесу
+            Полтавський інститут бізнесу
           </a>
         </span>
         <span className={styles.subtitle}>

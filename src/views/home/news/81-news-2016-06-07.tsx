@@ -6,7 +6,7 @@ import { PHOTOS } from '../../other/gallery/category/32-news-2016-06-07'
 
 const ARTICLE = findArticle('/home/news/81-news-2016-06-07')
 
-export const title = `ПІБ МНТУ - Полтавський інститут Бізнесу - ${ARTICLE.title}`
+export const title = `ПІБ МНТУ - Полтавський інститут бізнесу - ${ARTICLE.title}`
 
 export default () => {
   return (
@@ -18,7 +18,7 @@ export default () => {
           Полтавського інституту бізнесу.
         </p>
         <p>
-          Активну участь у змаганнях прийняли студенти всіх спеціальностей
+          Активну участь у змаганнях взяли студенти всіх спеціальностей
           навчального закладу.
         </p>
         <p>

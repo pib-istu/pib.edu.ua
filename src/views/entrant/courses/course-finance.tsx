@@ -7,7 +7,7 @@ import { CourseActions } from 'components/courses/CourseActions'
 import illustration from '../../assets/courses/finance.jpg?url'
 
 export const title =
-  'ПІБ МНТУ - Полтавський інститут Бізнесу - Фінанси, банківська справа та страхування'
+  'ПІБ МНТУ - Полтавський інститут бізнесу - Фінанси, банківська справа та страхування'
 
 export default () => {
   return (

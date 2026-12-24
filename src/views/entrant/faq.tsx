@@ -4,7 +4,7 @@ import { PageHeading } from 'components/PageHeading'
 import { PageContent } from 'components/layout/PageContent'
 import styles from './faq.module.scss'
 
-export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Часто запитують'
+export const title = 'ПІБ МНТУ - Полтавський інститут бізнесу - Часто запитують'
 
 interface QuestionProps {
   readonly number: number
@@ -30,7 +30,7 @@ export default () => {
       <div id="intro">
         <div className={styles.icon} />
         <p className={styles.intro}>
-          На даній сторінці Ви знайдете відповіді на часто запитуванні питання.
+          На даній сторінці Ви знайдете відповіді на часто запитувані питання.
         </p>
         <p className={styles.intro}>
           Якщо Ви не знайдете відповіді на питання, яке Вас цікавить - просто{' '}
@@ -57,7 +57,7 @@ export default () => {
       </Question>
       <Question
         number={2}
-        title="Які документи необхідно представити в відбіркову комісію при подачі заяви?"
+        title="Які документи необхідно представити у відбіркову комісію при подачі заяви?"
       >
         <ul>
           <li>
@@ -101,7 +101,7 @@ export default () => {
         title="Яка сума сплати за навчання за договором в ПІБ МНТУ?"
       >
         <p>
-          Суми сплати за навчання буде остаточно відома до моменту початку
+          Сума сплати за навчання буде остаточно відома до моменту початку
           прийому документів.
         </p>
       </Question>

@@ -3,7 +3,7 @@ import { PageContent } from 'components/layout/PageContent'
 import rectorPhoto from './assets/contact/rector.jpg?url'
 import styles from './contact.module.scss'
 
-export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Контакти'
+export const title = 'ПІБ МНТУ - Полтавський інститут бізнесу - Контакти'
 
 export default () => {
   return (
@@ -19,7 +19,7 @@ export default () => {
               title="показати на мапі"
               className={styles.addressLink}
             >
-              36039, м. Полтава, вул. Сінна,7
+              36039, м. Полтава, вул. Сінна, 7
             </a>
           </div>
           <div className={`${styles.mainTitle} ${styles.phone}`}>Телефон:</div>
@@ -122,7 +122,7 @@ export default () => {
                   </td>
                 </tr>
                 <tr className={styles.row}>
-                  <td className={styles.label}>П`ятниця:</td>
+                  <td className={styles.label}>П’ятниця:</td>
                   <td className={`${styles.value} center bold`}>
                     8:30 <span className={styles.dim}>–</span> 16:30
                   </td>
@@ -238,9 +238,9 @@ export default () => {
                   <td className={styles.value}>25733656</td>
                 </tr>
                 <tr className={styles.row}>
-                  <td className={styles.label}>П.І.Б:</td>
+                  <td className={styles.label}>П. І. Б.:</td>
                   <td className={styles.value}>
-                    П.І.Б студента (повністю), група
+                    П. І. Б. студента (повністю), група
                   </td>
                 </tr>
                 <tr className={styles.row}>
@@ -268,7 +268,7 @@ export default () => {
             >
               <tbody>
                 <tr className={styles.row}>
-                  <td className={styles.label}>Р\р:</td>
+                  <td className={styles.label}>Р/р:</td>
                   <td className={styles.value}>
                     UA913510050000026000236957700
                   </td>
@@ -298,7 +298,7 @@ export default () => {
             >
               <tbody>
                 <tr className={styles.row}>
-                  <td className={styles.label}>Р\р:</td>
+                  <td className={styles.label}>Р/р:</td>
                   <td className={styles.value}>
                     UA163314010000026006173764001
                   </td>
@@ -355,9 +355,9 @@ export default () => {
                   <td className={styles.value}>25733656</td>
                 </tr>
                 <tr className={styles.row}>
-                  <td className={styles.label}>П.І.Б:</td>
+                  <td className={styles.label}>П. І. Б.:</td>
                   <td className={styles.value}>
-                    П.І.Б студента (повністю), група
+                    П. І. Б. студента (повністю), група
                   </td>
                 </tr>
                 <tr className={styles.row}>
@@ -385,7 +385,7 @@ export default () => {
             >
               <tbody>
                 <tr className={styles.row}>
-                  <td className={styles.label}>Р\р:</td>
+                  <td className={styles.label}>Р/р:</td>
                   <td className={styles.value}>
                     UA383510050000026002591683900
                   </td>
@@ -415,7 +415,7 @@ export default () => {
             >
               <tbody>
                 <tr className={styles.row}>
-                  <td className={styles.label}>Р\р:</td>
+                  <td className={styles.label}>Р/р:</td>
                   <td className={styles.value}>
                     UA133314010000026004054611554
                   </td>

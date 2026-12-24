@@ -6,7 +6,7 @@ import { PageContent } from 'components/layout/PageContent'
 
 const ARTICLE = findArticle('/home/news/103-news-2020-07-21')
 
-export const title = `ПІБ МНТУ - Полтавський інститут Бізнесу - ${ARTICLE.title}`
+export const title = `ПІБ МНТУ - Полтавський інститут бізнесу - ${ARTICLE.title}`
 
 const PHOTOS = findPhotos(
   '103-news-2020-07-21',

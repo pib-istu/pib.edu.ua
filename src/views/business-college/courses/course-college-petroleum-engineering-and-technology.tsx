@@ -4,7 +4,7 @@ import { PageContent } from 'components/layout/PageContent'
 import illustration from '../../assets/courses/petroleum-engineering-and-technology.jpg?url'
 
 export const title =
-  'ПІБ МНТУ - Полтавський інститут Бізнесу - Бізнес-коледж - Нафтогазова інженерія та технології'
+  'ПІБ МНТУ - Полтавський інститут бізнесу - Бізнес-коледж - Нафтогазова інженерія та технології'
 
 export default () => (
   <PageContent hasSidebar={true}>

@@ -92,19 +92,19 @@ export const Footer: FC = () => {
                 <img
                   className={styles.partner}
                   src={onlineAdmissionBanner}
-                  alt="Система Еклектронний вступ"
+                  alt="Система Електронний вступ"
                 />
               </a>
               <a
                 href="http://rabota.ua/полтава"
                 rel="nofollow"
                 target="_blank"
-                title="Rabota.ua — работа в Полтаві"
+                title="Rabota.ua — робота в Полтаві"
               >
                 <img
                   className={styles.partner}
                   src={rabotaUaBanner}
-                  alt="Rabota.ua — работа в Полтаві"
+                  alt="Rabota.ua — робота в Полтаві"
                   width={129}
                 />
               </a>
@@ -190,7 +190,7 @@ export const Footer: FC = () => {
         <div className={styles.bottomWrapper}>
           <div className={styles.copyright}>
             <a className={styles.homeLink} href="/">
-              Полтавський інститут Бізнесу
+              Полтавський інститут бізнесу
             </a>
             <br />© 2000-<span data-current-year>{CURRENT_YEAR}</span>
           </div>

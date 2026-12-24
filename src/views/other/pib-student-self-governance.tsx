@@ -3,7 +3,7 @@ import { PageContent } from 'components/layout/PageContent'
 import { PersonCards } from 'components/PersonCards'
 
 export const title =
-  'ПІБ МНТУ - Полтавський інститут Бізнесу - Студентське самоврядування інституту'
+  'ПІБ МНТУ - Полтавський інститут бізнесу - Студентське самоврядування інституту'
 
 const PERSONS = [
   {
@@ -48,7 +48,7 @@ export default () => {
     <PageContent hasSidebar={true}>
       <PageHeading>Студентське самоврядування інституту</PageHeading>
 
-      <h2>Поточный склад</h2>
+      <h2>Поточний склад</h2>
 
       <PersonCards persons={PERSONS} />
 

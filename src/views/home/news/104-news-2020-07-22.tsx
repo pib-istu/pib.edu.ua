@@ -6,7 +6,7 @@ import { PageContent } from 'components/layout/PageContent'
 
 const ARTICLE = findArticle('/home/news/104-news-2020-07-22')
 
-export const title = `ПІБ МНТУ - Полтавський інститут Бізнесу - ${ARTICLE.title}`
+export const title = `ПІБ МНТУ - Полтавський інститут бізнесу - ${ARTICLE.title}`
 
 const PHOTOS = findPhotos(
   '104-news-2020-07-22',
@@ -42,8 +42,9 @@ export default () => {
         <p>
           4 грудня 2019 року 15 студентів з нашого навчального закладу були
           делеговані на вибори студентського Голови м.&nbsp;Полтави, де змогли
-          віддати свій голос за кандидата, який на їх думку найвідповідальніший
-          і зможе гідно представляти їх інтереси на зазначеній посаді.
+          віддати свій голос за кандидата, який, на їх думку,
+          найвідповідальніший і зможе гідно представляти їх інтереси на
+          зазначеній посаді.
         </p>
         <NewsPhotos title={ARTICLE.title} photos={PHOTOS} />
         <div style={{ clear: 'both' }}> </div>

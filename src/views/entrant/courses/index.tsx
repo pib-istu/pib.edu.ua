@@ -4,7 +4,7 @@ import { CourseActions } from 'components/courses/CourseActions'
 import { InstituteCourseList } from 'components/courses/InstituteCourseList'
 import { ApplyBanner } from 'components/ApplyBanner'
 
-export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Спеціальності'
+export const title = 'ПІБ МНТУ - Полтавський інститут бізнесу - Спеціальності'
 
 export default () => {
   return (

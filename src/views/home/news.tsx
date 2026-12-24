@@ -3,7 +3,7 @@ import { NEWS } from 'components/articles'
 import { PageHeading } from 'components/PageHeading'
 import { PageContent } from 'components/layout/PageContent'
 
-export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Новини'
+export const title = 'ПІБ МНТУ - Полтавський інститут бізнесу - Новини'
 
 export default () => {
   return (

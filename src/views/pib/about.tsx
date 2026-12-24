@@ -3,7 +3,7 @@ import { PageContent } from 'components/layout/PageContent'
 import { ApplyBanner } from 'components/ApplyBanner'
 import styles from './about.module.scss'
 
-export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Про ПІБ МНТУ'
+export const title = 'ПІБ МНТУ - Полтавський інститут бізнесу - Про ПІБ МНТУ'
 
 export default () => {
   return (
@@ -47,7 +47,7 @@ export default () => {
         </li>
         <li>
           <span className="bold">
-            являється членом Міжнародної асоціації університетів
+            є членом Міжнародної асоціації університетів
           </span>{' '}
           (International Association of Universities);
         </li>
@@ -107,7 +107,7 @@ export default () => {
         <span className="bold italic">8 листопада 1992 року</span> на
         організаційних зборах учасниками, а саме: Київським політехнічним
         інститутом, Інститутом кібернетики ім. Глушкова НАН України та фірмою
-        ІВМ (в подальшому - Засновники) було укладено Угоду про створення
+        ІВМ (в подальшому — Засновники) було укладено Угоду про створення
         Міжнародного науково-технічного університету (МНТУ).
       </p>
       <p>

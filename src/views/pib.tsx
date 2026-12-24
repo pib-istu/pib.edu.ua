@@ -6,7 +6,7 @@ import { ActionTile } from 'components/ActionTile'
 import { ApplyBanner } from 'components/ApplyBanner'
 import styles from './pib.module.scss'
 
-export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - ПІБ МНТУ'
+export const title = 'ПІБ МНТУ - Полтавський інститут бізнесу - ПІБ МНТУ'
 
 export default () => {
   return (
@@ -82,7 +82,8 @@ export default () => {
             <span className={styles.cardTitle}>Військова Кафедра</span>
             <span className={styles.cardDescription}>
               Для студентів денної форми навчання ПІБ МНТУ на базі факультету
-              військової підготовки Військового інституту йськової йськової{' '}
+              військової підготовки Військового інституту телекомунікацій та
+              інформатизації{' '}
             </span>
           </a>
         </li>

@@ -6,7 +6,7 @@ import lozaPhoto from './assets/military/loza.jpg?url'
 import styles from './military.module.scss'
 
 export const title =
-  'ПІБ МНТУ - Полтавський інститут Бізнесу - Військова кафедра'
+  'ПІБ МНТУ - Полтавський інститут бізнесу - Військова кафедра'
 
 export default () => {
   return (
