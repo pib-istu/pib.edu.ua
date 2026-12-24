@@ -84,11 +84,11 @@ An event is the same, but with `EVENTS` and `src/views/home/events/`.
 Albums are in `src/assets/gallery/`, one folder of originals for each. The build makes small previews from them, so don't add resized copies. Visitors get originals as they are, so remove the location from photos first.
 
 1. Put the photos into `src/assets/gallery/<album>/`.
-2. In `src/views/other/gallery/category/`, copy `<album>.tsx` and `<album>.photos.ts` of another album and name both after the folder. In the view, change the import of the list, both titles, the album name and both `base` folders. In the list, change the file names, which set the order of photos.
-3. In `src/views/other/gallery.tsx`, import a cover, `<photo>.jpg?square-preview`, and `PHOTO_NAMES` of the album, and add an `AlbumCard` with them to the top.
+2. In `src/views/other/gallery/category/`, copy `<album>.tsx` and `<album>.album.ts` of another album and name both after the folder. Start the name with the next number, because the gallery shows albums with higher numbers first.
+3. In `<album>.album.ts`, change the title, the cover, `<photo>.jpg?square-preview`, and the file names, which set the order of photos. In the view, change the import of this file, the album name and both `base` folders.
 4. To show the album on the home page, replace the photos in `src/components/home/HomePhotos.tsx`.
 
-To add a photo to an existing album, put it into the folder and add its name to `<album>.photos.ts`. The build fails when the list and the folder differ.
+To add a photo to an existing album, put it into the folder and add its name to `<album>.album.ts`. The build fails when the list and the folder differ.
 
 ### A review
 

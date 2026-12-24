@@ -1,9 +1,8 @@
 import { Album } from 'components/gallery/Album'
 import { findPhotos } from 'components/gallery/Album.helpers'
-import { PHOTO_NAMES } from './32-news-2016-06-07.photos'
+import { ALBUM } from './32-news-2016-06-07.album'
 
-export const title =
-  'ПІБ МНТУ - Полтавський інститут Бізнесу - Фотоархів - Чемпіонат з міні-футболу 2016'
+export const title = `ПІБ МНТУ - Полтавський інститут Бізнесу - Фотоархів - ${ALBUM.title}`
 
 /** The news about this event shows them too */
 export const PHOTOS = findPhotos(
@@ -22,12 +21,12 @@ export const PHOTOS = findPhotos(
       eager: true,
     }),
   },
-  PHOTO_NAMES,
+  ALBUM.photoNames,
 )
 
 export default () => (
   <Album
-    title="Чемпіонат з міні-футболу 2016"
+    title={ALBUM.title}
     photoTitle="Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016"
     photos={PHOTOS}
   />
