@@ -48,7 +48,7 @@ Two TypeScript versions are installed on purpose: `@typescript/native` is TypeSc
 - `site` and `browser` can't import files of other projects. If both need a file, add it to `include` of `tsconfig.browser.json`, so it's checked in both environments
 - ESLint fails on a TypeScript file that belongs to no project. Tool configs are written in TypeScript where the tool can load it
 
-`public/` is about 1.4 GB and every build copies it to `dist/`. Don't keep extra copies of `dist/`. Linters skip `public/`.
+`public/` is about 1.3 GB and every build copies it to `dist/`. Don't keep extra copies of `dist/`. Linters skip `public/`.
 
 ## Architecture
 
@@ -62,6 +62,7 @@ Two TypeScript versions are installed on purpose: `@typescript/native` is TypeSc
 | `src/pages/[...path].astro` | HTML document of every page                                             |
 | `src/legacyAssets.ts`       | Global stylesheets and legacy scripts, for the site and Storybook       |
 | `src/legacy.d.ts`           | Types of globals that scripts in `public/` create                       |
+| `src/assets/`               | Images that both components and views use, and all gallery photos       |
 | `public/`                   | Files copied to the site as they are                                    |
 
 - **Write TSX, not `.astro`.** `src/pages/[...path].astro` is the only `.astro` file. It exists because Astro can't route to `.tsx` and adds bundled scripts and styles only to a document written in `.astro`.
@@ -77,9 +78,16 @@ Two TypeScript versions are installed on purpose: `@typescript/native` is TypeSc
 - Browsers cache CSS and JS for a year. After changing a file in `public/` that pages load, add or increase the `?v` in its URL.
 - Files without references in the code may still have links from other sites. Don't delete or rename anything in `public/media` or `public/images` unless asked to.
 
+### Images
+
+- Images live in an `assets` folder next to the components that use them, or in the closest folder that holds all of these components. Name them in Latin letters without spaces.
+- **Import images with `?url`**: `import logo from './assets/Header/logo.png?url'`. It gives a URL string everywhere, while Astro turns an import without `?url` into an object. A wrong path fails the build. Use the same import for links to full-size images.
+- **Gallery albums** are in `src/assets/gallery/`, named like their view and split by size: `large` for links, `medium` for album pages, `small` for covers. The view lists file names in the order of the album. A missing file fails the build, but a photo that isn't in the list isn't shown.
+- `public/` keeps documents, images of legacy CSS and scripts, and images that nothing uses.
+
 ### URLs
 
-Keep existing URLs, including the trailing slash, `/sitemap.xml` and `/404.html`. Many file names are Cyrillic and contain spaces. The site is built and hosted on Linux, where names are case-sensitive, unlike on macOS.
+Keep existing URLs of pages and documents, including the trailing slash, `/sitemap.xml` and `/404.html`. Many file names are Cyrillic and contain spaces. The site is built and hosted on Linux, where names are case-sensitive, unlike on macOS.
 
 ## Code Guidelines
 

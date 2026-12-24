@@ -31,6 +31,7 @@ Run `git config blame.ignoreRevsFile .git-blame-ignore-revs` once, so `git blame
 | `src/components/**/*.client.ts` | Behaviour of components in the browser, loaded through `src/client.ts`  |
 | `src/App.tsx`                   | Header, footer and page frame                                           |
 | `src/pages/`                    | Astro routes: the HTML document for all views and `sitemap.xml`         |
+| `src/**/assets/`                | Images, next to the components that use them                            |
 | `public/`                       | Files copied to the site as they are, including legacy CSS and scripts  |
 
 To add a page, add a file to `src/views/`. It exports a component by default and, optionally, a `title` and a `Head` component with extra elements for `<head>`.
