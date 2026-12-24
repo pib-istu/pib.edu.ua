@@ -61,9 +61,5 @@ export const Accordions: Story = {
     await userEvent.click(findTrigger(/^Споріднені професії/))
     await waitUntilHidden(professions)
     await waitUntilShown(vocational)
-
-    // The story ends with both levels open, so screenshots show their active items
-    await userEvent.click(findTrigger(/^Споріднені професії/))
-    await waitUntilShown(professions)
   },
 }

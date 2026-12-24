@@ -9,7 +9,6 @@
     "*.config.ts",
     "stylelint/*.ts",
     ".storybook/main.ts",
-    ".storybook/ScreenshotsReporter.ts",
     ".storybook/*.config.ts"
   ]
 }
