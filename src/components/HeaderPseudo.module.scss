@@ -16,7 +16,12 @@
 }
 
 .tab {
+  position: relative;
+  isolation: isolate;
   display: flex;
+  transition:
+    color 120ms ease-in-out,
+    padding-top 120ms ease-in-out;
   align-items: center;
   gap: 7px;
 
@@ -50,15 +55,29 @@
     filter: drop-shadow(0 0 2px #140103);
   }
 
-  .schedule:hover:not(:disabled) &,
-  .schedule:focus & {
-    color: #f8f8f8;
-    padding-top: 2px;
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: 0 0 3px 3px;
+    opacity: 0;
+    transition: opacity 120ms ease-in-out;
 
     @include paint-tab(
       rgb(255 14 29 / 70%),
       #760612,
       linear-gradient(#4b060e, #390409 55%, #45050a 80%, #6a070e 94%, #cb0a15)
     );
+  }
+
+  .schedule:hover:not(:disabled) &,
+  .schedule:focus & {
+    color: #f8f8f8;
+    padding-top: 2px;
+
+    &::before {
+      opacity: 1;
+    }
   }
 }

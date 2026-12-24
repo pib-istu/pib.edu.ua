@@ -45,6 +45,9 @@ $litRim:
   align-items: center;
   justify-content: center;
   position: relative;
+  isolation: isolate;
+  top: 0;
+  transition: top 120ms ease-in-out;
   color: #140d00;
   text-shadow:
     0 0 3px rgb(255 255 255 / 35%),
@@ -62,8 +65,15 @@ $litRim:
     0 2px #170c01,
     $rim;
 
-  .root:hover:not(:disabled) &,
-  .root:focus & {
+  // Cross-fade the two gradients without fading the label or the outside edge.
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: 3px;
+    opacity: 0;
+    transition: opacity 120ms ease-in-out;
     background-image: linear-gradient(
       #efb600,
       #de8e00 15%,
@@ -71,9 +81,12 @@ $litRim:
       #b24000 87%,
       #c43e00
     );
-    box-shadow:
-      0 2px #170c01,
-      $litRim;
+    box-shadow: $litRim;
+  }
+
+  .root:hover:not(:disabled) &::before,
+  .root:focus &::before {
+    opacity: 1;
   }
 
   .root:active & {
@@ -97,8 +110,7 @@ $litRim:
     color: rgb(20 13 0 / 91%);
   }
 
-  .compact:hover:not(:disabled) &,
-  .compact:focus & {
+  .compact &::before {
     background-image: linear-gradient(
       #f3c500,
       #e49f00 16%,
@@ -106,9 +118,6 @@ $litRim:
       #c24f00 88%,
       #cf4900
     );
-    box-shadow:
-      0 1px #170c01,
-      $litRim;
   }
 
   .split &,
