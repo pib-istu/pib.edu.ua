@@ -1,8 +1,25 @@
-@mixin paint-tab($light, $edge, $fill) {
+@mixin paint-tab($light, $left, $right, $fill) {
+  // The calendar interrupts the glow on the right, making that corner narrower.
   background:
-    radial-gradient(ellipse 36px 16px at left bottom, $light, transparent),
-    radial-gradient(ellipse 36px 16px at right bottom, $light, transparent),
-    linear-gradient(to right, $edge, transparent 7%, transparent 93%, $edge),
+    radial-gradient(
+      ellipse 17px 6px at left bottom,
+      rgb(255 12 25 / 58%),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 14px 5px at right bottom,
+      rgb(255 12 25 / 48%),
+      transparent
+    ),
+    radial-gradient(ellipse 29px 17px at left bottom, $light, transparent),
+    radial-gradient(ellipse 15px 12px at right bottom, $light, transparent),
+    linear-gradient(
+      to right,
+      $left,
+      transparent 8px,
+      transparent calc(100% - 12px),
+      $right
+    ),
     $fill;
   background-clip: padding-box;
 }
@@ -11,7 +28,7 @@
   text-decoration: none;
   text-transform: uppercase;
   font:
-    700 12px / 1 'PT Sans',
+    700 12px / 1.083 'PT Sans',
     sans-serif;
 }
 
@@ -23,36 +40,52 @@
     color 120ms ease-in-out,
     padding-top 120ms ease-in-out;
   align-items: center;
-  gap: 7px;
-
-  letter-spacing: 0.12px;
+  letter-spacing: 0.08px;
+  text-shadow: 0 1px 1px rgb(0 0 0 / 55%);
   white-space: nowrap;
   width: 121px;
-  height: 23px;
-  padding-inline: 12px 9px;
+  height: 21px;
+  padding: 2px 8.5px 0 12.5px;
   margin-left: 8px;
   color: #e4e4e4;
   -webkit-font-smoothing: antialiased;
+  -webkit-text-stroke: 0.16px;
   border: 1px solid rgb(0 0 0 / 28%);
   border-top: 0;
-  border-radius: 0 0 4px 4px;
+  border-radius: 0 0 5px 5px;
 
   @include paint-tab(
-    rgb(255 14 29 / 56%),
-    #610611,
-    linear-gradient(#44060e, #39050a 50%, #45050c 80%, #52060e 94%, #850917)
+    rgb(255 10 22 / 47%),
+    #690811,
+    #600610,
+    linear-gradient(
+      #44060c,
+      #340509 50%,
+      #41060d 78%,
+      #52060e calc(100% - 1.5px),
+      #780710 calc(100% - 0.5px)
+    )
   );
 
-  box-shadow: 0 2px 3px rgb(0 0 0 / 32%);
+  box-shadow: -1px 2px 3px rgb(0 0 0 / 28%);
+
+  @media (resolution >= 2dppx) {
+    -webkit-text-stroke: 0;
+    text-shadow: 0 0 1px rgb(255 255 255 / 45%);
+  }
 
   &::after {
     content: '';
-    flex: none;
+    position: absolute;
+    top: 4px;
+    right: 12px;
     width: 14px;
-    height: 15px;
-    margin-top: -2px;
+    height: 14px;
+    transition:
+      top 120ms ease-in-out,
+      filter 120ms ease-in-out;
     background: url('./calendar.svg') no-repeat;
-    filter: drop-shadow(0 0 2px #140103);
+    filter: drop-shadow(0 1px 2px #190204);
   }
 
   &::before {
@@ -60,24 +93,36 @@
     position: absolute;
     z-index: -1;
     inset: 0;
-    border-radius: 0 0 3px 3px;
+    border-radius: 0 0 4px 4px;
     opacity: 0;
     transition: opacity 120ms ease-in-out;
 
     @include paint-tab(
-      rgb(255 14 29 / 70%),
-      #760612,
-      linear-gradient(#4b060e, #390409 55%, #45050a 80%, #6a070e 94%, #cb0a15)
+      rgb(255 10 24 / 67%),
+      #910917,
+      #860811,
+      linear-gradient(
+        #4b060c,
+        #350409 55%,
+        #43050a 76%,
+        #69070e calc(100% - 1.5px),
+        #ac0711 calc(100% - 0.5px)
+      )
     );
   }
 
   .schedule:hover:not(:disabled) &,
   .schedule:focus & {
     color: #f8f8f8;
-    padding-top: 2px;
+    padding-top: 4px;
 
     &::before {
       opacity: 1;
+    }
+
+    &::after {
+      top: 6px;
+      filter: brightness(1.06) drop-shadow(0 1px 2px #190204);
     }
   }
 }
