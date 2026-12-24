@@ -1,4 +1,4 @@
-import { ApplyLink } from 'components/ActionLink'
+import { ActionLink } from 'components/ActionLink'
 import { WithSidebar } from 'components/WithSidebar'
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Бізнес-коледж"
 
@@ -246,7 +246,13 @@ export default () => {
             Подай заявку на вступ в режимі онлайн!
           </div>
           <div className="apply float-left">
-            <ApplyLink />
+            <ActionLink
+              variant="wide"
+              href="/entrant/apply"
+              className="button-apply"
+            >
+              Подати заявку на вступ
+            </ActionLink>
           </div>
         </div>
       </div>

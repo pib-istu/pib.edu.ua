@@ -11,7 +11,7 @@
   align-items: center;
   gap: 7px;
 
-  --light: rgb(255 14 29 / 56%);
+  --light: rgb(255 14 29 / 42%);
   --edge: #740916;
   --fill: linear-gradient(
     #44060e,
@@ -21,7 +21,7 @@
     #850917
   );
 
-  letter-spacing: 0.1px;
+  letter-spacing: 0.12px;
   white-space: nowrap;
   width: 121px;
   height: 23px;
@@ -34,12 +34,12 @@
   border-radius: 0 0 4px 4px;
   background:
     radial-gradient(
-      ellipse 42px 15px at left bottom,
+      ellipse 36px 12px at left bottom,
       var(--light),
       transparent
     ),
     radial-gradient(
-      ellipse 42px 15px at right bottom,
+      ellipse 36px 12px at right bottom,
       var(--light),
       transparent
     ),
@@ -65,7 +65,7 @@
 
   .schedule:hover:not(:disabled) &,
   .schedule:focus & {
-    --light: rgb(255 14 29 / 75%);
+    --light: rgb(255 14 29 / 60%);
     --edge: #9b0d17;
     --fill: linear-gradient(
       #4b060e,

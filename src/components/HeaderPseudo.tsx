@@ -1,3 +1,5 @@
+import clsx from 'clsx'
+
 import styles from './HeaderPseudo.module.scss'
 import Schedule from './Schedule'
 
@@ -6,7 +8,7 @@ export default () => {
     <div id="header_pseudo">
       <div className="wrapper">
         <a
-          className={`schedule divslide ${styles.schedule}`}
+          className={clsx('schedule divslide', styles.schedule)}
           style={{ float: 'right', marginRight: '100px' }}
           href="#"
           data-rel="#header_pseudo_schedule_box"

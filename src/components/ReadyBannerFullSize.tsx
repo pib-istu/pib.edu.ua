@@ -1,4 +1,4 @@
-import { ApplyLink } from 'components/ActionLink'
+import { ActionLink } from 'components/ActionLink'
 export default () => {
   return (
     <div className="other-wrapper">
@@ -9,7 +9,13 @@ export default () => {
           Подай заявку на вступ в режимі онлайн!
         </div>
         <div className="apply float-left">
-          <ApplyLink />
+          <ActionLink
+            variant="wide"
+            href="/entrant/apply"
+            className="button-apply"
+          >
+            Подати заявку на вступ
+          </ActionLink>
         </div>
       </div>
     </div>
