@@ -56,12 +56,12 @@ export const Default: Story = {
     await userEvent.click(findTrigger(/І-ІІ рівня акредитації/))
     await waitUntilHidden(college)
 
-    await userEvent.click(findTrigger(/ІІІ-ІV рівня акредитації/))
+    await userEvent.click(findTrigger(/III-IV рівня акредитації/))
     await waitUntilShown(university)
 
     // The second click comes while the first section still opens
     await userEvent.click(findTrigger(/^Середніх загальноосвітніх/))
-    await userEvent.click(findTrigger(/ІІІ-ІV рівня акредитації/))
+    await userEvent.click(findTrigger(/III-IV рівня акредитації/))
     await waitUntilShown(university)
     await waitUntilHidden(school)
 

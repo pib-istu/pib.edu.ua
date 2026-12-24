@@ -422,7 +422,7 @@ export const CollegeGraduatesSection: FC = () => {
               <tr>
                 <td className={styles.course}>
                   <span className={styles.code}>5.05030401</span> Експлуатація
-                  нафтових i газових свердловин
+                  нафтових і газових свердловин
                 </td>
               </tr>
               <tr>
@@ -446,7 +446,7 @@ export const CollegeGraduatesSection: FC = () => {
               <tr>
                 <td className={`${styles.course} ${styles.isLast}`}>
                   <span className={styles.code}>5.05030404</span> Обслуговування
-                  i ремонт обладнання нафтових i газових промислів
+                  і ремонт обладнання нафтових і газових промислів
                 </td>
               </tr>
               <tr>

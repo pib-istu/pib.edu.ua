@@ -37,7 +37,7 @@ export default () => {
           Вищих навчальних закладів <b>І-ІІ рівня акредитації</b>
         </AdmissionChoice>
         <AdmissionChoice sectionId="entrance-item2">
-          Вищих навчальних закладів <b>ІІІ-ІV рівня акредитації</b>
+          Вищих навчальних закладів <b>III-IV рівня акредитації</b>
         </AdmissionChoice>
       </AdmissionChoices>
 
