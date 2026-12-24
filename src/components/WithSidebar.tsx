@@ -11,7 +11,6 @@ export const WithSidebar: FC<
       {shouldShowSidebar && <div className={styles.sidebar} />}
       {shouldShowSidebar && <NavSide />}
       <div
-        id="other_content"
         className={`${styles.content} ${shouldShowSidebar ? styles.hasSidebar : ''}`}
       >
         {children}
