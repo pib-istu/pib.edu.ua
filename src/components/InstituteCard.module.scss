@@ -31,7 +31,9 @@
   }
 
   &::before {
+    // The shadow fills the transparent margins without extending past the link.
     inset: 7px 7px 6px;
+    clip-path: inset(-7px -7px -6px);
     border: 2px solid transparent;
     border-radius: 5px;
     box-shadow:
@@ -56,6 +58,7 @@
   // The taller panel keeps more light at the sides.
   &.about::before {
     inset-block: 6px;
+    clip-path: inset(-6px -7px);
 
     @include panel(
       (#1b3765, #122843 25%, #112a44 47%, #0d1c33 83%, #0d1c34),

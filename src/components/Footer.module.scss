@@ -26,6 +26,8 @@
 .upper {
   position: relative;
   isolation: isolate;
+  // Stop the panel shadow at the gold strip and the page edges.
+  overflow: clip;
 
   &::before,
   &::after {
@@ -50,8 +52,6 @@
   }
 
   &::after {
-    // The original shadow stops where the bottom strip begins.
-    clip-path: inset(-9px -9px 0);
     top: 9px;
     bottom: 0;
     width: 975px;

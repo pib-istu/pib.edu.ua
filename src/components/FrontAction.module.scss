@@ -1,5 +1,8 @@
 // The 975px panel extends beyond the 960px text grid on both sides.
 .root {
+  // Keep the shadow inside the band even when the page is narrower than its artwork.
+  overflow: clip;
+
   &::before,
   &::after {
     content: '';
