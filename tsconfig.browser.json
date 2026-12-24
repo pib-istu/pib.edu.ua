@@ -5,7 +5,8 @@
     // Makes imports of files from other projects, such as React components, an error
     "composite": true,
     "tsBuildInfoFile": "./node_modules/.cache/tsc/browser.tsbuildinfo",
-    "lib": ["ESNext", "DOM", "DOM.Iterable"]
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "types": ["vite/client"]
   },
   "include": [
     "src/client.ts",
