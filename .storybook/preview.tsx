@@ -13,9 +13,8 @@ const ClientScript: FC<{ readonly load: () => Promise<unknown> }> = ({
   load,
 }) => {
   useEffect(() => {
-    load().catch((error: unknown) =>
-      console.error('Failed to run the client script', error),
-    )
+    // Unlike `console.error`, it also fails the test of the story
+    load().catch(reportError)
   }, [load])
 
   return null
@@ -55,6 +54,7 @@ export default {
   },
   parameters: {
     layout: 'fullscreen',
+    a11y: { test: 'error' },
     docs: {
       // Site styles and element IDs are global, so every story on a docs page needs its own document
       story: { inline: false, height: '400px' },
