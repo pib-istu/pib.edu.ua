@@ -1,5 +1,5 @@
-// The three panels sample the same diamond pattern one pixel apart.
-$line: rgb(0 3 12 / 38%);
+// The diamond pattern repeats every 202px along the horizontal axis.
+$line: rgb(0 3 12 / 39%);
 
 .root {
   position: relative;
@@ -25,48 +25,87 @@ $line: rgb(0 3 12 / 38%);
   &::before {
     inset: 0;
     background:
+      url('./grain.svg'),
+      url('./grain.svg') 0 53px,
       repeating-linear-gradient(
         135deg,
-        transparent 0 129px,
-        $line 129px 130px,
-        transparent 130px 143px
+        transparent 0 129.7px,
+        $line 129.7px 130.4px,
+        transparent 130.4px 142.84px
       ),
       repeating-linear-gradient(
         45deg,
         transparent 0 97px,
-        $line 97px 98px,
-        transparent 98px 143px
+        $line 97px 97.7px,
+        transparent 97.7px 142.84px
       ),
-      linear-gradient(to left, rgb(31 84 166 / 22%), transparent 25%),
       linear-gradient(
-        #12294fe6,
-        #0c1e3ee6 22%,
-        #081632e6 50%,
-        #08142de6 68%,
-        #0b1932e6
+        #081220 1px,
+        #2058bf 1px 2px,
+        transparent 2px,
+        transparent calc(100% - 1px),
+        #11295c 0
       ),
-      url('/assets/pib/img/front_op_bg.jpg');
-    box-shadow:
-      inset 0 1px #0b172a,
-      inset 0 2px #2058bf,
-      inset 0 0 0 1px #10295d;
+      linear-gradient(#1f60bc, #13387c 16%, #0b295d 45%, #0e2456 69%, #122a56)
+        left / 1px 100% no-repeat,
+      linear-gradient(#265195, #173a7e 33%, #0e2c5e 65%, #122e60) right / 1px
+        100% no-repeat,
+      linear-gradient(to left, rgb(31 84 166 / 20%), transparent 26%),
+      linear-gradient(to right, rgb(18 42 79 / 24%), transparent 26%),
+      linear-gradient(
+        #12294f,
+        #0e2246 18%,
+        #0b1b3b 33%,
+        #081633 50%,
+        #08142d 68%,
+        #08152f 82%,
+        #0a1730
+      );
+    background-blend-mode:
+      overlay, overlay, normal, normal, normal, normal, normal, normal, normal,
+      normal;
+  }
+
+  // Leave each dotted separator visible. Only the two outside edges have a shadow.
+  &.first::before {
+    right: 1px;
+    border-left: 1px solid #091523;
+    background-position-x:
+      left,
+      left,
+      -2px,
+      -2px,
+      left,
+      left,
+      right,
+      left,
+      left,
+      left;
+  }
+
+  &.last::before {
+    left: 1px;
+    border-right: 1px solid #091523;
   }
 
   &::after {
     content: '»' / '';
-    right: 20px;
+    right: 19px;
     top: 21px;
     font:
       400 72px / 1 'PT Sans Narrow',
       sans-serif;
     color: transparent;
     -webkit-text-stroke: 0.6px rgb(11 22 47 / 50%);
-    transform: scaleX(0.95);
+
+    // Flatten the rounded ends of the live glyph to match the original cut.
+    transform: scaleY(1.12);
+    clip-path: inset(24px 0 19px);
     background-image: linear-gradient(
-      #ffca43 30%,
+      #ffca43 33%,
       #ffac00 54%,
       #965f05 54%,
-      #e69b00 76%
+      #e69b00 73%
     );
     background-clip: text;
     filter: drop-shadow(0 0 3px rgb(0 0 0 / 16%));
