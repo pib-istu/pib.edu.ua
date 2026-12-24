@@ -1,7 +1,7 @@
 import { CourseLink, CourseList } from 'components/CourseList'
 import { CoursesSection } from 'components/CoursesSection'
 import { PageHeader } from 'components/PageHeader'
-import ReadyBannerFullSize from 'components/ReadyBannerFullSize'
+import ReadyBanner from 'components/ReadyBanner'
 import { WithSidebar } from 'components/WithSidebar'
 import styles from './about.module.scss'
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Бізнес-коледж"
@@ -140,7 +140,7 @@ export default () => {
         </CourseList>
       </CoursesSection>
       <div className={styles.end} />
-      <ReadyBannerFullSize />
+      <ReadyBanner isFullSize />
     </WithSidebar>
   )
 }

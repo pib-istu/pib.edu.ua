@@ -3,7 +3,7 @@ import { WithSidebar } from 'components/WithSidebar'
 import Courses from 'components/Courses'
 import { CoursesSection } from 'components/CoursesSection'
 import { OverlayLink } from 'components/OverlayLink'
-import ReadyBannerFullSize from 'components/ReadyBannerFullSize'
+import ReadyBanner from 'components/ReadyBanner'
 import styles from './pib.module.scss'
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - ПІБ МНТУ"
 
@@ -94,7 +94,7 @@ export default () => {
       </ul>
       <div className={styles.end} />
 
-      <ReadyBannerFullSize />
+      <ReadyBanner isFullSize />
     </WithSidebar>
   )
 }
