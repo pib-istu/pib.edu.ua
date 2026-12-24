@@ -11,7 +11,7 @@ export default () => {
     <WithSidebar shouldShowSidebar={false}>
       <PageHeader>Полтавський бізнес-коледж </PageHeader>
       <div className={styles.content}>
-        <div>
+        <div id="intro">
           <div className={styles.icon} />
           <p className={`${styles.intro} ${styles.start}`}>
             Полтавський бізнес-коледж Міжнародного науково-технічного
@@ -30,7 +30,7 @@ export default () => {
             <span className={styles.label}>Форма навчання:</span> денна.
           </p>
         </div>
-        <div className={styles.benefits}>
+        <div id="benefits" className={styles.benefits}>
           <h2 className={styles.benefitsTitle}>Наші переваги:</h2>
           <ul className={`list-dots ${styles.benefitList}`}>
             <li>

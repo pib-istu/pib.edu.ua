@@ -63,7 +63,7 @@ export default () => {
             </a>
           </li>
         </ul>
-        <div className={styles.intro}>
+        <div id="front_info" className={styles.intro}>
           <h1 className={styles.introTitle}>«Почни життя з якісної освіти!»</h1>
           <p className={styles.introText}>
             Успішна кар'єра починається з якісного навчання. Всіх наших
@@ -113,7 +113,7 @@ export default () => {
 
       <FrontOpinions />
 
-      <div className={styles.actions}>
+      <div id="front_action" className={styles.actions}>
         <div className={styles.actionsWrapper}>
           <div className={styles.action}>
             <a className={styles.actionTitle} href="/pib#courses">
@@ -167,7 +167,7 @@ export default () => {
         </div>
       </div>
 
-      <div className={styles.news}>
+      <div id="front_news" className={styles.news}>
         <FrontNews />
         <FrontPhotos />
       </div>

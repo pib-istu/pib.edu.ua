@@ -10,6 +10,7 @@ interface Props {
 
 const ReadyBanner: FC<Props> = ({ isFullSize = false }) => (
   <div
+    id={isFullSize ? 'ready-apply' : 'ready-apply-other'}
     className={`${styles.root} ${isFullSize ? styles.isFullSize : ''}`}
   >
     <div className={styles.title}>

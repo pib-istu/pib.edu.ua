@@ -16,7 +16,7 @@ export const Course: FC<PropsWithChildren<Props>> = ({
   imageSrc,
   children,
 }) => (
-  <div className={styles.root}>
+  <div id="pib-spec" className={styles.root}>
     <ul className={styles.field}>
       <li className={styles.label}>{label}</li>
       <li className={styles.name}>{name}</li>

@@ -151,7 +151,7 @@ export default () => {
             високопрофесійними фахівцями своєї справи, українською елітою.
           </p>
         </Benefit>
-        <div>
+        <div id="opinions">
           <h2 className={styles.opinionsTitle}>
             Ось що відповідають наші студенти на запитання
             <br />

@@ -9,7 +9,7 @@ export default () => {
     <WithSidebar shouldShowSidebar={false}>
       <PageHeader>Контакти </PageHeader>
       <div className={styles.content}>
-        <div className={styles.main}>
+        <div id="contacts-top" className={styles.main}>
           <div className={`${styles.mainTitle} ${styles.address}`}>Адреса:</div>
           <div className={styles.addressText}>
             <a
@@ -67,7 +67,7 @@ export default () => {
           </div>
         </div>
         <div className={styles.clear} />
-        <ul className={styles.other}>
+        <ul id="contacts-other" className={styles.other}>
           <li className={`${styles.item} ${styles.departments}`}>
             <h2 className={styles.title}>Відділи ПІБ МНТУ</h2>
             <table

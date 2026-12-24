@@ -8,7 +8,7 @@ import styles from './FrontOpinions.module.scss'
 
 export default () => {
   return (
-    <div className={styles.root}>
+    <div id="front_opinions_wrapper" className={styles.root}>
       <div className={styles.slider}>
         <div
           id="icetabs107"

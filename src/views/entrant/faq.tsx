@@ -26,7 +26,7 @@ export default () => {
   return (
     <WithSidebar shouldShowSidebar={true}>
       <PageHeader>Часто запитують </PageHeader>
-      <div>
+      <div id="intro">
         <div className={styles.icon} />
         <p className={styles.intro}>
           На даній сторінці Ви знайдете відповіді на часто запитуванні питання.

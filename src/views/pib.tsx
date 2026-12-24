@@ -11,7 +11,7 @@ export default () => {
   return (
     <WithSidebar shouldShowSidebar={false}>
       <PageHeader>ПІБ МНТУ </PageHeader>
-      <ul className={styles.top}>
+      <ul id="pib-buttons-top" className={styles.top}>
         <li className={styles.card}>
           <a href="/pib/about" className={`${styles.cardLink} ${styles.about}`}>
             <span className={styles.cardTitle}>Про ПІБ МНТУ</span>
@@ -66,7 +66,7 @@ export default () => {
         <div className={styles.end} />
         <Courses />
       </CoursesSection>
-      <ul className={styles.bottom}>
+      <ul id="pib-buttons-bottom" className={styles.bottom}>
         <li className={styles.card}>
           <a
             href="/business-college/about"

@@ -12,7 +12,7 @@ import styles from './FrontPhotos.module.scss'
 
 export default () => {
   return (
-    <div className={styles.root}>
+    <div id="front_photo_wrapper" className={styles.root}>
       <div className={styles.header}>
         Останні фото:
         <br />
