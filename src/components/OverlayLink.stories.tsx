@@ -14,7 +14,12 @@ const meta = {
     ),
     withContent,
   ],
-  args: { href: '/contact', title: 'Є запитання?' },
+  args: {
+    href: '/contact',
+    title: 'Є запитання?',
+    icon: 'call',
+    size: 'medium',
+  },
 } satisfies Meta<typeof OverlayLink>
 
 export default meta
@@ -25,6 +30,26 @@ export const Default: Story = {}
 
 export const WithDescription: Story = {
   args: { description: 'Зв’яжіться з нами' },
+}
+
+export const Small: Story = {
+  args: {
+    href: '/entrant/entrance',
+    title: 'Вступ до ПІБ МНТУ',
+    description: 'Про процес та умови вступу',
+    icon: 'student',
+    size: 'small',
+  },
+}
+
+export const Large: Story = {
+  args: {
+    href: '/pib/benefits',
+    title: 'Чому ПІБ МНТУ',
+    description: 'Дізнайтеся про наші ключові переваги',
+    icon: 'reasons',
+    size: 'large',
+  },
 }
 
 export const Hovered: Story = {

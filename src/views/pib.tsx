@@ -44,12 +44,14 @@ export default () => {
               title="Чому ПІБ МНТУ"
               description="Дізнайтеся про наші ключові переваги"
               className={styles.benefits}
-              linkClassName={styles.benefitsLink}
+              icon="reasons"
+              size="large"
             />
             <OverlayLink
               href="/pib/public-info"
               title="Публічна інформація"
-              linkClassName={styles.publicInfoLink}
+              icon="certificates"
+              size="large"
             />
           </ul>
         </li>
