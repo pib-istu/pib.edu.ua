@@ -151,9 +151,12 @@ export default defineConfig(
   },
 
   {
-    files: ['src/**/*.{stories,test}.{ts,tsx}', '.storybook/**'],
+    files: ['**/*.{stories,test}.{ts,tsx}', '.storybook/**'],
     rules: {
-      '@typescript-eslint/no-floating-promises': 'error',
+      '@typescript-eslint/no-floating-promises': [
+        'error',
+        { ignoreVoid: true },
+      ],
     },
   },
 
