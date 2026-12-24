@@ -32,7 +32,7 @@ Run `git config blame.ignoreRevsFile .git-blame-ignore-revs` once, so `git blame
 
 ### Several copies at once
 
-To work on several branches at the same time, give each its own folder: `git worktree add ../pib-news my-branch`. Each needs its own `npm ci`, about 0.5 GB, and has its own `dist/` and `.screenshots/`, so delete builds you don't need.
+To work on several branches at the same time, give each its own folder: `git worktree add ../pib-news my-branch`. Each needs its own `npm ci`, about 0.5 GB, and has its own `dist/`, so delete builds you don't need.
 
 `npm start` takes the next free port on its own. Choose one for Storybook: `npm run storybook -- --port 6007`.
 
@@ -117,35 +117,11 @@ npm run test:stories     # Only stories
 
 Tests need no internet: the browser can't reach other hosts.
 
-### Screenshots
-
-Changes that shouldn't be visible, such as moving styles, can be checked by comparing screenshots of all stories before and after:
-
-```bash
-git switch --detach <commit> # The last commit before your change
-npm run screenshots:save     # Takes screenshots of all stories
-git switch my-branch
-npm run screenshots:compare  # Fails for every story that looks different
-
-# Only one story file, which is faster while you're fixing it
-npm run screenshots:compare -- src/components/layout/Nav.stories.tsx
-```
-
-Each story is captured with the window 1440 pixels wide and 980 pixels wide. The second is what phones use, because pages have no viewport tag. Differences are in `.screenshots/changed/`: `*-actual.png` is the new look and `*-diff.png` marks changed pixels. Every run clears them first.
-
-The comparison also fails when:
-
-- A story is new or missing
-- An image doesn't load
-- The width of the page changes, because phones zoom out to show content that is wider than the page
-
-Both commits need these commands and the same stories, so commit new stories before the change. Run `npm ci` after switching if `package-lock.json` differs. Compare on one computer, because fonts look different on others. That's why screenshots aren't committed and CI doesn't compare them.
-
 ## Dependency updates
 
 Dependabot checks npm packages and GitHub Actions monthly and opens a few pull requests, grouped in [`.github/dependabot.yml`](.github/dependabot.yml). Major versions come separately, and security fixes come at any time.
 
-- **Check:** CI doesn't compare how pages look. After updates of Astro, Vite, React or Sass, [compare screenshots](#screenshots) and open a few pages. For major versions, read the release notes first.
+- **Check:** CI doesn't check how pages look. After updates of Astro, Vite, React or Sass, open a few pages. For major versions, read the release notes first.
 - **Don't merge without a look:** `typescript` above 6.0, and `sharp` or `vite` that differ from Astro's (`npm ls sharp vite` must show one version of each).
 - **Update by hand:** `@typescript/native`, which Dependabot skips, and Node.js in `.nvmrc` and `engines`. For a new major version of Node.js, also update `@types/node`; its minor and patch versions come automatically.
 

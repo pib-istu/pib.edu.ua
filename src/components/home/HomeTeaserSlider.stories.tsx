@@ -115,9 +115,5 @@ export const Default: Story = {
     await waitForTeaser('6 кроків для вступу')
     await new Promise((resolve) => setTimeout(resolve, 3_000))
     await expect(findTeaser('6 кроків для вступу').slide).toBeVisible()
-
-    // Not the first one, so screenshots show how the highlight looks elsewhere
-    changeAutoplay(NEVER)
-    await choose('Вступ без ЗНО')
   },
 }

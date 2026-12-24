@@ -9,7 +9,6 @@
 # Build
 dist
 storybook-static
-.screenshots
 .vitest
 .astro
 .eslintcache
