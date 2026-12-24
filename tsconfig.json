@@ -5,7 +5,7 @@
     "moduleDetection": "force",
     "jsx": "react-jsx",
     "jsxImportSource": "react",
-    "types": ["astro/client"],
+    "types": ["astro/client", "node"],
     "paths": {
       "components/*": ["./src/components/*"]
     },
