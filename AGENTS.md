@@ -52,18 +52,19 @@ Two TypeScript versions are installed on purpose: `@typescript/native` is TypeSc
 
 ## Architecture
 
-| Path                        | Purpose                                                                 |
-| --------------------------- | ----------------------------------------------------------------------- |
-| `src/views/`                | Pages. The file path is the URL: `views/pib/about.tsx` is `/pib/about/` |
-| `src/components/`           | Components that views and the page frame use                            |
-| `src/App.tsx`               | Page frame: header, footer and content wrappers                         |
-| `src/routes.ts`             | List of views, used for pages and the sitemap                           |
-| `src/client.ts`             | Entry of the browser bundle                                             |
-| `src/pages/[...path].astro` | HTML document of every page                                             |
-| `src/legacyAssets.ts`       | Global stylesheets and legacy scripts, for the site and Storybook       |
-| `src/legacy.d.ts`           | Types of globals that scripts in `public/` create                       |
-| `src/assets/`               | Images that both components and views use, and all gallery photos       |
-| `public/`                   | Files copied to the site as they are                                    |
+| Path                        | Purpose                                                                  |
+| --------------------------- | ------------------------------------------------------------------------ |
+| `src/views/`                | Pages. The file path is the URL: `views/pib/about.tsx` is `/pib/about/`  |
+| `src/components/`           | Components that views and the page frame use                             |
+| `src/App.tsx`               | Page frame: header, footer and content wrappers                          |
+| `src/routes.ts`             | List of views, used for pages and the sitemap                            |
+| `src/client.ts`             | Entry of the browser bundle                                              |
+| `src/pages/[...path].astro` | HTML document of every page                                              |
+| `src/global.scss`           | Fonts, defaults of elements and classes for plain text                   |
+| `src/legacyAssets.ts`       | Legacy stylesheets and scripts of every page, for the site and Storybook |
+| `src/legacy.d.ts`           | Types of globals that scripts in `public/` create                        |
+| `src/assets/`               | Images that both components and views use, gallery photos and fonts      |
+| `public/`                   | Files copied to the site as they are                                     |
 
 - **Write TSX, not `.astro`.** `src/pages/[...path].astro` is the only `.astro` file. It exists because Astro can't route to `.tsx` and adds bundled scripts and styles only to a document written in `.astro`.
 - **A view** exports a component by default and, optionally, `title` and `Head`, a component with extra elements for `<head>`.
@@ -75,6 +76,7 @@ Two TypeScript versions are installed on purpose: `@typescript/native` is TypeSc
 
 - The order of scripts and stylesheets in `src/legacyAssets.ts` and `[...path].astro` matters. MooTools owns `$` and jQuery is only available as `jQuery`.
 - Scripts in `public/` find elements by ID and class, for example `#icetabs92`, `.ice-main-item`, `.divslide` and `.toggleDiv`. Search `public/` before renaming an ID or a class.
+- IDs of page sections, such as `#opinions` or `#contacts-other`, are targets of links, also from other sites. Keep them, but style with classes. Headers, footers and wrappers don't need one.
 - Browsers cache CSS and JS for a year. After changing a file in `public/` that pages load, add or increase the `?v` in its URL.
 - Files without references in the code may still have links from other sites. Don't delete or rename anything in `public/media` or `public/images` unless asked to.
 
@@ -200,7 +202,7 @@ Keep one term per concept everywhere: component, prop, CSS class, element ID, fi
 
 ### Styling
 
-New styles go into SCSS modules, `<Component>.module.scss` next to the component. The global CSS files in `public/assets/pib/css/`, listed in `src/legacyAssets.ts`, are legacy. Stylelint checks CSS and SCSS in `src/`.
+Styles live in SCSS modules, `<Component>.module.scss` next to the component or view. `src/global.scss` is only for what every page needs. Its defaults and text classes are in `@layer global`, so any class of a module overrides them. Stylesheets of legacy modules stay in `public/`. Stylelint checks CSS and SCSS in `src/`.
 
 - **The component's top element uses the class `.root`** when it has styles
 - **Keep states and variations with the element they change**, using `.parent… &`. This includes hover, focus, active, modifier classes and pseudo-elements:
@@ -277,7 +279,7 @@ Browser scripts and the build log with `console`.
 ## Storybook
 
 - Put stories next to the component in `<Component>.stories.tsx`. `.storybook/preview.tsx` adds the site's stylesheets
-- Many styles depend on the parent's ID. Recreate that parent with a decorator from `.storybook/decorators.tsx`. They must match the markup of `App.tsx` and `OtherHeader.tsx`
+- Parents set the width, the background and defaults of text. Recreate them with a decorator from `.storybook/decorators.tsx`. They must match the markup of `App.tsx` and `OtherHeader.tsx`
 - `parameters.site.pathname` sets the current path
 - `parameters.site.hasClientScript` runs `src/client.ts` after the component renders, with legacy scripts loaded before it, as on the site. The page reloads when such a story closes, because client scripts run once per page
 - Put at most one story with `hasClientScript` in a file, and put it last. Vitest uses one page per file without reloading it, so the client script runs only once and legacy scripts stay loaded for the stories after it
