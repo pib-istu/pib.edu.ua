@@ -46,8 +46,7 @@
   &::before {
     inset: 0;
     background:
-      surface.$double-grain,
-      surface.diamonds(183.5, 15.5, rgb(0 3 12 / 39%)),
+      surface.diamonds(184, 16, rgb(0 3 12 / 27%)),
       linear-gradient(
         #081220 1px,
         #2058bf 1px 2px,
@@ -59,11 +58,14 @@
         left / 1px 100% no-repeat,
       linear-gradient(#265195, #173a7e 33%, #0e2c5e 65%, #122e60) right / 1px
         100% no-repeat,
-      linear-gradient(to left, rgb(31 84 166 / 20%), transparent 26%),
-      linear-gradient(to right, rgb(18 42 79 / 24%), transparent 26%),
+      // The visible seam intersection is 101px below the top tip.
+      surface.$facets -2px -17px,
+      surface.$grain,
+      linear-gradient(to left, rgb(31 84 166 / 14%), transparent 26%),
+      linear-gradient(to right, rgb(18 42 79 / 18%), transparent 26%),
       linear-gradient(
-        #12294f,
-        #0e2246 18%,
+        #122b56,
+        #0d2042 18%,
         #0b1b3b 33%,
         #081633 50%,
         #08142d 68%,
@@ -71,8 +73,8 @@
         #0a1730
       );
     background-blend-mode:
-      overlay, soft-light, normal, normal, normal, normal, normal, normal,
-      normal, normal;
+      normal, normal, normal, normal, normal, overlay, overlay, normal, normal,
+      normal;
   }
 
   // Leave each dotted separator visible. Only the two outside edges have a shadow.

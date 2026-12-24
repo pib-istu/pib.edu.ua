@@ -1,14 +1,15 @@
 @use 'sass:math';
 
+$noise: url('./assets/backgrounds/noise.jpg');
 $grain: url('./assets/backgrounds/grain.png');
+
+// The monochrome tile includes the 28% Color Dodge strength in its grey
+// levels so interpolation at high pixel densities preserves isolated flecks.
+// Its 211px period keeps the highlights out of step with the 144px page tile.
+$shimmer: url('./assets/backgrounds/shimmer.png');
 
 // The diamonds brighten towards their lower tips, then reset at each seam.
 $facets: url('./assets/backgrounds/facets.svg');
-
-// Offset the second pass by half a tile to pick out more flecks.
-$double-grain:
-  $grain,
-  $grain 0 23px;
 
 // The blend must see an opaque backing even at a fractional device pixel.
 // Paint two extra pixels, then trim it without shifting the grain or the rim.
@@ -24,16 +25,17 @@ $double-grain:
   clip-path: inset(2px $inline round $radius);
 }
 
-// Project the horizontal intercept and the one-pixel stroke onto the diagonal.
+// Project the seam onto the diagonal. Fade over one pixel on each side so
+// high-density screens show the same soft edge as the grain underneath.
 @function stripe($angle, $x, $ink) {
   $step: math.div(1px, math.sqrt(2));
-  $start: $x * $step;
+  $center: $x * $step;
 
   @return repeating-linear-gradient(
     $angle,
-    transparent 0 $start,
-    $ink $start ($start + $step),
-    transparent ($start + $step) (202 * $step)
+    transparent 0 ($center - $step),
+    $ink $center,
+    transparent ($center + $step) (202 * $step)
   );
 }
 

@@ -1,21 +1,29 @@
 @use 'surface';
 
-// The two-pixel rim is brightest in the middle. Offset the second grain
-// layer by half a tile to keep the specks visible across the light.
+// Keep the page texture visible beneath the light beside the promo artwork.
 @mixin spill {
   height: 81px;
   background:
-    surface.$grain center top,
-    surface.$grain center 23px,
-    linear-gradient(to right, #132d51, #1b3d80 36% 62%, #132d51) center top /
+    surface.$shimmer,
+    linear-gradient(to right, #122b4d, #1a3b79 36% 62%, #122b4d) center top /
       1200px 1px no-repeat,
-    linear-gradient(to right, #112844, #193667 36% 62%, #112844) center 1px /
+    linear-gradient(to right, #102641, #183564 36% 62%, #102641) center 1px /
       1200px 1px no-repeat,
-    radial-gradient(ellipse 650px 47px at 50% 0, #122543 23%, transparent),
-    linear-gradient(#132f55 1px, #122948 1px 2px, #102237 2px, #0e2034 48px)
+    radial-gradient(
+      ellipse 632px 53px at 50% 0,
+      rgb(20 40 86 / 42%) 34%,
+      transparent
+    ),
+    linear-gradient(
+        #122b4d 1px,
+        #102641 1px 2px,
+        rgb(32 54 92 / 5%) 2px,
+        rgb(0 0 0 / 5%) 48px
+      )
       no-repeat,
+    surface.$noise,
     #0e2034;
-  background-blend-mode: overlay, soft-light, normal, normal, normal, normal;
+  background-blend-mode: color-dodge, normal, normal, normal, normal, normal;
 
   @include surface.bleed;
 }
@@ -24,6 +32,11 @@
   // Ends at the same level as the bottom fade of the side menu.
   height: 228px;
   background:
-    linear-gradient(rgb(38 57 77 / 4%), rgb(53 73 101 / 15%)),
-    url('./assets/backgrounds/noise.jpg'), #0e2034;
+    surface.$shimmer left bottom,
+    surface.$noise left bottom,
+    #040506;
+  background-blend-mode: color-dodge, screen;
+  mask-image: linear-gradient(transparent, #000);
+
+  @include surface.bleed;
 }
