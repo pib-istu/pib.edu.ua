@@ -1,0 +1,7 @@
+@use 'photoFrame';
+
+.root {
+  :global(.mosaic) {
+    @include photoFrame.thumbnail;
+  }
+}

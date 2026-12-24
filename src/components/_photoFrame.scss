@@ -1,0 +1,25 @@
+// The thumbnail is narrower than its link. Center the frame independently of the hit area.
+@mixin thumbnail {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    margin: auto;
+    width: 125px;
+    height: 125px;
+    background-color: #fff;
+    border-radius: 2px;
+    box-shadow: 0 0 6px rgb(0 0 0 / 60%);
+  }
+
+  &:hover:not(:disabled)::before,
+  &:focus::before {
+    box-shadow:
+      0 0 0 1px #1459e7,
+      0 0 6px 1px #0748a2;
+  }
+}

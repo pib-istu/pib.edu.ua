@@ -1,10 +1,11 @@
 import clsx from 'clsx'
 
 import chevron from './Chevron.module.scss'
+import styles from './FrontPhotos.module.scss'
 
 export default () => {
   return (
-    <div id="front_photo_wrapper">
+    <div id="front_photo_wrapper" className={styles.root}>
       <div className="header">
         Останні фото:
         <br />

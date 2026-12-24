@@ -716,7 +716,6 @@
 		margin: 5px 0 0 11px;
 	}
 	#other_main .list-steps .step {
-		background: url(../img/icon_list-circle.jpg) top left no-repeat;
 		width: 21px;
 		height: 29px;
 		font-size: 20px;
@@ -729,17 +728,11 @@
 	margin: 0 5px 0 10px;
 }
 	#other_main ul.entrance-type li a {
-	background: url(../img/b/entrance_type.jpg) top center no-repeat;
 	width: 172px;
 	color: #aac9ed;
 
 	}
-		#other_main ul.entrance-type li a:hover, #other_main ul.entrance-type li a:focus {
-			background: url(../img/b/h/entrance_type.jpg) top center no-repeat;
-		}
-		#other_main ul.entrance-type a.divslide2.active {
-			background: url(../img/b/a/entrance_type.jpg) top center no-repeat;
-		}
+
 	#other_main ul.entrance-type li.item1 a,
 	#other_main ul.entrance-type li.item2 a {
 		padding: 51px 14px 0 14px;
@@ -895,9 +888,7 @@
    -webkit-border-bottom-right-radius:5px;
    border-bottom-right-radius:5px;
 }
-#other_main #entrance-item3 li.entrance-terms table tr td.arrow {
-	background: url(../img/entrance_arrow.png) left center no-repeat;
-}
+
 #other_main #entrance-item3 li.entrance-terms table tr td.course-bachelor {
 	padding: 0 0 0 10px;
 	color: #F69A0B;
