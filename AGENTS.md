@@ -20,6 +20,10 @@ npm run check:types:astro  # Only what `astro check` covers, with TypeScript 6
 npm run lint               # ESLint, Stylelint and Prettier
 npm run lint:fix           # The same, with automatic fixes
 npm run format             # Only Prettier
+npm test                   # All tests
+npm run test:unit          # Only unit tests
+npm run test:unit:watch    # Unit tests in watch mode
+npm run test:stories       # Only stories, in Chromium
 npm run storybook          # Storybook on port 6006
 npm run build:storybook    # Static Storybook in storybook-static/, only to check that it builds
 ```
@@ -194,11 +198,35 @@ Styles are global CSS files in `public/assets/pib/css/`, listed in `src/legacyAs
 - Behaviour tests of a component with a `clientScript` need one story per file. Vitest can't reload the page, so the client script runs only for the first story in a file
 - Stylesheets that only some pages add, such as slider themes, belong in the story's decorator
 
+## Testing
+
+Vitest runs two projects from `vitest.config.ts`: `unit` in Node.js and `storybook` in Chromium. `test:stories` needs the browser from `npx playwright install --only-shell chromium`.
+
+- **Unit tests** go next to the source file in `<File>.test.ts(x)`. Tests that need a DOM start with `// @vitest-environment jsdom`. Never put tests into `src/pages/`, because Astro turns every file there into a page
+- **Stories** are tests without extra code: each must render without errors and pass accessibility checks. For behaviour that needs a real browser, such as sizes and legacy scripts, add a `play` function. Client scripts load after the component renders, so wait for their effect with `waitFor`
+- **Test logic and behaviour**: what visitors or other code can notice, not implementation details
+- **Test each decision once**, where it's made. Don't test that React rendered a prop, that a library works or that a constant equals itself. A component that only maps props to markup needs no test file, and coverage is no reason to add one
+- **Mocks are as strict as what they replace.** If the real call rejects unknown input, so does the mock. Otherwise it hides the mistake it should catch
+- **Sample data** that several tests or stories share goes into `<Owner>.fixtures.ts` next to them
+- **No outside services.** The browser in tests reaches only `localhost`, and unit tests stub `fetch`. If a legacy script comes from a CDN, add its local copy to `.storybook/legacyAssets.ts`
+- **Break the code once** to see that a new test fails
+
+### Accessibility Checks
+
+Violations fail the test, because a report that fails nothing isn't visible in the console or CI. If legacy markup can't be fixed in the same change, turn off only the broken rule and only in that story:
+
+```tsx
+parameters: {
+  // @todo Name the link, then remove
+  a11y: { config: { rules: [{ id: 'link-name', enabled: false }] } },
+},
+```
+
 ## Verifying Changes
 
-There are no automated tests yet. After a change:
+Tests cover only a part of the site. After a change:
 
-1. Run `npm run check:types`, `npm run lint` and `npm run build`. If you touched components, stories or styles, also run `npm run build:storybook`.
+1. Run `npm run check:types`, `npm run lint`, `npm test` and `npm run build`. If you touched components, stories or styles, also run `npm run build:storybook`.
 2. Open the affected pages from `npm run serve` in a browser and check the console for new errors.
 3. If you touched shared markup, styles or scripts, also check the home page sliders, the schedule popup in the top bar, the accordions on `/entrant/entrance/` and `/business-college/entrance/`, and the active menu items.
 
@@ -219,7 +247,7 @@ There are no automated tests yet. After a change:
 ### Pull Requests
 
 - Keep them small and focused. Don't mix features with refactoring
-- CI checks types, lints and builds the site and Storybook for every pull request. Merging to `master` deploys to production
+- CI checks types, lints, runs all tests and builds the site and Storybook for every pull request. Merging to `master` deploys to production
 - The description is a self-contained, high-level summary:
 
   - **What changed**: the effect on the site, not code mechanics
