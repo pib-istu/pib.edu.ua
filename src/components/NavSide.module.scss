@@ -6,7 +6,7 @@ $stitch: url('./assets/NavSide/nav-stitch.svg') right center no-repeat
 $stripe: url('./assets/NavSide/nav-chevron.svg') right 2px center no-repeat
   border-box;
 $grain: surface.$grain 3px 0 content-box;
-$bevel: linear-gradient(to right, rgb(55 127 224 / 10%) 2px, transparent 2px)
+$bevel: linear-gradient(to right, rgb(55 127 224 / 6%) 2px, transparent 2px)
   content-box;
 $light: radial-gradient(
     ellipse 65% 125% at 42% 0,
@@ -179,7 +179,7 @@ $width: 314px;
           #0e2440 calc(100% - 2px)
         )
         no-repeat content-box,
-      #060e16 padding-box;
+      linear-gradient(to right, #0b1723 1px, #060e16 1px) padding-box;
     background-blend-mode: normal, normal, overlay, normal, normal, normal;
 
     .isActive > & {
@@ -198,11 +198,11 @@ $width: 314px;
             #143056 24%,
             #102541 50%,
             #10243c 78%,
-            #0f2139 94%,
-            #10243f calc(100% - 2px)
+            #10243f 90%,
+            #122948 calc(100% - 2px)
           )
           no-repeat content-box,
-        #060e16 padding-box;
+        linear-gradient(to right, #0b1723 1px, #060e16 1px) padding-box;
     }
   }
 
@@ -213,19 +213,19 @@ $width: 314px;
         $stitch,
         $grain,
         $stripe,
-        $bevel,
+        linear-gradient(to right, rgb(55 127 224 / 9%) 2px, transparent 6px)
+          content-box,
         $light,
         linear-gradient(
             #226ac4 2px,
             #1b448c 2px,
             #16366b 24%,
             #10284c 50%,
-            #112747 78%,
-            #0f2443 90%,
-            #10294d calc(100% - 2px)
+            #112747 78% 90%,
+            #142e55 calc(100% - 2px)
           )
           no-repeat content-box,
-        #050c12 padding-box;
+        linear-gradient(to right, #0b1723 1px, #050c12 1px) padding-box;
       background-blend-mode:
         normal, overlay, screen, normal, normal, normal, normal;
     }
