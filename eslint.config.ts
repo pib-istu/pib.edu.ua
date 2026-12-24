@@ -18,7 +18,7 @@ import { cssModuleClasses } from './eslint/cssModuleClasses.ts'
 /** Files that run only in a browser, but share a TypeScript project with files for Node.js */
 const STORYBOOK_BROWSER_FILES = [
   'src/**/*.{stories,fixtures}.{ts,tsx}',
-  '.storybook/{decorators,play,preview,screenshots,stylesheet}.{ts,tsx}',
+  '.storybook/{decorators,play,preview,stylesheet}.{ts,tsx}',
 ]
 
 export default defineConfig(
