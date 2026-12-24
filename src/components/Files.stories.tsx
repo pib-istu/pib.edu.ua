@@ -4,6 +4,16 @@ import { Files } from './Files'
 
 const meta = {
   component: Files,
+  decorators: [
+    // Text size and width come from the page content
+    (Story) => (
+      <div id="other_main">
+        <div id="other_content" className="menu-other">
+          <Story />
+        </div>
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof Files>
 
 export default meta
