@@ -48,7 +48,9 @@ Stories live next to their components in `<Component>.stories.tsx`. They get the
 | `pathname`     | Current path, for menus: `'/pib/about'`                                                        |
 | `clientScript` | Browser behaviour: `() => import('./FrontTeaser.client')`. Legacy scripts are loaded before it |
 
-Storybook is only for development and isn't published. `npm run build:storybook` skips photos and documents from `public/`; if a component needs another folder there, add it to `.storybook/main.ts`.
+Helpers for stories are in `.storybook/`: `decorators.tsx` recreates the frame of a page around a component, and `play.ts` has steps for `play` functions, such as waiting until a visitor can see an element.
+
+Storybook is only for development and isn't published. `npm run build:storybook` skips photos and documents from `public/`; if a component needs another file or folder there, add it to `.storybook/main.ts`.
 
 ## Tests
 

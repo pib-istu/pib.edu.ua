@@ -1,19 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { withContent } from '../../.storybook/decorators'
 import { Files } from './Files'
 
 const meta = {
   component: Files,
-  decorators: [
-    // Text size and width come from the page content
-    (Story) => (
-      <div id="other_main">
-        <div id="other_content" className="menu-other">
-          <Story />
-        </div>
-      </div>
-    ),
-  ],
+  decorators: [withContent],
 } satisfies Meta<typeof Files>
 
 export default meta
@@ -35,6 +27,12 @@ export const Default: Story = {
         name: 'Заява на вступ',
         ext: 'doc',
         url: '/application.doc',
+      },
+      {
+        type: 'file',
+        name: 'ПОЛОЖЕННЯ ПРО АНКЕТУВАННЯ (ОПИТУВАННЯ) УЧАСНИКІВ ОСВІТНЬОГО ПРОЦЕСУ ТА ВСІХ ЗАЦІКАВЛЕНИХ ОСІБ ПІБ МНТУ',
+        ext: 'pdf',
+        url: '/survey.pdf',
       },
       { type: 'file', name: 'Невідомий тип', ext: 'xyz', url: '/unknown.xyz' },
     ],

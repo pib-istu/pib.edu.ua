@@ -16,6 +16,8 @@ interface LegacyJQuery {
 
 interface LegacyJQueryStatic {
   (target: string | Element | Document): LegacyJQuery
+  /** What jQuery found out about the browser */
+  readonly support: Record<string, boolean>
   /** Gives `$` back to MooTools */
   noConflict(): void
 }

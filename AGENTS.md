@@ -261,10 +261,12 @@ Browser scripts and the build log with `console`.
 ## Storybook
 
 - Put stories next to the component in `<Component>.stories.tsx`. `.storybook/preview.tsx` adds the site's stylesheets
-- Many styles depend on the parent's ID. Recreate that parent in a decorator, as in `Nav.stories.tsx`
+- Many styles depend on the parent's ID. Recreate that parent with a decorator from `.storybook/decorators.tsx`. They must match the markup of `App.tsx` and `OtherHeader.tsx`
 - `parameters.site.pathname` sets the current path
 - `parameters.site.clientScript` runs `<Component>.client.ts` after the component renders, with legacy scripts loaded before it. The page reloads when such a story closes, because client scripts run once per page
 - Behaviour tests of a component with a `clientScript` need one story per file. Vitest can't reload the page, so the client script runs only for the first story in a file
+- Steps for `play` functions are in `.storybook/play.ts`. `waitUntilShown` also waits until an animation is over and checks that nothing covers the element, so prefer it to `toBeVisible`. `forceHover` shows `:hover` styles, which `userEvent.hover` doesn't
+- Stories of whole pages live next to the view. Add one only for markup or styles that no other story has
 - Stylesheets that only some pages add, such as slider themes, belong in the story's decorator
 
 ## Testing
