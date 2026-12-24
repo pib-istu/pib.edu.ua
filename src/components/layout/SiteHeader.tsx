@@ -21,7 +21,6 @@ export const SiteHeader: FC<Props> = ({ teaser }) => {
         <Nav />
         {teaser}
       </div>
-      {teaser && <div className={styles.bottom} />}
     </div>
   )
 }
