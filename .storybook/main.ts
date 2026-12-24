@@ -1,23 +1,7 @@
-import { readFileSync } from 'node:fs'
 import type { StorybookConfig } from '@storybook/react-vite'
 
-/** One small photo from each of the 30 albums */
-const GALLERY_COVERS =
-  readFileSync('src/views/other/gallery.tsx', 'utf8').match(
-    /images\/phocagallery\/[^"]+/g,
-  ) ?? []
-
 /** What components need from `public/`, without photos and documents, which take 1.3 GB */
-const PUBLIC_PATHS = [
-  'assets',
-  'components',
-  'images/phocagallery/military/thumbs',
-  'images/phocagallery/news_2013-09-02/thumbs',
-  'images/phocagallery/news_2016-06-07/thumbs',
-  'media/system',
-  'modules',
-  ...GALLERY_COVERS,
-]
+const PUBLIC_PATHS = ['assets', 'components', 'media/system', 'modules']
 
 export default {
   stories: ['../src/**/*.stories.tsx'],

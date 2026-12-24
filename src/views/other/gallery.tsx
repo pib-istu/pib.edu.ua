@@ -1,4 +1,34 @@
 import { WithSidebar } from 'components/WithSidebar'
+import album20160607Cover from '../../assets/gallery/32-news-2016-06-07/small/DSC_0001.JPG?url'
+import album20160519Cover from '../../assets/gallery/31-news-2016-05-19/small/img_9645.jpg?url'
+import album20130902Cover from '../../assets/gallery/30-news-2013-09-02/small/img_3524.jpg?url'
+import album20130808Cover from '../../assets/gallery/29-news-2013-08-08/small/20kh30.jpg?url'
+import album20120321Cover from '../../assets/gallery/28-archive-2012-03-21/small/_DSC2000.jpg?url'
+import album20111019Cover from '../../assets/gallery/27-archive-2011-10-19/small/SAM_1238.JPG?url'
+import album20111007Cover from '../../assets/gallery/26-archive-2011-10-07/small/11.jpg?url'
+import album20110930Cover from '../../assets/gallery/25-archive-2011-09-30/small/9.jpg?url'
+import album20110914Cover from '../../assets/gallery/24-archive-2011-09-14/small/DSCF3902.JPG?url'
+import album20110615Cover from '../../assets/gallery/23-archive-2011-06-15/small/p1277.JPG?url'
+import album20101207Cover from '../../assets/gallery/22-archive-2010-12-07/small/PC070029.JPG?url'
+import album20101109Cover from '../../assets/gallery/21-archive-2010-11-09/small/PB098066.JPG?url'
+import album20101012Cover from '../../assets/gallery/20-archive-2010-10-12/small/PA120332.JPG?url'
+import activistsCover from '../../assets/gallery/19-activists/small/P3100012.JPG?url'
+import album20100714Cover from '../../assets/gallery/18-archive-2010-07-14/small/IMG_0668.jpg?url'
+import album20100429Cover from '../../assets/gallery/17-archive-2010-04-29/small/P4292858.JPG?url'
+import album20100303Cover from '../../assets/gallery/16-archive-2010-03-03/small/P3034623.JPG?url'
+import album20100204Cover from '../../assets/gallery/15-archive-2010-02-04/small/P2044081.JPG?url'
+import album20100101Cover from '../../assets/gallery/14-archive-2010-01-01/small/IMG_0915.JPG?url'
+import albumSpecSobCover from '../../assets/gallery/13-archive-spec-sob/small/img_116.jpg?url'
+import beautyCover from '../../assets/gallery/12-beauty/small/photo039.jpg?url'
+import studLifeCover from '../../assets/gallery/11-stud-life/small/14.jpg?url'
+import militaryCover from '../../assets/gallery/10-military/small/IMGP1581.JPG?url'
+import studBallsCover from '../../assets/gallery/9-stud-balls/small/222_gazet.jpg?url'
+import album20090922Cover from '../../assets/gallery/8-archive-2009-09-22/small/P9222788.JPG?url'
+import album20081223Cover from '../../assets/gallery/7-archive-2008-12-23/small/IMG_9345.jpg?url'
+import sportLifeCover from '../../assets/gallery/6-sport-life/small/P2234168.JPG?url'
+import album20081015Cover from '../../assets/gallery/5-archive-2008-10-15/small/DSC_8533.JPG?url'
+import album20080321Cover from '../../assets/gallery/4-archive-2008-03-21/small/DSC02282.JPG?url'
+import album20080213Cover from '../../assets/gallery/2-archive-2008-02-13/small/P2130060.JPG?url'
 
 export { default as Head } from 'components/GalleryLegacyStyles'
 export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Фотоархів'
@@ -31,7 +61,7 @@ export default () => {
                         <td style={{ width: '139px', textAlign: 'center' }}>
                           <a href="/other/gallery/category/32-news-2016-06-07">
                             <img
-                              src="/images/phocagallery/news_2016-06-07/thumbs/phoca_thumb_s_DSC_0001.JPG"
+                              src={album20160607Cover}
                               alt="Чемпіонат з міні-футболу 2016"
                               style={{}}
                             />
@@ -67,7 +97,7 @@ export default () => {
                         <td style={{ width: '139px', textAlign: 'center' }}>
                           <a href="/other/gallery/category/31-news-2016-05-19">
                             <img
-                              src="/images/phocagallery/news_2016-05-19/thumbs/phoca_thumb_s_img_9645.jpg"
+                              src={album20160519Cover}
                               alt="Конференція 2016 «Актуальні проблеми розвитку сучасної науки»"
                               style={{}}
                             />
@@ -104,7 +134,7 @@ export default () => {
                         <td style={{ width: '139px', textAlign: 'center' }}>
                           <a href="/other/gallery/category/30-news-2013-09-02">
                             <img
-                              src="/images/phocagallery/news_2013-09-02/thumbs/phoca_thumb_s_img_3524.jpg"
+                              src={album20130902Cover}
                               alt="День знань 2013"
                               style={{}}
                             />
@@ -140,7 +170,7 @@ export default () => {
                         <td style={{ width: '139px', textAlign: 'center' }}>
                           <a href="/other/gallery/category/29-news-2013-08-08">
                             <img
-                              src="/images/phocagallery/news_2013-08-08/thumbs/phoca_thumb_s_20kh30.jpg"
+                              src={album20130808Cover}
                               alt="Чемпіонат світу з  підводного спорту 2013"
                               style={{}}
                             />
@@ -176,7 +206,7 @@ export default () => {
                         <td style={{ width: '139px', textAlign: 'center' }}>
                           <a href="/other/gallery/category/28-archive-2012-03-21">
                             <img
-                              src="/images/phocagallery/archive_2012-03-21/thumbs/phoca_thumb_s__DSC2000.jpg"
+                              src={album20120321Cover}
                               alt="Змагання з боулінгу 2012"
                               style={{}}
                             />
@@ -212,7 +242,7 @@ export default () => {
                         <td style={{ width: '139px', textAlign: 'center' }}>
                           <a href="/other/gallery/category/27-archive-2011-10-19">
                             <img
-                              src="/images/phocagallery/archive_2011-10-19/thumbs/phoca_thumb_s_SAM_1238.JPG"
+                              src={album20111019Cover}
                               alt="Які чарівні очі у казок! 2012"
                               style={{}}
                             />
@@ -248,7 +278,7 @@ export default () => {
                         <td style={{ width: '139px', textAlign: 'center' }}>
                           <a href="/other/gallery/category/26-archive-2011-10-07">
                             <img
-                              src="/images/phocagallery/archive_2011-10-07/thumbs/phoca_thumb_s_11.jpg"
+                              src={album20111007Cover}
                               alt="День юриста 2011"
                               style={{}}
                             />
@@ -284,7 +314,7 @@ export default () => {
                         <td style={{ width: '139px', textAlign: 'center' }}>
                           <a href="/other/gallery/category/25-archive-2011-09-30">
                             <img
-                              src="/images/phocagallery/archive_2011-09-30/thumbs/phoca_thumb_s_9.jpg"
+                              src={album20110930Cover}
                               alt="Екскурсія до Полтавського краєзнавчого музею 2011"
                               style={{}}
                             />
@@ -320,7 +350,7 @@ export default () => {
                         <td style={{ width: '139px', textAlign: 'center' }}>
                           <a href="/other/gallery/category/24-archive-2011-09-14">
                             <img
-                              src="/images/phocagallery/archive_2011-09-14/thumbs/phoca_thumb_s_DSCF3902.JPG"
+                              src={album20110914Cover}
                               alt="Екскурсія до ботанічного саду ПДПУ ім. В.Г. Короленка 2011"
                               style={{}}
                             />
@@ -356,7 +386,7 @@ export default () => {
                         <td style={{ width: '139px', textAlign: 'center' }}>
                           <a href="/other/gallery/category/23-archive-2011-06-15">
                             <img
-                              src="/images/phocagallery/archive_2011-06-15/thumbs/phoca_thumb_s_p1277.JPG"
+                              src={album20110615Cover}
                               alt="Вручення дипломів 2011"
                               style={{}}
                             />
@@ -392,7 +422,7 @@ export default () => {
                         <td style={{ width: '139px', textAlign: 'center' }}>
                           <a href="/other/gallery/category/22-archive-2010-12-07">
                             <img
-                              src="/images/phocagallery/archive_2010-12-07/thumbs/phoca_thumb_s_PC070029.JPG"
+                              src={album20101207Cover}
                               alt="Зустріч з отаманом 2010"
                               style={{}}
                             />
@@ -428,7 +458,7 @@ export default () => {
                         <td style={{ width: '139px', textAlign: 'center' }}>
                           <a href="/other/gallery/category/21-archive-2010-11-09">
                             <img
-                              src="/images/phocagallery/archive_2010-11-09/thumbs/phoca_thumb_s_PB098066.JPG"
+                              src={album20101109Cover}
                               alt="Благодійна акція-зустріч з дітьми-сиротами"
                               style={{}}
                             />
@@ -464,7 +494,7 @@ export default () => {
                         <td style={{ width: '139px', textAlign: 'center' }}>
                           <a href="/other/gallery/category/20-archive-2010-10-12">
                             <img
-                              src="/images/phocagallery/archive_2010-10-12/thumbs/phoca_thumb_s_PA120332.JPG"
+                              src={album20101012Cover}
                               alt="Вручення дипломів 2010"
                               style={{}}
                             />
@@ -500,7 +530,7 @@ export default () => {
                         <td style={{ width: '139px', textAlign: 'center' }}>
                           <a href="/other/gallery/category/19-activists">
                             <img
-                              src="/images/phocagallery/activists/thumbs/phoca_thumb_s_P3100012.JPG"
+                              src={activistsCover}
                               alt="Наші активісти"
                               style={{}}
                             />
@@ -536,7 +566,7 @@ export default () => {
                         <td style={{ width: '139px', textAlign: 'center' }}>
                           <a href="/other/gallery/category/18-archive-2010-07-14">
                             <img
-                              src="/images/phocagallery/archive_2010-07-14/thumbs/phoca_thumb_s_IMG_0668.jpg"
+                              src={album20100714Cover}
                               alt="День міста 2011"
                               style={{}}
                             />
@@ -572,7 +602,7 @@ export default () => {
                         <td style={{ width: '139px', textAlign: 'center' }}>
                           <a href="/other/gallery/category/17-archive-2010-04-29">
                             <img
-                              src="/images/phocagallery/archive_2010-04-29/thumbs/phoca_thumb_s_P4292858.JPG"
+                              src={album20100429Cover}
                               alt="З вдячністю за подвиг 2011"
                               style={{}}
                             />
@@ -608,7 +638,7 @@ export default () => {
                         <td style={{ width: '139px', textAlign: 'center' }}>
                           <a href="/other/gallery/category/16-archive-2010-03-03">
                             <img
-                              src="/images/phocagallery/archive_2010-03-03/thumbs/phoca_thumb_s_P3034623.JPG"
+                              src={album20100303Cover}
                               alt="Отакі ми розумні!"
                               style={{}}
                             />
@@ -644,7 +674,7 @@ export default () => {
                         <td style={{ width: '139px', textAlign: 'center' }}>
                           <a href="/other/gallery/category/15-archive-2010-02-04">
                             <img
-                              src="/images/phocagallery/archive_2010-02-04/thumbs/phoca_thumb_s_P2044081.JPG"
+                              src={album20100204Cover}
                               alt="Пропагуємо здоровий спосіб життя"
                               style={{}}
                             />
@@ -680,7 +710,7 @@ export default () => {
                         <td style={{ width: '139px', textAlign: 'center' }}>
                           <a href="/other/gallery/category/14-archive-2010-01-01">
                             <img
-                              src="/images/phocagallery/archive_2010-01-01/thumbs/phoca_thumb_s_IMG_0915.JPG"
+                              src={album20100101Cover}
                               alt="Поїздка до Диканьки"
                               style={{}}
                             />
@@ -716,7 +746,7 @@ export default () => {
                         <td style={{ width: '139px', textAlign: 'center' }}>
                           <a href="/other/gallery/category/13-archive-spec-sob">
                             <img
-                              src="/images/phocagallery/archive_spec-sob/thumbs/phoca_thumb_s_img_116.jpg"
+                              src={albumSpecSobCover}
                               alt="Спеціалізація Безпека підприємницької діяльності"
                               style={{}}
                             />
@@ -752,7 +782,7 @@ export default () => {
                         <td style={{ width: '139px', textAlign: 'center' }}>
                           <a href="/other/gallery/category/12-beauty">
                             <img
-                              src="/images/phocagallery/beauty/thumbs/phoca_thumb_s_photo039.jpg"
+                              src={beautyCover}
                               alt="Красуні ПІБ МНТУ"
                               style={{}}
                             />
@@ -788,7 +818,7 @@ export default () => {
                         <td style={{ width: '139px', textAlign: 'center' }}>
                           <a href="/other/gallery/category/11-stud-life">
                             <img
-                              src="/images/phocagallery/stud-life/thumbs/phoca_thumb_s_14.jpg"
+                              src={studLifeCover}
                               alt="Студентське життя"
                               style={{}}
                             />
@@ -824,7 +854,7 @@ export default () => {
                         <td style={{ width: '139px', textAlign: 'center' }}>
                           <a href="/other/gallery/category/10-military">
                             <img
-                              src="/images/phocagallery/military/thumbs/phoca_thumb_s_IMGP1581.JPG"
+                              src={militaryCover}
                               alt="Навчання на військовій кафедрі"
                               style={{}}
                             />
@@ -860,7 +890,7 @@ export default () => {
                         <td style={{ width: '139px', textAlign: 'center' }}>
                           <a href="/other/gallery/category/9-stud-balls">
                             <img
-                              src="/images/phocagallery/stud-balls/thumbs/phoca_thumb_s_222_gazet.jpg"
+                              src={studBallsCover}
                               alt="Студентські бали"
                               style={{}}
                             />
@@ -896,7 +926,7 @@ export default () => {
                         <td style={{ width: '139px', textAlign: 'center' }}>
                           <a href="/other/gallery/category/8-archive-2009-09-22">
                             <img
-                              src="/images/phocagallery/archive_2009-09-22/thumbs/phoca_thumb_s_P9222788.JPG"
+                              src={album20090922Cover}
                               alt="День міста 2009"
                               style={{}}
                             />
@@ -932,7 +962,7 @@ export default () => {
                         <td style={{ width: '139px', textAlign: 'center' }}>
                           <a href="/other/gallery/category/7-archive-2008-12-23">
                             <img
-                              src="/images/phocagallery/archive_2008-12-23/thumbs/phoca_thumb_s_IMG_9345.jpg"
+                              src={album20081223Cover}
                               alt="А так ми танцюємо :)"
                               style={{}}
                             />
@@ -968,7 +998,7 @@ export default () => {
                         <td style={{ width: '139px', textAlign: 'center' }}>
                           <a href="/other/gallery/category/6-sport-life">
                             <img
-                              src="/images/phocagallery/sport-life/thumbs/phoca_thumb_s_P2234168.JPG"
+                              src={sportLifeCover}
                               alt="Спортивне життя"
                               style={{}}
                             />
@@ -1004,7 +1034,7 @@ export default () => {
                         <td style={{ width: '139px', textAlign: 'center' }}>
                           <a href="/other/gallery/category/5-archive-2008-10-15">
                             <img
-                              src="/images/phocagallery/archive_2008-10-15/thumbs/phoca_thumb_s_DSC_8533.JPG"
+                              src={album20081015Cover}
                               alt="10-річний ювілей! Вручення дипломів 2009"
                               style={{}}
                             />
@@ -1040,7 +1070,7 @@ export default () => {
                         <td style={{ width: '139px', textAlign: 'center' }}>
                           <a href="/other/gallery/category/4-archive-2008-03-21">
                             <img
-                              src="/images/phocagallery/archive_2008-03-21/thumbs/phoca_thumb_s_DSC02282.JPG"
+                              src={album20080321Cover}
                               alt="Вручення дипломів 2008"
                               style={{}}
                             />
@@ -1076,7 +1106,7 @@ export default () => {
                         <td style={{ width: '139px', textAlign: 'center' }}>
                           <a href="/other/gallery/category/2-archive-2008-02-13">
                             <img
-                              src="/images/phocagallery/archive_2008-02-13/thumbs/phoca_thumb_s_P2130060.JPG"
+                              src={album20080213Cover}
                               alt="Свято юридичного факультету 2008"
                               style={{}}
                             />
