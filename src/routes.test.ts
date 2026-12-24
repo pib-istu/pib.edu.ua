@@ -59,6 +59,14 @@ describe('ROUTES', () => {
       ]),
     ).toEqual(['/pib'])
   })
+
+  it('names both views that have the same URL', async () => {
+    await expect(
+      findPathnames(['pib/about.tsx', 'pib/about/index.tsx']),
+    ).rejects.toThrow(
+      'Two views have the URL /pib/about: views/pib/about.tsx and views/pib/about/index.tsx',
+    )
+  })
 })
 
 describe('sitemap', () => {
