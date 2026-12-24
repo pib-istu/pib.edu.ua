@@ -1,5 +1,7 @@
-// The 975px panel extends beyond the 960px text grid on both sides.
 .root {
+  position: relative;
+  height: 307px;
+
   // Keep the shadow inside the band even when the page is narrower than its artwork.
   overflow: clip;
 
@@ -20,8 +22,8 @@
       0 0 0 1px rgb(0 0 0 / 31%),
       0 0 8px rgb(0 0 0 / 60%);
     background:
-      url('./grain.png'),
-      url('./grain.png') 0 23px,
+      url('../assets/backgrounds/grain.png'),
+      url('../assets/backgrounds/grain.png') 0 23px,
       linear-gradient(to right, #0d1d2e80, transparent 12% 88%, #0d1d2e80),
       linear-gradient(#20458c 1px, #1d3977 1px 2px, transparent 2px),
       radial-gradient(ellipse 180px 143px at center 42%, #102a48, transparent)
@@ -41,16 +43,23 @@
   // Each illustration casts a soft shadow at its base, below the cap's wide brim.
   &::after {
     background:
-      url('./cap.png') 39px 73px no-repeat,
-      url('./scales.png') 354px 74px no-repeat,
-      url('./student.png') 668px 72px no-repeat,
+      url('./assets/FrontAction/cap.png') 39px 73px no-repeat,
+      url('./assets/FrontAction/scales.png') 354px 74px no-repeat,
+      url('./assets/FrontAction/student.png') 668px 72px no-repeat,
       radial-gradient(ellipse 52px 35px at 89px 134px, #0007, transparent),
       radial-gradient(ellipse 61px 36px at 390px 141px, #0005, transparent),
       radial-gradient(ellipse 56px 43px at 701px 157px, #0007, transparent);
   }
 }
 
-.columns {
+.actionsWrapper {
+  position: relative;
+  width: 950px;
+  height: 275px;
+  padding-top: 32px;
+  padding-left: 10px;
+  margin: 0 auto;
+
   // Opposite edges of the middle column, with the blue reflection one pixel above the dots.
   &::before,
   &::after {
@@ -74,9 +83,87 @@
   }
 }
 
-// Reserve the graduate's space beside both the paragraph and the admissions link.
-.spacer {
+.action {
+  float: left;
+  width: 312px;
+
+  &.juridicalHelp {
+    width: 311px;
+    padding: 0 5px;
+  }
+}
+
+.actionTitle {
+  padding-bottom: 1px;
+  margin-left: 18px;
+  font-size: 23px;
+  color: #f69a0b;
+  text-decoration: none;
+  border-bottom: 1px dashed #5e502d;
+
+  &:hover:not(:disabled),
+  &:focus {
+    color: #fbd291;
+    border-bottom: 0;
+  }
+}
+
+.actionTitleEnd {
+  clear: both;
+}
+
+// Room for the picture, which is a part of the background
+.applyIcon {
+  display: block;
   float: left;
   width: 90px;
   height: 125px;
+}
+
+.actionText {
+  padding: 0 20px 0 131px;
+  margin: 13px 0 10px;
+  font-size: 14px;
+  line-height: 20px;
+  color: #91abc1;
+
+  .juridicalHelp & {
+    padding-left: 105px;
+  }
+
+  .apply & {
+    padding-left: 93px;
+  }
+}
+
+.actionLink {
+  margin-left: 28px;
+  font-size: 16px;
+  text-decoration: none;
+  border-bottom: 1px dashed #939daa;
+
+  &:hover:not(:disabled),
+  &:focus {
+    border-bottom: 0;
+  }
+}
+
+.actionArrow {
+  font-size: 16px;
+}
+
+.actionButton {
+  position: absolute;
+  top: 230px;
+  left: 71px;
+
+  .juridicalHelp & {
+    left: 388px;
+  }
+}
+
+.applyButton {
+  position: absolute;
+  top: 227px;
+  left: 677px;
 }

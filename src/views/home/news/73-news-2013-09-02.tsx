@@ -1,25 +1,19 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - День знань 2013"
 
-import clsx from 'clsx'
-
-import gallery from 'components/Gallery.module.scss'
-import { BlogDate } from 'components/BlogDate'
+import { ArticleHeader } from 'components/ArticleHeader'
+import { NewsPhotos } from 'components/gallery/NewsPhotos'
 import { WithSidebar } from 'components/WithSidebar'
-
-export { default as Head } from 'components/GalleryLegacyStyles'
+import { PHOTOS } from '../../other/gallery/category/30-news-2013-09-02'
 
 export default () => {
   return (
     <WithSidebar shouldShowSidebar={true}>
-      <div className="item-page_blog">
-        <div className="blog-item-header">
-          <BlogDate>02.09.2013</BlogDate>
-          <h2>
-            {' '}
-            <a href="/home/news/73-news-2013-09-02">День знань 2013</a>
-          </h2>
-          <div className="clear-both" />
-        </div>
+      <div>
+        <ArticleHeader
+          date="02.09.2013"
+          title="День знань 2013"
+          href="/home/news/73-news-2013-09-02"
+        />
         <p>
           <b>Вітаємо з початком нового навчального року</b>
         </p>
@@ -52,160 +46,7 @@ export default () => {
             і надійних друзів!
           </b>
         </p>
-        <div className="phocagallery">
-          <div
-            className={clsx('phocagallery-box-file pgplugin1', gallery.photo)}
-            style={{
-              height: '158px',
-              width: '182px',
-              margin: '0px',
-              padding: '0px',
-            }}
-          >
-            <div
-              className="phocagallery-box-file-first"
-              style={{
-                background: 'transparent',
-                margin: 'auto',
-                height: '140px',
-                width: '162px',
-              }}
-            >
-              <div className="phocagallery-box-file-second">
-                <div className="phocagallery-box-file-third">
-                  <div style={{ textAlign: 'center' }}>
-                    <a
-                      className="shadowbox-button-rim"
-                      title="День знань 2013"
-                      href="/images/phocagallery/news_2013-09-02/thumbs/phoca_thumb_l_img_3545.jpg"
-                      rel="shadowbox[PhocaGalleryPl1];options={slideshowDelay:5}"
-                    >
-                      <img
-                        className="pg-image"
-                        src="/images/phocagallery/news_2013-09-02/thumbs/phoca_thumb_m_img_3545.jpg"
-                        alt="День знань 2013"
-                      />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div
-            className={clsx('phocagallery-box-file pgplugin1', gallery.photo)}
-            style={{
-              height: '158px',
-              width: '182px',
-              margin: '0px',
-              padding: '0px',
-            }}
-          >
-            <div
-              className="phocagallery-box-file-first"
-              style={{
-                background: 'transparent',
-                margin: 'auto',
-                height: '140px',
-                width: '162px',
-              }}
-            >
-              <div className="phocagallery-box-file-second">
-                <div className="phocagallery-box-file-third">
-                  <div style={{ textAlign: 'center' }}>
-                    <a
-                      className="shadowbox-button-rim"
-                      title="День знань 2013"
-                      href="/images/phocagallery/news_2013-09-02/thumbs/phoca_thumb_l_img_3541.jpg"
-                      rel="shadowbox[PhocaGalleryPl1];options={slideshowDelay:5}"
-                    >
-                      <img
-                        className="pg-image"
-                        src="/images/phocagallery/news_2013-09-02/thumbs/phoca_thumb_m_img_3541.jpg"
-                        alt="День знань 2013"
-                      />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div
-            className={clsx('phocagallery-box-file pgplugin1', gallery.photo)}
-            style={{
-              height: '158px',
-              width: '182px',
-              margin: '0px',
-              padding: '0px',
-            }}
-          >
-            <div
-              className="phocagallery-box-file-first"
-              style={{
-                background: 'transparent',
-                margin: 'auto',
-                height: '140px',
-                width: '162px',
-              }}
-            >
-              <div className="phocagallery-box-file-second">
-                <div className="phocagallery-box-file-third">
-                  <div style={{ textAlign: 'center' }}>
-                    <a
-                      className="shadowbox-button-rim"
-                      title="День знань 2013"
-                      href="/images/phocagallery/news_2013-09-02/thumbs/phoca_thumb_l_img_3526.jpg"
-                      rel="shadowbox[PhocaGalleryPl1];options={slideshowDelay:5}"
-                    >
-                      <img
-                        className="pg-image"
-                        src="/images/phocagallery/news_2013-09-02/thumbs/phoca_thumb_m_img_3526.jpg"
-                        alt="День знань 2013"
-                      />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div
-            className={clsx('phocagallery-box-file pgplugin1', gallery.photo)}
-            style={{
-              height: '158px',
-              width: '182px',
-              margin: '0px',
-              padding: '0px',
-            }}
-          >
-            <div
-              className="phocagallery-box-file-first"
-              style={{
-                background: 'transparent',
-                margin: 'auto',
-                height: '140px',
-                width: '162px',
-              }}
-            >
-              <div className="phocagallery-box-file-second">
-                <div className="phocagallery-box-file-third">
-                  <div style={{ textAlign: 'center' }}>
-                    <a
-                      className="shadowbox-button-rim"
-                      title="День знань 2013"
-                      href="/images/phocagallery/news_2013-09-02/thumbs/phoca_thumb_l_img_3524.jpg"
-                      rel="shadowbox[PhocaGalleryPl1];options={slideshowDelay:5}"
-                    >
-                      <img
-                        className="pg-image"
-                        src="/images/phocagallery/news_2013-09-02/thumbs/phoca_thumb_m_img_3524.jpg"
-                        alt="День знань 2013"
-                      />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <NewsPhotos title="День знань 2013" photos={PHOTOS} />
         <div style={{ clear: 'both' }}> </div>
       </div>
     </WithSidebar>

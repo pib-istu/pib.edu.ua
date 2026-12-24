@@ -1,24 +1,29 @@
-import { ActionLink } from 'components/ActionLink'
+import type { FC } from 'react'
 
-export default () => {
-  return (
-    <div className="custom">
-      <div id="ready-apply-other" className="highlight">
-        <div className="header bold float-left">
-          Вже вирішив?
-          <br />
-          Подай заявку на вступ!
-        </div>
-        <div className="apply float-left">
-          <ActionLink
-            variant="wide"
-            href="/entrant/apply"
-            className="button-apply"
-          >
-            Подати заявку на вступ
-          </ActionLink>
-        </div>
-      </div>
-    </div>
-  )
+import { ApplyButton } from './ApplyButton'
+import styles from './ReadyBanner.module.scss'
+
+interface Props {
+  /** For pages without the side menu */
+  readonly isFullSize?: boolean
 }
+
+const ReadyBanner: FC<Props> = ({ isFullSize = false }) => (
+  <div
+    id={isFullSize ? 'ready-apply' : 'ready-apply-other'}
+    className={`${styles.root} ${isFullSize ? styles.isFullSize : ''}`}
+  >
+    <div className={styles.title}>
+      Вже вирішив?
+      <br />
+      {isFullSize
+        ? 'Подай заявку на вступ в режимі онлайн!'
+        : 'Подай заявку на вступ!'}
+    </div>
+    <div className={styles.action}>
+      <ApplyButton className={styles.button} />
+    </div>
+  </div>
+)
+
+export default ReadyBanner

@@ -1,0 +1,55 @@
+.documents li {
+  padding-bottom: 12px;
+}
+
+// Table of entrance exams
+// =======================
+
+.header {
+  height: 60px;
+  font-weight: 700;
+  color: #578ec7;
+  text-align: center;
+  vertical-align: middle;
+  background-image: url('../../assets/backgrounds/overlay-63.jpg');
+}
+
+.odd {
+  background-image: url('../../assets/backgrounds/overlay-7.jpg');
+}
+
+.even {
+  background-image: url('../../assets/backgrounds/overlay-24.jpg');
+}
+
+.course {
+  width: 40%;
+  padding: 10px 20px;
+  color: #f69a0b;
+  vertical-align: top;
+
+  .header & {
+    padding: 0;
+    color: #578ec7;
+    vertical-align: middle;
+    border-top-left-radius: 5px;
+  }
+}
+
+.exam {
+  width: 40%;
+  padding: 10px 15px;
+  font-size: 14px;
+  color: #bed5e9;
+  border-top-left-radius: 3px;
+  border-bottom-left-radius: 3px;
+
+  .header & {
+    color: #578ec7;
+    border-top-right-radius: 5px;
+  }
+
+  .even:last-child & {
+    border-bottom-right-radius: 5px;
+  }
+}

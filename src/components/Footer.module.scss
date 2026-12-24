@@ -1,3 +1,4 @@
+@use 'chevron';
 @use 'sass:math';
 
 // Each part has its own alignment on the same 202px diamond grid.
@@ -16,7 +17,7 @@
 
 .root {
   background:
-    url('./grain.png'),
+    url('../assets/backgrounds/grain.png'),
     stripe(135deg, 72.5, 24%) 0 0 / 202px 202px,
     stripe(45deg, 128.5, 24%) 0 0 / 202px 202px,
     linear-gradient(#151d1c 60%, #141c1b 68%, #111616 79%);
@@ -24,6 +25,7 @@
 }
 
 .upper {
+  height: 373px;
   position: relative;
   isolation: isolate;
 
@@ -43,13 +45,13 @@
     top: 0;
     height: 198px;
     background:
-      url('./grain.png'),
-      url('./grain.png') 0 23px,
+      url('../assets/backgrounds/grain.png'),
+      url('../assets/backgrounds/grain.png') 0 23px,
       linear-gradient(#13273c, #192e43);
     background-blend-mode: overlay, soft-light, normal;
     mask:
       linear-gradient(#000 0 0) top / 100% 192px no-repeat,
-      url('./FooterEdge.svg') left bottom repeat-x;
+      url('./assets/Footer/FooterEdge.svg') left bottom repeat-x;
   }
 
   &::after {
@@ -61,7 +63,7 @@
       0 0 0 1px rgb(0 0 0 / 21%),
       0 0 10px rgb(0 0 0 / 53%);
     background:
-      url('./grain.png'),
+      url('../assets/backgrounds/grain.png'),
       stripe(135deg, 52.5, 24%) 0 0 / 202px 202px,
       stripe(45deg, 126.5, 24%) 0 0 / 202px 202px,
       linear-gradient(
@@ -77,26 +79,161 @@
   }
 }
 
-.contacts {
+.upperWrapper {
   position: relative;
-  isolation: isolate;
+  width: 947px;
+  padding: 28px 5px 0 8px;
+  margin: 0 auto;
+}
 
-  &::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    top: 11px;
-    width: 100%;
-    left: 0;
-    height: 177px;
-    background-color: rgb(0 0 0 / 21%);
+.column {
+  float: left;
+  width: 268px;
+  padding: 0 22px;
+
+  &.partners {
+    width: 267px;
+    height: 232px;
+  }
+
+  &.contacts {
+    height: 232px;
   }
 }
 
-.lower {
+.gap {
+  float: left;
+  width: 5px;
+  height: 213px;
+
+  &.isShort {
+    height: 50px;
+  }
+}
+
+.title {
+  height: 28px;
+  padding-top: 10px;
+  font-size: 18px;
+  color: #fbd291;
+  border-bottom: 1px dashed #737873;
+}
+
+.titleText {
+  padding-left: 1px;
+}
+
+.content {
+  padding-top: 8px;
+
+  .contacts & {
+    position: relative;
+    isolation: isolate;
+
+    &::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      top: 11px;
+      width: 100%;
+      left: 0;
+      height: 177px;
+      background-color: rgb(0 0 0 / 21%);
+    }
+
+    padding-top: 37px;
+    color: #f69a0b;
+    text-align: center;
+  }
+
+  .social & {
+    padding-top: 11px;
+    padding-left: 22px;
+  }
+}
+
+.about {
+  padding-bottom: 10px;
+  line-height: 18px;
+  color: #f69a0b;
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+}
+
+.moreLink {
+  padding-right: 10px;
+
+  @include chevron.link($color: #fff);
+}
+
+.partner {
+  float: left;
+}
+
+.phone {
+  padding-bottom: 1px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 33px;
+}
+
+.contact {
+  padding: 5px 0 0;
+  line-height: 8px;
+}
+
+.contactLink {
+  color: #f7dbae;
+
+  &:hover:not(:disabled),
+  &:focus {
+    color: #fff;
+  }
+}
+
+.contactImage {
+  vertical-align: middle;
+
+  &.payment {
+    margin-top: 60px;
+  }
+}
+
+.network {
+  display: block;
+  float: left;
+  width: 33px;
+  height: 33px;
+  margin-right: 5px;
+  text-indent: -9999px;
+
+  &.facebook {
+    background-image: url('./assets/Footer/facebook.png');
+
+    &:hover:not(:disabled),
+    &:focus {
+      margin-top: 1px;
+      background-image: url('./assets/Footer/facebook-hover.png');
+    }
+  }
+
+  &.instagram {
+    background-image: url('./assets/Footer/instagram.png');
+    background-size: cover;
+  }
+}
+
+// Bottom part
+// ===========
+
+.bottom {
+  height: 105px;
+
   background:
-    url('./grain.png'),
-    url('./grain.png') 0 23px,
+    url('../assets/backgrounds/grain.png'),
+    url('../assets/backgrounds/grain.png') 0 23px,
     stripe(135deg, 110.5, 60%) center top / 202px 202px,
     stripe(45deg, 104.5, 60%) center top / 202px 202px,
     linear-gradient(
@@ -110,8 +247,67 @@
   background-blend-mode: overlay, overlay, normal, normal, normal;
 }
 
+.bottomWrapper {
+  position: relative;
+  width: 975px;
+  margin: 0 auto;
+}
+
+.copyright {
+  float: left;
+  width: 301px;
+  height: 80px;
+  padding-top: 30px;
+  padding-left: 39px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.homeLink {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 24px;
+  color: #b7bcc7;
+  text-transform: uppercase;
+  text-decoration: none;
+
+  &:hover:not(:disabled),
+  &:focus {
+    color: #fff;
+  }
+}
+
 .menu {
+  float: left;
+  width: 535px;
+  height: 72px;
+  padding-top: 19px;
+  padding-left: 39px;
+
   background:
     linear-gradient(#3e413b, #302f2a) 181px 16px / 1px 71px no-repeat,
     linear-gradient(#413f38, #302f2a) 419px 16px / 1px 71px no-repeat;
+}
+
+.menuItem {
+  float: left;
+  height: 24px;
+
+  &:nth-child(3n + 1) {
+    width: 192px;
+  }
+
+  &:nth-child(3n + 2) {
+    width: 240px;
+  }
+
+  &:nth-child(3n) {
+    width: 102px;
+  }
+}
+
+.menuLink {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  text-decoration: none;
 }

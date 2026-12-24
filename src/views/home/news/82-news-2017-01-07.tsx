@@ -1,22 +1,17 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Запрошуемо студентів відвідати конференцію"
 
-import { BlogDate } from 'components/BlogDate'
+import { ArticleHeader } from 'components/ArticleHeader'
 import { WithSidebar } from 'components/WithSidebar'
 
 export default () => {
   return (
     <WithSidebar shouldShowSidebar={true}>
-      <div className="item-page_blog">
-        <div className="blog-item-header">
-          <BlogDate>07.01.2017</BlogDate>
-          <h2>
-            {' '}
-            <a href="/home/news/82-news-2017-01-07">
-              Запрошуемо студентів відвідати конференцію
-            </a>
-          </h2>
-          <div className="clear-both" />
-        </div>
+      <div>
+        <ArticleHeader
+          date="07.01.2017"
+          title="Запрошуемо студентів відвідати конференцію"
+          href="/home/news/82-news-2017-01-07"
+        />
         <p>До уваги студентів!</p>
         <p>
           <strong>25 лютого 2017</strong> року відбудеться практична конференція

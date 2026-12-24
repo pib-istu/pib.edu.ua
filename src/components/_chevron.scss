@@ -11,3 +11,14 @@
   -webkit-font-smoothing: antialiased;
   text-decoration: none;
 }
+
+@mixin link($size: 14px, $color: #cedcef, $top: 3px, $right: 0) {
+  position: relative;
+
+  &::after {
+    @include mark($size, $color);
+
+    top: $top;
+    right: $right;
+  }
+}

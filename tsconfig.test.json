@@ -11,8 +11,12 @@
     "src/**/*.test.ts",
     "src/**/*.test.tsx",
     "src/**/*.stories.tsx",
-    "src/legacy.d.ts",
+    "src/**/*.fixtures.ts",
     ".storybook/**/*"
   ],
-  "exclude": [".storybook/main.ts", ".storybook/*.config.ts"]
+  "exclude": [
+    ".storybook/main.ts",
+    ".storybook/ScreenshotsReporter.ts",
+    ".storybook/*.config.ts"
+  ]
 }

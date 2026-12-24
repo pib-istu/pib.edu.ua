@@ -1,0 +1,51 @@
+.logo {
+  position: absolute;
+  top: 27px;
+  left: 36px;
+  width: 560px;
+  height: 71px;
+  color: #e9ecf0;
+}
+
+.image {
+  float: left;
+}
+
+.title {
+  display: block;
+  padding-left: 166px;
+  margin-top: -5px;
+  font-size: 23px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.subtitle {
+  padding-left: 15px;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.link {
+  color: #e9ecf0;
+  text-decoration: none;
+
+  &:hover,
+  &:focus {
+    color: #fff;
+  }
+}
+
+.contact {
+  position: absolute;
+  top: 42px;
+  right: 101px;
+  height: 71px;
+  font-weight: 700;
+  line-height: 31px;
+  color: #f69a0b;
+}
+
+.phone {
+  font-size: 28px;
+}

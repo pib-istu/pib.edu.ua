@@ -1,29 +1,19 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Фізична терапія, ерготерапія"
 
+import { Course } from 'components/Course'
+import { PageHeader } from 'components/PageHeader'
+import { SectionHeading } from 'components/SectionHeading'
 import { WithSidebar } from 'components/WithSidebar'
 import ReadyBanner from 'components/ReadyBanner'
 import ReadyBanner2 from 'components/ReadyBanner2'
+import illustration from '../../assets/courses/health.jpg?url'
 
 export default () => {
   return (
     <WithSidebar shouldShowSidebar={true}>
-      <div id="page-header">
-        <h1 className="text">Фізична терапія, ерготерапія </h1>
-      </div>
-      <div id="pib-spec">
-        <ul className="course">
-          <li className="course float-left bold center">напрям:</li>
-          <li className="desc float-left center">
-            Фізична терапія, ерготерапія
-          </li>
-        </ul>
-        <ul className="spec">
-          <li className="top_course_image_wrapper">
-            <img src="/../assets/pib/img/universal_pictures/8.jpg" alt="" />
-          </li>
-        </ul>
-        <div className="clear-both" />
-        <p className="first">
+      <PageHeader>Фізична терапія, ерготерапія </PageHeader>
+      <Course name="Фізична терапія, ерготерапія" imageSrc={illustration}>
+        <p>
           <span className="bold">
             Фізична терапія, ерготерапія (Фізична реабілітація)
           </span>{' '}
@@ -62,9 +52,9 @@ export default () => {
           захворювання і загальним станом хворого, періодами і етапами
           реабі¬літації, руховими режимами.
         </p>
-        <h2 className="dashed bg gold">
+        <SectionHeading>
           Фахівці з фізичної реабілітації можуть працювати:
-        </h2>
+        </SectionHeading>
         <ul className="list-dots">
           <li>
             у спеціалізованих дошкільних установах для дітей-інвалідів та дітей
@@ -91,7 +81,7 @@ export default () => {
             реабілітацією.{' '}
           </li>
         </ul>
-      </div>
+      </Course>
 
       <ReadyBanner2 />
       <ReadyBanner />

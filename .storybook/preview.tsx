@@ -1,11 +1,12 @@
 import type { Decorator, Preview } from '@storybook/react-vite'
+import { spyOn } from 'storybook/test'
 
-import { PathnameContext } from '../src/PathnameContext'
 import {
-  loadLegacyScripts,
-  loadLegacyStylesheets,
-  removeLegacyStylesheets,
-} from './legacyAssets'
+  createScheduleServer,
+  SCHEDULE_FILES,
+} from '../src/components/Schedule.fixtures'
+import { PathnameContext } from '../src/PathnameContext'
+import { loadStylesheet, removeStylesheet } from './stylesheet'
 
 const withSite: Decorator = (Story, { parameters }) => {
   const { pathname = '/' } = parameters.site ?? {}
@@ -22,30 +23,36 @@ export default {
   decorators: [withSite],
   // Also runs when args change, but the cleanup runs only when the story goes away
   beforeEach: async (context) => {
-    const { clientScript } = context.parameters.site ?? {}
-
-    await loadLegacyStylesheets()
-
-    // Otherwise the site's styles would also change docs pages
-    if (!clientScript) return removeLegacyStylesheets
-
-    await loadLegacyScripts()
-
+    const { hasClientScript = false } = context.parameters.site ?? {}
     const { mount } = context
 
-    // Client scripts need the rendered component. Unlike effects, `mount` is awaited, so an error in a script fails its story
+    // The client script needs the rendered component. Unlike effects, `mount` is awaited, so an error in it fails the story
     context.mount = async (...args) => {
       const canvas = await mount(...args)
 
-      await clientScript()
+      // The same entry as on the site, so a module missing there fails the stories that need it
+      if (hasClientScript) await import('../src/client')
+
       return canvas
     }
 
-    // Vitest gives every file its own page and fails if a test reloads it
-    if ('__vitest_browser__' in window) return removeLegacyStylesheets
+    // Same as in `src/pages/[...path].astro`. Fonts and hyphenation depend on it
+    document.documentElement.lang = 'uk-ua'
 
-    // Client scripts run once per page and legacy scripts change built-in objects,
-    // so whatever renders next needs a fresh page
+    await loadStylesheet()
+
+    // Otherwise the site's styles would also change docs pages
+    if (!hasClientScript) return removeStylesheet
+
+    // The client script requests the schedule on every page
+    spyOn(window, 'fetch').mockImplementation(
+      createScheduleServer(() => Response.json(SCHEDULE_FILES)),
+    )
+
+    // Vitest gives every file its own page and fails if a test reloads it
+    if ('__vitest_browser__' in window) return removeStylesheet
+
+    // The client script runs once per page, so whatever renders next needs a fresh page
     return () => location.reload()
   },
   parameters: {

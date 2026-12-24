@@ -3,8 +3,9 @@
 // only to a document written here. Everything visible belongs to `App.tsx` and `views/`.
 import type { InferGetStaticPropsType } from 'astro'
 
+// Comes before styles of components
+import '../global.scss'
 import App from '../App'
-import { LEGACY_SCRIPTS, LEGACY_STYLESHEETS } from '../legacyAssets'
 import { ROUTES } from '../routes'
 
 export const getStaticPaths = () =>
@@ -19,7 +20,6 @@ const { pathname, view } = Astro.props
 const {
   default: View,
   title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Головна',
-  Head,
 } = view
 ---
 
@@ -33,8 +33,7 @@ const {
     />
 
     {/*
-      Legacy scripts depend on this order and on running before `client.ts`.
-      `is:inline` keeps Astro from bundling and deferring them.
+      Social networks and analytics. `is:inline` keeps Astro from bundling and deferring them.
     */}
     <script
       is:inline
@@ -52,42 +51,36 @@ const {
       src="//connect.facebook.net/ru_RU/all.js#xfbml=1"
     ></script>
     <script is:inline src="https://ssl.google-analytics.com/ga.js"></script>
-    {LEGACY_SCRIPTS.map((src) => (
-      <script is:inline src={src} />
-    ))}
     <script
       is:inline
       charset="utf-8"
       src="https://platform.twitter.com/js/button.e24f3bcdec527b80b9c80e88b62047c3.js"
     ></script>
 
-    {LEGACY_STYLESHEETS.map((href) => (
-      <link rel="stylesheet" href={href} />
-    ))}
-    {Head && <Head />}
-
     <title>{title}</title>
 
-    {/* Helpers removed from MooTools 1.6, but `script_16.js` still uses them */}
+    {/* Accordions open with `client.ts`. If it can't run or breaks, visitors still need their content */}
+    <noscript>
+      <style is:inline>
+        [data-shown-without-script] {
+          display: block !important;
+        }
+      </style>
+    </noscript>
     <script is:inline>
-      Object.assign(window, {
-        $defined(obj) {
-          return obj != undefined
-        },
-        $clear(a) {
-          clearInterval(a)
-          clearTimeout(a)
-        },
-        $extend(a, b) {
-          Object.append(a, b)
-          a.appended = true
-          return a
-        },
-      })
-    </script>
+      // Comes after modules, also after those that didn't load
+      document.addEventListener('DOMContentLoaded', () => {
+        if ('hasClientScript' in document.documentElement.dataset) return
 
-    <script is:inline>
-      jQuery.noConflict()
+        document
+          .querySelectorAll('[data-shown-without-script]')
+          .forEach((element) => {
+            element.hidden = false
+            document
+              .querySelector(`[aria-controls="${element.id}"]`)
+              ?.setAttribute('aria-expanded', 'true')
+          })
+      })
     </script>
 
     {/* prettier-ignore */}

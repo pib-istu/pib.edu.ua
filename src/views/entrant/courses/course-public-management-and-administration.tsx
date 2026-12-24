@@ -1,29 +1,21 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Публічне управління та адміністрування"
 
+import { Course } from 'components/Course'
+import { PageHeader } from 'components/PageHeader'
 import { WithSidebar } from 'components/WithSidebar'
 import ReadyBanner from 'components/ReadyBanner'
 import ReadyBanner2 from 'components/ReadyBanner2'
+import illustration from '../../assets/courses/public-management-and-administration.jpg?url'
 
 export default () => {
   return (
     <WithSidebar shouldShowSidebar={true}>
-      <div id="page-header">
-        <h1 className="text">Публічне управління та адміністрування </h1>
-      </div>
-      <div id="pib-spec">
-        <ul className="course">
-          <li className="course float-left bold center">напрям:</li>
-          <li className="desc float-left center">
-            Публічне управління та адміністрування
-          </li>
-        </ul>
-        <ul className="spec">
-          <li className="top_course_image_wrapper">
-            <img src="/../assets/pib/img/universal_pictures/9.jpg" alt="" />
-          </li>
-        </ul>
-        <div className="clear-both" />
-        <p className="first">
+      <PageHeader>Публічне управління та адміністрування </PageHeader>
+      <Course
+        name="Публічне управління та адміністрування"
+        imageSrc={illustration}
+      >
+        <p>
           Це якісна управлінська освіта, яка є гарантом вашої особистої
           конкурентоспроможності як менеджера. Мистецтво управління, якого
           навчають на програмі ПУБЛІЧНЕ УПРАВЛІННЯ ТА АДМІНІСТРУВАННЯ,
@@ -64,7 +56,7 @@ export default () => {
           також буде корисно усім зацікавленим в отриманні ґрунтовних знань у
           сфері публічного управління.
         </p>
-      </div>
+      </Course>
 
       <ReadyBanner2 />
       <ReadyBanner />

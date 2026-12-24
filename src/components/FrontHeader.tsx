@@ -4,17 +4,18 @@ import HeaderPseudo from './HeaderPseudo'
 import Header from './Header'
 import Nav from './Nav'
 import FrontTeaser from './FrontTeaser'
+import styles from './FrontHeader.module.scss'
 
 const FrontHeader: FC = () => {
   return (
-    <div id="front_header">
+    <div className={styles.root}>
       <HeaderPseudo />
-      <div id="front_header_wrapper">
+      <div className={styles.wrapper}>
         <Header />
         <Nav />
         <FrontTeaser />
       </div>
-      <div id="front_header_maintop" />
+      <div className={styles.bottom} />
     </div>
   )
 }

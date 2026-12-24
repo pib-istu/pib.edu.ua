@@ -1,29 +1,19 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Інженерія програмного забезпечення"
 
+import { Course } from 'components/Course'
+import { PageHeader } from 'components/PageHeader'
+import { SectionHeading } from 'components/SectionHeading'
 import { WithSidebar } from 'components/WithSidebar'
 import ReadyBanner from 'components/ReadyBanner'
 import ReadyBanner2 from 'components/ReadyBanner2'
+import illustration from '../../assets/courses/it.jpg?url'
 
 export default () => {
   return (
     <WithSidebar shouldShowSidebar={true}>
-      <div id="page-header">
-        <h1 className="text">Інженерія програмного забезпечення </h1>
-      </div>
-      <div id="pib-spec">
-        <ul className="course">
-          <li className="course float-left bold center">напрям:</li>
-          <li className="desc float-left center">
-            Інженерія програмного забезпечення
-          </li>
-        </ul>
-        <ul className="spec">
-          <li className="top_course_image_wrapper">
-            <img src="/../assets/pib/img/universal_pictures/7.jpg" alt="" />
-          </li>
-        </ul>
-        <div className="clear-both" />
-        <p className="first">
+      <PageHeader>Інженерія програмного забезпечення </PageHeader>
+      <Course name="Інженерія програмного забезпечення" imageSrc={illustration}>
+        <p>
           <span className="bold">Інженерія програмного забезпечення</span> –
           спеціальність, спрямована на розробку програмних систем, які працюють
           надійно та ефективно, вартість розробки та супроводу яких є доступною,
@@ -57,12 +47,12 @@ export default () => {
             «Інженерія програмного забезпечення»
           </span>
         </p>
-        <h2 className="dashed bg gold">
+        <SectionHeading>
           Місцем роботи випускників можуть бути організації, які займаються
           розробкою та супроводом програмного забезпечення, незалежні агенції з
           тестування програмного забезпечення. Види діяльності фахівця:
-        </h2>
-        <ul className="list-dots list1">
+        </SectionHeading>
+        <ul className="list-dots">
           <li>
             створення програмного забезпечення, у тому числі у сфері інтернет
             технологій, мережевого і комунікаційного програмного забезпечення;
@@ -88,7 +78,7 @@ export default () => {
           отримати повну вищу освіту за спеціальністю «Комп'ютерні науки» і
           отримати кваліфікацію «Магістр з комп'ютерних наук».
         </p>
-      </div>
+      </Course>
 
       <ReadyBanner2 />
       <ReadyBanner />

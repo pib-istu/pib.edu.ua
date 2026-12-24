@@ -4,8 +4,6 @@ interface View {
   readonly default: ComponentType
   /** Defaults to the title of the home page */
   readonly title?: string
-  /** Extra elements for the document's `<head>` */
-  readonly Head?: ComponentType
 }
 
 /**
@@ -15,6 +13,7 @@ interface View {
 export const ROUTES = Object.entries(
   import.meta.glob<View>(
     ['./views/**/*.tsx', '!./views/**/*.{stories,test}.tsx'],
+    // With lazy loading, the build puts styles of some views before those of components they use
     { eager: true },
   ),
 )

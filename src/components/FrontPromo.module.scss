@@ -1,11 +1,44 @@
-// The diamond pattern repeats every 202px along the horizontal axis.
-$line: rgb(0 3 12 / 39%);
+// Only the large decorative chevrons use the site's narrow face.
+@font-face {
+  font-display: auto;
+  font-style: normal;
+  font-weight: 400;
+  font-family: 'PT Sans Narrow';
+  src:
+    local('PT Sans Narrow'),
+    url('../assets/fonts/PTN57F_W.woff') format('woff');
+}
 
 .root {
+  position: absolute;
+  top: -65px;
+  left: 15px;
+  width: 945px;
+  height: 244px;
+}
+
+.promoItem {
+  float: left;
+  width: 315px;
+  height: 122px;
+}
+
+$line: rgb(0 3 12 / 39%);
+
+.promoLink {
   position: relative;
   isolation: isolate;
 
-  // The legacy link moves its text over 150ms. Fade the artwork on the same curve.
+  display: block;
+  width: 240px;
+  height: 122px;
+  padding-left: 75px;
+  font-size: 17px;
+  color: #cedcef;
+  text-decoration: none;
+  transition-duration: 150ms;
+
+  // Fade the icon and the chevron on the same curve as the sliding text.
   &::before,
   &::after {
     content: '';
@@ -25,8 +58,8 @@ $line: rgb(0 3 12 / 39%);
   &::before {
     inset: 0;
     background:
-      url('./grain.png'),
-      url('./grain.png') 0 23px,
+      url('../assets/backgrounds/grain.png'),
+      url('../assets/backgrounds/grain.png') 0 23px,
       repeating-linear-gradient(
         135deg,
         transparent 0 129.7px,
@@ -67,7 +100,7 @@ $line: rgb(0 3 12 / 39%);
   }
 
   // Leave each dotted separator visible. Only the two outside edges have a shadow.
-  &.first::before {
+  &.quality::before {
     right: 1px;
     border-left: 1px solid #091523;
     background-position-x:
@@ -83,7 +116,7 @@ $line: rgb(0 3 12 / 39%);
       left;
   }
 
-  &.last::before {
+  &.professionalism::before {
     left: 1px;
     border-right: 1px solid #091523;
   }
@@ -111,11 +144,45 @@ $line: rgb(0 3 12 / 39%);
     filter: drop-shadow(0 0 3px rgb(0 0 0 / 16%));
   }
 
-  &.first::after {
+  &.quality::after {
     margin-right: 1px;
   }
 
-  &.last::after {
+  &.professionalism::after {
     margin-right: -1px;
   }
+
+  &:hover:not(:disabled) {
+    width: 290px;
+    padding-left: 25px;
+  }
+
+  &.quality {
+    background-image: url('./assets/FrontPromo/promo-1.jpg');
+  }
+
+  &.diploma {
+    background-image: url('./assets/FrontPromo/promo-2.jpg');
+  }
+
+  &.professionalism {
+    background-image: url('./assets/FrontPromo/promo-3.jpg');
+  }
+}
+
+.promoTitle {
+  display: block;
+  padding: 25px 0 3px;
+  font-size: 19px;
+  line-height: 18px;
+  color: #f69a0b;
+  text-transform: uppercase;
+}
+
+.promoText {
+  display: block;
+  width: 226px;
+  margin-top: -20px;
+  font-size: 13px;
+  color: #7fa1be;
 }

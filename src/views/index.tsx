@@ -1,64 +1,55 @@
+import { ActionLink } from 'components/ActionLink'
 import FrontAction from 'components/FrontAction'
 import FrontPromo from 'components/FrontPromo'
-import { ActionLink } from 'components/ActionLink'
 import FrontOpinions from 'components/FrontOpinions'
 import FrontNews from 'components/FrontNews'
 import FrontPhotos from 'components/FrontPhotos'
+import styles from './index.module.scss'
 
 export default () => {
   return (
     <>
-      <link
-        rel="stylesheet"
-        href="/modules/mod_icetabs/themes/default-white/assets/style.css?v1"
-      />
-      <link
-        rel="stylesheet"
-        href="/modules/mod_icetabs/themes/default-black/assets/style.css?v1"
-      />
-
-      <div id="front_main_wrapper">
+      <div className={styles.main}>
         <FrontPromo />
-        <div id="front_info">
-          <h1 className="title block center">
-            «Почни життя з якісної освіти!»
-          </h1>
-          <p>
+
+        <div id="front_info" className={styles.intro}>
+          <h1 className={styles.introTitle}>«Почни життя з якісної освіти!»</h1>
+          <p className={styles.introText}>
             Успішна кар'єра починається з якісного навчання. Всіх наших
             випускників об'єднує їх одна досягнута Мета: Висока зарплата,
             Високий рівень життя, Комфорт, Безпека!
           </p>
-          <p>
+          <p className={styles.introText}>
             Забезпечення всіх умов для здобуття молоддю якісної освіти є одним
             із пріоритетів нашого університету!
           </p>
-          <p>
+          <p className={styles.introText}>
             Є чудовий вислів у В. О. Сухомлинського : «Ми маємо справу з
             найскладнішим, неоціненним, найдорожчим, що є у житті - з людиною.
             Від нас, від нашого вміння, майстерності, мистецтва, мудрості
             залежить її життя, здоров’я, розум, характер, воля, громадянське й
             інтелектуальне обличчя».
           </p>
-          <p>
+          <p className={styles.introText}>
             Головна мета ПІБ МНТУ - створити умови для розвитку та
             самореалізації кожної особистості як громадянина України, формувати
             покоління, здатне навчатися впродовж життя, створювати й розвивати
             цінності громадянського суспільства.
             <br />А це можливо лише при умові якісної освіти.
           </p>
-          <p>
+          <p className={styles.introText}>
             Ви зараз знаходитесь на надзвичайно важливому етапі вашого
             самостійного життя - виборі майбутньої професії.
           </p>
           <ActionLink
             variant="compact"
-            className="button block"
+            className={styles.aboutButton}
             href="/pib/about"
             title="Дізнатися більше про ПІБ МНТУ"
           >
             Дізнатися більше
           </ActionLink>
-          <p className="bold italic">
+          <p className={`${styles.introText} ${styles.motto}`}>
             Тож зробіть правильний вибір!
             <br />
             Обирайте навчання в Полтавському інституті бізнесу
@@ -73,8 +64,7 @@ export default () => {
       <FrontOpinions />
 
       <FrontAction />
-
-      <div id="front_news">
+      <div id="front_news" className={styles.news}>
         <FrontNews />
         <FrontPhotos />
       </div>

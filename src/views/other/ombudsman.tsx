@@ -1,5 +1,6 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Студентське самоврядування"
 
+import { PageHeader } from 'components/PageHeader'
 import { WithSidebar } from 'components/WithSidebar'
 import { PersonCards } from 'components/other/PersonCards'
 
@@ -13,9 +14,7 @@ const PERSONS = [
 export default () => {
   return (
     <WithSidebar shouldShowSidebar={true}>
-      <div id="page-header">
-        <h1 className="text">Офіс студентського омбудсмена</h1>
-      </div>
+      <PageHeader>Офіс студентського омбудсмена</PageHeader>
 
       <h2>Поточный склад</h2>
 

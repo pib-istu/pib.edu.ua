@@ -1,5 +1,45 @@
+@use 'chevron';
 @use 'photoFrame';
 
+.root {
+  position: relative;
+  width: 975px;
+  height: 135px;
+  padding: 28px 0 29px;
+  margin: 0 auto;
+}
+
+.header {
+  float: left;
+  width: 135px;
+  height: 105px;
+  padding-top: 30px;
+  margin: 0 10px 0 33px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 37px;
+  color: #fff;
+  text-align: center;
+}
+
+.link {
+  padding-right: 10px;
+  font-size: 14px;
+  color: #fbd291;
+  text-decoration: none;
+
+  @include chevron.link;
+
+  &:hover:not(:disabled),
+  &:focus {
+    color: #fff;
+  }
+}
+
 .photo {
+  float: left;
+  width: 121px;
+  padding: 11px 17px 7px;
+
   @include photoFrame.thumbnail;
 }

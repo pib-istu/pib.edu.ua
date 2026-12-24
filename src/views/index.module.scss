@@ -1,0 +1,53 @@
+.main {
+  position: relative;
+  width: 975px;
+  height: 520px;
+  margin: 0 auto;
+}
+
+// Introduction
+// ============
+
+.intro {
+  position: absolute;
+  top: 90px;
+  right: 58px;
+  width: 862px;
+  height: 297px;
+}
+
+.introTitle {
+  padding: 10px 0 5px;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 25px;
+  color: #fbd291;
+  text-align: center;
+}
+
+.introText {
+  padding: 0;
+  margin: 8px;
+  font-size: 15px;
+  line-height: 20px;
+  color: #bed5e9;
+
+  &.motto {
+    padding: 15px 0;
+    font-size: 17px;
+    font-style: italic;
+    font-weight: 700;
+  }
+}
+
+.aboutButton {
+  float: right;
+  margin-top: 37px;
+}
+
+// News and photos
+// ===============
+
+.news {
+  background: url('../assets/backgrounds/bottom-fade.jpg') bottom repeat-x;
+}

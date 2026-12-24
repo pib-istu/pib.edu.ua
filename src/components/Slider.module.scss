@@ -1,0 +1,38 @@
+.root {
+  position: relative;
+  height: 100%;
+  overflow: auto;
+
+  // Otherwise it would flash before the script starts
+  scrollbar-width: none;
+
+  @media (scripting: none) {
+    scrollbar-width: auto;
+  }
+
+  &[data-is-started] {
+    overflow: hidden;
+
+    // Focus and scripts can still scroll `hidden`, and inactive slides are next to the frame.
+    // Apart from it, because the build drops a repeated property that older browsers need
+    @supports (overflow: clip) {
+      overflow: clip;
+    }
+  }
+}
+
+.slide {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+
+  // The script shows it while it moves
+  &[data-is-inactive] {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+
+    // Outside of the frame, because transitions of links inside delay the `visibility` that they inherit
+    transform: translateX(100%);
+  }
+}

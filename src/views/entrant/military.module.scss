@@ -1,0 +1,53 @@
+@mixin frame {
+  background-image: url('../../assets/backgrounds/overlay-37.jpg');
+  border-radius: 3px;
+
+  &:hover {
+    background-image: url('../../assets/backgrounds/overlay-63.jpg');
+  }
+}
+
+.photo {
+  @include frame;
+
+  float: left;
+  padding: 5px;
+  margin: 0 20px 15px 0;
+}
+
+.training {
+  // Below the photo
+  clear: both;
+}
+
+.requirements {
+  padding: 15px 15px 0;
+  margin: 5px 0 25px;
+  background-image: url('../../assets/backgrounds/overlay-37.jpg');
+  border-radius: 3px;
+}
+
+.requirementList {
+  padding: 10px 0 10px 20px;
+}
+
+.link {
+  text-decoration: none;
+}
+
+.portrait {
+  @include frame;
+
+  float: right;
+  width: 250px;
+  padding: 5px 5px 0;
+  margin: 15px 0 15px 20px;
+}
+
+.caption {
+  display: block;
+  padding: 5px 5px 0;
+  font-size: 12px;
+  color: #4d76a4;
+  text-align: center;
+}

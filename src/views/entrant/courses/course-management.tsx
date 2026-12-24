@@ -1,27 +1,19 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Менеджмент"
 
+import { Course } from 'components/Course'
+import { PageHeader } from 'components/PageHeader'
+import { SectionHeading } from 'components/SectionHeading'
 import { WithSidebar } from 'components/WithSidebar'
 import ReadyBanner from 'components/ReadyBanner'
 import ReadyBanner2 from 'components/ReadyBanner2'
+import illustration from '../../assets/courses/management.jpg?url'
 
 export default () => {
   return (
     <WithSidebar shouldShowSidebar={true}>
-      <div id="page-header">
-        <h1 className="text">Менеджмент </h1>
-      </div>
-      <div id="pib-spec">
-        <ul className="course">
-          <li className="course float-left bold center">напрям:</li>
-          <li className="desc float-left center">Менеджмент</li>
-        </ul>
-        <ul className="spec">
-          <li className="top_course_image_wrapper">
-            <img src="/../assets/pib/img/universal_pictures/4.jpg" alt="" />
-          </li>
-        </ul>
-        <div className="clear-both" />
-        <p className="first">
+      <PageHeader>Менеджмент </PageHeader>
+      <Course name="Менеджмент" imageSrc={illustration}>
+        <p>
           <span className="bold">
             Підготовка студентів за спеціальністю «Менеджмент»{' '}
           </span>
@@ -31,9 +23,9 @@ export default () => {
           соціальної активізації праці в умовах конкуренції та ринкових відносин
           в підприємствах різних форм господарювання
         </p>
-        <h2 className="dashed bg gold">
+        <SectionHeading>
           Сучасний менеджер здатний виконувати ряд виробничих функцій:
-        </h2>
+        </SectionHeading>
         <ul className="list-dots">
           <li>
             управлінець, наділений владою, що керує великим колективом людей;
@@ -69,7 +61,7 @@ export default () => {
             організаційну культуру організації.
           </li>
         </ul>
-      </div>
+      </Course>
 
       <ReadyBanner2 />
       <ReadyBanner />

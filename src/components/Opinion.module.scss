@@ -1,0 +1,68 @@
+.root {
+  // Keeps margins inside
+  display: flow-root;
+}
+
+.photo {
+  float: right;
+  width: 149px;
+  height: 199px;
+  padding: 4px;
+  margin-left: 16px;
+  background: url('./assets/Opinion/photo-shadow.jpg') no-repeat;
+}
+
+.bubble {
+  padding-right: 13px;
+  margin-top: 4px;
+  overflow: auto;
+}
+
+.wrapper {
+  position: relative;
+  padding-block: 10px;
+  border-radius: 10px;
+  background: url('../assets/backgrounds/bubble.jpg') 10px 0;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 100%;
+    top: 32px;
+    width: 13px;
+    height: 17px;
+    background: inherit;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+}
+
+.content {
+  padding: 3px 14px 0 8px;
+  overflow: hidden;
+
+  // Restart the grain at the text edge, as in the original inset.
+  background-image: url('../assets/backgrounds/bubble.jpg');
+
+  // Paragraphs come from the outside
+  p {
+    font-size: 16px;
+    font-style: italic;
+    color: #e9f0f5;
+
+    .isCompact & {
+      padding-left: 5px;
+      line-height: 18px;
+    }
+  }
+}
+
+.author {
+  float: right;
+  padding-top: 12px;
+  margin-right: 21px;
+  line-height: 15px;
+}
+
+.end {
+  clear: both;
+}

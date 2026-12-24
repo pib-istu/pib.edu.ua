@@ -2,6 +2,7 @@ import type { Config } from 'stylelint'
 
 export default {
   extends: 'stylelint-config-standard-scss',
+  plugins: ['./stylelint/statePlacement.ts'],
 
   // The project may have no styles in `src/`
   allowEmptyInput: true,
@@ -9,12 +10,7 @@ export default {
   // Fails on disable comments that no longer suppress anything
   reportNeedlessDisables: true,
 
-  ignoreFiles: [
-    // Legacy styles, copied to the site as they are
-    'public/**',
-    'dist/**',
-    'storybook-static/**',
-  ],
+  ignoreFiles: ['public/**', 'dist/**', 'storybook-static/**'],
 
   rules: {
     // ======================================
@@ -42,7 +38,7 @@ export default {
 
     // Reports unrelated selectors that never match the same element
     'no-descending-specificity': null,
-    // Class names of CSS Modules are camelCase, legacy ones are kebab-case and snake_case
+    // Class names of CSS Modules are camelCase, and those of plain content in `global.scss` are kebab-case
     'selector-class-pattern': null,
     // Same convention as class names of CSS Modules
     'keyframes-name-pattern': [
@@ -64,10 +60,11 @@ export default {
     'selector-max-id': 0,
     'selector-max-universal': 0,
     'selector-max-attribute': 1,
-    // :hover:not(:disabled) counts as three pseudo-classes
+    // `:hover:not(:disabled)` counts as three
     'selector-max-pseudo-class': 3,
     // Keeps selectors flat
     'selector-max-compound-selectors': 3,
+    'pib/state-placement': true,
     'selector-no-qualifying-type': true,
     'max-nesting-depth': [
       3,

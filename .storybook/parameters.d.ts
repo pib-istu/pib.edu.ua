@@ -6,8 +6,8 @@ declare module 'storybook/internal/types' {
     readonly site?: {
       /** Path of the page around the component, as in `PathnameContext` */
       readonly pathname?: string
-      /** Imports `<Component>.client.ts`. Legacy scripts load before it, as on the site */
-      readonly clientScript?: () => Promise<unknown>
+      /** Runs `src/client.ts` after the component renders, as on the site */
+      readonly hasClientScript?: boolean
     }
   }
 }

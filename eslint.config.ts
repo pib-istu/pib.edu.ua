@@ -79,6 +79,21 @@ export default defineConfig(
         { blankLine: 'always', prev: ['const', 'let'], next: '*' },
         { blankLine: 'any', prev: ['const', 'let'], next: ['const', 'let'] },
       ],
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector:
+            ':matches(ImportDeclaration, ImportExpression, ExportNamedDeclaration, ExportAllDeclaration)[source.value=/\\.(?:avif|gif|jpe?g|png|svg|webp)$/i]',
+          message:
+            "Add `?url` to the image path: `import logo from './logo.png?url'`. Without it Astro gives an object instead of a URL.",
+        },
+        {
+          selector:
+            "CallExpression[callee.property.name='glob']:has(Literal[value=/\\/assets\\//]):not(:has(Property[key.name='query'] > Literal[value='?url']))",
+          message:
+            "Add `query: '?url'` to the glob of images. Without it Astro gives objects instead of URLs.",
+        },
+      ],
       '@typescript-eslint/consistent-type-exports': [
         'error',
         { fixMixedExportsWithInlineTypeSpecifier: true },
@@ -108,14 +123,11 @@ export default defineConfig(
   },
 
   {
-    // Legacy scripts and styles rely on `href="#"`, links without `href` and empty `<a id>` anchors
+    // Links to `#`, links without `href` and empty `<a id>` anchors
     // @todo Remove files from both lists once their legacy markup is replaced
     files: [
-      'src/components/{HeaderPseudo,Nav,NavSide}.tsx',
-      'src/components/entrant/entrance/EntranceSection[1-3].tsx',
-      'src/views/{contact,index,pib}.tsx',
-      'src/views/{business-college,entrant}/entrance.tsx',
-      'src/views/business-college/about.tsx',
+      'src/components/{Nav,NavSide}.tsx',
+      'src/views/{contact,index}.tsx',
       'src/views/home/reviews.tsx',
       'src/views/pib/{about,benefits}.tsx',
     ],
@@ -125,8 +137,7 @@ export default defineConfig(
   },
   {
     files: [
-      'src/views/{contact,pib}.tsx',
-      'src/views/business-college/about.tsx',
+      'src/views/contact.tsx',
       'src/views/home/reviews.tsx',
       'src/views/pib/{about,benefits}.tsx',
     ],

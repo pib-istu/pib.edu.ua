@@ -1,24 +1,34 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { userEvent } from 'storybook/test'
 
+import { forceHover } from '../../.storybook/play'
+import homeStyles from '../views/index.module.scss'
 import FrontPhotos from './FrontPhotos'
 
 const meta = {
   component: FrontPhotos,
+  decorators: [
+    // As on the home page
+    (Story) => (
+      <div className={homeStyles.news}>
+        <Story />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof FrontPhotos>
 
 export default meta
+
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {}
 
 export const Hover: Story = {
-  play: async ({ canvas }) => {
+  play: ({ canvas }) => {
     const link = canvas.getAllByRole('link')[1]
 
     if (!link) throw new Error('Second link missing')
 
-    await userEvent.hover(link)
+    forceHover(link)
   },
 }
 export const Focus: Story = {

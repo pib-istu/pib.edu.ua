@@ -1,14 +1,14 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Про ПІБ МНТУ"
 
+import { PageHeader } from 'components/PageHeader'
 import { WithSidebar } from 'components/WithSidebar'
 import ReadyBanner from 'components/ReadyBanner'
+import styles from './about.module.scss'
 
 export default () => {
   return (
     <WithSidebar shouldShowSidebar={true}>
-      <div id="page-header">
-        <h1 className="text">Про ПІБ МНТУ </h1>
-      </div>
+      <PageHeader>Про ПІБ МНТУ </PageHeader>
       <p>
         <span className="bold">МНТУ сьогодні</span> - це:
       </p>
@@ -101,7 +101,7 @@ export default () => {
         вищої школи, традицій європейського гуманізму.
       </p>
       <a id="history" />
-      <h2 className="dashed gold">Історія ПІБ МНТУ</h2>
+      <h2 className={styles.historyTitle}>Історія ПІБ МНТУ</h2>
       <p>
         <span className="bold italic">8 листопада 1992 року</span> на
         організаційних зборах учасниками, а саме: Київським політехнічним
@@ -183,7 +183,7 @@ export default () => {
           <span className="italic"> (1999 рік)</span>.
         </li>
       </ul>
-      <div className="pib-about last" />
+      <div className={styles.end} />
 
       <ReadyBanner />
     </WithSidebar>

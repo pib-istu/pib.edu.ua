@@ -1,9 +1,11 @@
 // The stitch wraps the 51px tab and meets the vertical page seam at both ends.
-$stitch: url('./nav-stitch.svg') right center no-repeat border-box;
-$stripe: url('./nav-chevron.svg') right 2px center no-repeat border-box;
+$stitch: url('./assets/NavSide/nav-stitch.svg') right center no-repeat
+  border-box;
+$stripe: url('./assets/NavSide/nav-chevron.svg') right 2px center no-repeat
+  border-box;
 
 // Neutral grain sampled from the original tab, with the lighting removed.
-$grain: url('./grain.png') 3px 0 content-box;
+$grain: url('../assets/backgrounds/grain.png') 3px 0 content-box;
 $bevel: linear-gradient(to right, rgb(55 127 224 / 10%) 2px, transparent 2px)
   content-box;
 $light: radial-gradient(
@@ -13,103 +15,156 @@ $light: radial-gradient(
     transparent 100%
   )
   content-box;
+$width: 314px;
 
-.root > li {
-  // Only top-level entries extend beyond the menu's right edge.
-  > ul > li > .link {
-    position: relative;
-    isolation: isolate;
+.root {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: $width;
+  height: 100%;
+  background: url('./assets/NavSide/bottom.jpg') bottom left no-repeat;
+}
+
+.menu {
+  width: $width;
+  padding-top: 15px;
+  background: url('./assets/NavSide/top.jpg') top left no-repeat;
+}
+
+.submenu {
+  padding: 0 0 10px 7px;
+}
+
+.separator {
+  display: block;
+  margin: 5px;
+}
+
+// Only the pages of a section are visible
+.sectionLink {
+  display: none;
+}
+
+.link {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  height: 37px;
+  padding: 14px 30px 0 22px;
+  font-size: 14px;
+  color: #92b9e2;
+  text-decoration: none;
+
+  &:hover:not(:disabled),
+  &:focus {
+    color: #fff;
+  }
+
+  .isActive > & {
+    font-weight: 700;
+    color: #fff;
+  }
+
+  &::before,
+  .isActive > &::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 1px;
+    border-block: 1px solid transparent;
+    padding: 1px;
+    border-radius: 7px 0 0 7px;
+    clip-path: polygon(
+      0 0,
+      calc(100% - 25px) 0,
+      100% 25px,
+      100% 26px,
+      calc(100% - 25px) 100%,
+      0 100%
+    );
+    opacity: 0;
+    transition: opacity 120ms ease-in-out;
+  }
+
+  &::before {
+    background:
+      $stitch,
+      $grain,
+      $bevel,
+      linear-gradient(
+          #174787 2px,
+          #14335f 2px,
+          #10294d 24%,
+          #0d213a 50%,
+          #0d2039 90%,
+          #0e2440 calc(100% - 2px)
+        )
+        content-box,
+      #060e16 padding-box;
+    background-blend-mode:
+      normal, overlay, normal, normal, normal, normal, normal;
+  }
+
+  .isActive > &::before {
+    background:
+      $stitch,
+      $grain,
+      $stripe,
+      $bevel,
+      $light,
+      linear-gradient(
+          #1e508b 2px,
+          #193b6c 2px,
+          #143056 24%,
+          #102541 50%,
+          #10243c 78%,
+          #0f2139 94%,
+          #10243f calc(100% - 2px)
+        )
+        content-box,
+      #060e16 padding-box;
+  }
+
+  // A second pass brings out the same bright grains while the light fades in.
+  .isActive > &::after {
+    background:
+      $stitch,
+      $grain,
+      $grain,
+      $stripe,
+      $bevel,
+      $light,
+      linear-gradient(
+          #226ac4 2px,
+          #1b448c 2px,
+          #16366b 24%,
+          #10284c 50%,
+          #112747 78%,
+          #0f2443 90%,
+          #10294d calc(100% - 2px)
+        )
+        content-box,
+      #050c12 padding-box;
+    background-blend-mode:
+      normal, overlay, soft-light, screen, normal, normal, normal, normal;
+  }
+
+  &:hover:not(:disabled)::before,
+  &:focus::before,
+  .isActive > &::before,
+  .isActive > &:hover:not(:disabled)::after,
+  .isActive > &:focus::after {
+    opacity: 1;
+  }
+
+  .submenu & {
+    height: auto;
+    padding: 10px 40px 0 25px;
 
     &::before,
-    &.active::after {
-      content: '';
-      position: absolute;
-      z-index: -1;
-      inset: 0 0 0 1px;
-      border-block: 1px solid transparent;
-      padding: 1px;
-      border-radius: 7px 0 0 7px;
-      clip-path: polygon(
-        0 0,
-        calc(100% - 25px) 0,
-        100% 25px,
-        100% 26px,
-        calc(100% - 25px) 100%,
-        0 100%
-      );
-      opacity: 0;
-      transition: opacity 120ms ease-in-out;
-    }
-
-    &::before {
-      background:
-        $stitch,
-        $grain,
-        $bevel,
-        linear-gradient(
-            #174787 2px,
-            #14335f 2px,
-            #10294d 24%,
-            #0d213a 50%,
-            #0d2039 90%,
-            #0e2440 calc(100% - 2px)
-          )
-          content-box,
-        #060e16 padding-box;
-      background-blend-mode:
-        normal, overlay, normal, normal, normal, normal, normal;
-    }
-
-    &.active::before {
-      background:
-        $stitch,
-        $grain,
-        $stripe,
-        $bevel,
-        $light,
-        linear-gradient(
-            #1e508b 2px,
-            #193b6c 2px,
-            #143056 24%,
-            #102541 50%,
-            #10243c 78%,
-            #0f2139 94%,
-            #10243f calc(100% - 2px)
-          )
-          content-box,
-        #060e16 padding-box;
-    }
-
-    // A second pass brings out the same bright grains while the light fades in.
-    &.active::after {
-      background:
-        $stitch,
-        $grain,
-        $grain,
-        $stripe,
-        $bevel,
-        $light,
-        linear-gradient(
-            #226ac4 2px,
-            #1b448c 2px,
-            #16366b 24%,
-            #10284c 50%,
-            #112747 78%,
-            #0f2443 90%,
-            #10294d calc(100% - 2px)
-          )
-          content-box,
-        #050c12 padding-box;
-      background-blend-mode:
-        normal, overlay, soft-light, screen, normal, normal, normal, normal;
-    }
-
-    &:hover:not(:disabled)::before,
-    &:focus::before,
-    &.active::before,
-    &.active:hover:not(:disabled)::after,
-    &.active:focus::after {
-      opacity: 1;
+    &::after {
+      display: none;
     }
   }
 }

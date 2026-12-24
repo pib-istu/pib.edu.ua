@@ -1,96 +1,86 @@
-import clsx from 'clsx'
-import type { FC, HTMLAttributes } from 'react'
+import type { FC, ReactNode } from 'react'
 
-import chevron from './Chevron.module.scss'
+import admission2025Image from './assets/FrontTeaser/admission-2025.png?url'
+import admission2025StepsImage from './assets/FrontTeaser/admission-2025-steps.png?url'
+import admissionWithoutZnoImage from './assets/FrontTeaser/admission-without-zno.jpg?url'
+import businessCollegeImage from './assets/FrontTeaser/business-college.jpg?url'
+import military2023Image from './assets/FrontTeaser/military-2023.png?url'
+import { Slide, Slider } from './Slider'
 import styles from './FrontTeaser.module.scss'
 
-interface NavItemProps {
+interface TeaserButtonProps {
   imageSrc: string
   heading: string
+  isCurrent: boolean
   shouldUseSingleLine?: boolean
 }
 
-const NavItem: FC<NavItemProps> = ({
+const TeaserButton: FC<TeaserButtonProps> = ({
   imageSrc,
   heading,
+  isCurrent,
   shouldUseSingleLine = true,
 }) => {
   return (
-    <li className={styles.row} style={{ width: '322px', height: '74px' }}>
-      <div>
-        <img
-          width="88"
-          height="50"
-          style={{ objectFit: 'cover' }}
-          src={imageSrc}
-          alt=""
-        />
-        <h4
-          className={`ice-title ${shouldUseSingleLine ? 'singleline' : 'doubleline'}`}
-        >
-          {heading}
-        </h4>
-      </div>
-    </li>
+    <button
+      type="button"
+      className={styles.button}
+      aria-current={isCurrent}
+      data-teaser-button
+    >
+      <img className={styles.preview} src={imageSrc} alt="" />
+      <span
+        className={`${styles.buttonTitle} ${shouldUseSingleLine ? styles.isSingleLine : ''}`}
+      >
+        {heading}
+      </span>
+    </button>
   )
 }
 
-interface ItemProps extends HTMLAttributes<HTMLDivElement> {
+interface TeaserProps {
   url: string
   heading: string
   imageSrc: string
   target?: string
+  children?: ReactNode
 }
 
-const Item: FC<ItemProps> = ({
+const Teaser: FC<TeaserProps> = ({
   url,
   imageSrc,
   heading,
   target,
   children,
-  ...props
 }) => {
   return (
-    <div className="ice-main-item" {...props}>
-      <div className="ice-description">
-        <a className="ice-readmore" target={target} href={url} title={heading}>
-          <img
-            width="615"
-            height="353"
-            style={{ objectFit: 'cover' }}
-            src={imageSrc}
-            alt=""
-          />
-        </a>
-        <a
-          className="ice-description-inside block center"
-          target={target}
-          href={url}
-        >
-          <h3 className="ice-title dashed gold">{heading}</h3>
-          {children}
-          <span className={clsx('ice-readmore', chevron.root, chevron.white)}>
-            Дізнатися&nbsp;більше
-          </span>
-        </a>
-      </div>
-    </div>
+    <Slide>
+      <a target={target} href={url} title={heading}>
+        <img className={styles.picture} src={imageSrc} alt="" />
+      </a>
+      <a className={styles.description} target={target} href={url}>
+        <h3 className={styles.title}>{heading}</h3>
+        {children}
+        <span className={styles.more}>Дізнатися&nbsp;більше</span>
+      </a>
+    </Slide>
   )
 }
 
+/** The list next to the slides has room for five */
 const TEASERS = [
   {
     heading: 'Вступ 2025',
-    url: '/images/hero/вступ-2025.png',
+    url: admission2025Image,
     target: '_blank',
-    imageSrc: '/images/hero/вступ-2025.png',
+    imageSrc: admission2025Image,
     children: null,
   },
   {
     heading: '6 кроків для вступу',
-    url: '/images/hero/вступ-2025-кроки.png',
+    url: admission2025StepsImage,
     target: '_blank',
-    imageSrc: '/images/hero/вступ-2025-кроки.png',
+    imageSrc: admission2025StepsImage,
     shouldUseSingleLine: false,
   },
   // Вступ без ЗНО
@@ -100,17 +90,19 @@ const TEASERS = [
     heading: 'Вступ без ЗНО',
     url: '/images/hero/ФПБК%20ВСТУП%20БЕЗ%20%20ЗНО.doc',
     target: '_blank',
-    imageSrc: '/images/hero/1.jpg',
+    imageSrc: admissionWithoutZnoImage,
     children: (
-      <p>Перелік спеціальностей та умов за яких можливий вступ без ЗНО</p>
+      <p className={styles.text}>
+        Перелік спеціальностей та умов за яких можливий вступ без ЗНО
+      </p>
     ),
   },
   {
     heading: 'Полтавський бізнес-коледж',
     url: '/business-college/about',
-    imageSrc: '/images/hero/business-college.jpg',
+    imageSrc: businessCollegeImage,
     children: (
-      <p>
+      <p className={styles.text}>
         Запрошуємо на навчання випускників 9-х, 11-х класів до бізнес-коледжу із
         зарахування на III курс ПІБ МНТУ після закінчення
       </p>
@@ -130,38 +122,34 @@ const TEASERS = [
   // <p>Унікальна спеціалізація для випускників духовних навчальних закладів та осіб, які бажають отримати вищу освіту</p>
   {
     heading: 'Військова кафедра',
-    url: '/images/hero/military-2023.png',
+    url: military2023Image,
     target: '_blank',
-    imageSrc: '/images/hero/military-2023.png',
+    imageSrc: military2023Image,
     children: null,
   },
 ]
 
 export default () => {
   return (
-    <div id="front_header_teaser" className={styles.root}>
-      <div
-        id="icetabs92"
-        className="ice-tabs-black ice-right-sl-black clearfix"
-        style={{ height: '370px', width: 'auto' }}
-      >
-        <div className="ice-navigator-wrapper">
-          <div
-            className="ice-navigator-outer"
-            style={{ width: '322px', height: '370px' }}
-          >
-            <ul className="ice-navigator">
-              {TEASERS.map((t) => (
-                <NavItem {...t} />
-              ))}
-            </ul>
-          </div>
-        </div>
-        <div className="ice-main-wapper">
-          {TEASERS.map((t, i) => (
-            <Item {...t} style={i === 0 ? { display: 'block' } : undefined} />
+    <div className={styles.root} data-teaser>
+      <ul className={styles.list}>
+        {TEASERS.map(({ heading, imageSrc, shouldUseSingleLine }, index) => (
+          <li key={heading}>
+            <TeaserButton
+              heading={heading}
+              imageSrc={imageSrc}
+              shouldUseSingleLine={shouldUseSingleLine}
+              isCurrent={index === 0}
+            />
+          </li>
+        ))}
+      </ul>
+      <div className={styles.slides}>
+        <Slider>
+          {TEASERS.map(({ shouldUseSingleLine: _, ...teaser }) => (
+            <Teaser key={teaser.heading} {...teaser} />
           ))}
-        </div>
+        </Slider>
       </div>
     </div>
   )

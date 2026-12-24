@@ -14,9 +14,9 @@
     "src/middleware.ts",
     "src/client.ts",
     "src/**/*.client.ts",
-    "src/legacy.d.ts",
     "src/**/*.test.ts",
     "src/**/*.test.tsx",
-    "src/**/*.stories.tsx"
+    "src/**/*.stories.tsx",
+    "src/**/*.fixtures.ts"
   ]
 }

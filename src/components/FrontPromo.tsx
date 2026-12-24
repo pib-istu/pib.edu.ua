@@ -1,46 +1,47 @@
-import clsx from 'clsx'
-
 import styles from './FrontPromo.module.scss'
 
 export default () => (
-  <ul className="front_promo">
-    <li>
+  <ul className={styles.root}>
+    <li className={styles.promoItem}>
       <a
-        className={clsx('slot_1', styles.root, styles.first)}
+        className={`${styles.promoLink} ${styles.quality}`}
         href="/pib/benefits/#anchor1"
       >
-        <span className="front_promo_title_double">
+        <span className={styles.promoTitle}>
           Якість та
           <br />
           досвід
         </span>
         <br />
-        <span className="front_promo_sub">
+        <span className={styles.promoText}>
           Успішно надаємо якісну освіту вже понад 20-ть років
         </span>
       </a>
     </li>
-    <li>
-      <a className={clsx('slot_2', styles.root)} href="/pib/benefits/#anchor2">
-        <span className="front_promo_title_double">
+    <li className={styles.promoItem}>
+      <a
+        className={`${styles.promoLink} ${styles.diploma}`}
+        href="/pib/benefits/#anchor2"
+      >
+        <span className={styles.promoTitle}>
           Диплом
           <br />
           міжнародного зразка
         </span>
         <br />
-        <span className="front_promo_sub">
+        <span className={styles.promoText}>
           Відкрийте для себе шлях закордон з дипломом МНТУ
         </span>
       </a>
     </li>
-    <li>
+    <li className={styles.promoItem}>
       <a
-        className={clsx('slot_3', styles.root, styles.last)}
+        className={`${styles.promoLink} ${styles.professionalism}`}
         href="/pib/benefits/#anchor3"
       >
-        <span className="front_promo_title_double">Професіоналізм</span>
+        <span className={styles.promoTitle}>Професіоналізм</span>
         <br />
-        <span className="front_promo_sub">
+        <span className={styles.promoText}>
           Ми знаємо як зробити так, щоб наші випускники стали найкращими
         </span>
       </a>

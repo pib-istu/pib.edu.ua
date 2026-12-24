@@ -1,0 +1,28 @@
+// Frame that appears around a photo on hover
+
+.root {
+  box-sizing: border-box;
+  padding: 1px 0 0;
+
+  position: relative;
+  isolation: isolate;
+
+  &:hover:not(:disabled)::before,
+  &:focus::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -2px 0 auto;
+    margin-inline: auto;
+    width: 166px;
+    height: 144px;
+    border-radius: 2px;
+    background-color: #fff;
+    box-shadow:
+      0 0 0 1px #1459e7,
+      0 0 6px 1px #0748a2;
+
+    // The gallery clips the upper edge of the frame at the top of the cell.
+    clip-path: inset(2px -5px -5px);
+  }
+}

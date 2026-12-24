@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { userEvent } from 'storybook/test'
 
+import { forceHover } from '../../.storybook/play'
 import { ActionLink } from './ActionLink'
 
 const meta = {
@@ -36,8 +37,8 @@ export const Wide: Story = {
 
 export const Hover: Story = {
   ...Split,
-  play: async ({ canvas }) => {
-    await userEvent.hover(canvas.getByRole('link'))
+  play: ({ canvas }) => {
+    forceHover(canvas.getByRole('link'))
   },
 }
 export const Focus: Story = {

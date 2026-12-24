@@ -1,4 +1,3 @@
-import clsx from 'clsx'
 import type { FC } from 'react'
 
 import styles from './ActionLink.module.scss'
@@ -16,10 +15,10 @@ export const ActionLink: FC<Props> = ({
   href,
   children,
   title,
-  className,
+  className = '',
 }) => (
   <a
-    className={clsx(styles.root, styles[variant], className)}
+    className={`${styles.root} ${styles[variant]} ${className}`}
     href={href}
     title={title}
     aria-label={title}

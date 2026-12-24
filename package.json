@@ -19,13 +19,14 @@
     "test:unit": "vitest run --project unit",
     "test:unit:watch": "vitest --project unit",
     "test:stories": "vitest run --project storybook",
+    "screenshots:save": "vitest run --mode screenshots --project storybook --update=all",
+    "screenshots:compare": "vitest run --mode screenshots --project storybook --update=none",
     "storybook": "storybook dev --port 6006",
     "build:storybook": "storybook build"
   },
   "dependencies": {
     "@astrojs/react": "7.1.11",
     "astro": "7.5.3",
-    "clsx": "2.1.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "zod": "4.6.7"
@@ -58,6 +59,7 @@
     "jiti": "2.7.0",
     "jsdom": "31.3.0",
     "playwright": "1.66.1",
+    "postcss-selector-parser": "7.2.1",
     "prettier": "3.10.3",
     "prettier-plugin-astro": "1.1.2",
     "sass": "1.109.0",

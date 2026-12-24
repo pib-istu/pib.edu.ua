@@ -1,0 +1,44 @@
+@use '../photoFrame';
+
+$cover-width: 139px;
+
+.root {
+  position: relative;
+  float: left;
+  width: 450px;
+  padding-top: 10px;
+  margin-left: 30px;
+}
+
+.cover {
+  box-sizing: border-box;
+  float: left;
+  width: $cover-width;
+  padding: 7px;
+  line-height: 1;
+  text-align: center;
+
+  @include photoFrame.thumbnail;
+}
+
+.text {
+  padding: 5px 0;
+  margin-right: 5px;
+  margin-left: $cover-width + 20px;
+}
+
+.title {
+  margin: 5px;
+  font-size: 20px;
+  color: #fbd291;
+
+  &:hover:not(:disabled),
+  &:focus {
+    color: #fff;
+    text-decoration: none;
+  }
+}
+
+.count {
+  font-size: 12px;
+}

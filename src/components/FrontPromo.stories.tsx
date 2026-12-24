@@ -1,16 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect, userEvent } from 'storybook/test'
+import { expect } from 'storybook/test'
 
+import { forceHover } from '../../.storybook/play'
 import FrontPromo from './FrontPromo'
 
 const meta = {
   component: FrontPromo,
   decorators: [
     (Story) => (
-      <div style={{ paddingTop: 65 }}>
-        <div id="front_main_wrapper">
-          <Story />
-        </div>
+      <div style={{ position: 'relative', width: 975, top: 65, height: 244 }}>
+        <Story />
       </div>
     ),
   ],
@@ -22,8 +21,8 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {}
 
 export const Hover: Story = {
-  play: async ({ canvas }) => {
-    await userEvent.hover(canvas.getByRole('link', { name: /Диплом/i }))
+  play: ({ canvas }) => {
+    forceHover(canvas.getByRole('link', { name: /Диплом/i }))
   },
 }
 

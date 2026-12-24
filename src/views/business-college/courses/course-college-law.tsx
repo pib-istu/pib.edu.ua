@@ -1,24 +1,15 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Право"
 
+import { Course } from 'components/Course'
+import { PageHeader } from 'components/PageHeader'
 import { WithSidebar } from 'components/WithSidebar'
+import illustration from '../../assets/courses/law.jpg?url'
 
 export default () => (
   <WithSidebar shouldShowSidebar={true}>
-    <div id="page-header">
-      <h1 className="text">Право </h1>
-    </div>
-    <div id="pib-spec">
-      <ul className="course">
-        <li className="course float-left bold center">напрям:</li>
-        <li className="desc float-left center">Право</li>
-      </ul>
-      <ul className="spec">
-        <li className="top_course_image_wrapper">
-          <img src="/../assets/pib/img/universal_pictures/3.jpg" alt="" />
-        </li>
-      </ul>
-      <div className="clear-both" />
-      <p className="first">
+    <PageHeader>Право </PageHeader>
+    <Course name="Право" imageSrc={illustration}>
+      <p>
         <span className="bold">Юри́ст</span> - це одна з найбільш поширених,
         необхідних і високооплачуваних професій у цивілізованому суспільстві.
         Кожному потрібен свій юрист, як і свій лікар.
@@ -42,6 +33,6 @@ export default () => (
         інвестиції, податкове законодавство, закони про банкрутство, тощо.
         Поглиблено вивчаються іноземні мови (англійська, німецька, французька).
       </p>
-    </div>
+    </Course>
   </WithSidebar>
 )

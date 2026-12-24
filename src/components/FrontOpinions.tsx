@@ -1,285 +1,234 @@
-import clsx from 'clsx'
-
-import chevron from './Chevron.module.scss'
+import strukPhoto from '../assets/opinions/V-Struk.jpg?url'
+import shenkoPhoto from '../assets/opinions/R-S-Shenko.jpg?url'
+import lavkaPhoto from '../assets/opinions/I-Lavka.jpg?url'
+import gromikPhoto from '../assets/opinions/Y-Gromik.jpg?url'
+import nechupienkoPhoto from '../assets/opinions/E-Nechupienko.jpg?url'
+import { Opinion } from './Opinion'
+import { Slide, Slider } from './Slider'
 import styles from './FrontOpinions.module.scss'
 
 export default () => {
   return (
     <div id="front_opinions_wrapper" className={styles.root}>
-      <div className="slot1">
-        <div
-          id="icetabs107"
-          className="ice-tabs-white -sl-white"
-          style={{ height: '207px', width: '655px' }}
-        >
-          <div
-            className="ice-main-wapper"
-            style={{ height: '207px', width: '655px' }}
-          >
-            <div
-              className="ice-main-item"
-              style={{ display: 'block', left: '0px', width: '655px' }}
+      <div className={styles.slider} data-opinions>
+        <Slider>
+          <Slide>
+            <Opinion
+              photoSrc={strukPhoto}
+              photoTitle="Вячеслав Стрюк, начальник відділення ПАТ «КБ «ГЛОБУС»"
+              photoAlt="Вячеслав Стрюк, начальник відділення ПАТ «КБ «ГЛОБУС»"
+              isCompact
+              author={
+                <>
+                  -&nbsp;Вячеслав Стрюк,
+                  <br />
+                  &nbsp; начальник відділення ПАТ «КБ «ГЛОБУС»
+                </>
+              }
             >
-              <div className="opinions_photo">
-                <img
-                  src="/images/opinions/V-Struk.jpg"
-                  title="Вячеслав Стрюк, начальник відділення ПАТ «КБ «ГЛОБУС»"
-                  alt="Вячеслав Стрюк, начальник відділення ПАТ «КБ «ГЛОБУС»"
-                />
-              </div>
-              <div className="opinions">
-                <div className={styles.bubble}>
-                  <div className="opinions_content">
-                    <div className="opinions_quote">“</div>
-                    <p
-                      style={{
-                        fontSize: '14px',
-                        lineHeight: '14px',
-                        paddingBottom: '5px',
-                      }}
-                    >
-                      Мабуть кожен випускник ПІБ МНТУ може бути гордий тим, що
-                      навчався тут і отримав знання, які допомогли у творчому
-                      становленні в житті.
-                    </p>
-                    <p
-                      style={{
-                        fontSize: '14px',
-                        lineHeight: '14px',
-                        paddingBottom: '5px',
-                      }}
-                    >
-                      Для мене освіта, здобута в ПІБ МНТУ, забезпечила блискучий
-                      старт для подальшої кар’єри. Високий рівень теоретичних
-                      знань і практичні навички полегшили роботу та забезпечили
-                      швидкий професійний ріст. Я дуже вдячний викладачам ПІБ
-                      МНТУ за професіоналізм, наполегливість, терпіння, вміння
-                      зацікавити студентів, дати їм знання і навчити працювати!
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="opinions_author">
-                -&nbsp;Вячеслав Стрюк,
-                <br />
-                &nbsp; начальник відділення ПАТ «КБ «ГЛОБУС»
-              </div>
-              <div className="clear-both" />
-            </div>
-            <div
-              className="ice-main-item"
-              style={{ left: '655px', width: '655px', display: 'block' }}
+              <p
+                style={{
+                  fontSize: '14px',
+                  lineHeight: '14px',
+                  paddingBottom: '5px',
+                }}
+              >
+                Мабуть кожен випускник ПІБ МНТУ може бути гордий тим, що
+                навчався тут і отримав знання, які допомогли у творчому
+                становленні в житті.
+              </p>
+              <p
+                style={{
+                  fontSize: '14px',
+                  lineHeight: '14px',
+                  paddingBottom: '5px',
+                }}
+              >
+                Для мене освіта, здобута в ПІБ МНТУ, забезпечила блискучий старт
+                для подальшої кар’єри. Високий рівень теоретичних знань і
+                практичні навички полегшили роботу та забезпечили швидкий
+                професійний ріст. Я дуже вдячний викладачам ПІБ МНТУ за
+                професіоналізм, наполегливість, терпіння, вміння зацікавити
+                студентів, дати їм знання і навчити працювати!
+              </p>
+            </Opinion>
+          </Slide>
+          <Slide>
+            <Opinion
+              photoSrc={shenkoPhoto}
+              photoTitle="Іщенко Роман Сергійович, керівник департаменту непрямих продажів Корпорації «SI GROUP»"
+              photoAlt="Іщенко Роман Сергійович, керівник департаменту непрямих продажів Корпорації «SI GROUP»"
+              isCompact
+              author={
+                <>
+                  -&nbsp;Іщенко Роман Сергійович,
+                  <br />
+                  &nbsp; керівник департаменту непрямих продажів Корпорації «SI
+                  GROUP»
+                </>
+              }
             >
-              <div className="opinions_photo">
-                <img
-                  src="/images/opinions/R-S-Shenko.jpg"
-                  title="Іщенко Роман Сергійович, керівник департаменту непрямих продажів Корпорації «SI GROUP»"
-                  alt="Іщенко Роман Сергійович, керівник департаменту непрямих продажів Корпорації «SI GROUP»"
-                />
-              </div>
-              <div className="opinions">
-                <div className={styles.bubble}>
-                  <div className="opinions_content">
-                    <div className="opinions_quote">“</div>
-                    <p style={{ padding: '0px' }}>
-                      Усім, хто є випускником ПІБ МНТУ, хто пов'язаний з ним,
-                      бажаю успіху в досягненні поставленої мети в житті, яка,
-                      безумовно, завжди є позитивною!
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="opinions_author">
-                -&nbsp;Іщенко Роман Сергійович,
-                <br />
-                &nbsp; керівник департаменту непрямих продажів Корпорації «SI
-                GROUP»
-              </div>
-              <div className="clear-both" />
-            </div>
-            <div
-              className="ice-main-item"
-              style={{ left: '655px', width: '655px', display: 'block' }}
+              <p style={{ padding: '0px' }}>
+                Усім, хто є випускником ПІБ МНТУ, хто пов'язаний з ним, бажаю
+                успіху в досягненні поставленої мети в житті, яка, безумовно,
+                завжди є позитивною!
+              </p>
+            </Opinion>
+          </Slide>
+          <Slide>
+            <Opinion
+              photoSrc={lavkaPhoto}
+              photoTitle='Лавка Ірина, ПАТ " Альфа-банк", спеціаліст відділу забезпечення продаж '
+              photoAlt="Лавка Ірина, ПАТ "
+              isCompact
+              author={
+                <>
+                  -&nbsp;Лавка Ірина,
+                  <br />
+                  &nbsp; ПАТ "Альфа-банк",
+                  <br />
+                  &nbsp; спеціаліст відділу забезпечення продаж
+                </>
+              }
             >
-              <div className="opinions_photo">
-                <img
-                  src="/images/opinions/I-Lavka.jpg"
-                  title='Лавка Ірина, ПАТ " Альфа-банк", спеціаліст відділу забезпечення продаж '
-                  alt="Лавка Ірина, ПАТ "
-                />
-              </div>
-              <div className="opinions">
-                <div className={styles.bubble}>
-                  <div className="opinions_content">
-                    <div className="opinions_quote">“</div>
-                    <p
-                      style={{
-                        fontSize: '14px',
-                        lineHeight: '16px',
-                        paddingBottom: '5px',
-                      }}
-                    >
-                      Я закінчила ПІБ МНТУ у 2012 році.{' '}
-                    </p>
-                    <p
-                      style={{
-                        fontSize: '14px',
-                        lineHeight: '16px',
-                        paddingBottom: '5px',
-                      }}
-                    >
-                      У роботі, безумовно, стали в нагоді знання суті і
-                      особливостей банківських операцій, а також
-                      нормативно-правової бази, регулюючої банківську
-                      діяльність, знання бухгалтерського обліку банківських
-                      операцій, а ще діловий англійський, статистика і
-                      академічні знання решти у сфері економіки, фінансів,
-                      маркетинг. Дуже вдячна професорсько-викладацькому складу
-                      ПІБ МНТУ
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="opinions_author">
-                -&nbsp;Лавка Ірина,
-                <br />
-                &nbsp; ПАТ "Альфа-банк",
-                <br />
-                &nbsp; спеціаліст відділу забезпечення продаж
-              </div>
-              <div className="clear-both" />
-            </div>
-            <div
-              className="ice-main-item"
-              style={{ left: '655px', width: '655px', display: 'block' }}
+              <p
+                style={{
+                  fontSize: '14px',
+                  lineHeight: '16px',
+                  paddingBottom: '5px',
+                }}
+              >
+                Я закінчила ПІБ МНТУ у 2012 році.{' '}
+              </p>
+              <p
+                style={{
+                  fontSize: '14px',
+                  lineHeight: '16px',
+                  paddingBottom: '5px',
+                }}
+              >
+                У роботі, безумовно, стали в нагоді знання суті і особливостей
+                банківських операцій, а також нормативно-правової бази,
+                регулюючої банківську діяльність, знання бухгалтерського обліку
+                банківських операцій, а ще діловий англійський, статистика і
+                академічні знання решти у сфері економіки, фінансів, маркетинг.
+                Дуже вдячна професорсько-викладацькому складу ПІБ МНТУ
+              </p>
+            </Opinion>
+          </Slide>
+          <Slide>
+            <Opinion
+              photoSrc={gromikPhoto}
+              photoTitle="Громик Юрій Юрійович, головний спеціаліст та інспектор якості, економіст УАР Криничанської райдержадміністрації"
+              photoAlt="Громик Юрій Юрійович, головний спеціаліст та інспектор якості, економіст УАР Криничанської райдержадміністрації"
+              isCompact
+              author={
+                <>
+                  -&nbsp;Громик Юрій Юрійович,
+                  <br />
+                  &nbsp; головний спеціаліст та інспектор якості,
+                  <br />
+                  &nbsp; економіст УАР Криничанської райдержадміністрації
+                </>
+              }
             >
-              <div className="opinions_photo">
-                <img
-                  src="/images/opinions/Y-Gromik.jpg"
-                  title="Громик Юрій Юрійович, головний спеціаліст та інспектор якості, економіст УАР Криничанської райдержадміністрації"
-                  alt="Громик Юрій Юрійович, головний спеціаліст та інспектор якості, економіст УАР Криничанської райдержадміністрації"
-                />
-              </div>
-              <div className="opinions">
-                <div className={styles.bubble}>
-                  <div className="opinions_content">
-                    <div className="opinions_quote">“</div>
-                    <p
-                      style={{
-                        fontSize: '13px',
-                        lineHeight: '12px',
-                        paddingBottom: '2px',
-                      }}
-                    >
-                      До років навчання в інституті завжди буду ставитись як до
-                      особливо продуктивного періоду мого життя, адже із самого
-                      початку поєднував роботу з навчальним процесом, який
-                      проходив під чудовим професійним керівництвом викладачів
-                      нашого рідного ВУЗу.
-                    </p>
-                    <p
-                      style={{
-                        fontSize: '13px',
-                        lineHeight: '12px',
-                        paddingBottom: '2px',
-                      }}
-                    >
-                      Особливо хочу подякувати кафедрі економічних дисциплін за
-                      безцінні знання, отримані під час вивчення фахових
-                      дисциплін. Хочу зазначити, що персональний підхід до
-                      кожного студента в ПІБ МНТУ це не порожнє словосполучення,
-                      а принцип роботи викладачів.{' '}
-                    </p>
-                    <p
-                      style={{
-                        fontSize: '13px',
-                        lineHeight: '12px',
-                        paddingBottom: '3px',
-                      }}
-                    >
-                      Від щирого серця бажаю Полтавському інституту бізнесу
-                      подальшого розвитку і процвітання, а студентам стати
-                      добрими фахівцями обраної вами справи. Будьте вдячними
-                      викладачам, котрі передають вам свій досвід та
-                      мудрість.{' '}
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="opinions_author">
-                -&nbsp;Громик Юрій Юрійович,
-                <br />
-                &nbsp; головний спеціаліст та інспектор якості,
-                <br />
-                &nbsp; економіст УАР Криничанської райдержадміністрації
-              </div>
-              <div className="clear-both" />
-            </div>
-            <div
-              className="ice-main-item"
-              style={{ left: '655px', width: '655px', display: 'block' }}
+              <p
+                style={{
+                  fontSize: '13px',
+                  lineHeight: '12px',
+                  paddingBottom: '2px',
+                }}
+              >
+                До років навчання в інституті завжди буду ставитись як до
+                особливо продуктивного періоду мого життя, адже із самого
+                початку поєднував роботу з навчальним процесом, який проходив
+                під чудовим професійним керівництвом викладачів нашого рідного
+                ВУЗу.
+              </p>
+              <p
+                style={{
+                  fontSize: '13px',
+                  lineHeight: '12px',
+                  paddingBottom: '2px',
+                }}
+              >
+                Особливо хочу подякувати кафедрі економічних дисциплін за
+                безцінні знання, отримані під час вивчення фахових дисциплін.
+                Хочу зазначити, що персональний підхід до кожного студента в ПІБ
+                МНТУ це не порожнє словосполучення, а принцип роботи
+                викладачів.{' '}
+              </p>
+              <p
+                style={{
+                  fontSize: '13px',
+                  lineHeight: '12px',
+                  paddingBottom: '3px',
+                }}
+              >
+                Від щирого серця бажаю Полтавському інституту бізнесу подальшого
+                розвитку і процвітання, а студентам стати добрими фахівцями
+                обраної вами справи. Будьте вдячними викладачам, котрі передають
+                вам свій досвід та мудрість.{' '}
+              </p>
+            </Opinion>
+          </Slide>
+          <Slide>
+            <Opinion
+              photoSrc={nechupienkoPhoto}
+              photoTitle="Нечупієнко Єлізавета Володимирівна, інспектор Управління Державної казначейської служби України"
+              photoAlt="Нечупієнко Єлізавета Володимирівна, інспектор Управління Державної казначейської служби України"
+              isCompact
+              author={
+                <>
+                  -&nbsp;Нечупієнко Єлізавета Володимирівна,
+                  <br />
+                  &nbsp; інспектор Управління Державної казначейської служби
+                  України
+                </>
+              }
             >
-              <div className="opinions_photo">
-                <img
-                  src="/images/opinions/E-Nechupienko.jpg"
-                  title="Нечупієнко Єлізавета Володимирівна, інспектор Управління Державної казначейської служби України"
-                  alt="Нечупієнко Єлізавета Володимирівна, інспектор Управління Державної казначейської служби України"
-                />
-              </div>
-              <div className="opinions">
-                <div className={styles.bubble}>
-                  <div className="opinions_content">
-                    <div className="opinions_quote">“</div>
-                    <p
-                      style={{
-                        fontSize: '14px',
-                        lineHeight: '14px',
-                        paddingBottom: '5px',
-                      }}
-                    >
-                      З моменту вступу до Полтавського інституту бізнесу на
-                      спеціальність «Фінанси і кредит» я жодного разу не
-                      засумнівалась у правильності зробленого мною вибору.
-                      Причина полягає не тільки в моїй цікавості до вивчення
-                      економічних і фінансових процесів, що пов’язане з моєю
-                      роботою, а й у зрозумілій формі подачі цих знань
-                      викладачами кафедри економічних дисциплін. Особливе
-                      значення має невимушена атмосфера спілкування викладачів і
-                      студентів, відсутність формалізму, наявність можливостей
-                      для позааудиторної роботи.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="opinions_author">
-                -&nbsp;Нечупієнко Єлізавета Володимирівна,
-                <br />
-                &nbsp; інспектор Управління Державної казначейської служби
-                України
-              </div>
-              <div className="clear-both" />
-            </div>
-            <div className={clsx('ice-buttons-control', styles.controls)}>
-              <button
-                type="button"
-                className={clsx('ice-previous', styles.control)}
-                aria-label="Попередній відгук"
-              />
-              <button
-                type="button"
-                className={clsx('ice-next', styles.control, styles.next)}
-                aria-label="Наступний відгук"
-              />
-            </div>
+              <p
+                style={{
+                  fontSize: '14px',
+                  lineHeight: '14px',
+                  paddingBottom: '5px',
+                }}
+              >
+                З моменту вступу до Полтавського інституту бізнесу на
+                спеціальність «Фінанси і кредит» я жодного разу не засумнівалась
+                у правильності зробленого мною вибору. Причина полягає не тільки
+                в моїй цікавості до вивчення економічних і фінансових процесів,
+                що пов’язане з моєю роботою, а й у зрозумілій формі подачі цих
+                знань викладачами кафедри економічних дисциплін. Особливе
+                значення має невимушена атмосфера спілкування викладачів і
+                студентів, відсутність формалізму, наявність можливостей для
+                позааудиторної роботи.
+              </p>
+            </Opinion>
+          </Slide>
+          {/* They need the script, so it shows them */}
+          <div className={styles.controls} hidden data-opinions-controls>
+            <button
+              type="button"
+              className={styles.control}
+              data-opinions-previous
+              aria-label="Попередній відгук"
+            />
+            <button
+              type="button"
+              className={`${styles.control} ${styles.next}`}
+              data-opinions-next
+              aria-label="Наступний відгук"
+            />
           </div>
-        </div>
+        </Slider>
       </div>
-      <div className="slot2">
-        <ul className="likes">
-          <li>
+      <div className={styles.aside}>
+        <ul className={styles.likes}>
+          <li className={styles.like}>
             {/* <fb:like href="http://www.facebook.com/pages/ПИБ-МНТУ/112255128857387" send="false" layout="button_count" width={123} show_faces={true} className=" fb_iframe_widget" fb-xfbml-state="rendered" fb-iframe-plugin-query="app_id=&container_width=0&href=http%3A%2F%2Fwww.facebook.com%2Fpages%2F%25D0%259F%25D0%2598%25D0%2591-%25D0%259C%25D0%259D%25D0%25A2%25D0%25A3%2F112255128857387&layout=button_count&locale=ru_RU&sdk=joey&send=false&show_faces=true&width=123"><span style={{verticalAlign: 'bottom', width: '105px', height: '20px'}}><iframe name="f36f65309391b68" data-testid="fb:like Facebook Social Plugin" title="fb:like Facebook Social Plugin" allowTransparency={true} allowFullScreen={true} scrolling="no" allow="encrypted-media" src="https://www.facebook.com/plugins/like.php?app_id=&channel=https%3A%2F%2Fstaticxx.facebook.com%2Fx%2Fconnect%2Fxd_arbiter%2F%3Fversion%3D46%23cb%3Df1e619f9427e3c8%26domain%3Dpib.edu.ua%26origin%3Dhttps%253A%252F%252Fpib.edu.ua%252Ff2c0b581bac41f8%26relation%3Dparent.parent&container_width=0&href=http%3A%2F%2Fwww.facebook.com%2Fpages%2F%25D0%259F%25D0%2598%25D0%2591-%25D0%259C%25D0%259D%25D0%25A2%25D0%25A3%2F112255128857387&layout=button_count&locale=ru_RU&sdk=joey&send=false&show_faces=true&width=123" style={{border: 'none', visibility: 'visible', width: '105px', height: '20px'}} className width="123px" height="1000px" frameBorder={0} /></span></fb:like></ul> */}
           </li>
-          <li>
+          <li className={styles.like}>
             <iframe
               id="twitter-widget-0"
               scrolling="no"
@@ -297,16 +246,13 @@ export default () => {
             />
           </li>
         </ul>
-        <p style={{ paddingBottom: '10px', paddingTop: '9px' }}>
-          <a className={clsx(chevron.root, chevron.large)} href="/home/reviews">
+        <p className={styles.action}>
+          <a className={styles.link} href="/home/reviews">
             Всі відгуки
           </a>
         </p>
-        <p>
-          <a
-            className={clsx(chevron.root, chevron.large)}
-            href="/home/reviews/#comment"
-          >
+        <p className={styles.action}>
+          <a className={styles.link} href="/home/reviews/#comment">
             Залишити відгук
           </a>
         </p>

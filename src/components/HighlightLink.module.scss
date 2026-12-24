@@ -1,0 +1,14 @@
+.root {
+  display: inline-block;
+  padding: 20px;
+  color: #fbd291;
+  text-decoration: none;
+  background-image: url('../assets/backgrounds/overlay-37.jpg');
+  border-radius: 3px;
+
+  &:hover,
+  &:focus {
+    color: #fff;
+    background-image: url('../assets/backgrounds/overlay-63.jpg');
+  }
+}
