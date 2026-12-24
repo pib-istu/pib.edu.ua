@@ -19,3 +19,11 @@ export const Hover: Story = {
 export const Focus: Story = {
   play: ({ canvas }) => canvas.getByRole('link').focus(),
 }
+export const Pressed: Story = {
+  play: async ({ canvas }) => {
+    await userEvent.pointer({
+      target: canvas.getByRole('link'),
+      keys: '[MouseLeft>]',
+    })
+  },
+}

@@ -1,6 +1,6 @@
-import { ActionLink } from 'components/ActionLink'
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Вступ до коледжу"
 
+import { ActionLink } from 'components/ActionLink'
 import { WithSidebar } from 'components/WithSidebar'
 
 export default () => {

@@ -1,5 +1,6 @@
-import { ActionLink } from 'components/ActionLink'
 import type { FC } from 'react'
+
+import { ActionLink } from 'components/ActionLink'
 
 export const EntranceSectionFooter: FC = () => {
   return (

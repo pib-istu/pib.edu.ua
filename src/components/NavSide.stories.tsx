@@ -25,7 +25,9 @@ export const Default: Story = {}
 export const Hover: Story = {
   play: async ({ canvas }) => {
     const link = canvas.getAllByRole('link')[1]
+
     if (!link) throw new Error('Second link missing')
+
     await userEvent.hover(link)
   },
 }

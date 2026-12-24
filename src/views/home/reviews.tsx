@@ -1,7 +1,6 @@
-import styles from 'components/FrontOpinions.module.scss'
-
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Відгуки"
 
+import styles from 'components/FrontOpinions.module.scss'
 import { WithSidebar } from 'components/WithSidebar'
 
 export default () => {

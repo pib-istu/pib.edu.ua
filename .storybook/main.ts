@@ -6,6 +6,7 @@ const PUBLIC_FOLDERS = [
   'components',
   'images/hero',
   'images/opinions',
+  'images/phocagallery/news_2016-06-07/thumbs',
   'media/system',
   'modules',
 ]

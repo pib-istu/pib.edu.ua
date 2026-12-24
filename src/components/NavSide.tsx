@@ -8,7 +8,6 @@ import type {
 } from 'react'
 
 import { PathnameContext } from '../PathnameContext'
-
 import styles from './NavSide.module.scss'
 
 type NavLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
