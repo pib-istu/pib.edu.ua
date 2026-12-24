@@ -155,7 +155,7 @@ $width: 314px;
 
     // System colours turn transparent borders into partial outlines.
     @media (forced-colors: active) {
-      display: none;
+      border-block-color: Canvas;
     }
 
     .submenu & {

@@ -32,7 +32,7 @@
     right: $right;
 
     // Keep the glyph's line box inside the link's focus outline.
-    bottom: 0;
+    bottom: 1px;
     overflow: clip;
   }
 }
