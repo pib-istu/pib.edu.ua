@@ -7,12 +7,13 @@ const INTERVAL = 8_000
 
 let reducedMotion: EventTarget & { matches: boolean }
 const animate = vi.fn()
+const getAnimations = vi.fn<() => Pick<Animation, 'finish'>[]>(() => [])
 
 const createSlider = () => {
   document.body.innerHTML = `
     <div id="root">
       <button></button>
-      <div data-slider><p data-slide></p><p data-slide></p><p data-slide></p></div>
+      <div data-slider>${'<p data-slide><a href="/"></a></p>'.repeat(3)}</div>
     </div>`
 
   const root = document.querySelector<HTMLElement>('#root')
@@ -46,7 +47,7 @@ beforeEach(() => {
   // jsdom has no animations
   Object.assign(Element.prototype, {
     animate,
-    getAnimations: () => [],
+    getAnimations,
   })
 })
 
@@ -74,6 +75,10 @@ describe('Slider', () => {
     slider.next()
 
     expect(slides.map(({ inert }) => inert)).toEqual([true, false, true])
+    // For browsers without `inert`
+    expect(slides.map((slide) => slide.querySelector('a')?.tabIndex)).toEqual([
+      -1, 0, -1,
+    ])
   })
 
   it('counts the time from the last change', () => {
@@ -94,6 +99,22 @@ describe('Slider', () => {
 
     slider.play()
     frame.dispatchEvent(new MouseEvent('mouseenter'))
+    vi.advanceTimersByTime(INTERVAL * 2)
+    expect(slider.index).toBe(0)
+
+    frame.dispatchEvent(new MouseEvent('mouseleave'))
+    vi.advanceTimersByTime(INTERVAL)
+    expect(slider.index).toBe(1)
+  })
+
+  it('waits for a pointer that was there before the script', () => {
+    const matches = vi
+      .spyOn(Element.prototype, 'matches')
+      .mockImplementation((selector) => selector === ':hover')
+    const { slider, frame } = createSlider()
+
+    matches.mockRestore()
+    slider.play()
     vi.advanceTimersByTime(INTERVAL * 2)
     expect(slider.index).toBe(0)
 
@@ -146,8 +167,12 @@ describe('Slider', () => {
       reducedMotion.dispatchEvent(new Event('change'))
     }
 
+    const finish = vi.fn()
+
+    getAnimations.mockReturnValueOnce([{ finish }])
     slider.play()
     change(true)
+    expect(finish).toHaveBeenCalledOnce()
     vi.advanceTimersByTime(INTERVAL * 2)
     expect(slider.index).toBe(0)
 

@@ -31,7 +31,7 @@ export const Default: Story = {
   beforeEach: () => {
     changeAutoplay(2_000)
   },
-  play: async ({ canvas }) => {
+  play: async ({ canvas, canvasElement }) => {
     /** Every teaser has a slide and a button in the list next to it */
     const findTeaser = (name: string) => ({
       button: canvas.getByRole('button', { name }),
@@ -98,6 +98,12 @@ export const Default: Story = {
 
     await choose('Вступ 2025')
     await checkLinks('Вступ 2025', findPictureUrl('Вступ 2025'))
+
+    // Focus in a slide that has left would scroll to it, and the frame would stay empty
+    const frame = canvasElement.querySelector('[data-slider]')
+
+    frame?.scrollTo({ left: 100, behavior: 'instant' })
+    await expect(frame?.scrollLeft).toBe(0)
 
     // Moves on after a click too, from the last slide to the first
     changeAutoplay(2_000)
