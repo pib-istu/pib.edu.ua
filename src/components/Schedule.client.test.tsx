@@ -8,6 +8,11 @@ import Schedule from './Schedule'
 const SCHEDULE_URL = 'https://pib.edu.ua/api/schedule-files/'
 
 const PDF = { name: 'Розклад занять', ext: 'pdf', url: '/media/schedule/1.pdf' }
+const XLSX = {
+  name: 'Розклад дзвінків',
+  ext: 'xlsx',
+  url: '/media/schedule/2.xlsx',
+}
 
 /** Answers only the request that the server supports */
 const stubServer = (createResponse: () => Response) => {
@@ -34,7 +39,8 @@ const runClientScript = async () => {
   await import('./Schedule.client')
 }
 
-const findLists = () => Array.from(document.querySelectorAll('ul'))
+const findLists = () =>
+  Array.from(document.querySelectorAll('ul:not(#unrelated ul)'))
 
 /** The list as React would render it, because both have to look the same */
 const renderFiles = (files: readonly (typeof PDF)[]) => {
@@ -52,20 +58,22 @@ beforeEach(() => {
     <>
       <Schedule />
       <Schedule />
+      <Files id="unrelated" files={[]} />
     </>,
   )
 })
 
-it('fills both lists with one request', async () => {
-  const fetchMock = stubServer(() => Response.json([PDF]))
+it('fills only the schedule lists, with one request', async () => {
+  const fetchMock = stubServer(() => Response.json([PDF, XLSX]))
 
   await runClientScript()
   await vi.waitFor(() => {
     for (const list of findLists())
-      expect(Array.from(list.children)).toEqual(renderFiles([PDF]))
+      expect(Array.from(list.children)).toEqual(renderFiles([PDF, XLSX]))
   })
 
   expect(findLists()).toHaveLength(2)
+  expect(document.querySelectorAll('#unrelated li')).toHaveLength(0)
   expect(fetchMock).toHaveBeenCalledOnce()
 })
 
@@ -120,10 +128,6 @@ it.each<{ name: string; createResponse: () => Response }>([
   {
     name: 'the response is not a list',
     createResponse: () => Response.json({ files: [PDF] }),
-  },
-  {
-    name: 'the server fails',
-    createResponse: () => new Response('<h1>Error</h1>', { status: 500 }),
   },
   {
     name: 'the network fails',

@@ -69,20 +69,19 @@ describe('sitemap', () => {
   }
 
   it('lists pages with a trailing slash', async () => {
-    expect(await findLocations()).toEqual(
-      expect.arrayContaining([
-        '/',
-        '/pib/',
-        '/pib/about/',
-        '/entrant/courses/',
-      ]),
-    )
+    const locations = await findLocations()
+
+    expect(locations).toEqual(expect.arrayContaining(['/', '/pib/about/']))
+    expect(
+      locations.filter((loc) => !/^\/(?:[\w-]+\/)*$/.test(loc ?? '')),
+    ).toEqual([])
   })
 
-  it('lists every page except 404', async () => {
+  it('lists every page except 404 once', async () => {
     const locations = await findLocations()
 
     expect(locations).toHaveLength(ROUTES.length - 1)
+    expect(new Set(locations).size).toBe(locations.length)
     expect(locations).not.toContain('/404/')
   })
 })

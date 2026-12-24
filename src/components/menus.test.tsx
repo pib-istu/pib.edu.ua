@@ -55,10 +55,9 @@ describe.each([
   it('links only to paths of pages, otherwise links never become current', () => {
     const pathnames = ROUTES.map(({ pathname }) => pathname)
     const links = pathnames
-      .flatMap((pathname) =>
-        findHrefs(renderMenu(Menu, pathname), 'a[href^="/"]'),
-      )
-      .filter((href) => !href?.startsWith('/media/'))
+      .flatMap((pathname) => findHrefs(renderMenu(Menu, pathname), 'a[href]'))
+      // Other sites, documents and buttons
+      .filter((href) => !/\/\/|^\/media\/|^#$/.test(href ?? ''))
 
     expect(
       [...new Set(links)].filter((href) => !pathnames.some((p) => p === href)),
