@@ -201,13 +201,18 @@ $width: 314px;
         $stitch,
         $grain,
         $stripe,
-        $bevel,
+        radial-gradient(
+            ellipse 2px 85% at 1px 0,
+            rgb(58 136 247 / 13%),
+            transparent
+          )
+          content-box,
         $light,
         linear-gradient(
             #1e508b 2px,
             #193b6c 2px,
             #143056 24%,
-            #102541 50%,
+            #112644 50%,
             #10243c 78%,
             #10243f 94%,
             #112843 calc(100% - 1.5px) calc(100% - 0.5px),
