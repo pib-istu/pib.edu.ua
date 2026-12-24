@@ -1,5 +1,7 @@
+@use '../../../surface';
+
 // Hard light multiplies the dark texture by the tint, preserving bright flecks.
-$lit-tint: #a4a0a1;
+$lit-tint: #fcfbfc;
 
 .root {
   float: left;
@@ -36,8 +38,10 @@ $lit-tint: #a4a0a1;
     inset: 0 0 15px;
     border-radius: 4px;
     transition: background-color 120ms ease-in-out;
-    background: #807d7d url('../../../assets/backgrounds/bubble.jpg');
-    background-blend-mode: hard-light;
+    background:
+      surface.$grain,
+      #c5c6c7 url('../../../assets/backgrounds/noise.jpg');
+    background-blend-mode: overlay, hard-light;
   }
 
   &:hover:not(:disabled)::before,
@@ -55,8 +59,10 @@ $lit-tint: #a4a0a1;
     margin-inline: auto;
     width: 37px;
     height: 15px;
-    background: $lit-tint url('../../../assets/backgrounds/bubble.jpg');
-    background-blend-mode: hard-light;
+    background:
+      surface.$grain,
+      $lit-tint url('../../../assets/backgrounds/noise.jpg');
+    background-blend-mode: overlay, hard-light;
     clip-path: polygon(0 0, 100% 0, 50% 100%);
   }
 

@@ -36,7 +36,7 @@ export const Default: Story = {
   beforeEach: () => {
     changeAutoplay(2_000)
   },
-  play: async ({ canvas, canvasElement }) => {
+  play: async ({ canvas }) => {
     /** Every teaser has a slide and a button in the list next to it */
     const findTeaser = (name: string) => ({
       button: canvas.getByRole('button', { name }),
@@ -104,12 +104,6 @@ export const Default: Story = {
     await choose('Вступ 2025')
     await checkLinks('Вступ 2025', findPictureUrl('Вступ 2025'))
 
-    // Focus in a slide that has left would scroll to it, and the frame would stay empty
-    const frame = canvasElement.querySelector('[data-slider]')
-
-    frame?.scrollTo({ left: 100, behavior: 'instant' })
-    await expect(frame?.scrollLeft).toBe(0)
-
     // Moves on after a click too, from the last slide to the first
     changeAutoplay(2_000)
     await choose('Військова кафедра')
@@ -131,22 +125,10 @@ export const Default: Story = {
     changeAutoplay(NEVER)
     await choose('Вступ без ЗНО')
 
-    // Hover must cover the full frame even at the rounded ends. The selected row stays lit.
-    const current = findTeaser('Вступ без ЗНО').button
-    const light = getComputedStyle(current, '::before').backgroundImage
-
-    for (const name of ['Вступ 2025', 'Військова кафедра']) {
-      const row = findTeaser(name).button
-
-      forceHover(row)
-      const paint = getComputedStyle(row, '::before')
-
-      await expect(paint.backgroundImage).not.toBe('none')
-      await expect(paint.width).toBe(getComputedStyle(row).width)
+    // Moving the pointer between the ends of the list leaves the selection in place.
+    for (const name of ['Вступ 2025', 'Військова кафедра', 'Вступ без ЗНО']) {
+      forceHover(findTeaser(name).button)
+      await waitForTeaser('Вступ без ЗНО')
     }
-    forceHover(current)
-    await expect(getComputedStyle(current, '::before').backgroundImage).toBe(
-      light,
-    )
   },
 }

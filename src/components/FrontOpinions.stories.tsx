@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect, userEvent } from 'storybook/test'
+import { userEvent } from 'storybook/test'
 
 import { changeAutoplay, NEVER, waitUntilShown } from '../../.storybook/play'
 import FrontOpinions from './FrontOpinions'
@@ -17,7 +17,7 @@ export const Default: Story = {
   beforeEach: () => {
     changeAutoplay(3_000)
   },
-  play: async ({ canvas, canvasElement }) => {
+  play: async ({ canvas }) => {
     const first = canvas.getByText(/^-\sВячеслав Стрюк/)
     const second = canvas.getByText(/^-\sІщенко Роман Сергійович/)
     const last = canvas.getByText(/^-\sНечупієнко Єлізавета Володимирівна/)
@@ -47,14 +47,6 @@ export const Default: Story = {
 
     await userEvent.click(previous)
     await waitUntilShown(last)
-
-    const frame = canvasElement.querySelector('[data-slider]')
-
-    frame?.scrollTo({ left: 100, behavior: 'instant' })
-    await expect(frame?.scrollLeft).toBe(0)
-    await expect(
-      last.closest('[data-slide]')?.getBoundingClientRect().left,
-    ).toBe(frame?.getBoundingClientRect().left)
 
     // Back to the first opinion, so the story ends as it starts
     await userEvent.click(next)

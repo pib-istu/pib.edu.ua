@@ -1,9 +1,9 @@
 @use 'chevron';
+@use '../surface';
 
-// The 322px navigator overlaps the 615px picture's 8px frame.
-$rim: 8px;
-$rail: 322px;
-$grain: url('../assets/backgrounds/bubble.jpg');
+// The list begins one frame width inside the picture surround.
+$frame-width: 8px;
+$list-width: 322px;
 
 .root {
   position: absolute;
@@ -16,11 +16,13 @@ $grain: url('../assets/backgrounds/bubble.jpg');
   &::before {
     content: '';
     position: absolute;
-    inset: 0 ($rail - $rim) 0 0;
+    inset: 0 ($list-width - $frame-width) 0 0;
     border-radius: 4px;
     background-image:
       linear-gradient(to right, transparent 80%, rgb(33 60 97 / 56%) 99%),
-      linear-gradient(rgb(54 83 150 / 30%), rgb(16 25 51 / 30%) 90%), $grain;
+      linear-gradient(rgb(54 83 150 / 30%), rgb(16 25 51 / 30%) 90%),
+      surface.$blue;
+    background-blend-mode: normal, normal, overlay, normal, normal;
   }
 }
 
@@ -28,7 +30,7 @@ $grain: url('../assets/backgrounds/bubble.jpg');
   position: absolute;
   top: 0;
   right: 0;
-  width: 322px;
+  width: $list-width;
   height: 100%;
 }
 
@@ -58,25 +60,26 @@ $grain: url('../assets/backgrounds/bubble.jpg');
     position: absolute;
     z-index: -1;
     inset: 0;
-    border-radius: 0 4px 4px 0;
+    border-radius: 0 2px 2px 0;
   }
 
-  &:hover:not(:disabled)::before,
-  &:focus-visible::before {
+  &[aria-current='false']:hover:not(:disabled)::before,
+  &[aria-current='false']:focus-visible::before {
     // Cover the rounded frame corner when the first or last row meets it.
     background:
       linear-gradient(
         to right,
-        rgb(42 64 106 / 40%) $rim,
-        rgb(22 33 57 / 53%) $rim
+        rgb(42 64 106 / 40%) $frame-width,
+        rgb(22 33 57 / 53%) $frame-width
       ),
-      $grain;
+      surface.$blue;
+    background-blend-mode: normal, overlay, normal, normal;
   }
 
-  // The current row has to cover the rim even while another slide moves.
-  .root &[aria-current='true']::before {
-    background: linear-gradient(to right, #090710, #07050c), $grain;
-    background-blend-mode: screen;
+  // The current row covers the rim even while another slide moves.
+  &[aria-current='true']::before {
+    background: linear-gradient(to right, #090710, #07050c), surface.$blue;
+    background-blend-mode: screen, overlay, normal, normal;
   }
 }
 
@@ -96,8 +99,8 @@ $grain: url('../assets/backgrounds/bubble.jpg');
 
 .slides {
   position: absolute;
-  top: 8px;
-  left: 8px;
+  top: $frame-width;
+  left: $frame-width;
   width: 615px;
   height: 354px;
 }

@@ -49,11 +49,22 @@
   background-image: url('../assets/backgrounds/noise.jpg');
   color: #95b3d2;
 
+  @media (forced-colors: active) {
+    background-image: none;
+    background-color: buttonface;
+  }
+
   &::before {
     content: '';
     display: block;
     height: 100%;
     background-color: currentcolor;
+
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+      background-color: buttontext;
+    }
+
     clip-path: polygon(
       3% 50%,
       43% 4%,
