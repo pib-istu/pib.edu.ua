@@ -1,3 +1,4 @@
+import FrontPromo from 'components/FrontPromo'
 import { ActionLink } from 'components/ActionLink'
 import FrontOpinions from 'components/FrontOpinions'
 import FrontNews from 'components/FrontNews'
@@ -16,43 +17,7 @@ export default () => {
       />
 
       <div id="front_main_wrapper">
-        <ul className="front_promo">
-          <li>
-            <a className="slot_1" href="/pib/benefits/#anchor1">
-              <span className="front_promo_title_double">
-                Якість та
-                <br />
-                досвід
-              </span>
-              <br />
-              <span className="front_promo_sub">
-                Успішно надаємо якісну освіту вже понад 20-ть років
-              </span>
-            </a>
-          </li>
-          <li>
-            <a className="slot_2" href="/pib/benefits/#anchor2">
-              <span className="front_promo_title_double">
-                Диплом
-                <br />
-                міжнародного зразка
-              </span>
-              <br />
-              <span className="front_promo_sub">
-                Відкрийте для себе шлях закордон з дипломом МНТУ
-              </span>
-            </a>
-          </li>
-          <li>
-            <a className="slot_3" href="/pib/benefits/#anchor3">
-              <span className="front_promo_title_double">Професіоналізм</span>
-              <br />
-              <span className="front_promo_sub">
-                Ми знаємо як зробити так, щоб наші випускники стали найкращими
-              </span>
-            </a>
-          </li>
-        </ul>
+        <FrontPromo />
         <div id="front_info">
           <h1 className="title block center">
             «Почни життя з якісної освіти!»

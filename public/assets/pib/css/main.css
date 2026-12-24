@@ -118,27 +118,12 @@ ul.front_promo a.slot_1 {
   background-image: url(../img/p/front_main_promo_slot1.jpg);
 }
 
-ul.front_promo a.slot_1:hover,
-ul.front_promo a.slot_1:focus {
-  background-image: url(../img/p/h/front_main_promo_slot1.jpg);
-}
-
 ul.front_promo a.slot_2 {
   background-image: url(../img/p/front_main_promo_slot2.jpg);
 }
 
-ul.front_promo a.slot_2:hover,
-ul.front_promo a.slot_2:focus {
-  background-image: url(../img/p/h/front_main_promo_slot2.jpg);
-}
-
 ul.front_promo a.slot_3 {
   background-image: url(../img/p/front_main_promo_slot3.jpg);
-}
-
-ul.front_promo a.slot_3:hover,
-ul.front_promo a.slot_3:focus {
-  background-image: url(../img/p/h/front_main_promo_slot3.jpg);
 }
 
 ul.front_promo a.slot_4 {
