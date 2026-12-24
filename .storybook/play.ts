@@ -1,26 +1,31 @@
 // Steps for `play` functions. They rely on what a visitor sees, not on how a component is built
 import { expect, spyOn, waitFor } from 'storybook/test'
 
-const HOVER_CLASS = 'is-hovered'
+type State = ':hover' | ':active'
 
 /** Animations take less than a second, but CI and busy computers are slow */
 const TIMEOUT = 10_000
 
-const repeatHoverRules = (parent: CSSStyleSheet | CSSGroupingRule) => {
+const repeatRules = (
+  parent: CSSStyleSheet | CSSGroupingRule,
+  state: State,
+  className: string,
+) => {
   // From the end, because every copy moves the rules after it
   for (const [index, rule] of [...parent.cssRules]
     .entries()
     .toArray()
     .reverse()) {
     if (rule instanceof CSSStyleRule) {
-      if (rule.selectorText.includes(':hover'))
+      if (rule.selectorText.includes(state))
         parent.insertRule(
-          rule.cssText.replaceAll(':hover', `.${HOVER_CLASS}`),
+          rule.cssText.replaceAll(state, `.${className}`),
           index + 1,
         )
     }
     // Layers and media queries
-    else if (rule instanceof CSSGroupingRule) repeatHoverRules(rule)
+    else if (rule instanceof CSSGroupingRule)
+      repeatRules(rule, state, className)
   }
 }
 
@@ -41,16 +46,19 @@ export const changeAutoplay = (interval: number) => {
   )
 }
 
-/**
- * Shows the styles of `:hover`. Events from `userEvent.hover` don't turn it on,
- * so its rules are repeated for a class. As in a browser, everything around the element is hovered too
- */
-export const forceHover = (element: Element) => {
-  for (const sheet of document.styleSheets) repeatHoverRules(sheet)
+// Simulated pointer events do not set these browser states. Repeat their
+// rules for a class on the target and its ancestors, preserving cascade order.
+const forceState = (element: Element, state: State) => {
+  const className = state === ':hover' ? 'is-hovered' : 'is-pressed'
+
+  for (const sheet of document.styleSheets) repeatRules(sheet, state, className)
 
   for (let node: Element | null = element; node; node = node.parentElement)
-    node.classList.add(HOVER_CLASS)
+    node.classList.add(className)
 }
+
+export const forceHover = (element: Element) => forceState(element, ':hover')
+export const forceActive = (element: Element) => forceState(element, ':active')
 
 /** Shows everything that waits for a click, without the scripts that open it */
 export const showHidden = (root: HTMLElement) => {

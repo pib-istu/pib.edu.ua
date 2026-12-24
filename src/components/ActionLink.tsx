@@ -3,7 +3,7 @@ import type { FC } from 'react'
 import styles from './ActionLink.module.scss'
 
 interface Props {
-  readonly variant: 'compact' | 'split' | 'splitOffset' | 'wide' | 'wideBacked'
+  readonly variant: 'compact' | 'split' | 'wide'
   readonly href: string
   readonly children: string
   readonly title?: string
@@ -30,7 +30,7 @@ export const ActionLink: FC<Props> = ({
           &nbsp;»
         </span>
       )}
-      {(variant === 'split' || variant === 'splitOffset') && (
+      {variant === 'split' && (
         <span aria-hidden="true" className={styles.arrow}>
           &gt;
         </span>

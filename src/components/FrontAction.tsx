@@ -31,7 +31,7 @@ export default () => (
           студентської клініки!
         </p>
         <ActionLink
-          variant="splitOffset"
+          variant="split"
           className={styles.actionButton}
           href="/other/juridical-help"
         >
@@ -43,7 +43,6 @@ export default () => (
           Бажаєш вчитися?
         </a>
         <br className={styles.actionTitleEnd} />
-        <span aria-hidden="true" className={styles.applyIcon} />
         <p className={styles.actionText}>
           Зацікавились ПІБ МНТУ?
           <br />
@@ -58,7 +57,7 @@ export default () => (
         <span aria-hidden="true" className={styles.actionArrow}>
           &nbsp;»
         </span>
-        <ApplyButton hasBacking className={styles.applyButton} />
+        <ApplyButton className={styles.applyButton} />
       </div>
     </div>
   </div>

@@ -35,15 +35,6 @@ export const Hover: Story = {
 export const Focus: Story = {
   play: ({ canvas }) => canvas.getByRole('button').focus(),
 }
-export const Pressed: Story = {
-  play: async ({ canvas }) => {
-    await userEvent.pointer({
-      target: canvas.getByRole('button'),
-      keys: '[MouseLeft>]',
-    })
-  },
-}
-
 export const Open: Story = {
   parameters: { site: { hasClientScript: true } },
   play: async ({ canvas, canvasElement }) => {

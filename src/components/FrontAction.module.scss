@@ -1,29 +1,28 @@
+@use '../surface';
+
 .root {
   position: relative;
   height: 307px;
+  isolation: isolate;
 
   // Keep the shadow inside the band even when the page is narrower than its artwork.
   overflow: clip;
 
-  &::before,
-  &::after {
+  &::before {
+    z-index: -1;
     content: '';
     position: absolute;
     inset: 8px 0;
     width: 975px;
     margin-inline: auto;
     pointer-events: none;
-  }
-
-  &::before {
     border-radius: 4px;
     box-shadow:
       inset 0 0 0 1px rgb(52 106 156 / 10%),
       0 0 0 1px rgb(0 0 0 / 31%),
       0 0 8px rgb(0 0 0 / 60%);
     background:
-      url('../assets/backgrounds/grain.png'),
-      url('../assets/backgrounds/grain.png') 0 23px,
+      surface.$double-grain,
       linear-gradient(to right, #0d1d2e80, transparent 12% 88%, #0d1d2e80),
       linear-gradient(#20458c 1px, #1d3977 1px 2px, transparent 2px),
       radial-gradient(ellipse 180px 143px at center 42%, #102a48, transparent)
@@ -38,17 +37,6 @@
       );
     background-blend-mode:
       soft-light, soft-light, normal, normal, normal, normal;
-  }
-
-  // Each illustration casts a soft shadow at its base, below the cap's wide brim.
-  &::after {
-    background:
-      url('./assets/FrontAction/cap.png') 39px 73px no-repeat,
-      url('./assets/FrontAction/scales.png') 354px 74px no-repeat,
-      url('./assets/FrontAction/student.png') 668px 72px no-repeat,
-      radial-gradient(ellipse 52px 35px at 89px 134px, #0007, transparent),
-      radial-gradient(ellipse 61px 36px at 390px 141px, #0005, transparent),
-      radial-gradient(ellipse 56px 43px at 701px 157px, #0007, transparent);
   }
 }
 
@@ -84,8 +72,33 @@
 }
 
 .action {
+  position: relative;
   float: left;
   width: 312px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 48px auto auto 0;
+    width: 140px;
+    height: 144px;
+    background:
+      url('./assets/FrontAction/cap.png') 22px 1px no-repeat,
+      radial-gradient(ellipse 52px 35px at 72px 62px, #0007, transparent);
+  }
+
+  &.juridicalHelp::before {
+    background:
+      url('./assets/FrontAction/scales.png') 25px 2px no-repeat,
+      radial-gradient(ellipse 61px 36px at 61px 69px, #0005, transparent);
+  }
+
+  &.apply::before {
+    background:
+      url('./assets/FrontAction/student.png') 18px 0 no-repeat,
+      radial-gradient(ellipse 56px 43px at 51px 85px, #0007, transparent);
+  }
 
   &.juridicalHelp {
     width: 311px;
@@ -112,14 +125,6 @@
   clear: both;
 }
 
-// Room for the picture, which is a part of the background
-.applyIcon {
-  display: block;
-  float: left;
-  width: 90px;
-  height: 125px;
-}
-
 .actionText {
   padding: 0 20px 0 131px;
   margin: 13px 0 10px;
@@ -137,7 +142,8 @@
 }
 
 .actionLink {
-  margin-left: 28px;
+  // Clear the portrait beside the link.
+  margin-left: 118px;
   font-size: 16px;
   text-decoration: none;
   border-bottom: 1px dashed #939daa;
@@ -154,16 +160,16 @@
 
 .actionButton {
   position: absolute;
-  top: 230px;
-  left: 71px;
+  top: 198px;
+  left: 61px;
 
   .juridicalHelp & {
-    left: 388px;
+    left: 66px;
   }
 }
 
 .applyButton {
   position: absolute;
-  top: 227px;
-  left: 677px;
+  top: 195px;
+  left: 34px;
 }

@@ -45,7 +45,7 @@
   // Hangs out of the bar, over the header that follows it
   z-index: 999;
   float: right;
-  width: 156px;
+  min-width: 156px;
   height: 29px;
   padding: 0;
   margin-right: 100px;
@@ -74,10 +74,12 @@
   letter-spacing: 0.08px;
   text-shadow: 0 1px 1px rgb(0 0 0 / 55%);
   white-space: nowrap;
-  width: 121px;
-  height: 21px;
-  padding: 2px 8.5px 0 12.5px;
-  margin-left: 8px;
+
+  // The right padding reserves room for the calendar, even with a longer label.
+  min-width: 98px;
+  height: 19px;
+  padding: 2px 31.5px 2px 12.5px;
+  margin-inline: 8px 4px;
   color: #e4e4e4;
   -webkit-font-smoothing: antialiased;
   -webkit-text-stroke: 0.16px;
@@ -117,6 +119,12 @@
       filter 120ms ease-in-out;
     background: url('./assets/HeaderPseudo/calendar.svg') no-repeat;
     filter: drop-shadow(0 1px 2px #190204);
+
+    .schedule:hover:not(:disabled) &,
+    .schedule:focus & {
+      top: 6px;
+      filter: brightness(1.06) drop-shadow(0 1px 2px #190204);
+    }
   }
 
   &::before {
@@ -140,21 +148,17 @@
         #ac0711 calc(100% - 0.5px)
       )
     );
+
+    .schedule:hover:not(:disabled) &,
+    .schedule:focus & {
+      opacity: 1;
+    }
   }
 
   .schedule:hover:not(:disabled) &,
   .schedule:focus & {
     color: #f8f8f8;
     padding-top: 4px;
-
-    &::before {
-      opacity: 1;
-    }
-
-    &::after {
-      top: 6px;
-      filter: brightness(1.06) drop-shadow(0 1px 2px #190204);
-    }
   }
 }
 

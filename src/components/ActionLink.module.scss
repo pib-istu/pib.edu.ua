@@ -1,16 +1,4 @@
-// The bevel is strongest at the top left. The light fades down both sides.
-$rim:
-  linear-gradient(to right, #e3a758, #df9d43 38%, #db902a 58%, #df9b40 90%)
-    top / 100% 1px no-repeat,
-  linear-gradient(#e3a758, #c57830 50%, #a34612) left / 1px 100% no-repeat,
-  linear-gradient(#df9b40, #c37227 50%, #a34612) right / 1px 100% no-repeat;
-$litRim:
-  linear-gradient(to right, #f5dc93, #f4d266 38%, #f1c739 58%, #f2cc59 90%)
-    top / 100% 1px no-repeat,
-  linear-gradient(#f5dc93 9%, #edc05a 36%, #e3a339 51%, #d26c1b 80%, #c85513)
-    left / 1px 100% no-repeat,
-  linear-gradient(#f2cc59 10%, #e0982b 50%, #d26818 80%, #c85513) right / 1px
-    100% no-repeat;
+@use 'sass:color';
 
 // The reflected light fades faster across the face than down the sides.
 $light:
@@ -35,8 +23,51 @@ $light:
     rgb(255 98 0 / 22%)
   );
 
+// The top-left corner catches the most light. The rim fades into the
+// darker end of the face at the bottom, even when the light is on.
+@mixin face($top, $middle, $bottom, $highlight, $lit: false) {
+  $edge: color.mix($highlight, $top, 44%);
+  $foot: color.mix($bottom, $highlight, 87%);
+  $reflection: ();
+  $fill: linear-gradient(
+    $top,
+    color.mix($top, $middle, 65%) 24%,
+    $middle,
+    color.mix($middle, $bottom, 35%) 77%,
+    $bottom
+  );
+
+  @if $lit {
+    $reflection: $light;
+    $fill: linear-gradient(
+      $top,
+      color.mix($top, $middle, 50%) 15%,
+      $middle 51%,
+      color.mix($bottom, #521900, 92%) 87%,
+      $bottom
+    );
+  }
+
+  background:
+    linear-gradient(
+        to right,
+        $highlight,
+        $edge 58%,
+        color.mix($edge, $highlight, 72%) 90%
+      )
+      top / 100% 1px no-repeat,
+    linear-gradient($highlight, color.mix($highlight, $middle, 40%), $foot)
+      left / 1px 100% no-repeat,
+    linear-gradient($edge, color.mix($edge, $middle, 35%), $foot) right / 1px
+      100% no-repeat,
+    $reflection,
+    $fill;
+}
+
 .root {
   display: block;
+  width: max-content;
+  white-space: nowrap;
   overflow: hidden;
   text-decoration: none;
   font:
@@ -44,26 +75,23 @@ $light:
     sans-serif;
   -webkit-font-smoothing: antialiased;
 
-  // Only the plain wide button exposed the page behind the pressed face.
-  &:active:not(.wide) {
+  &:active {
     box-shadow: inset 0 2px #170c01;
   }
 
   &.compact {
-    width: 156px;
+    min-width: 156px;
     height: 36px;
     font-weight: 400;
   }
 
-  &.split,
-  &.splitOffset {
-    width: 185px;
+  &.split {
+    min-width: 185px;
     height: 42px;
   }
 
-  &.wide,
-  &.wideBacked {
-    width: 239px;
+  &.wide {
+    min-width: 239px;
     height: 48px;
     font-size: 16px;
   }
@@ -73,6 +101,7 @@ $light:
   display: flex;
   box-sizing: border-box;
   height: calc(100% - 2px);
+  padding-inline: 14px;
   align-items: center;
   justify-content: center;
   position: relative;
@@ -85,9 +114,9 @@ $light:
   text-shadow:
     0 0 3px rgb(255 255 255 / 35%),
     -1px 1px rgb(255 255 255 / 5%);
-  background:
-    $rim,
-    linear-gradient(#d57b00, #cb6f00 24%, #b85900 50%, #a64300 77%, #9b3700);
+
+  @include face(#d57b00, #b85900, #9b3700, #e3a758);
+
   border: 1px solid #170e00;
   border-radius: 4px;
   box-shadow:
@@ -103,15 +132,19 @@ $light:
     border-radius: 3px;
     opacity: 0;
     transition: opacity 120ms ease-in-out;
-    background:
-      $litRim, $light,
-      linear-gradient(#edb100, #dc8800 15%, #c86000 51%, #b34100 87%, #bc3d00);
-    box-shadow: inset 0 -1px rgb(255 255 190 / 10%);
-  }
 
-  .root:hover:not(:disabled) &::before,
-  .root:focus &::before {
-    opacity: 1;
+    @include face(#edb100, #c86000, #bc3d00, #f5dc93, $lit: true);
+
+    box-shadow: inset 0 -1px rgb(255 255 190 / 10%);
+
+    .compact & {
+      @include face(#f3c500, #d17300, #c74a00, #f8e282, $lit: true);
+    }
+
+    .root:hover:not(:disabled) &,
+    .root:focus & {
+      opacity: 1;
+    }
   }
 
   .root:hover:not(:disabled) &,
@@ -123,56 +156,30 @@ $light:
     top: 2px;
   }
 
-  // Optical offsets of the original labels within their frames.
   .compact & {
     height: calc(100% - 1px);
-    padding: 2px 0 0 6px;
-    background:
-      linear-gradient(to right, #e8b34f, #e2a32f 58%, #e4a93a) top / 100% 1px
-        no-repeat,
-      linear-gradient(#e8b34f, #d08930, #b25010) left / 1px 100% no-repeat,
-      linear-gradient(#df9b40, #c4792b, #b25010) right / 1px 100% no-repeat,
-      linear-gradient(#db8c00, #d27c00 25%, #c36600, #b54f00 79%, #ac4200);
+    padding-inline: 14px 8px;
+
+    @include face(#db8c00, #c36600, #ac4200, #e8b34f);
+
     box-shadow:
       0 1px #170c01,
       inset 0 -1px rgb(255 255 255 / 6%);
   }
 
-  .compact &::before {
-    background:
-      linear-gradient(to right, #f8e282, #f4d340 58%, #f5d752) top / 100% 1px
-        no-repeat,
-      linear-gradient(#f8e282 10%, #e6b232, #db7817 87%, #d16110) left / 1px
-        100% no-repeat,
-      linear-gradient(#f5d752, #db942a, #d16110) right / 1px 100% no-repeat,
-      $light,
-      linear-gradient(#f3c500, #e49f00 16%, #d17300, #c24f00 88%, #c74a00);
-  }
-
-  .split &,
-  .splitOffset & {
-    padding-right: 21px;
+  .split & {
+    // Leave room for the arrow and lift the label to its optical center.
+    padding-right: 35px;
+    padding-bottom: 2px;
     color: rgb(20 13 0 / 83%);
   }
 
   .split:hover:not(:disabled) &,
-  .split:focus &,
-  .splitOffset:hover:not(:disabled) &,
-  .splitOffset:focus & {
+  .split:focus & {
     color: rgb(14 9 0 / 87%);
-  }
-
-  .splitOffset & {
-    padding-right: 15px;
-  }
-
-  .wide &,
-  .wideBacked & {
-    padding-top: 2px;
   }
 }
 
-// The larger glyph shares the label's optical center in the original artwork.
 .chevron {
   position: relative;
   top: -1px;
