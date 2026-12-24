@@ -58,6 +58,8 @@ React runs only during the build, so hooks such as `useEffect` and event handler
 
 Merging to `master` publishes the changes. Nothing reminds you to link a new page, so add it to every list below. The sitemap needs nothing.
 
+Before committing, run `npm run lint:fix` to format the files and `npm run build` to check links and photos.
+
 ### A page
 
 1. Add a view to `src/views/`. It exports a component by default and a `title` that no other page has. Wrap the content in `WithSidebar` and start it with `PageHeader`, as `src/views/pib/about.tsx` does.
