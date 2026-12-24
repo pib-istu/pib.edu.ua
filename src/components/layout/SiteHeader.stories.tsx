@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { changeAutoplay, NEVER } from '../../../.storybook/play'
-import { HomeTeaser } from '../home/HomeTeaser'
+import { HomeTeaserSlider } from '../home/HomeTeaserSlider'
 import { Open as OpenNav } from './Nav.stories'
 import { SiteHeader } from './SiteHeader'
 import { Open } from './TopBar.stories'
@@ -23,9 +23,9 @@ export const OpenMenu: Story = {
   play: OpenNav.play,
 }
 
-/** Without the script. `HomeTeaser` has a story with a working slider */
+/** Without the script. `HomeTeaserSlider` has a story with a working slider */
 export const WithTeaser: Story = {
-  args: { teaser: <HomeTeaser /> },
+  args: { teaser: <HomeTeaserSlider /> },
   parameters: { site: { pathname: '/' } },
 }
 

@@ -1,12 +1,12 @@
 import type { FC, ReactNode } from 'react'
 
-import admission2025Image from './assets/HomeTeaser/admission-2025.png?url'
-import admission2025StepsImage from './assets/HomeTeaser/admission-2025-steps.png?url'
-import admissionWithoutZnoImage from './assets/HomeTeaser/admission-without-zno.jpg?url'
-import businessCollegeImage from './assets/HomeTeaser/business-college.jpg?url'
-import military2023Image from './assets/HomeTeaser/military-2023.png?url'
+import admission2025Image from './assets/HomeTeaserSlider/admission-2025.png?url'
+import admission2025StepsImage from './assets/HomeTeaserSlider/admission-2025-steps.png?url'
+import admissionWithoutZnoImage from './assets/HomeTeaserSlider/admission-without-zno.jpg?url'
+import businessCollegeImage from './assets/HomeTeaserSlider/business-college.jpg?url'
+import military2023Image from './assets/HomeTeaserSlider/military-2023.png?url'
 import { Slide, Slider } from '../Slider'
-import styles from './HomeTeaser.module.scss'
+import styles from './HomeTeaserSlider.module.scss'
 
 interface TeaserButtonProps {
   imageSrc: string
@@ -129,7 +129,7 @@ const TEASERS = [
   },
 ]
 
-export const HomeTeaser: FC = () => {
+export const HomeTeaserSlider: FC = () => {
   return (
     <div className={styles.root} data-teaser>
       <ul className={styles.list}>

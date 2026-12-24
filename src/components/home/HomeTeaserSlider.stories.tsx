@@ -3,10 +3,10 @@ import { expect, userEvent } from 'storybook/test'
 
 import { changeAutoplay, NEVER, waitUntilShown } from '../../../.storybook/play'
 import headerStyles from '../layout/SiteHeader.module.scss'
-import { HomeTeaser } from './HomeTeaser'
+import { HomeTeaserSlider } from './HomeTeaserSlider'
 
 const meta = {
-  component: HomeTeaser,
+  component: HomeTeaserSlider,
   decorators: [
     // The home page positions the slider inside its header
     (Story) => (
@@ -21,7 +21,7 @@ const meta = {
     site: { hasClientScript: true },
     docs: { story: { height: '700px' } },
   },
-} satisfies Meta<typeof HomeTeaser>
+} satisfies Meta<typeof HomeTeaserSlider>
 
 export default meta
 

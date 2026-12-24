@@ -2,7 +2,7 @@
 // An error in one module stops the modules after it.
 import 'components/Schedule.client'
 import 'components/layout/TopBar.client'
-import 'components/home/HomeTeaser.client'
+import 'components/home/HomeTeaserSlider.client'
 import 'components/home/HomeOpinions.client'
 import 'components/admission/AdmissionChoices.client'
 import 'components/admission/AdmissionDetails.client'

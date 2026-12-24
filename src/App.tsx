@@ -1,6 +1,6 @@
 import type { ComponentType, FC } from 'react'
 
-import { HomeTeaser } from 'components/home/HomeTeaser'
+import { HomeTeaserSlider } from 'components/home/HomeTeaserSlider'
 import { Footer } from 'components/layout/Footer'
 import { SiteHeader } from 'components/layout/SiteHeader'
 import { PathnameContext } from './PathnameContext'
@@ -15,7 +15,7 @@ export const App: FC<Props> = ({ pathname, view: View }) => {
   if (pathname === '/')
     return (
       <PathnameContext value={pathname}>
-        <SiteHeader teaser={<HomeTeaser />} />
+        <SiteHeader teaser={<HomeTeaserSlider />} />
         <View />
         <Footer />
       </PathnameContext>
