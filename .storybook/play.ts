@@ -3,6 +3,9 @@ import { expect, waitFor } from 'storybook/test'
 
 const HOVER_CLASS = 'is-hovered'
 
+/** Animations take less than a second and the teaser starts after two, but CI and busy computers are slow */
+const TIMEOUT = 10_000
+
 /**
  * Shows the styles of `:hover`. Events from `userEvent.hover` don't turn it on,
  * so its rules are repeated for a class. As in a browser, everything around the element is hovered too
@@ -51,7 +54,7 @@ const measure = (element: HTMLElement) => {
 }
 
 /** Waits until a visitor can see the element and animations around it are over */
-export const waitUntilShown = (element: HTMLElement, timeout = 5_000) =>
+export const waitUntilShown = (element: HTMLElement) =>
   waitFor(
     async () => {
       await expect(element).toBeVisible()
@@ -76,8 +79,10 @@ export const waitUntilShown = (element: HTMLElement, timeout = 5_000) =>
       // Something else is there when the element is cut off or covered, like slides outside of their frame
       await expect(element.contains(visibleElement)).toBe(true)
     },
-    { timeout },
+    { timeout: TIMEOUT },
   )
 
 export const waitUntilHidden = (element: HTMLElement) =>
-  waitFor(() => expect(element).not.toBeVisible(), { timeout: 5_000 })
+  waitFor(() => expect(element).not.toBeVisible(), {
+    timeout: TIMEOUT,
+  })
