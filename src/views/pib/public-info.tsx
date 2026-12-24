@@ -221,10 +221,8 @@ export default () => {
   return (
     <WithSidebar shouldShowSidebar={true}>
       <PageHeader>Публічна інформація</PageHeader>
-      <div className="pib-license">
-        <Files files={FILES} />
-        <br />
-      </div>
+      <Files files={FILES} />
+      <br />
     </WithSidebar>
   )
 }
