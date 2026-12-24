@@ -6,6 +6,7 @@ import { photoPreviews } from './vite/photoPreviews.ts'
 export default defineConfig({
   integrations: [react()],
   server: { port: 3000 },
+  build: { assets: 'assets' },
   vite: {
     plugins: [photoPreviews()],
     build: {
