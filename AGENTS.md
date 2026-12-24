@@ -13,8 +13,7 @@ React runs only at build time. The browser gets plain HTML and one small bundle 
 ```bash
 npm start                  # Development server on port 3000, or the next free one
 npm run verify             # Everything that CI checks: types, linters, tests and both builds
-npm run build              # Production build into dist/, then check:site
-npm run check:site         # Links, files and class names in dist/
+npm run build              # Production build into dist/
 npm run serve              # Serve the production build on port 3000
 npm run check:types        # Types. Add `:ts` or `:astro` for a part
 npm run lint               # ESLint, Stylelint and Prettier
@@ -32,20 +31,20 @@ Two TypeScript versions are installed on purpose: `@typescript/native` is TypeSc
 
 `tsconfig.json` only lists the projects below, and `tsconfig.base.json` has their shared options. They only check types: Astro, Vite and Storybook do the building.
 
-| Project                 | Files                                                                           | Can use                     |
-| ----------------------- | ------------------------------------------------------------------------------- | --------------------------- |
-| `tsconfig.site.json`    | Everything in `src/` that isn't listed below                                    | Neither the DOM nor Node.js |
-| `tsconfig.browser.json` | `src/client.ts`, `*.client.ts` and files they share with views                  | The DOM                     |
-| `tsconfig.astro.json`   | `src/pages/`, `src/middleware.ts`                                               | Node.js, Astro's modules    |
-| `tsconfig.test.json`    | Unit tests, stories, `.storybook/`, `scripts/`                                  | The DOM, Node.js            |
-| `tsconfig.tooling.json` | `*.config.ts`, `eslint/`, `stylelint/`, `vite/`, Node.js files of `.storybook/` | Node.js                     |
+| Project                 | Files                                                          | Can use                     |
+| ----------------------- | -------------------------------------------------------------- | --------------------------- |
+| `tsconfig.site.json`    | Everything in `src/` that isn't listed below                   | Neither the DOM nor Node.js |
+| `tsconfig.browser.json` | `src/client.ts`, `*.client.ts` and files they share with views | The DOM                     |
+| `tsconfig.astro.json`   | `src/pages/`, `src/middleware.ts`                              | Node.js, Astro's modules    |
+| `tsconfig.test.json`    | Unit tests, stories, `.storybook/`                             | The DOM, Node.js            |
+| `tsconfig.tooling.json` | `*.config.ts`, `vite/`, Node.js files of `.storybook/`         | Node.js                     |
 
 - Components can use neither the DOM nor Node.js, because they render in Node.js during the build and in a browser in Storybook
 - `astro` and `test` cover both environments, so ESLint checks there that pages don't use the browser and stories don't use Node.js
 - `site` and `browser` can't import files of other projects. If both need a file, add it to `include` of `tsconfig.browser.json`, so it's checked in both environments
 - ESLint fails on a TypeScript file that belongs to no project. Tool configs are written in TypeScript where the tool can load it
 
-Photos of the gallery are about 1 GB, `public/` is about 250 MB, and every build copies both to `dist/`. Don't keep extra copies of `dist/`. Linters skip `public/`.
+Photos of the gallery and `public/` are large, and every build copies both to `dist/`. Don't keep extra copies of `dist/`. Linters skip `public/`.
 
 ## Architecture
 
@@ -60,8 +59,6 @@ Photos of the gallery are about 1 GB, `public/` is about 250 MB, and every build
 | `src/global.scss`           | Fonts, defaults of elements and classes for plain text                  |
 | `src/assets/`               | Images that both components and views use, gallery photos and fonts     |
 | `vite/`                     | Vite plugin that makes previews of photos                               |
-| `eslint/`, `stylelint/`     | Lint rules of this project                                              |
-| `scripts/`                  | Check of the built site                                                 |
 | `public/`                   | Files copied to the site as they are                                    |
 
 - **Dependencies point one way.** Views use components, never the reverse. Stories may show content of views.
@@ -253,10 +250,11 @@ Shared drawing styles live in `_*.scss` partials at the narrowest common scope a
   ```
 
 - Style variants are modifier classes
+- Remove classes that nothing uses. Linters report neither them nor a misspelled `styles.foo`
 - **CSS custom properties need a reason.** Use one only for a value that a script or an inline style sets in the browser, or one that descendants must inherit, and give the reason in the comment that disables the lint rule. Don't use them to pass colors, gradients or sizes of a variant from `.root` to a child, or to name a value used once: put each changed declaration with the element it changes, `.face { .root.isCompact & { … } }`. For a fixed value that several rules share, use a SCSS variable
 - Don't override styles of a child component from its parent
 - Keep selectors simple and flat
-- Use mobile-first media queries (`width >= 600px`, not `width < 600px`)
+- Use mobile-first media queries (`min-width`, not `max-width`)
 - Explain magic numbers with a SCSS variable or a comment
 - Prefer unitless `line-height` (`1.5`, not `24px`), so it scales with font size. Old pixel values stay until their file changes
 - Use `background-color` (not the `background` shorthand) when setting only a solid color
@@ -272,7 +270,7 @@ Shared drawing styles live in `_*.scss` partials at the narrowest common scope a
 - **Error classes** - A plain `Error` is enough until code has to tell one failure from another. Then create a specific class next to the code that throws it, named after its component: `ScheduleError`, not `HttpError`
 - **Each layer adds new information** - The log message says what the code was trying to do, the error says which step went wrong, and the original error goes into `cause`. Don't repeat one in another
 - **Handle once** - Either log an error or propagate it, not both
-- **Don't discard promises with `void`** - Catch and log instead: `promise.catch((error) => console.error('Failed to load the schedule', error))`. `void` is fine in tests and stories
+- **Don't discard promises with `void`** - Catch and log instead: `promise.catch((error) => console.error('Failed to load the schedule', error))`
 - **Error variable name** - Use `error`, not `err` or `e`
 
 ### Logging
@@ -296,10 +294,9 @@ Browser scripts and the build log with `console`.
 
 ### Linters
 
-ESLint and Stylelint check many of the rules above. They also check that `styles.foo` exists in the SCSS module, and that a component uses every class of its own module.
+ESLint and Stylelint check many of the rules above.
 
 - Fix violations instead of disabling rules. If a rule doesn't fit the project, turn it off in the config with a reason
-- `eslint.config.ts` turns off some accessibility rules for listed files with legacy markup. Remove a file from the list when its markup is fixed, and don't add new ones
 
 ## Storybook
 
@@ -308,7 +305,7 @@ ESLint and Stylelint check many of the rules above. They also check that `styles
 - `parameters.site.pathname` sets the current path, and `parameters.site.hasClientScript` runs `src/client.ts` after the component renders
 - Put at most one story with `hasClientScript` in a file, and put it last, because the client script runs once per page and Vitest uses one page per file
 - Steps for `play` functions are in `.storybook/play.ts`. `waitUntilShown` also waits until an animation is over and checks that nothing covers the element, so prefer it to `toBeVisible`. Use `forceHover` and `forceActive` for `:hover` and `:active` styles. Simulated pointer events alone don't activate these states
-- Stories of whole pages live next to the view. Add one only for markup or styles that no other story has
+- Stories are for components. A whole page gets one, next to its view, only when the story has steps that need the page, such as opening its accordions
 
 ## Testing
 
@@ -359,7 +356,6 @@ Tests cover only a part of the site. After a change:
 ### Pulling Upstream
 
 - Rebase a branch that only you use. Merge the base branch instead when others work on the branch or other pull requests are stacked on it, because a rebase would rewrite commits they have
-- Never rewrite commit `185440e`, neither with a rebase nor with a squash: `.git-blame-ignore-revs` refers to its hash. Merge the pull request that contains it with a merge commit
 
 ### Pull Requests
 

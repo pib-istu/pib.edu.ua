@@ -106,9 +106,10 @@ describe('sitemap', () => {
 
   it('lists every page except 404 once', async () => {
     const locations = await findLocations()
+    const pages = ROUTES.filter(({ path }) => path !== '404').map(({ path }) =>
+      path === '' ? '/' : `/${path}/`,
+    )
 
-    expect(locations).toHaveLength(ROUTES.length - 1)
-    expect(new Set(locations).size).toBe(locations.length)
-    expect(locations).not.toContain('/404/')
+    expect(locations.sort()).toEqual(pages.sort())
   })
 })

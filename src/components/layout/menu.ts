@@ -16,7 +16,11 @@ export interface MenuItem extends MenuSection {
   readonly hasGap?: boolean
 }
 
-/** Sections of the site and their pages. `Nav` shows all of them, `NavSide` only the open section */
+/**
+ * Sections of the site and their pages. `Nav` shows all of them, `NavSide` only the open section
+ *
+ * @note Commented-out items are hidden from visitors for now. They stay here to be shown again
+ */
 export const MENU: readonly MenuSection[] = [
   {
     title: 'Головна',
@@ -47,11 +51,24 @@ export const MENU: readonly MenuSection[] = [
         title: 'Спеціальності',
         href: '/entrant/courses',
         items: [
+          // { title: 'Право', href: '/entrant/courses/course-law' },
           { title: 'Психологія', href: '/entrant/courses/course-psychology' },
+          // {
+          //   title: 'Нафтогазова інженерія та технології',
+          //   href: '/entrant/courses/course-petroleum-engineering-and-technology',
+          // },
           {
             title: 'Інженерія програмного забезпечення',
             href: '/entrant/courses/course-it',
           },
+          // {
+          //   title: 'Телекомунікації та радіотехніка',
+          //   href: '/entrant/courses/course-radio-electronic',
+          // },
+          // {
+          //   title: 'Публічне управління та адміністрування',
+          //   href: '/entrant/courses/course-public-management-and-administration',
+          // },
           {
             title: 'Фізична терапія, ерготерапія',
             href: '/entrant/courses/course-health',
@@ -65,6 +82,7 @@ export const MENU: readonly MenuSection[] = [
             href: '/entrant/courses/course-accountancy',
           },
           { title: 'Менеджмент', href: '/entrant/courses/course-management' },
+          // { title: 'Екологія', href: '/entrant/courses/course-ecology' },
         ],
       },
       { title: 'Військова кафедра', href: '/entrant/military' },
@@ -110,6 +128,9 @@ export const MENU: readonly MenuSection[] = [
         ],
       },
       { title: 'Часто запитують', href: '/entrant/faq' },
+      // The next one has no page yet
+      // { title: 'Рейтинговий список вступників', href: '/entrant/list' },
+      // { title: 'Подати заявку на вступ', href: '/entrant/apply' },
     ],
   },
   {
@@ -189,6 +210,7 @@ export const MENU: readonly MenuSection[] = [
     path: '/other',
     items: [
       { title: 'Розклад занять', href: '/other/schedule' },
+      // { title: 'Юридична клініка', href: '/other/juridical-help' },
       { title: 'Фотоархів', href: '/other/gallery' },
       {
         title: 'Студентське самоврядування коледжу',
@@ -202,6 +224,8 @@ export const MENU: readonly MenuSection[] = [
     ],
   },
   { title: 'Контакти', href: '/contact' },
+  // This one has no page yet. Only `NavSide` had it
+  // { title: 'Мапа сайту', href: '/sitemap' },
 ]
 
 /** Whether the page is the one of the item, or is under it */

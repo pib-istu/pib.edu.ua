@@ -55,28 +55,3 @@
     height: 575px;
   }
 }
-
-.bottom {
-  position: relative;
-  height: 38px;
-
-  // Continue the two dashed seams between the three columns of `HomeBenefits`.
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: 12px;
-    width: 1px;
-    height: 26px;
-    background-image: linear-gradient(transparent, rgb(0 0 0 / 65%));
-    mask-image: repeating-linear-gradient(#000 0 2px, transparent 2px 4px);
-  }
-
-  &::before {
-    left: calc(50% - 159px);
-  }
-
-  &::after {
-    left: calc(50% + 157px);
-  }
-}

@@ -97,7 +97,7 @@ const EXT_MAP: Record<string, FileTypeInfo> = {
     iconSrc: pageWhiteWordIcon,
     alt: 'Документ Word',
   },
-  'tar.gz,tgz,tbz,tb2,tar.bz2,taz,tar.Z,tlz,tar.lz,txz,tar.xz,7z,rar': {
+  'tgz,tbz,tb2,taz,tlz,txz,7z,rar': {
     iconSrc: pageWhiteZipIcon,
     alt: 'Архів',
   },

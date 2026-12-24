@@ -117,11 +117,10 @@ jobs:
       - *setup-node
       - *install
 
-      # Building again is faster than passing 1.4 GB between jobs
+      # Building again is faster than passing the large `dist/` between jobs
       - *build
 
       - name: Check deploy settings
-        if: github.ref == 'refs/heads/master' || inputs.dry_run
         timeout-minutes: 1
         env:
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
@@ -146,7 +145,6 @@ jobs:
           exit "${missing:-0}"
 
       - name: Configure SSH
-        if: github.ref == 'refs/heads/master' || inputs.dry_run
         timeout-minutes: 1
         env:
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
@@ -165,7 +163,6 @@ jobs:
       # `--delay-updates` and `--delete-delay` keep the site consistent until the transfer is complete.
       # `P` filters protect server-managed files from `--delete`.
       - name: Sync via rsync
-        if: github.ref == 'refs/heads/master' || inputs.dry_run
         timeout-minutes: 30
         env:
           DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}

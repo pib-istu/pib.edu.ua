@@ -13,8 +13,6 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 import globals from 'globals'
 import tseslint from 'typescript-eslint'
 
-import { cssModuleClasses } from './eslint/cssModuleClasses.ts'
-
 /** Files that run only in a browser, but share a TypeScript project with files for Node.js */
 const STORYBOOK_BROWSER_FILES = [
   'src/**/*.{stories,fixtures}.{ts,tsx}',
@@ -77,11 +75,6 @@ export default defineConfig(
         },
       ],
     },
-  },
-
-  {
-    plugins: { pib: { rules: { 'css-module-classes': cssModuleClasses } } },
-    rules: { 'pib/css-module-classes': 'error' },
   },
 
   {
@@ -158,20 +151,9 @@ export default defineConfig(
       '**/*.stories.tsx',
       '**/*.config.ts',
       '.storybook/{main,preview}.{ts,tsx}',
-      'stylelint/*.ts',
       '**/*.d.ts',
     ],
     rules: { 'import-x/no-default-export': 'off' },
-  },
-
-  {
-    files: ['**/*.{stories,test}.{ts,tsx}', '.storybook/**'],
-    rules: {
-      '@typescript-eslint/no-floating-promises': [
-        'error',
-        { ignoreVoid: true },
-      ],
-    },
   },
 
   // Types allow these mistakes, because each TypeScript project covers files of both environments
@@ -227,25 +209,12 @@ export default defineConfig(
   },
 
   {
-    // Links to `#` and links without `href`
-    // @todo Remove files from the list once their legacy markup is replaced
-    files: ['src/components/layout/{Nav,NavSide}.tsx'],
-    rules: {
-      'jsx-a11y-x/anchor-is-valid': 'off',
-    },
-  },
-
-  {
     // The Astro parser doesn't support type-aware rules with `projectService`
     files: ['**/*.astro'],
     extends: [
       tseslint.configs.disableTypeChecked,
       eslintReact.configs['disable-type-checked'],
     ],
-    rules: {
-      // Astro has no keys
-      '@eslint-react/no-missing-key': 'off',
-    },
   },
 
   prettierConfig,

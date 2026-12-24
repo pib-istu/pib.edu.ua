@@ -1,3 +1,4 @@
+import { findArticle } from 'components/articles'
 import { Album } from 'components/gallery/Album'
 import { findPhotos } from 'components/gallery/Album.helpers'
 import { ALBUM } from './32-news-2016-06-07.album'
@@ -27,7 +28,7 @@ export const PHOTOS = findPhotos(
 export default () => (
   <Album
     title={ALBUM.title}
-    photoTitle="Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016"
+    photoTitle={findArticle('/home/news/81-news-2016-06-07').title}
     photos={PHOTOS}
   />
 )
