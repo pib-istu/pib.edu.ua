@@ -1,3 +1,5 @@
+import styles from 'components/FrontOpinions.module.scss'
+
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Відгуки"
 
 import { WithSidebar } from 'components/WithSidebar'
@@ -38,10 +40,7 @@ export default () => {
               />{' '}
             </div>
             <div className="opinions">
-              <div className="opinions_wrapper">
-                <div className="opinions_tl"></div>
-                <div className="opinions_tbg"></div>
-                <div className="opinions_tr"></div>
+              <div className={styles.bubble}>
                 <div className="opinions_content">
                   <div className="opinions_quote">“</div>
                   <p
@@ -70,9 +69,6 @@ export default () => {
                     зацікавити студентів, дати їм знання і навчити працювати!
                   </p>{' '}
                 </div>
-                <div className="opinions_bl"></div>
-                <div className="opinions_bbg"></div>
-                <div className="opinions_br"></div>
               </div>
             </div>
             <div className="opinions_author">
@@ -91,10 +87,7 @@ export default () => {
               />{' '}
             </div>
             <div className="opinions">
-              <div className="opinions_wrapper">
-                <div className="opinions_tl"></div>
-                <div className="opinions_tbg"></div>
-                <div className="opinions_tr"></div>
+              <div className={styles.bubble}>
                 <div className="opinions_content">
                   <div className="opinions_quote">“</div>
                   <p style={{ padding: '0px' }}>
@@ -103,9 +96,6 @@ export default () => {
                     безумовно, завжди є позитивною!
                   </p>{' '}
                 </div>
-                <div className="opinions_bl"></div>
-                <div className="opinions_bbg"></div>
-                <div className="opinions_br"></div>
               </div>
             </div>
             <div className="opinions_author">
@@ -124,10 +114,7 @@ export default () => {
               />{' '}
             </div>
             <div className="opinions">
-              <div className="opinions_wrapper">
-                <div className="opinions_tl"></div>
-                <div className="opinions_tbg"></div>
-                <div className="opinions_tr"></div>
+              <div className={styles.bubble}>
                 <div className="opinions_content">
                   <div className="opinions_quote">“</div>
                   <p
@@ -155,9 +142,6 @@ export default () => {
                     професорсько-викладацькому складу ПІБ МНТУ
                   </p>
                 </div>
-                <div className="opinions_bl"></div>
-                <div className="opinions_bbg"></div>
-                <div className="opinions_br"></div>
               </div>
             </div>
             <div className="opinions_author">
@@ -178,10 +162,7 @@ export default () => {
               />{' '}
             </div>
             <div className="opinions">
-              <div className="opinions_wrapper">
-                <div className="opinions_tl"></div>
-                <div className="opinions_tbg"></div>
-                <div className="opinions_tr"></div>
+              <div className={styles.bubble}>
                 <div className="opinions_content">
                   <div className="opinions_quote">“</div>
                   <p
@@ -223,9 +204,6 @@ export default () => {
                     котрі передають вам свій досвід та мудрість.{' '}
                   </p>
                 </div>
-                <div className="opinions_bl"></div>
-                <div className="opinions_bbg"></div>
-                <div className="opinions_br"></div>
               </div>
             </div>
             <div className="opinions_author">
@@ -246,10 +224,7 @@ export default () => {
               />{' '}
             </div>
             <div className="opinions">
-              <div className="opinions_wrapper">
-                <div className="opinions_tl"></div>
-                <div className="opinions_tbg"></div>
-                <div className="opinions_tr"></div>
+              <div className={styles.bubble}>
                 <div className="opinions_content">
                   <div className="opinions_quote">“</div>
                   <p
@@ -270,9 +245,6 @@ export default () => {
                     формалізму, наявність можливостей для позааудиторної роботи.
                   </p>{' '}
                 </div>
-                <div className="opinions_bl"></div>
-                <div className="opinions_bbg"></div>
-                <div className="opinions_br"></div>
               </div>
             </div>
             <div className="opinions_author">

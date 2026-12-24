@@ -7,11 +7,11 @@ export default () => {
     <>
       <link
         rel="stylesheet"
-        href="/modules/mod_icetabs/themes/default-white/assets/style.css"
+        href="/modules/mod_icetabs/themes/default-white/assets/style.css?v1"
       />
       <link
         rel="stylesheet"
-        href="/modules/mod_icetabs/themes/default-black/assets/style.css"
+        href="/modules/mod_icetabs/themes/default-black/assets/style.css?v1"
       />
 
       <div id="front_main_wrapper">

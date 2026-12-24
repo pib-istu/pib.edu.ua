@@ -1,0 +1,39 @@
+// The 322px navigator overlaps the 615px picture's 8px frame.
+$rim: 8px;
+$rail: 322px;
+$grain: url('/assets/pib/img/front_op_bg.jpg');
+
+.frame::before {
+  content: '';
+  position: absolute;
+  inset: 0 ($rail - $rim) 0 0;
+  border-radius: 4px;
+  background-image:
+    linear-gradient(to right, transparent 80%, #1e385b 99%),
+    linear-gradient(rgb(54 83 150 / 30%), rgb(16 25 51 / 30%) 90%), $grain;
+}
+
+.row {
+  position: relative;
+  isolation: isolate;
+}
+
+.row::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 $rim;
+  border-radius: 0 4px 4px 0;
+}
+
+.row:hover::before,
+.row:focus::before {
+  background: linear-gradient(rgb(20 32 54 / 53%) 0 100%), $grain;
+}
+
+// The script moves .active synchronously. Paint across the rim without a transition.
+.row:global(.active)::before {
+  left: 0;
+  background: linear-gradient(to right, #090709, #070405), $grain;
+  background-blend-mode: screen;
+}

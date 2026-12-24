@@ -70,19 +70,10 @@
 		cursor:pointer;}
 
 		.ice-tabs-white .ice-next {
-			background-image: url(../../../../../assets/pib/img/b/front_op_ar_right.jpg);
 			float:right;}
 
 		.ice-tabs-white .ice-previous {
-			background-image: url(../../../../../assets/pib/img/b/front_op_ar_left.jpg);
 			float:left;}
-
-		.ice-tabs-white .ice-next:hover, .ice-tabs-white .ice-next:focus {
-			background-image: url(../../../../../assets/pib/img/b/h/front_op_ar_right.jpg);}
-
-		.ice-tabs-white .ice-previous:hover, .ice-tabs-white .ice-previous:focus {
-			background-image: url(../../../../../assets/pib/img/b/h/front_op_ar_left.jpg);}
-
 
 /* Clearing floats without extra markup
    Based on How To Clear Floats Without Structural Markup by PiE

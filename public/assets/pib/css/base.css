@@ -589,9 +589,6 @@ a.header_contact_mail:hover, a.header_contact_mail:focus {
 
 .opinions {
 	padding-right:13px;
-	background-image: url(../img/front_op_bg_arrow.jpg);
-	background-repeat: no-repeat;
-	background-position: right 32px;
 	overflow: auto;
 	margin-top: 4px;
 }
@@ -609,39 +606,6 @@ a.header_contact_mail:hover, a.header_contact_mail:focus {
 	line-height: 15px;
 	float: right;
 	margin-right: 21px;
-}
-.opinions_wrapper {
-	position: relative;
-}
-.opinions_tl, .opinions_tr, .opinions_bl, .opinions_br {
-	width: 10px;
-	height: 10px;
-	background-repeat: no-repeat;
-}
-.opinions_tl {
-	float: left;
-	background-image: url(../img/front_op_bg_tl.jpg);
-}
-.opinions_tr {
-	position: absolute;
-	right: 0px;
-	top: 0px;
-	background-image: url(../img/front_op_bg_tr.jpg);
-}
-.opinions_bl {
-	float: left;
-	background-image: url(../img/front_op_bg_bl.jpg);
-}
-.opinions_br {
-	position: absolute;
-	right: 0px;
-	bottom: 0px;
-	background-image: url(../img/front_op_bg_br.jpg);
-}
-.opinions_tbg, .opinions_bbg {
-	margin: 0 10px 0 10px;
-	height: 10px;
-	background-image: url(../img/front_op_bg.jpg);
 }
 .opinions_content {
 	background-image: url(../img/front_op_bg.jpg);

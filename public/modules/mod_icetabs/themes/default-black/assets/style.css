@@ -19,10 +19,6 @@
 
 	width:auto;
 	height:auto;
-
-	background-image: url(../../../../../assets/pib/img/front_header_teaser_border.jpg);
-	background-position: left;
-	background-repeat: no-repeat;
 }
 .ice-tabs-black a
 {
@@ -121,9 +117,6 @@
 	height:300px;
 	width:310px;
 	overflow:hidden;
-	background-image: url(../../../../../assets/pib/img/front_header_teaser_border_right.jpg);
-	background-position: left;
-	background-repeat: no-repeat;
 }
 .ice-tabs-black  ul.ice-navigator
 {
@@ -141,10 +134,6 @@
 	width:100%;
 	padding:0!important;
 	margin:0!important;
-}
-.ice-tabs-black  ul.ice-navigator li:hover, .ice-tabs-black  ul.ice-navigator li:focus
-{
-	background-image: url(../../../../../assets/pib/img/b/h/front_header_teaser_button.jpg);
 }
 .ice-tabs-black  ul.ice-navigator li div
 {
@@ -176,14 +165,6 @@
 {
 	float:left;
 	margin:0 11px 0px 0;
-}
-.ice-tabs-black .ice-navigator li.active
-{
-	background-image: url(../../../../../assets/pib/img/b/front_header_teaser_button.jpg);
-}
-.ice-tabs-black  ul.ice-navigator li.active:hover, .ice-tabs-black  ul.ice-navigator li.active:focus
-{
-	background-image: url(../../../../../assets/pib/img/b/front_header_teaser_button.jpg);
 }
 
 

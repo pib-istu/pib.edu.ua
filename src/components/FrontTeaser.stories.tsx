@@ -11,7 +11,7 @@ const meta = {
       <>
         <link
           rel="stylesheet"
-          href="/modules/mod_icetabs/themes/default-black/assets/style.css"
+          href="/modules/mod_icetabs/themes/default-black/assets/style.css?v1"
         />
         <div id="front_header">
           <div id="front_header_wrapper">
@@ -35,11 +35,15 @@ export const Default: Story = {
   play: async ({ canvas, canvasElement }) => {
     const frame = canvasElement.querySelector('.ice-main-wapper')
     const slides = Array.from(canvasElement.querySelectorAll('.ice-main-item'))
-    const [first, second] = canvas
+    const items = canvas
       .getAllByRole('listitem')
       .map((navItem, index) => ({ navItem, slide: slides[index] }))
 
-    if (!first || !second) throw new Error('The slider needs two slides')
+    const [first, second] = items
+    const last = items.at(-1)
+
+    if (!first || !second || !last)
+      throw new Error('The slider needs two slides')
 
     /** Slides move in and out of the frame, so only the shown one fills it */
     const findShownSlides = () => {
@@ -63,8 +67,12 @@ export const Default: Story = {
 
     await waitForSlide(first)
 
+    await userEvent.hover(second.navItem)
     await userEvent.click(second.navItem)
     await waitForSlide(second)
+
+    await userEvent.click(last.navItem)
+    await waitForSlide(last)
 
     // Back to the first slide, so the story ends as it starts
     await userEvent.click(first.navItem)

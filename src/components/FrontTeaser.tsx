@@ -1,5 +1,7 @@
 import type { FC, HTMLAttributes } from 'react'
 
+import styles from './FrontTeaser.module.scss'
+
 interface NavItemProps {
   imageSrc: string
   heading: string
@@ -12,7 +14,7 @@ const NavItem: FC<NavItemProps> = ({
   shouldUseSingleLine = true,
 }) => {
   return (
-    <li style={{ width: '322px', height: '74px' }}>
+    <li className={styles.row} style={{ width: '322px', height: '74px' }}>
       <div>
         <img
           width="88"
@@ -136,7 +138,7 @@ export default () => {
     <div id="front_header_teaser">
       <div
         id="icetabs92"
-        className="ice-tabs-black ice-right-sl-black clearfix"
+        className={`ice-tabs-black ice-right-sl-black clearfix ${styles.frame}`}
         style={{ height: '370px', width: 'auto' }}
       >
         <div className="ice-navigator-wrapper">
