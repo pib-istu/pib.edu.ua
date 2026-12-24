@@ -11,9 +11,7 @@
 div.icemegamenu #icemegamenu ul.icesubMenu li.active a span,
 div.icemegamenu #icemegamenu ul.icesubMenu li.active ul a,
 div.icemegamenu #icemegamenu ul.icesubMenu li.active ul a span,
-#phocagallery-categories-detail ul li,
-.ice-tabs-black .ice-description-inside .ice-readmore,
-.ice-tabs-black ul.ice-navigator li {
+#phocagallery-categories-detail ul li {
 	-webkit-transition-duration: 120ms;
 	-webkit-transition-timing-function: ease-in-out;
 
@@ -122,8 +120,7 @@ div.highlight.blue {
 .uppercase {
 	text-transform: uppercase;
 }
-h2.dashed,
-h3.dashed {
+h2.dashed {
 	border-bottom: 1px dashed #737873;
 }
 h2.dashed.bg {

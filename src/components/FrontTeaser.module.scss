@@ -1,0 +1,30 @@
+// The slider itself is styled by `modules/mod_icetabs`
+
+.root {
+  position: absolute;
+  top: 178px;
+  left: 13px;
+  width: 945px;
+  height: 370px;
+}
+
+.navItem {
+  transition: 120ms ease-in-out;
+}
+
+.description {
+  transition-duration: 300ms;
+}
+
+.title {
+  color: #fbd291;
+  border-bottom: 1px dashed #737873;
+}
+
+.text {
+  line-height: normal;
+}
+
+.more {
+  transition: 120ms ease-in-out;
+}

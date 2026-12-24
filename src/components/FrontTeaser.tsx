@@ -5,6 +5,7 @@ import admission2025StepsImage from './assets/FrontTeaser/admission-2025-steps.p
 import admissionWithoutZnoImage from './assets/FrontTeaser/admission-without-zno.jpg?url'
 import businessCollegeImage from './assets/FrontTeaser/business-college.jpg?url'
 import military2023Image from './assets/FrontTeaser/military-2023.png?url'
+import styles from './FrontTeaser.module.scss'
 
 interface NavItemProps {
   imageSrc: string
@@ -18,7 +19,7 @@ const NavItem: FC<NavItemProps> = ({
   shouldUseSingleLine = true,
 }) => {
   return (
-    <li style={{ width: '322px', height: '74px' }}>
+    <li className={styles.navItem} style={{ width: '322px', height: '74px' }}>
       <div>
         <img
           width="88"
@@ -65,13 +66,15 @@ const Item: FC<ItemProps> = ({
           />
         </a>
         <a
-          className="ice-description-inside block center"
+          className={`ice-description-inside ${styles.description}`}
           target={target}
           href={url}
         >
-          <h3 className="ice-title dashed gold">{heading}</h3>
+          <h3 className={`ice-title ${styles.title}`}>{heading}</h3>
           {children}
-          <span className="ice-readmore">Дізнатися&nbsp;більше</span>
+          <span className={`ice-readmore ${styles.more}`}>
+            Дізнатися&nbsp;більше
+          </span>
         </a>
       </div>
     </div>
@@ -102,7 +105,9 @@ const TEASERS = [
     target: '_blank',
     imageSrc: admissionWithoutZnoImage,
     children: (
-      <p>Перелік спеціальностей та умов за яких можливий вступ без ЗНО</p>
+      <p className={styles.text}>
+        Перелік спеціальностей та умов за яких можливий вступ без ЗНО
+      </p>
     ),
   },
   {
@@ -110,7 +115,7 @@ const TEASERS = [
     url: '/business-college/about',
     imageSrc: businessCollegeImage,
     children: (
-      <p>
+      <p className={styles.text}>
         Запрошуємо на навчання випускників 9-х, 11-х класів до бізнес-коледжу із
         зарахування на III курс ПІБ МНТУ після закінчення
       </p>
@@ -139,7 +144,7 @@ const TEASERS = [
 
 export default () => {
   return (
-    <div id="front_header_teaser">
+    <div className={styles.root}>
       <div
         id="icetabs92"
         className="ice-tabs-black ice-right-sl-black clearfix"

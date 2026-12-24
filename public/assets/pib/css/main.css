@@ -32,25 +32,6 @@
   color: #fff;
 }
 
-#front_header_teaser {
-  width: 945px;
-  height: 370px;
-  position: absolute;
-  left: 13px;
-  top: 178px;
-}
-
-.ice-tabs-black .ice-main-wapper .ice-main-item a.ice-description-inside {
-  -webkit-transition-duration: 300ms;
-  -webkit-transition-timing-function: ease-in-out;
-  -moz-transition-duration: 300ms;
-  -moz-transition-timing-function: ease-in-out;
-  -o-transition-duration: 300ms;
-  -o-transition-timing-function: ease-in-out;
-  transition-duration: 300ms;
-  transition-timing-function: ease-in-out;
-}
-
 #front_main_wrapper {
   /* 	height: 538px; - for photo with 2row promo-block */
   /* height: 625px; - for 2row promo-block */
