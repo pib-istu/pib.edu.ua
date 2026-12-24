@@ -1,4 +1,4 @@
-import type { FC, ReactNode } from 'react'
+import type { FC, ReactElement } from 'react'
 
 import { TopBar } from './TopBar'
 import { SiteBrand } from './SiteBrand'
@@ -7,21 +7,21 @@ import styles from './SiteHeader.module.scss'
 
 interface Props {
   /** Makes the header taller and fills the space under the menu */
-  readonly teaser?: ReactNode
+  readonly teaser?: ReactElement
 }
 
 export const SiteHeader: FC<Props> = ({ teaser }) => {
-  const hasTeaser = teaser !== undefined
-
   return (
-    <div className={`${styles.root} ${hasTeaser ? styles.hasTeaser : ''}`}>
+    <div
+      className={teaser ? `${styles.root} ${styles.hasTeaser}` : styles.root}
+    >
       <TopBar />
       <div className={styles.wrapper}>
         <SiteBrand />
         <Nav />
         {teaser}
       </div>
-      {hasTeaser && <div className={styles.bottom} />}
+      {teaser && <div className={styles.bottom} />}
     </div>
   )
 }
