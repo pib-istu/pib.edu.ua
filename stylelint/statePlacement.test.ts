@@ -29,6 +29,8 @@ it.each([
   ':global(.legacy):hover .title {}',
   '.title { .root:hover & .inner {} }',
   '.title, .root:hover .title {}',
+  ':is(.root:hover, .root:focus) .title {}',
+  '.root:hover :global(.legacy).title {}',
   // Nested
   '.root { &.isActive { .title {} } }',
   '.root { &:hover { > .title {} } }',
@@ -57,6 +59,10 @@ it.each([
   ':global(.legacy) .title {}',
   '.title { :global(.a:hover) & {} }',
   '.root { &:hover { :global(.legacy) {} } }',
+  '.root:hover :global(.legacy)::before {}',
+  '.root:hover :global(.legacy::before) {}',
+  '.root:hover :global(.legacy):hover {}',
+  ':is(.root, .legacy) .title {}',
   '.row { .root &:global(.active)::before {} }',
   // Not selectors of elements
   '@keyframes show { from {} 50% {} }',
