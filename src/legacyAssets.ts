@@ -6,7 +6,7 @@ export const LEGACY_STYLESHEETS = [
   '/assets/pib/css/other.css?v8',
   '/assets/pib/css/joomla.css?v1',
   '/assets/pib/css/ptsans.css',
-  '/assets/pib/css/main.css?v1',
+  '/assets/pib/css/main.css?v2',
 ]
 
 /** MooTools owns `$`, so jQuery has to load after it and give `$` back with `noConflict` */

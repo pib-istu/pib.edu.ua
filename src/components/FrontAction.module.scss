@@ -1,0 +1,79 @@
+// The 975px panel extends beyond the 960px text grid on both sides.
+.root {
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 8px 0;
+    width: 975px;
+    margin-inline: auto;
+    pointer-events: none;
+  }
+
+  &::before {
+    border-radius: 4px;
+    box-shadow:
+      inset 0 0 0 1px rgb(52 106 156 / 10%),
+      0 0 0 1px rgb(0 0 0 / 31%),
+      0 0 8px rgb(0 0 0 / 60%);
+    background:
+      url('./grain.png'),
+      url('./grain.png') 0 23px,
+      linear-gradient(to right, #0d1d2e80, transparent 12% 88%, #0d1d2e80),
+      linear-gradient(#20458c 1px, #1d3977 1px 2px, transparent 2px),
+      radial-gradient(ellipse 180px 143px at center 42%, #102a48, transparent)
+        center / 316px 100%,
+      linear-gradient(
+        #142b55,
+        #112340 13%,
+        #0d2036 23%,
+        #0b1c2f 68%,
+        #091625 86%,
+        #101e3c
+      );
+    background-blend-mode:
+      soft-light, soft-light, normal, normal, normal, normal;
+  }
+
+  // Each illustration casts a soft shadow at its base, below the cap's wide brim.
+  &::after {
+    background:
+      url('./cap.png') 39px 73px no-repeat,
+      url('./scales.png') 354px 74px no-repeat,
+      url('./student.png') 668px 72px no-repeat,
+      radial-gradient(ellipse 52px 35px at 89px 134px, #0007, transparent),
+      radial-gradient(ellipse 61px 36px at 390px 141px, #0005, transparent),
+      radial-gradient(ellipse 56px 43px at 701px 157px, #0007, transparent);
+  }
+}
+
+.columns {
+  // Opposite edges of the middle column, with the blue reflection one pixel above the dots.
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: 39px;
+    bottom: 28px;
+    width: 2px;
+    background:
+      linear-gradient(#000 2px, transparent 2px) left top / 1px 4px repeat-y,
+      linear-gradient(#193457 2px, transparent 2px) right 3px / 1px 4px repeat-y;
+    mask-image: linear-gradient(transparent, #000 14% 75%, transparent);
+  }
+
+  &::before {
+    left: 322px;
+  }
+
+  &::after {
+    left: 638px;
+  }
+}
+
+// Reserve the graduate's space beside both the paragraph and the admissions link.
+.spacer {
+  float: left;
+  width: 90px;
+  height: 125px;
+}

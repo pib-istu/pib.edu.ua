@@ -271,7 +271,6 @@ ul.front_promo a.slot_6:focus {
   height: 307px;
   margin: 0;
   position: relative;
-  background: url(../img/front_action_bg.jpg) no-repeat center;
 }
 
 #front_action_wrapper {
@@ -310,27 +309,6 @@ ul.front_promo a.slot_6:focus {
   color: #fbd291;
   text-decoration: none;
   border-bottom: 0px;
-}
-
-#front_action_wrapper a.icon {
-  display: block;
-  float: left;
-  text-indent: -9999px;
-}
-
-#front_action_wrapper .slot1 a.icon {
-  width: 125px;
-  height: 100px;
-}
-
-#front_action_wrapper .slot2 a.icon {
-  width: 100px;
-  height: 110px;
-}
-
-#front_action_wrapper .slot3 a.icon {
-  width: 90px;
-  height: 125px;
 }
 
 #front_action_wrapper p {
