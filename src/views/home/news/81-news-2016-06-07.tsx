@@ -5,8 +5,6 @@ import { NewsPhotos } from 'components/gallery/NewsPhotos'
 import { WithSidebar } from 'components/WithSidebar'
 import { PHOTOS } from '../../other/gallery/category/32-news-2016-06-07'
 
-export { default as Head } from 'components/GalleryLegacyStyles'
-
 export default () => {
   return (
     <WithSidebar shouldShowSidebar={true}>

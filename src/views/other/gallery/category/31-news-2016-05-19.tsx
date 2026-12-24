@@ -1,7 +1,6 @@
 import { Album } from 'components/gallery/Album'
 import { findPhotos } from 'components/gallery/Album.helpers'
 
-export { default as Head } from 'components/GalleryLegacyStyles'
 export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Фотоархів - Конференція 2016 «Актуальні проблеми розвитку сучасної науки»'
 
@@ -33,7 +32,6 @@ export const PHOTOS = findPhotos(
 
 export default () => (
   <Album
-    id="31-news-2016-05-19"
     title="Конференція 2016 «Актуальні проблеми розвитку сучасної науки»"
     photos={PHOTOS}
   />

@@ -1,20 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { withPage } from '../../../.storybook/decorators'
-import Gallery, { Head } from './gallery'
+import Gallery from './gallery'
 
 const meta = {
   component: Gallery,
-  decorators: [
-    withPage,
-    // Astro adds it to `<head>`
-    (Story) => (
-      <>
-        <Head />
-        <Story />
-      </>
-    ),
-  ],
+  decorators: [withPage],
   parameters: { site: { pathname: '/other/gallery' } },
 } satisfies Meta<typeof Gallery>
 
