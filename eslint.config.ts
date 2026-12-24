@@ -13,8 +13,6 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 import globals from 'globals'
 import tseslint from 'typescript-eslint'
 
-import { cssModuleClasses } from './eslint/cssModuleClasses.ts'
-
 /** Files that run only in a browser, but share a TypeScript project with files for Node.js */
 const STORYBOOK_BROWSER_FILES = [
   'src/**/*.{stories,fixtures}.{ts,tsx}',
@@ -76,11 +74,6 @@ export default defineConfig(
         },
       ],
     },
-  },
-
-  {
-    plugins: { pib: { rules: { 'css-module-classes': cssModuleClasses } } },
-    rules: { 'pib/css-module-classes': 'error' },
   },
 
   {
@@ -147,16 +140,6 @@ export default defineConfig(
       '@eslint-react/static-components': 'off',
       '@eslint-react/unsupported-syntax': 'off',
       '@eslint-react/use-memo': 'off',
-    },
-  },
-
-  {
-    files: ['**/*.{stories,test}.{ts,tsx}', '.storybook/**'],
-    rules: {
-      '@typescript-eslint/no-floating-promises': [
-        'error',
-        { ignoreVoid: true },
-      ],
     },
   },
 
@@ -229,8 +212,6 @@ export default defineConfig(
       eslintReact.configs['disable-type-checked'],
     ],
     rules: {
-      // Astro has no keys
-      '@eslint-react/no-missing-key': 'off',
       // Inline scripts are mostly snippets of analytics and social networks, kept as their vendors wrote them
       'no-var': 'off',
       '@typescript-eslint/no-unused-expressions': 'off',
