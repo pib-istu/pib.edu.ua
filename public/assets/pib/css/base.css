@@ -618,15 +618,6 @@ a.header_contact_mail:hover, a.header_contact_mail:focus {
 }
 
 #footer_upper {
-	background: url(../img/footer_upper_bg.jpg);
-	height: 373px;
-}
-#footer_upper .shadow {
-	background: url(../img/footer_upper_cont_shadow.png) no-repeat center;
-	height: 373px;
-}
-#footer_upper .bg {
-	background: url(../img/footer_upper_cont_bg.jpg) no-repeat center bottom;
 	height: 373px;
 }
 #footer_upper .wrapper {
@@ -768,8 +759,6 @@ a.header_contact_mail:hover, a.header_contact_mail:focus {
 }
 
 #footer_bottom {
-	background: url(../img/footer_bottom_bg.jpg);
-	background-position: center;
 	height: 105px;
 }
 #footer_bottom .wrapper {
@@ -824,9 +813,6 @@ a.header_contact_mail:hover, a.header_contact_mail:focus {
 	width: 535px;
 	margin: auto;
 	padding-top: 19px;
-	background-image: url(../img/footer_bottom_lines.png);
-	background-repeat: no-repeat;
-	background-position: 181px 16px;;
 	padding-left:39px;
 }
 #footer_menu li {

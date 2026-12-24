@@ -1,0 +1,116 @@
+@use 'sass:math';
+
+// Each part has its own alignment on the same 202px diamond grid.
+// Project the horizontal intercept and the one-pixel stroke onto the diagonal.
+@function stripe($angle, $x, $opacity) {
+  $step: math.div(1px, math.sqrt(2));
+  $start: $x * $step;
+
+  @return repeating-linear-gradient(
+    $angle,
+    transparent 0 $start,
+    rgba(#000, $opacity) $start ($start + $step),
+    transparent ($start + $step) (202 * $step)
+  );
+}
+
+.root {
+  background:
+    url('./grain.png'),
+    stripe(135deg, 72.5, 24%) 0 0 / 202px 202px,
+    stripe(45deg, 128.5, 24%) 0 0 / 202px 202px,
+    linear-gradient(#151d1c 60%, #141c1b 68%, #111616 79%);
+  background-blend-mode: overlay, normal, normal, normal;
+}
+
+.upper {
+  position: relative;
+  isolation: isolate;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset-inline: 0;
+  }
+
+  // The blue texture ends in a six-pixel sawtooth along both margins.
+  &::before {
+    top: 0;
+    height: 198px;
+    background:
+      url('./grain.png'),
+      url('./grain.png') 0 23px,
+      linear-gradient(#13273c, #192e43);
+    background-blend-mode: overlay, soft-light, normal;
+    mask:
+      linear-gradient(#000 0 0) top / 100% 192px no-repeat,
+      url('./FooterEdge.svg') left bottom repeat-x;
+  }
+
+  &::after {
+    // The original shadow stops where the bottom strip begins.
+    clip-path: inset(-9px -9px 0);
+    top: 9px;
+    bottom: 0;
+    width: 975px;
+    margin-inline: auto;
+    box-shadow:
+      0 0 0 1px rgb(0 0 0 / 21%),
+      0 0 10px rgb(0 0 0 / 53%);
+    background:
+      url('./grain.png'),
+      stripe(135deg, 52.5, 24%) 0 0 / 202px 202px,
+      stripe(45deg, 126.5, 24%) 0 0 / 202px 202px,
+      linear-gradient(
+        #2c4642 1px,
+        #2c4340 2px,
+        #1f2e2c 2px,
+        #1b2725 30px,
+        #141d1c 78px,
+        #141d1c 97%,
+        #111716
+      );
+    background-blend-mode: overlay, normal, normal, normal;
+  }
+}
+
+.contacts {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 11px;
+    width: 100%;
+    left: 0;
+    height: 177px;
+    background-color: rgb(0 0 0 / 21%);
+  }
+}
+
+.lower {
+  background:
+    url('./grain.png'),
+    url('./grain.png') 0 23px,
+    stripe(135deg, 110.5, 60%) center top / 202px 202px,
+    stripe(45deg, 104.5, 60%) center top / 202px 202px,
+    linear-gradient(
+      #363b2b 1px,
+      #3b3c2d 2px,
+      #28291f 2px,
+      #25261d 20%,
+      #191913 65%,
+      #171812
+    );
+  background-blend-mode: overlay, overlay, normal, normal, normal;
+}
+
+.menu {
+  background:
+    linear-gradient(#3e413b, #302f2a) 181px 16px / 1px 71px no-repeat,
+    linear-gradient(#413f38, #302f2a) 419px 16px / 1px 71px no-repeat;
+}
