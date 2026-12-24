@@ -22,9 +22,7 @@ const meta = {
       </>
     ),
   ],
-  parameters: {
-    site: { clientScript: () => import('./FrontOpinions.client') },
-  },
+  parameters: { site: { hasClientScript: true } },
 } satisfies Meta<typeof FrontOpinions>
 
 export default meta

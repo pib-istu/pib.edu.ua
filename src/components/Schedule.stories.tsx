@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect, spyOn } from 'storybook/test'
+import { expect } from 'storybook/test'
 
 import { withContent } from '../../.storybook/decorators'
 import Schedule from './Schedule'
-import { createScheduleServer, SCHEDULE_FILES } from './Schedule.fixtures'
+import { SCHEDULE_FILES } from './Schedule.fixtures'
 
 const meta = {
   component: Schedule,
@@ -19,14 +19,7 @@ type Story = StoryObj<typeof meta>
 export const Empty: Story = {}
 
 export const Filled: Story = {
-  parameters: {
-    site: { clientScript: () => import('./Schedule.client') },
-  },
-  beforeEach: () => {
-    spyOn(window, 'fetch').mockImplementation(
-      createScheduleServer(() => Response.json(SCHEDULE_FILES)),
-    )
-  },
+  parameters: { site: { hasClientScript: true } },
   play: async ({ canvas }) => {
     for (const { name, url } of SCHEDULE_FILES)
       await expect(await canvas.findByRole('link', { name })).toHaveAttribute(

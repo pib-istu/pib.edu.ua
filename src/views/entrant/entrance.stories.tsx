@@ -11,8 +11,7 @@ const meta = {
   parameters: {
     site: {
       pathname: '/entrant/entrance',
-      clientScript: () =>
-        import('../../components/entrant/entrance/accordions.client'),
+      hasClientScript: true,
     },
   },
 } satisfies Meta<typeof Entrance>
@@ -29,6 +28,7 @@ export const Default: Story = {
     const school = canvas.getByText(/^Особи, які здобули повну загальну/)
     const college = canvas.getByText(/^Випускники вищих .* І-ІІ рівня/)
     const university = canvas.getByText(/^ПІБ МНТУ приймає на третій курс/)
+    const specialties = canvas.getByText(/^Даний перелік містить напрями/)
     // Every section has the same list, and this one belongs to the first section
     const [benefits] = canvas.getAllByText(/«Про статус ветеранів/)
 
@@ -58,5 +58,13 @@ export const Default: Story = {
 
     await userEvent.click(findTrigger(/ІІІ-ІУ рівня акредитації/))
     await waitUntilShown(university)
+
+    // The story ends with both levels open, so screenshots show their active items
+    await userEvent.click(findTrigger(/І-ІІ рівня акредитації/))
+    await waitUntilShown(college)
+    await waitUntilHidden(specialties)
+
+    await userEvent.click(findTrigger(/^Споріднені спеціальності/))
+    await waitUntilShown(specialties)
   },
 }

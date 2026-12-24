@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { Open } from './Nav.stories'
 import OtherHeader from './OtherHeader'
 
 const meta = {
@@ -12,3 +13,5 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {}
+
+export const OpenMenu: Story = { play: Open.play }
