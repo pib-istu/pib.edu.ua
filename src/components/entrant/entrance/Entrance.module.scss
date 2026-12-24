@@ -6,6 +6,9 @@
   background-blend-mode: screen;
 }
 
+// Hard light multiplies the dark texture by the tint, preserving bright flecks.
+$lit-tint: #a4a0a1;
+
 .tab {
   position: relative;
   isolation: isolate;
@@ -18,14 +21,14 @@
     inset: 0 0 15px;
     border-radius: 4px;
     transition: background-color 120ms ease-in-out;
-    background: url('/assets/pib/img/front_op_bg.jpg');
-    background-blend-mode: screen;
+    background: #807d7d url('/assets/pib/img/front_op_bg.jpg');
+    background-blend-mode: hard-light;
   }
 
   &:hover:not(:disabled)::before,
   &:focus::before,
   &:global(.active)::before {
-    background-color: #07101f;
+    background-color: $lit-tint;
   }
 
   &::after {
@@ -37,8 +40,8 @@
     margin-inline: auto;
     width: 37px;
     height: 15px;
-    background: #07101f url('/assets/pib/img/front_op_bg.jpg');
-    background-blend-mode: screen;
+    background: $lit-tint url('/assets/pib/img/front_op_bg.jpg');
+    background-blend-mode: hard-light;
     clip-path: polygon(0 0, 100% 0, 50% 100%);
   }
 
