@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { userEvent } from 'storybook/test'
 
-import { waitUntilShown } from '../../.storybook/play'
+import { changeAutoplay, NEVER, waitUntilShown } from '../../.storybook/play'
 import FrontOpinions from './FrontOpinions'
 
 const meta = {
@@ -30,6 +30,9 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
+  beforeEach: () => {
+    changeAutoplay(3_000)
+  },
   play: async ({ canvas }) => {
     const first = canvas.getByText(/^-\sВячеслав Стрюк/)
     const second = canvas.getByText(/^-\sІщенко Роман Сергійович/)
@@ -37,6 +40,11 @@ export const Default: Story = {
     const next = canvas.getByText('Next')
     const previous = canvas.getByText('Previous')
 
+    // The slider moves on before any click
+    await waitUntilShown(second)
+
+    changeAutoplay(NEVER)
+    await userEvent.click(previous)
     await waitUntilShown(first)
 
     await userEvent.click(next)

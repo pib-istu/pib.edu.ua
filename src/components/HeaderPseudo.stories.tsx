@@ -3,6 +3,7 @@ import { userEvent } from 'storybook/test'
 
 import { waitUntilHidden, waitUntilShown } from '../../.storybook/play'
 import HeaderPseudo from './HeaderPseudo'
+import { SCHEDULE_FILES } from './Schedule.fixtures'
 
 const meta = {
   component: HeaderPseudo,
@@ -48,6 +49,9 @@ export const Open: Story = {
     await waitUntilHidden(file)
 
     await userEvent.click(trigger)
-    await waitUntilShown(file)
+
+    // In a full header, the menu and the slider must not cover them
+    for (const { name } of SCHEDULE_FILES)
+      await waitUntilShown(canvas.getByText(name))
   },
 }

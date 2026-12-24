@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect, spyOn, userEvent } from 'storybook/test'
+import { expect, userEvent } from 'storybook/test'
 
-import { waitUntilShown } from '../../.storybook/play'
+import { changeAutoplay, NEVER, waitUntilShown } from '../../.storybook/play'
 import FrontTeaser from './FrontTeaser'
 
 const meta = {
@@ -32,16 +32,10 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-/** The slider changes slides every 8 seconds, which is long for a test */
-const shortenIntervals = () => {
-  const startInterval = globalThis.setInterval.bind(globalThis)
-
-  return spyOn(globalThis, 'setInterval').mockImplementation(
-    (handler, delay = 0) => startInterval(handler, Math.min(delay, 2_000)),
-  )
-}
-
 export const Default: Story = {
+  beforeEach: () => {
+    changeAutoplay(2_000)
+  },
   play: async ({ canvas }) => {
     /** Every teaser has a slide and an item in the list next to it */
     const findTeaser = (name: string) => ({
@@ -63,25 +57,36 @@ export const Default: Story = {
     const findPictureUrl = (name: string) =>
       canvas.getByTitle(name).querySelector('img')?.getAttribute('src') ?? ''
 
-    const first = findTeaser('Вступ 2025')
-    const last = findTeaser('Військова кафедра')
-
-    // Until the slider starts, its last slide covers the first one
-    await waitUntilShown(first.slide)
-
-    // Never the next one in the list, because autoplay could show it instead of the click
-    for (const name of [
-      'Вступ без ЗНО',
-      'Військова кафедра',
-      '6 кроків для вступу',
-      'Полтавський бізнес-коледж',
-      'Вступ 2025',
-    ]) {
+    /** Waits for the slide, and checks that only its item in the list is highlighted */
+    const waitForTeaser = async (name: string) => {
       const { navItem, slide } = findTeaser(name)
 
-      await userEvent.click(navItem)
       await waitUntilShown(slide)
+
+      const { color } = getComputedStyle(navItem)
+      const sameItems = canvas
+        .getAllByRole('heading', { level: 4 })
+        .filter((item) => getComputedStyle(item).color === color)
+
+      await expect(sameItems).toEqual([navItem])
     }
+
+    const choose = async (name: string) => {
+      await userEvent.click(findTeaser(name).navItem)
+      await waitForTeaser(name)
+    }
+
+    // The slider moves on before any click
+    await waitForTeaser('6 кроків для вступу')
+
+    // Otherwise autoplay could show a slide instead of the click. This click still can't tell, so the last item comes again below
+    changeAutoplay(NEVER)
+    await choose('Військова кафедра')
+
+    await choose('Полтавський бізнес-коледж')
+    await choose('Вступ без ЗНО')
+    await choose('6 кроків для вступу')
+    await choose('Вступ 2025')
 
     // These open their picture in full size
     for (const name of [
@@ -97,16 +102,13 @@ export const Default: Story = {
     )
     await checkLinks('Полтавський бізнес-коледж', '/business-college/about')
 
-    // After the last slide the first one comes on its own
-    const intervals = shortenIntervals()
+    // Moves on after a click too, from the last slide to the first
+    changeAutoplay(2_000)
+    await choose('Військова кафедра')
+    await waitForTeaser('Вступ 2025')
 
-    await userEvent.click(last.navItem)
-    await waitUntilShown(last.slide)
-    await waitUntilShown(first.slide)
-
-    // The click starts the usual interval again, so the story ends on the first slide
-    intervals.mockRestore()
-    await userEvent.click(first.navItem)
-    await waitUntilShown(first.slide)
+    // Not the first item, so screenshots show how the highlight looks elsewhere
+    changeAutoplay(NEVER)
+    await choose('Вступ без ЗНО')
   },
 }
