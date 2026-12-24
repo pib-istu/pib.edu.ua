@@ -29,12 +29,6 @@ export default {
       },
     ],
 
-    // CSS Modules
-    'selector-pseudo-class-no-unknown': [
-      true,
-      { ignorePseudoClasses: ['global', 'local'] },
-    ],
-
     // Class names of CSS Modules are camelCase, and those of plain content in `global.scss` are kebab-case
     'selector-class-pattern': null,
 
