@@ -1,22 +1,17 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Висновок експертної комісії щодо акредитації бакалаврів напряму «Програмна інженерія»"
 
+import { ArticleHeader } from 'components/ArticleHeader'
 import { WithSidebar } from 'components/WithSidebar'
 
 export default () => {
   return (
     <WithSidebar shouldShowSidebar={true}>
-      <div className="item-page_blog">
-        <div className="blog-item-header">
-          <div className="date">26.06.2017</div>
-          <h2>
-            {' '}
-            <a href="/home/news/83-news-2017-06-26">
-              Висновок експертної комісії щодо акредитації бакалаврів напряму
-              «Програмна інженерія»
-            </a>
-          </h2>
-          <div className="clear-both" />
-        </div>
+      <div>
+        <ArticleHeader
+          date="26.06.2017"
+          title="Висновок експертної комісії щодо акредитації бакалаврів напряму «Програмна інженерія»"
+          href="/home/news/83-news-2017-06-26"
+        />
         <p>
           В Полтавському інститутті бізнесу у період з 21 по 23 червня 2017 року
           працювала експертна комісія щодо акредитаційної експертизи з

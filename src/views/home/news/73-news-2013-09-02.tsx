@@ -1,5 +1,6 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - День знань 2013"
 
+import { ArticleHeader } from 'components/ArticleHeader'
 import { NewsPhotos } from 'components/gallery/NewsPhotos'
 import { WithSidebar } from 'components/WithSidebar'
 import { PHOTOS } from '../../other/gallery/category/30-news-2013-09-02'
@@ -9,15 +10,12 @@ export { default as Head } from 'components/GalleryLegacyStyles'
 export default () => {
   return (
     <WithSidebar shouldShowSidebar={true}>
-      <div className="item-page_blog">
-        <div className="blog-item-header">
-          <div className="date">02.09.2013</div>
-          <h2>
-            {' '}
-            <a href="/home/news/73-news-2013-09-02">День знань 2013</a>
-          </h2>
-          <div className="clear-both" />
-        </div>
+      <div>
+        <ArticleHeader
+          date="02.09.2013"
+          title="День знань 2013"
+          href="/home/news/73-news-2013-09-02"
+        />
         <p>
           <b>Вітаємо з початком нового навчального року</b>
         </p>

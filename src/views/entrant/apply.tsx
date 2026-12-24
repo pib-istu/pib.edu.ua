@@ -1,3 +1,4 @@
+import { HighlightLink } from 'components/HighlightLink'
 import { PageHeader } from 'components/PageHeader'
 import { WithSidebar } from 'components/WithSidebar'
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Подати заявку на вступ"
@@ -25,14 +26,9 @@ export default () => {
 
       <div className="center">
         <p>
-          <a
-            href="mailto:info@pib.edu.ua?subject=Заявка%20на%20вступ"
-            className="highlight gold"
-            style={{ display: 'inline-block', padding: '20px' }}
-            target="_blank"
-          >
+          <HighlightLink href="mailto:info@pib.edu.ua?subject=Заявка%20на%20вступ">
             Написати листа
-          </a>
+          </HighlightLink>
         </p>
 
         <p>

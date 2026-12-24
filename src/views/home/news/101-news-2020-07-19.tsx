@@ -1,5 +1,7 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Захід до Міжнародного жіночого дня"
 
+import photoBox from 'components/gallery/photoBox.module.scss'
+import { ArticleHeader } from 'components/ArticleHeader'
 import { WithSidebar } from 'components/WithSidebar'
 import photo9494 from './assets/101-news-2020-07-19/IMG_9494.JPG?url'
 import photo9508 from './assets/101-news-2020-07-19/IMG_9508.JPG?url'
@@ -10,17 +12,12 @@ import photo9572 from './assets/101-news-2020-07-19/IMG_9572.JPG?url'
 export default () => {
   return (
     <WithSidebar shouldShowSidebar={true}>
-      <div className="item-page_blog">
-        <div className="blog-item-header">
-          <div className="date">19.07.2020</div>
-          <h2>
-            {' '}
-            <a href="/home/news/101-news-2020-07-19">
-              Захід до Міжнародного жіночого дня
-            </a>
-          </h2>
-          <div className="clear-both" />
-        </div>
+      <div>
+        <ArticleHeader
+          date="19.07.2020"
+          title="Захід до Міжнародного жіночого дня"
+          href="/home/news/101-news-2020-07-19"
+        />
         <p>
           5 березня 2020 року Студентський парламент спільно з навчально-
           виховним департаментом навчального закладу привітав представниць
@@ -31,12 +28,11 @@ export default () => {
           style={{ display: 'flex', flexWrap: 'wrap' }}
         >
           <div
-            className="phocagallery-box-file pgplugin1"
+            className={`phocagallery-box-file pgplugin1 ${photoBox.root}`}
             style={{
               height: '158px',
               width: '182px',
               margin: '0px',
-              padding: '0px',
             }}
           >
             <div
@@ -73,12 +69,11 @@ export default () => {
             </div>
           </div>
           <div
-            className="phocagallery-box-file pgplugin1"
+            className={`phocagallery-box-file pgplugin1 ${photoBox.root}`}
             style={{
               height: '158px',
               width: '182px',
               margin: '0px',
-              padding: '0px',
             }}
           >
             <div
@@ -115,12 +110,11 @@ export default () => {
             </div>
           </div>
           <div
-            className="phocagallery-box-file pgplugin1"
+            className={`phocagallery-box-file pgplugin1 ${photoBox.root}`}
             style={{
               height: '158px',
               width: '182px',
               margin: '0px',
-              padding: '0px',
             }}
           >
             <div
@@ -157,12 +151,11 @@ export default () => {
             </div>
           </div>
           <div
-            className="phocagallery-box-file pgplugin1"
+            className={`phocagallery-box-file pgplugin1 ${photoBox.root}`}
             style={{
               height: '158px',
               width: '182px',
               margin: '0px',
-              padding: '0px',
             }}
           >
             <div
@@ -199,12 +192,11 @@ export default () => {
             </div>
           </div>
           <div
-            className="phocagallery-box-file pgplugin1"
+            className={`phocagallery-box-file pgplugin1 ${photoBox.root}`}
             style={{
               height: '158px',
               width: '182px',
               margin: '0px',
-              padding: '0px',
             }}
           >
             <div
@@ -242,7 +234,7 @@ export default () => {
           </div>
         </div>
         <div style={{ clear: 'both' }}> </div>
-        <div className="item-separator" />
+        <div style={{ height: '25px' }} />
       </div>
     </WithSidebar>
   )

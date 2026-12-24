@@ -1,5 +1,7 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Вибори Голови студентської ради міста Полтави"
 
+import photoBox from 'components/gallery/photoBox.module.scss'
+import { ArticleHeader } from 'components/ArticleHeader'
 import { WithSidebar } from 'components/WithSidebar'
 import photo201912055538616189244330196 from './assets/104-news-2020-07-22/201912055538616189244330196.jpg?url'
 import photo0150 from './assets/104-news-2020-07-22/DSC_0150.JPG?url'
@@ -11,17 +13,12 @@ import photo2725 from './assets/104-news-2020-07-22/IMG_2725.JPG?url'
 export default () => {
   return (
     <WithSidebar shouldShowSidebar={true}>
-      <div className="item-page_blog">
-        <div className="blog-item-header">
-          <div className="date">19.07.2020</div>
-          <h2>
-            {' '}
-            <a href="/home/news/104-news-2020-07-22">
-              Вибори Голови студентської ради міста Полтави
-            </a>
-          </h2>
-          <div className="clear-both" />
-        </div>
+      <div>
+        <ArticleHeader
+          date="19.07.2020"
+          title="Вибори Голови студентської ради міста Полтави"
+          href="/home/news/104-news-2020-07-22"
+        />
         <p>
           4 грудня 2019 року 15 студентів з нашого навчального закладу були
           делеговані на вибори студентського Голови м.&nbsp;Полтави, де змогли
@@ -33,12 +30,11 @@ export default () => {
           style={{ display: 'flex', flexWrap: 'wrap' }}
         >
           <div
-            className="phocagallery-box-file pgplugin1"
+            className={`phocagallery-box-file pgplugin1 ${photoBox.root}`}
             style={{
               height: '158px',
               width: '182px',
               margin: '0px',
-              padding: '0px',
             }}
           >
             <div
@@ -81,12 +77,11 @@ export default () => {
             </div>
           </div>
           <div
-            className="phocagallery-box-file pgplugin1"
+            className={`phocagallery-box-file pgplugin1 ${photoBox.root}`}
             style={{
               height: '158px',
               width: '182px',
               margin: '0px',
-              padding: '0px',
             }}
           >
             <div
@@ -129,12 +124,11 @@ export default () => {
             </div>
           </div>
           <div
-            className="phocagallery-box-file pgplugin1"
+            className={`phocagallery-box-file pgplugin1 ${photoBox.root}`}
             style={{
               height: '158px',
               width: '182px',
               margin: '0px',
-              padding: '0px',
             }}
           >
             <div
@@ -177,12 +171,11 @@ export default () => {
             </div>
           </div>
           <div
-            className="phocagallery-box-file pgplugin1"
+            className={`phocagallery-box-file pgplugin1 ${photoBox.root}`}
             style={{
               height: '158px',
               width: '182px',
               margin: '0px',
-              padding: '0px',
             }}
           >
             <div
@@ -225,12 +218,11 @@ export default () => {
             </div>
           </div>
           <div
-            className="phocagallery-box-file pgplugin1"
+            className={`phocagallery-box-file pgplugin1 ${photoBox.root}`}
             style={{
               height: '158px',
               width: '182px',
               margin: '0px',
-              padding: '0px',
             }}
           >
             <div
@@ -273,12 +265,11 @@ export default () => {
             </div>
           </div>
           <div
-            className="phocagallery-box-file pgplugin1"
+            className={`phocagallery-box-file pgplugin1 ${photoBox.root}`}
             style={{
               height: '158px',
               width: '182px',
               margin: '0px',
-              padding: '0px',
             }}
           >
             <div
@@ -322,7 +313,7 @@ export default () => {
           </div>
         </div>
         <div style={{ clear: 'both' }}> </div>
-        <div className="item-separator" />
+        <div style={{ height: '25px' }} />
       </div>
     </WithSidebar>
   )

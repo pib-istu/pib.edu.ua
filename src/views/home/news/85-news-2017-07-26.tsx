@@ -1,21 +1,17 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Ліцензування спеціальності «Фізична терапія»"
 
+import { ArticleHeader } from 'components/ArticleHeader'
 import { WithSidebar } from 'components/WithSidebar'
 
 export default () => {
   return (
     <WithSidebar shouldShowSidebar={true}>
-      <div className="item-page_blog">
-        <div className="blog-item-header">
-          <div className="date">26.07.2017</div>
-          <h2>
-            {' '}
-            <a href="/home/news/85-news-2017-07-26">
-              Ліцензування спеціальності «Фізична терапія»
-            </a>
-          </h2>
-          <div className="clear-both" />
-        </div>
+      <div>
+        <ArticleHeader
+          date="26.07.2017"
+          title="Ліцензування спеціальності «Фізична терапія»"
+          href="/home/news/85-news-2017-07-26"
+        />
         <p>
           В даний час у Полтавському інституті бізнесу проходить ліцензування
           спеціальності «Фізична терапія».

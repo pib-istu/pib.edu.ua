@@ -1,40 +1,5 @@
 /* joomla h2 and other */
 
-.item-separator {
-  height: 25px;
-}
-
-.blog-item-header .date {
-  float: left;
-  text-align: center;
-  font-size: 12px;
-  background-image: url(../img/other_news_date_bg.jpg);
-  width: 82px;
-  height: 24px;
-  color: #c6d0d9;
-  padding-top: 7px;
-}
-
-.blog-item-header h2 {
-  padding-top: 1px;
-  padding-left: 94px;
-  margin: 0px;
-  padding-bottom: 24px;
-}
-
-.blog-item-header a {
-  font-size: 16px;
-  border-bottom: 1px dotted #897c63;
-  color: #fbd291;
-  text-decoration: none;
-}
-
-.blog-item-header a:hover,
-.blog-item-header a:focus {
-  border-bottom: 1px dotted #838C96;
-  color: #FFF;
-}
-
 
 /* Joomla's search-form (displaying after search) */
 

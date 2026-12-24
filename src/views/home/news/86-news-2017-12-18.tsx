@@ -1,19 +1,17 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - ЗНО-2018"
 
+import { ArticleHeader } from 'components/ArticleHeader'
 import { WithSidebar } from 'components/WithSidebar'
 
 export default () => {
   return (
     <WithSidebar shouldShowSidebar={true}>
-      <div className="item-page_blog">
-        <div className="blog-item-header">
-          <div className="date">18.12.2017</div>
-          <h2>
-            {' '}
-            <a href="/home/news/86-news-2017-12-18">ЗНО-2018</a>
-          </h2>
-          <div className="clear-both" />
-        </div>
+      <div>
+        <ArticleHeader
+          date="18.12.2017"
+          title="ЗНО-2018"
+          href="/home/news/86-news-2017-12-18"
+        />
         <p>Шановні студенти!</p>
         <p>
           Надаємо інформацію щодо ЗНО-2018 в Полтавському інституті бізнесу.

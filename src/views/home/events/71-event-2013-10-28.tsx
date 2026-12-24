@@ -1,23 +1,19 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Тиждень іноземної мови"
 
+import { ArticleHeader } from 'components/ArticleHeader'
 import { PageHeader } from 'components/PageHeader'
 import { WithSidebar } from 'components/WithSidebar'
 
 export default () => {
   return (
     <WithSidebar shouldShowSidebar={true}>
-      <div className="item-page_blog">
+      <div>
         <PageHeader>Розклад подій </PageHeader>
-        <div className="blog-item-header">
-          <div className="date">28.10.2013</div>
-          <h2>
-            {' '}
-            <a href="/home/events/71-event-2013-10-28">
-              Тиждень іноземної мови
-            </a>
-          </h2>
-          <div className="clear-both" />
-        </div>
+        <ArticleHeader
+          date="28.10.2013"
+          title="Тиждень іноземної мови"
+          href="/home/events/71-event-2013-10-28"
+        />
         Тиждень іноземної мови
         <p>
           <b>Час:</b> щодня з 28.10.2013 по 01.11.2013
