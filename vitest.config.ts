@@ -11,9 +11,9 @@ export default defineConfig({
         resolve: { tsconfigPaths: true },
         test: {
           name: 'unit',
-          // It would read every photo of the gallery as text, 1 GB twice, because a test imports all views
+          // It would read every photo of the gallery as text, because a test imports all views
           fsModuleCache: false,
-          include: ['{src,stylelint,vite}/**/*.test.{ts,tsx}'],
+          include: ['{src,vite}/**/*.test.{ts,tsx}'],
           unstubGlobals: true,
           restoreMocks: true,
         },

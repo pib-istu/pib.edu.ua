@@ -34,19 +34,19 @@ Two TypeScript versions are installed on purpose: `@typescript/native` is TypeSc
 
 `tsconfig.json` only lists the projects below, so `check:types:ts` needs `tsc --build`. Shared options are in `tsconfig.base.json`. The configs only check types: Astro, Vite and Storybook do the building.
 
-| Project                 | Files                                                                | Can use                     |
-| ----------------------- | -------------------------------------------------------------------- | --------------------------- |
-| `tsconfig.site.json`    | Everything in `src/` that isn't listed below                         | Neither the DOM nor Node.js |
-| `tsconfig.browser.json` | `src/client.ts`, `*.client.ts` and files they share with views       | The DOM                     |
-| `tsconfig.astro.json`   | `src/pages/`, `src/middleware.ts`                                    | Node.js, Astro's modules    |
-| `tsconfig.test.json`    | Unit tests, stories, `.storybook/`                                   | The DOM, Node.js            |
-| `tsconfig.tooling.json` | `*.config.ts`, `stylelint/`, `vite/`, Node.js files of `.storybook/` | Node.js                     |
+| Project                 | Files                                                          | Can use                     |
+| ----------------------- | -------------------------------------------------------------- | --------------------------- |
+| `tsconfig.site.json`    | Everything in `src/` that isn't listed below                   | Neither the DOM nor Node.js |
+| `tsconfig.browser.json` | `src/client.ts`, `*.client.ts` and files they share with views | The DOM                     |
+| `tsconfig.astro.json`   | `src/pages/`, `src/middleware.ts`                              | Node.js, Astro's modules    |
+| `tsconfig.test.json`    | Unit tests, stories, `.storybook/`                             | The DOM, Node.js            |
+| `tsconfig.tooling.json` | `*.config.ts`, `vite/`, Node.js files of `.storybook/`         | Node.js                     |
 
 - Components can use neither the DOM nor Node.js, because they render in Node.js during the build and in a browser in Storybook
 - `site` and `browser` can't import files of other projects. If both need a file, add it to `include` of `tsconfig.browser.json`, so it's checked in both environments
 - ESLint fails on a TypeScript file that belongs to no project. Tool configs are written in TypeScript where the tool can load it
 
-Photos of the gallery are about 1 GB, `public/` is about 250 MB, and every build copies both to `dist/`. Don't keep extra copies of `dist/`. Linters skip `public/`.
+Photos of the gallery and `public/` are large, and every build copies both to `dist/`. Don't keep extra copies of `dist/`. Linters skip `public/`.
 
 ## Architecture
 
@@ -287,7 +287,7 @@ Browser scripts and the build log with `console`.
 - `parameters.site.hasClientScript` runs `src/client.ts` after the component renders, as on the site. The page reloads when such a story closes, because client scripts run once per page
 - Put at most one story with `hasClientScript` in a file, and put it last. Vitest uses one page per file without reloading it, so the client script runs only once
 - Steps for `play` functions are in `.storybook/play.ts`. `waitUntilShown` also waits until an animation is over and checks that nothing covers the element, so prefer it to `toBeVisible`. `forceHover` shows `:hover` styles, which `userEvent.hover` doesn't
-- Stories of whole pages live next to the view. Add one only for markup or styles that no other story has
+- Stories are for components. A whole page gets one, next to its view, only when the story has steps that need the page, such as opening its accordions
 
 ## Testing
 
