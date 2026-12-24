@@ -71,6 +71,15 @@ export const Default: Story = {
     await userEvent.click(second.navItem)
     await waitForSlide(second)
 
+    // Both ends must cover the rounded frame corner even before the slide is selected.
+    for (const { navItem } of [first, last]) {
+      await userEvent.hover(navItem)
+      await expect(second.navItem).toHaveClass('active')
+      await expect(getComputedStyle(navItem, '::before').width).toBe(
+        getComputedStyle(navItem).width,
+      )
+    }
+
     await userEvent.click(last.navItem)
     await waitForSlide(last)
 
