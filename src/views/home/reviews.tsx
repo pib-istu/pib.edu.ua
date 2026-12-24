@@ -78,7 +78,7 @@ export default () => {
         <Opinion
           className={styles.opinion}
           photoSrc={lavkaPhoto}
-          photoAlt='Лавка Ірина, ПАТ " Альфа-банк", спеціаліст відділу забезпечення продаж'
+          photoAlt='Лавка Ірина, ПАТ "Альфа-банк", спеціаліст відділу забезпечення продаж'
           author={
             <>
               -&nbsp;Лавка Ірина,

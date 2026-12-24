@@ -116,7 +116,7 @@ export default () => {
             >
               <tbody>
                 <tr className={styles.row}>
-                  <td className={styles.label}>Понеділок‑Четверг:</td>
+                  <td className={styles.label}>Понеділок‑Четвер:</td>
                   <td className={`${styles.value} center bold`}>
                     8:30 <span className={styles.dim}>–</span> 17:30
                   </td>
@@ -312,7 +312,7 @@ export default () => {
           </li>
           <li className={`${styles.item} ${styles.payment}`}>
             <h2 className={styles.title}>
-              Прийом платежів (для студентів колледжу)
+              Прийом платежів (для студентів коледжу)
             </h2>
             <p>
               Ви можете здійснити платіж за навчання в будь-якому філіалі банку{' '}

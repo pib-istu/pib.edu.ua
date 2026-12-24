@@ -32,7 +32,7 @@ export default () => {
                 <span className={styles.linkTitle}>Історія</span>
                 <br />
                 <span className={styles.linkDescription}>
-                  Як був заносваний ПІБ МНТУ
+                  Як був заснований ПІБ МНТУ
                 </span>
               </a>
             </li>
