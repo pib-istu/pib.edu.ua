@@ -135,10 +135,10 @@ const TEASERS = [
 
 export default () => {
   return (
-    <div id="front_header_teaser">
+    <div id="front_header_teaser" className={styles.root}>
       <div
         id="icetabs92"
-        className={`ice-tabs-black ice-right-sl-black clearfix ${styles.frame}`}
+        className="ice-tabs-black ice-right-sl-black clearfix"
         style={{ height: '370px', width: 'auto' }}
       >
         <div className="ice-navigator-wrapper">

@@ -2,7 +2,7 @@ import styles from './FrontOpinions.module.scss'
 
 export default () => {
   return (
-    <div id="front_opinions_wrapper">
+    <div id="front_opinions_wrapper" className={styles.root}>
       <div className="slot1">
         <div
           id="icetabs107"

@@ -3,21 +3,23 @@
   padding-block: 10px;
   border-radius: 10px;
   background: url('/assets/pib/img/front_op_bg.jpg') 10px 0;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 100%;
+    top: 32px;
+    width: 13px;
+    height: 17px;
+    background: inherit;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
 }
 
-.bubble::after {
-  content: '';
-  position: absolute;
-  left: 100%;
-  top: 32px;
-  width: 13px;
-  height: 17px;
-  background: inherit;
-  clip-path: polygon(0 0, 100% 50%, 0 100%);
-}
-
-:global(.ice-tabs-white) .controls:focus-within {
-  opacity: 1;
+.controls {
+  .root &:focus-within {
+    opacity: 1;
+  }
 }
 
 .control {
@@ -25,33 +27,33 @@
   padding: 0;
   background-color: transparent;
   color: #95b3d2;
-}
 
-.control::before {
-  content: '';
-  display: block;
-  height: 100%;
-  background-color: currentcolor;
-  clip-path: polygon(
-    3% 50%,
-    43% 4%,
-    35% 42%,
-    100% 42%,
-    100% 58%,
-    35% 58%,
-    43% 96%
-  );
-}
+  &::before {
+    content: '';
+    display: block;
+    height: 100%;
+    background-color: currentcolor;
+    clip-path: polygon(
+      3% 50%,
+      43% 4%,
+      35% 42%,
+      100% 42%,
+      100% 58%,
+      35% 58%,
+      43% 96%
+    );
+  }
 
-.control:global(.ice-next)::before {
-  transform: scaleX(-1);
-}
+  &:global(.ice-next)::before {
+    transform: scaleX(-1);
+  }
 
-.control:hover,
-.control:focus {
-  color: #ffa000;
-}
+  &:hover:not(:disabled),
+  &:focus {
+    color: #ffa000;
+  }
 
-.control:focus-visible {
-  outline: 1px solid currentcolor;
+  &:focus-visible {
+    outline: 1px solid currentcolor;
+  }
 }
