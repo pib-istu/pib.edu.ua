@@ -28,7 +28,7 @@ Prefer npm scripts from `package.json` to running tools directly.
 
 Two TypeScript versions are installed on purpose: `@typescript/native` is TypeScript 7 and checks the code, while `typescript` stays on version 6 because `@astrojs/check` and `typescript-eslint` don't support 7 yet.
 
-`public/` is about 1.4 GB and every build copies it to `dist/`. Don't keep extra copies of `dist/`. Linters skip `public/`.
+`public/` is large and every build copies it to `dist/`. Don't keep extra copies of `dist/`. Linters skip `public/`.
 
 ## Architecture
 
