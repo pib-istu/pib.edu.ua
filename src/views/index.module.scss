@@ -1,3 +1,5 @@
+@use '../pageLighting';
+
 .main {
   position: relative;
   width: 975px;
@@ -49,5 +51,15 @@
 // ===============
 
 .news {
-  background: url('../assets/backgrounds/bottom-fade.jpg') bottom repeat-x;
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    @include pageLighting.footer-light;
+
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 0;
+  }
 }

@@ -1,17 +1,32 @@
+@use 'pageLighting';
+
 .root {
   position: relative;
+  isolation: isolate;
   overflow: auto;
   font-size: 15px;
   color: #bed5e9;
-  background: url('./assets/App/main-repeat.jpg') top repeat-x;
-}
 
-.top {
-  background: url('./assets/App/main-top.jpg') top no-repeat;
-}
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    right: 0;
+    left: 0;
+  }
 
-.bottom {
-  background: url('./assets/backgrounds/bottom-fade.jpg') bottom repeat-x;
+  &::before {
+    @include pageLighting.spill;
+
+    top: 0;
+  }
+
+  &::after {
+    @include pageLighting.footer-light;
+
+    bottom: 0;
+  }
 }
 
 .wrapper {
