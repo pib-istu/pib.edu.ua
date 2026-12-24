@@ -338,7 +338,6 @@ Tests cover only a part of the site. After a change:
 ### Pulling Upstream
 
 - Rebase a branch that only you use. Merge the base branch instead when others work on the branch or other pull requests are stacked on it, because a rebase would rewrite commits they have
-- Never rewrite commit `185440e`, neither with a rebase nor with a squash: `.git-blame-ignore-revs` refers to its hash. Merge the pull request that contains it with a merge commit
 
 ### Pull Requests
 

@@ -12,7 +12,7 @@ You need the Node.js version from `.nvmrc`, for example with [nvm](https://githu
 nvm install                                  # Installs and selects the version from `.nvmrc`
 npm ci
 npx playwright install --only-shell chromium # Again after Playwright updates
-npm run verify                               # Everything that CI checks. Passes on a fresh copy
+npm run verify                               # Everything that CI checks
 ```
 
 Then:
@@ -30,7 +30,7 @@ npm run storybook    # Storybook on http://localhost:6006
 
 ### Several copies at once
 
-To work on several branches at the same time, give each its own folder: `git worktree add ../pib-news my-branch`. Each needs its own `npm ci`, about 0.5 GB, and has its own `dist/`, so delete builds you don't need.
+To work on several branches at the same time, give each its own folder: `git worktree add ../pib-news my-branch`. Each needs its own `npm ci` and has its own `dist/`, so delete builds you don't need.
 
 `npm start` takes the next free port on its own. Choose one for Storybook: `npm run storybook -- --port 6007`.
 
