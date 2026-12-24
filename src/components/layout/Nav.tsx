@@ -5,38 +5,38 @@ import { PathnameContext } from '../../PathnameContext'
 import styles from './Nav.module.scss'
 
 interface NavLinkProps {
-  readonly to: string
+  readonly href: string
   readonly target?: string
   readonly className: string | undefined
   readonly children: ReactNode
 }
 
-const NavLink: FC<NavLinkProps> = ({ to, children, ...props }) => {
-  const isCurrent = use(PathnameContext) === encodeURI(to)
+const NavLink: FC<NavLinkProps> = ({ href, children, ...props }) => {
+  const isCurrent = use(PathnameContext) === encodeURI(href)
 
   return (
-    <a {...props} href={to} aria-current={isCurrent ? 'page' : undefined}>
+    <a {...props} href={href} aria-current={isCurrent ? 'page' : undefined}>
       {children}
     </a>
   )
 }
 
 interface NavItemProps {
-  readonly to: string
+  readonly href: string
   readonly target?: string
   readonly hasGap?: boolean
   readonly children: ReactNode
 }
 
 const NavItem: FC<NavItemProps> = (props) => {
-  const { to, target, hasGap = false, children } = props
-  const isActive = use(PathnameContext).startsWith(to)
+  const { href, target, hasGap = false, children } = props
+  const isActive = use(PathnameContext).startsWith(href)
 
   return (
     <li
       className={`${styles.item} ${isActive ? styles.isActive : ''} ${hasGap ? styles.hasGap : ''}`}
     >
-      <NavLink to={to} target={target} className={styles.itemLink}>
+      <NavLink href={href} target={target} className={styles.itemLink}>
         <span className={styles.itemTitle}>{children}</span>
       </NavLink>
     </li>
@@ -45,7 +45,7 @@ const NavItem: FC<NavItemProps> = (props) => {
 
 interface NavParentProps {
   readonly title: string
-  readonly to: string
+  readonly href: string
   /** The item is active on pages with this beginning of the path */
   readonly match: string
   readonly isSubmenuHidden?: boolean
@@ -58,7 +58,7 @@ interface NavSectionProps extends NavParentProps {
 
 /** Item of the menu bar */
 const NavSection: FC<NavSectionProps> = (props) => {
-  const { title, to, match, children } = props
+  const { title, href, match, children } = props
   const { shouldBeExact = false, isSubmenuHidden = false } = props
   const pathname = use(PathnameContext)
   const isActive = shouldBeExact
@@ -67,7 +67,7 @@ const NavSection: FC<NavSectionProps> = (props) => {
 
   return (
     <li className={`${styles.section} ${isActive ? styles.isActive : ''}`}>
-      <NavLink to={to} className={styles.sectionLink}>
+      <NavLink href={href} className={styles.sectionLink}>
         <span
           className={`${styles.sectionTitle} ${isSubmenuHidden ? '' : styles.hasArrow}`}
         >
@@ -83,7 +83,7 @@ const NavSection: FC<NavSectionProps> = (props) => {
 
 /** Item of a submenu that has a submenu too */
 const NavGroup: FC<NavParentProps> = (props) => {
-  const { title, to, match, children } = props
+  const { title, href, match, children } = props
   const { isSubmenuHidden = false } = props
   const isActive = use(PathnameContext).startsWith(match)
 
@@ -91,7 +91,7 @@ const NavGroup: FC<NavParentProps> = (props) => {
     <li
       className={`${styles.item} ${isActive ? styles.isActive : ''} ${isSubmenuHidden ? '' : styles.hasArrow}`}
     >
-      <NavLink to={to} className={styles.itemLink}>
+      <NavLink href={href} className={styles.itemLink}>
         <span className={styles.itemTitle}>{title}</span>
       </NavLink>
       <ul className={styles.submenu} hidden={isSubmenuHidden}>
@@ -104,134 +104,138 @@ const NavGroup: FC<NavParentProps> = (props) => {
 export const Nav: FC = () => (
   <nav className={styles.root} aria-label="Головне меню">
     <ul className={styles.list}>
-      <NavSection title="Головна" to="/" match="/" shouldBeExact>
-        <NavItem to="/home/news">Новини</NavItem>
-        <NavItem to="/home/events">Розклад подій</NavItem>
-        <NavItem to="/home/reviews">Відгуки</NavItem>
+      <NavSection title="Головна" href="/" match="/" shouldBeExact>
+        <NavItem href="/home/news">Новини</NavItem>
+        <NavItem href="/home/events">Розклад подій</NavItem>
+        <NavItem href="/home/reviews">Відгуки</NavItem>
       </NavSection>
-      <NavSection title="ПІБ МНТУ" to="/pib" match="/pib">
-        <NavItem to="/pib/about">Про ПІБ МНТУ</NavItem>
-        <NavItem to="/pib/benefits">Чому ПІБ МНТУ</NavItem>
-        <NavItem to="/pib/activity">Наукова діяльність</NavItem>
-        <NavItem to="/pib/public-info">Публічна інформація</NavItem>
+      <NavSection title="ПІБ МНТУ" href="/pib" match="/pib">
+        <NavItem href="/pib/about">Про ПІБ МНТУ</NavItem>
+        <NavItem href="/pib/benefits">Чому ПІБ МНТУ</NavItem>
+        <NavItem href="/pib/activity">Наукова діяльність</NavItem>
+        <NavItem href="/pib/public-info">Публічна інформація</NavItem>
       </NavSection>
-      <NavSection title="Абітурієнту" to="/entrant/courses" match="/entrant">
+      <NavSection title="Абітурієнту" href="/entrant/courses" match="/entrant">
         <NavGroup
           title="Спеціальності"
-          to="/entrant/courses"
+          href="/entrant/courses"
           match="/entrant/courses"
         >
-          <NavItem to="/entrant/courses/course-psychology">Психологія</NavItem>
-          <NavItem to="/entrant/courses/course-it">
+          <NavItem href="/entrant/courses/course-psychology">
+            Психологія
+          </NavItem>
+          <NavItem href="/entrant/courses/course-it">
             Інженерія програмного забезпечення
           </NavItem>
-          <NavItem to="/entrant/courses/course-health">
+          <NavItem href="/entrant/courses/course-health">
             Фізична терапія, ерготерапія
           </NavItem>
-          <NavItem to="/entrant/courses/course-finance">
+          <NavItem href="/entrant/courses/course-finance">
             Фінанси, банківська справа та страхування
           </NavItem>
-          <NavItem to="/entrant/courses/course-accountancy">
+          <NavItem href="/entrant/courses/course-accountancy">
             Облік і оподаткування
           </NavItem>
-          <NavItem to="/entrant/courses/course-management">Менеджмент</NavItem>
+          <NavItem href="/entrant/courses/course-management">
+            Менеджмент
+          </NavItem>
         </NavGroup>
-        <NavItem to="/entrant/military">Військова кафедра</NavItem>
+        <NavItem href="/entrant/military">Військова кафедра</NavItem>
         <NavGroup
           title="Вступ до ПІБ МНТУ"
-          to="/entrant/entrance"
+          href="/entrant/entrance"
           match="/entrant/entrance"
           isSubmenuHidden
         >
           <NavItem
-            to="https://mon.gov.ua/ua/osvita/visha-osvita/vstupna-kampaniya-2022/umovi-prijomu-dlya-zdobuttya-vishoyi-osviti-2022-roku"
+            href="https://mon.gov.ua/ua/osvita/visha-osvita/vstupna-kampaniya-2022/umovi-prijomu-dlya-zdobuttya-vishoyi-osviti-2022-roku"
             target="_blank"
           >
             Умови прийому МОН
           </NavItem>
           <NavItem
-            to="/media/docs/public-info/Правила прийому ПІБ МНТУ 2022.pdf"
+            href="/media/docs/public-info/Правила прийому ПІБ МНТУ 2022.pdf"
             target="_blank"
           >
             Правила прийому ПІБ МНТУ
           </NavItem>
         </NavGroup>
-        <NavItem to="/entrant/faq">Часто запитують</NavItem>
+        <NavItem href="/entrant/faq">Часто запитують</NavItem>
       </NavSection>
       <NavSection
         title="Бізнес-коледж"
-        to="/business-college/about"
+        href="/business-college/about"
         match="/business-college"
       >
         <NavGroup
           title="Спеціальності"
-          to="/business-college/about"
+          href="/business-college/about"
           match="/business-college/courses"
         >
           <NavItem
-            to="/business-college/courses/course-college-physical-education-and-sport"
+            href="/business-college/courses/course-college-physical-education-and-sport"
             hasGap
           >
             Фізична культура і спорт
           </NavItem>
-          <NavItem to="/business-college/courses/course-college-law">
+          <NavItem href="/business-college/courses/course-college-law">
             Право
           </NavItem>
-          <NavItem to="/business-college/courses/course-college-accountancy">
+          <NavItem href="/business-college/courses/course-college-accountancy">
             Облік і оподаткування
           </NavItem>
-          <NavItem to="/business-college/courses/course-college-finance">
+          <NavItem href="/business-college/courses/course-college-finance">
             Фінанси, банківська справа та страхування
           </NavItem>
-          <NavItem to="/business-college/courses/course-college-management">
+          <NavItem href="/business-college/courses/course-college-management">
             Менеджмент
           </NavItem>
-          <NavItem to="/business-college/courses/course-college-it">
+          <NavItem href="/business-college/courses/course-college-it">
             Інженерія програмного забезпечення
           </NavItem>
-          <NavItem to="/business-college/courses/course-college-petroleum-engineering-and-technology">
+          <NavItem href="/business-college/courses/course-college-petroleum-engineering-and-technology">
             Нафтогазова інженерія та технології
           </NavItem>
         </NavGroup>
-        <NavItem to="/business-college/about">Про коледж</NavItem>
+        <NavItem href="/business-college/about">Про коледж</NavItem>
         <NavGroup
           title="Вступ до коледжу"
-          to="/business-college/entrance"
+          href="/business-college/entrance"
           match="/business-college/entrance"
           isSubmenuHidden
         >
-          <NavItem to="/media/docs/dod3pbk.pdf?v2" target="_blank">
+          <NavItem href="/media/docs/dod3pbk.pdf?v2" target="_blank">
             Перелік конкурсних предметів ПБК 2020
           </NavItem>
-          <NavItem to="/media/docs/dod4.pdf" target="_blank">
+          <NavItem href="/media/docs/dod4.pdf" target="_blank">
             Перелік документiв для вступу ПБК 2020
           </NavItem>
           <NavItem
-            to="/media/docs/Правила прийому ПБК ПІБ МНТУ 2022.pdf"
+            href="/media/docs/Правила прийому ПБК ПІБ МНТУ 2022.pdf"
             target="_blank"
           >
             Правила прийому ПБК МНТУ
           </NavItem>
         </NavGroup>
       </NavSection>
-      <NavSection title="Студенту" to="#" match="/other">
-        <NavItem to="/other/schedule">Розклад занять</NavItem>
-        <NavItem to="/other/gallery">Фотоархів</NavItem>
-        <NavItem to="/other/pbc-student-self-governance">
+      <NavSection title="Студенту" href="#" match="/other">
+        <NavItem href="/other/schedule">Розклад занять</NavItem>
+        <NavItem href="/other/gallery">Фотоархів</NavItem>
+        <NavItem href="/other/pbc-student-self-governance">
           Студентське самоврядування коледжу
         </NavItem>
-        <NavItem to="/other/pib-student-self-governance">
+        <NavItem href="/other/pib-student-self-governance">
           Студентське самоврядування інституту
         </NavItem>
-        <NavItem to="/other/ombudsman">Офіс студентського омбудсмена</NavItem>
+        <NavItem href="/other/ombudsman">Офіс студентського омбудсмена</NavItem>
       </NavSection>
       <NavSection
         title="Контакти"
-        to="/contact"
+        href="/contact"
         match="/contact"
         isSubmenuHidden
       >
-        <NavItem to="/contact/#contacts-top">Написати email ПІБ МНТУ</NavItem>
+        <NavItem href="/contact/#contacts-top">Написати email ПІБ МНТУ</NavItem>
       </NavSection>
     </ul>
   </nav>

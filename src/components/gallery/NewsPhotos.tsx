@@ -1,6 +1,6 @@
 import type { FC } from 'react'
 
-import type { Photo as PhotoUrls } from './Album.helpers'
+import type { PhotoUrls } from './Album.helpers'
 import { Photo } from './Photo'
 
 interface Props {

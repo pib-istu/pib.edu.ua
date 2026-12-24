@@ -5,7 +5,7 @@ export const title = 'ПІБ МНТУ - Полтавський інститут 
 
 export default () => {
   return (
-    <PageContent shouldShowSidebar={true}>
+    <PageContent hasSidebar={true}>
       <div>
         <ArticleHeader
           date="18.12.2017"

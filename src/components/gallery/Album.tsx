@@ -2,7 +2,7 @@ import type { FC } from 'react'
 
 import { PageHeading } from '../PageHeading'
 import { PageContent } from '../layout/PageContent'
-import type { Photo as PhotoUrls } from './Album.helpers'
+import type { PhotoUrls } from './Album.helpers'
 import styles from './Album.module.scss'
 import { Photo } from './Photo'
 
@@ -14,7 +14,7 @@ interface Props {
 }
 
 export const Album: FC<Props> = ({ title, photoTitle = title, photos }) => (
-  <PageContent shouldShowSidebar={false}>
+  <PageContent hasSidebar={false}>
     <PageHeading>{`Фотоархів - ${title}`}</PageHeading>
     <div className={styles.back}>
       <a href="/other/gallery" className={styles.backLink}>

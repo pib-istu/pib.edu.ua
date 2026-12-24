@@ -8,7 +8,7 @@ export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Бізнес-коледж - Фізична культура і спорт'
 
 export default () => (
-  <PageContent shouldShowSidebar={true}>
+  <PageContent hasSidebar={true}>
     <PageHeading>Фізична культура і спорт </PageHeading>
     <Course
       label="спеціальність:"

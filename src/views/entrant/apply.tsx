@@ -7,7 +7,7 @@ export const title =
 
 export default () => {
   return (
-    <PageContent shouldShowSidebar={true}>
+    <PageContent hasSidebar={true}>
       <PageHeading>Подати заявку на вступ</PageHeading>
 
       <p>Дякуємо за вибір ПІБ МНТУ!</p>

@@ -10,7 +10,7 @@ export const title = 'ПІБ МНТУ - Полтавський інститут 
 
 export default () => {
   return (
-    <PageContent shouldShowSidebar={true}>
+    <PageContent hasSidebar={true}>
       <PageHeading>Менеджмент </PageHeading>
       <Course name="Менеджмент" imageSrc={illustration}>
         <p>

@@ -28,5 +28,5 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {}
 
 export const NoSidebar: Story = {
-  args: { shouldShowSidebar: false },
+  args: { hasSidebar: false },
 }

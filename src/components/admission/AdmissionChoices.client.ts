@@ -1,7 +1,7 @@
 import { Disclosure } from '../Disclosure.client'
 
 const sections = Array.from(
-  document.querySelectorAll<HTMLElement>('[data-entrance-choice]'),
+  document.querySelectorAll<HTMLElement>('[data-admission-choice]'),
   (button) => new Disclosure(button, 500),
 )
 

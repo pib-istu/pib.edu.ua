@@ -4,13 +4,13 @@ import { NavSide } from './NavSide'
 import styles from './PageContent.module.scss'
 
 export const PageContent: FC<
-  PropsWithChildren<{ readonly shouldShowSidebar?: boolean }>
-> = ({ shouldShowSidebar = true, children }) => {
+  PropsWithChildren<{ readonly hasSidebar?: boolean }>
+> = ({ hasSidebar = true, children }) => {
   return (
     <>
-      {shouldShowSidebar && <NavSide />}
+      {hasSidebar && <NavSide />}
       <div
-        className={`${styles.content} ${shouldShowSidebar ? styles.hasSidebar : ''}`}
+        className={`${styles.content} ${hasSidebar ? styles.hasSidebar : ''}`}
       >
         {children}
       </div>

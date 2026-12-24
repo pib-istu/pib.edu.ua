@@ -1,7 +1,7 @@
 import { Disclosure } from '../Disclosure.client'
 
 document
-  .querySelectorAll<HTMLElement>('[data-entrance-details]')
+  .querySelectorAll<HTMLElement>('[data-admission-details]')
   .forEach((button) => {
     const details = new Disclosure(button, 300)
 

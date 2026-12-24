@@ -8,13 +8,13 @@
   height: 244px;
 }
 
-.promoItem {
+.item {
   float: left;
   width: 315px;
   height: 122px;
 }
 
-.promoLink {
+.link {
   position: relative;
   isolation: isolate;
 
@@ -107,16 +107,16 @@
   }
 }
 
-.promoTitle,
-.promoText {
+.title,
+.text {
   transition: transform 150ms ease-in-out;
 
-  .promoLink:hover:not(:disabled) & {
+  .link:hover:not(:disabled) & {
     transform: translateX(-50px);
   }
 }
 
-.promoTitle {
+.title {
   display: block;
   padding: 25px 0 3px;
   font-size: 19px;
@@ -125,7 +125,7 @@
   text-transform: uppercase;
 }
 
-.promoText {
+.text {
   display: block;
   width: 226px;
   margin-top: -20px;

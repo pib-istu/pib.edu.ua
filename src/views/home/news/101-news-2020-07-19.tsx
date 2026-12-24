@@ -33,7 +33,7 @@ const PHOTOS = findPhotos(
 
 export default () => {
   return (
-    <PageContent shouldShowSidebar={true}>
+    <PageContent hasSidebar={true}>
       <div>
         <ArticleHeader
           date="19.07.2020"

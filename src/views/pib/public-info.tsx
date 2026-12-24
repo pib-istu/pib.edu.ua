@@ -185,7 +185,7 @@ const FILES: readonly FileItem[] = [
 
 export default () => {
   return (
-    <PageContent shouldShowSidebar={true}>
+    <PageContent hasSidebar={true}>
       <PageHeading>Публічна інформація</PageHeading>
       <Files files={FILES} />
       <br />

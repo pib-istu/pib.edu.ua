@@ -6,7 +6,7 @@ export const title =
 
 export default () => {
   return (
-    <PageContent shouldShowSidebar={true}>
+    <PageContent hasSidebar={true}>
       <PageHeading>Наукова діяльність</PageHeading>
 
       <br />

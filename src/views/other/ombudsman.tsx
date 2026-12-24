@@ -14,7 +14,7 @@ const PERSONS = [
 
 export default () => {
   return (
-    <PageContent shouldShowSidebar={true}>
+    <PageContent hasSidebar={true}>
       <PageHeading>Офіс студентського омбудсмена</PageHeading>
 
       <h2>Поточный склад</h2>

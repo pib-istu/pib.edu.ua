@@ -8,7 +8,7 @@ export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Бізнес-коледж - Фінанси, банківська справа та страхування'
 
 export default () => (
-  <PageContent shouldShowSidebar={true}>
+  <PageContent hasSidebar={true}>
     <PageHeading>Фінанси, банківська справа та страхування </PageHeading>
     <Course
       name="Фінанси, банківська справа та страхування"

@@ -10,7 +10,7 @@ export const title = 'ПІБ МНТУ - Полтавський інститут 
 
 export default () => {
   return (
-    <PageContent shouldShowSidebar={false}>
+    <PageContent hasSidebar={false}>
       <PageHeading>ПІБ МНТУ </PageHeading>
       <ul id="pib-buttons-top" className={styles.top}>
         <li className={`${styles.card} ${styles.about}`}>

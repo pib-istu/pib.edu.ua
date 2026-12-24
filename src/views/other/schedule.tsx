@@ -6,7 +6,7 @@ export const title = 'ПІБ МНТУ - Полтавський інститут 
 
 export default () => {
   return (
-    <PageContent shouldShowSidebar={true}>
+    <PageContent hasSidebar={true}>
       <PageHeading>Розклад занять </PageHeading>
       <p>
         Тут Ви можете завжди знайти останній розклад занять для Вашого курсу

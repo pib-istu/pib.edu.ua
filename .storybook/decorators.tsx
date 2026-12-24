@@ -39,7 +39,7 @@ export const withContent: Decorator = (Story, context) =>
 export const withWideContent: Decorator = (Story, context) =>
   withPage(
     () => (
-      <PageContent shouldShowSidebar={false}>
+      <PageContent hasSidebar={false}>
         <Story />
       </PageContent>
     ),

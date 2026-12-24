@@ -19,7 +19,7 @@ export const AdmissionDetails: FC<PropsWithChildren<Props>> = ({
       className={styles.root}
       aria-expanded={false}
       aria-controls={id}
-      data-entrance-details
+      data-admission-details
     >
       <span className={styles.label}>{title}</span>
     </button>

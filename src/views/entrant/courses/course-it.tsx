@@ -11,7 +11,7 @@ export const title =
 
 export default () => {
   return (
-    <PageContent shouldShowSidebar={true}>
+    <PageContent hasSidebar={true}>
       <PageHeading>Інженерія програмного забезпечення </PageHeading>
       <Course name="Інженерія програмного забезпечення" imageSrc={illustration}>
         <p>

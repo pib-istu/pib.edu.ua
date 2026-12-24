@@ -37,7 +37,7 @@ const Benefit: FC<PropsWithChildren<BenefitProps>> = ({
 
 export default () => {
   return (
-    <PageContent shouldShowSidebar={true}>
+    <PageContent hasSidebar={true}>
       <PageHeading>Чому ПІБ МНТУ </PageHeading>
       <div>
         <p>Три основні причини, чому Ви маєте обрати саме ПІБ МНТУ:</p>

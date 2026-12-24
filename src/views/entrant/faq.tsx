@@ -25,7 +25,7 @@ const Question: FC<PropsWithChildren<QuestionProps>> = ({
 
 export default () => {
   return (
-    <PageContent shouldShowSidebar={true}>
+    <PageContent hasSidebar={true}>
       <PageHeading>Часто запитують </PageHeading>
       <div id="intro">
         <div className={styles.icon} />

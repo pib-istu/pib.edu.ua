@@ -26,7 +26,7 @@ const SCANS = findPhotos(
 
 export default () => {
   return (
-    <PageContent shouldShowSidebar={true}>
+    <PageContent hasSidebar={true}>
       <div>
         <ArticleHeader
           date="24.06.2016"

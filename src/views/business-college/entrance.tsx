@@ -30,7 +30,7 @@ const RULES = [
 
 export default () => {
   return (
-    <PageContent shouldShowSidebar={true}>
+    <PageContent hasSidebar={true}>
       <PageHeading>Вступ до коледжу </PageHeading>
       <AdmissionIntro>
         На даній сторінці ви зможете знайти детальну інформацію щодо вступу до

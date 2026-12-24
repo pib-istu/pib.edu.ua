@@ -12,7 +12,7 @@ export const title =
 
 export default () => {
   return (
-    <PageContent shouldShowSidebar={true}>
+    <PageContent hasSidebar={true}>
       <PageHeading>Облік і оподаткування </PageHeading>
       <Course name="Облік і оподаткування" imageSrc={illustration}>
         <p>
