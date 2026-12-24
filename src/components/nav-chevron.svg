@@ -6,12 +6,16 @@
     <stop offset=".76" stop-color="#395273"/>
     <stop offset="1" stop-color="#385573"/>
   </linearGradient>
+  <linearGradient id="edge" x2="0" y2="1">
+    <stop stop-color="white" stop-opacity=".48"/>
+    <stop offset="1" stop-color="white" stop-opacity=".12"/>
+  </linearGradient>
   <path d="M0 0h10l23.5 23.5L10 47H0l23.5-23.5Z" opacity=".22"/>
   <path d="M1 0h10l23.5 23.5L11 47H1l23.5-23.5Z" opacity=".30"/>
   <path d="M2 0h10l23.5 23.5L12 47H2l23.5-23.5Z" fill="url(#face)"/>
   <g fill="none" stroke-width=".8">
     <path d="M2.5 0 26 23.5 2.5 47" stroke="white" opacity=".10"/>
-    <path d="M11 0l23.5 23.5L11 47" stroke="white" opacity=".32"/>
+    <path d="M11 0l23.5 23.5L11 47" stroke="url(#edge)"/>
     <path d="M12 0l23.5 23.5L12 47" stroke="#031225"/>
   </g>
 </svg>

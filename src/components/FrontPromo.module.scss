@@ -25,8 +25,8 @@ $line: rgb(0 3 12 / 39%);
   &::before {
     inset: 0;
     background:
-      url('./grain.svg'),
-      url('./grain.svg') 0 53px,
+      url('./grain.png'),
+      url('./grain.png') 0 23px,
       repeating-linear-gradient(
         135deg,
         transparent 0 129.7px,
@@ -62,8 +62,8 @@ $line: rgb(0 3 12 / 39%);
         #0a1730
       );
     background-blend-mode:
-      overlay, overlay, normal, normal, normal, normal, normal, normal, normal,
-      normal;
+      overlay, soft-light, normal, normal, normal, normal, normal, normal,
+      normal, normal;
   }
 
   // Leave each dotted separator visible. Only the two outside edges have a shadow.
