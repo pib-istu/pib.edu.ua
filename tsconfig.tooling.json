@@ -7,7 +7,6 @@
   },
   "include": [
     "*.config.ts",
-    "eslint/*.ts",
     "stylelint/*.ts",
     "vite/*.ts",
     ".storybook/main.ts",

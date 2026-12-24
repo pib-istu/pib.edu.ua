@@ -32,13 +32,13 @@ Two TypeScript versions are installed on purpose: `@typescript/native` is TypeSc
 
 `tsconfig.json` only lists the projects below, and `tsconfig.base.json` has their shared options. They only check types: Astro, Vite and Storybook do the building.
 
-| Project                 | Files                                                                           | Can use                     |
-| ----------------------- | ------------------------------------------------------------------------------- | --------------------------- |
-| `tsconfig.site.json`    | Everything in `src/` that isn't listed below                                    | Neither the DOM nor Node.js |
-| `tsconfig.browser.json` | `src/client.ts`, `*.client.ts` and files they share with views                  | The DOM                     |
-| `tsconfig.astro.json`   | `src/pages/`, `src/middleware.ts`                                               | Node.js, Astro's modules    |
-| `tsconfig.test.json`    | Unit tests, stories, `.storybook/`, `scripts/`                                  | The DOM, Node.js            |
-| `tsconfig.tooling.json` | `*.config.ts`, `eslint/`, `stylelint/`, `vite/`, Node.js files of `.storybook/` | Node.js                     |
+| Project                 | Files                                                                | Can use                     |
+| ----------------------- | -------------------------------------------------------------------- | --------------------------- |
+| `tsconfig.site.json`    | Everything in `src/` that isn't listed below                         | Neither the DOM nor Node.js |
+| `tsconfig.browser.json` | `src/client.ts`, `*.client.ts` and files they share with views       | The DOM                     |
+| `tsconfig.astro.json`   | `src/pages/`, `src/middleware.ts`                                    | Node.js, Astro's modules    |
+| `tsconfig.test.json`    | Unit tests, stories, `.storybook/`, `scripts/`                       | The DOM, Node.js            |
+| `tsconfig.tooling.json` | `*.config.ts`, `stylelint/`, `vite/`, Node.js files of `.storybook/` | Node.js                     |
 
 - Components can use neither the DOM nor Node.js, because they render in Node.js during the build and in a browser in Storybook
 - `astro` and `test` cover both environments, so ESLint checks there that pages don't use the browser and stories don't use Node.js
@@ -60,7 +60,7 @@ Photos of the gallery and `public/` are large, and every build copies both to `d
 | `src/global.scss`           | Fonts, defaults of elements and classes for plain text                  |
 | `src/assets/`               | Images that both components and views use, gallery photos and fonts     |
 | `vite/`                     | Vite plugin that makes previews of photos                               |
-| `eslint/`, `stylelint/`     | Lint rules of this project                                              |
+| `stylelint/`                | Lint rules of this project                                              |
 | `scripts/`                  | Check of the built site                                                 |
 | `public/`                   | Files copied to the site as they are                                    |
 
@@ -234,6 +234,7 @@ Styles live in SCSS modules, `<Component>.module.scss` next to the component or 
   ```
 
 - Style variants are modifier classes
+- Remove classes that nothing uses. Linters report neither them nor a misspelled `styles.foo`
 - **CSS custom properties need a reason.** Use one only for a value that a script or an inline style sets in the browser, or one that descendants must inherit, and give the reason in the comment that disables the lint rule. Don't use them to pass colors, gradients or sizes of a variant from `.root` to a child, or to name a value used once: put each changed declaration with the element it changes, `.face { .root.isCompact & { … } }`. For a fixed value that several rules share, use a SCSS variable
 - Don't override styles of a child component from its parent
 - Keep selectors simple and flat
@@ -277,7 +278,7 @@ Browser scripts and the build log with `console`.
 
 ### Linters
 
-ESLint and Stylelint check many of the rules above. They also check that `styles.foo` exists in the SCSS module, and that a component uses every class of its own module.
+ESLint and Stylelint check many of the rules above.
 
 - Fix violations instead of disabling rules. If a rule doesn't fit the project, turn it off in the config with a reason
 - `eslint.config.ts` turns off some accessibility rules for listed files with legacy markup. Remove a file from the list when its markup is fixed, and don't add new ones

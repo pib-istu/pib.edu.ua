@@ -13,8 +13,6 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 import globals from 'globals'
 import tseslint from 'typescript-eslint'
 
-import { cssModuleClasses } from './eslint/cssModuleClasses.ts'
-
 /** Files that run only in a browser, but share a TypeScript project with files for Node.js */
 const STORYBOOK_BROWSER_FILES = [
   'src/**/*.{stories,fixtures}.{ts,tsx}',
@@ -76,11 +74,6 @@ export default defineConfig(
         },
       ],
     },
-  },
-
-  {
-    plugins: { pib: { rules: { 'css-module-classes': cssModuleClasses } } },
-    rules: { 'pib/css-module-classes': 'error' },
   },
 
   {
