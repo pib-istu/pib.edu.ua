@@ -1,5 +1,11 @@
 import { LEGACY_SCRIPTS, LEGACY_STYLESHEETS } from '../src/legacyAssets'
 
+/** Same files as on the CDN, so stories and their tests don't depend on it */
+const LOCAL_COPIES: Readonly<Record<string, string>> = {
+  'https://ajax.googleapis.com/ajax/libs/jquery/1.6.4/jquery.min.js':
+    '/components/com_phocagallery/assets/jquery/jquery-1.6.4.min.js',
+}
+
 const waitForLoad = (element: HTMLLinkElement | HTMLScriptElement) =>
   new Promise<void>((resolve, reject) => {
     element.addEventListener('load', () => resolve())
@@ -20,7 +26,7 @@ const createStylesheet = (href: string) => {
 const createScript = (src: string) => {
   const script = document.createElement('script')
 
-  script.src = src
+  script.src = LOCAL_COPIES[src] ?? src
   // Keeps the order
   script.async = false
   script.dataset.legacy = ''
@@ -44,17 +50,6 @@ export const removeLegacyStylesheets = () => {
     .forEach((link) => link.remove())
 }
 
-/** Like on the site, components have to work without scripts from a CDN */
-const waitForScript = async (script: HTMLScriptElement) => {
-  try {
-    await waitForLoad(script)
-  } catch (error) {
-    if (new URL(script.src).origin === location.origin) throw error
-
-    console.warn(error)
-  }
-}
-
 export const loadLegacyScripts = async () => {
   // The last step below, so it means that everything is ready
   if ('$defined' in window) return
@@ -67,7 +62,7 @@ export const loadLegacyScripts = async () => {
   }
 
   const scripts = LEGACY_SCRIPTS.map(createScript)
-  const loading = Promise.all(scripts.map(waitForScript))
+  const loading = Promise.all(scripts.map(waitForLoad))
 
   document.head.append(...scripts)
   await loading
