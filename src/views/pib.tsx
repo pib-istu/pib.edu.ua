@@ -1,17 +1,17 @@
-import { PageHeader } from 'components/PageHeader'
-import { WithSidebar } from 'components/layout/WithSidebar'
-import Courses from 'components/courses/Courses'
+import { PageHeading } from 'components/PageHeading'
+import { PageContent } from 'components/layout/PageContent'
+import InstituteCourseList from 'components/courses/InstituteCourseList'
 import { CoursesSection } from 'components/courses/CoursesSection'
-import { OverlayLink } from 'components/OverlayLink'
-import ReadyBanner from 'components/ReadyBanner'
+import { ActionTile } from 'components/ActionTile'
+import ApplyBanner from 'components/ApplyBanner'
 import styles from './pib.module.scss'
 
 export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - ПІБ МНТУ'
 
 export default () => {
   return (
-    <WithSidebar shouldShowSidebar={false}>
-      <PageHeader>ПІБ МНТУ </PageHeader>
+    <PageContent shouldShowSidebar={false}>
+      <PageHeading>ПІБ МНТУ </PageHeading>
       <ul id="pib-buttons-top" className={styles.top}>
         <li className={`${styles.card} ${styles.about}`}>
           <a href="/pib/about" className={styles.cardLink}>
@@ -40,7 +40,7 @@ export default () => {
         </li>
         <li className={styles.buttons}>
           <ul>
-            <OverlayLink
+            <ActionTile
               href="/pib/benefits"
               title="Чому ПІБ МНТУ"
               description="Дізнайтеся про наші ключові переваги"
@@ -48,7 +48,7 @@ export default () => {
               icon="reasons"
               size="large"
             />
-            <OverlayLink
+            <ActionTile
               href="/pib/public-info"
               title="Публічна інформація"
               icon="certificates"
@@ -65,7 +65,7 @@ export default () => {
           </h3>
         </div>
         <div className={styles.end} />
-        <Courses />
+        <InstituteCourseList />
       </CoursesSection>
       <ul id="pib-buttons-bottom" className={styles.bottom}>
         <li className={`${styles.card} ${styles.college}`}>
@@ -89,7 +89,7 @@ export default () => {
       </ul>
       <div className={styles.end} />
 
-      <ReadyBanner isFullSize />
-    </WithSidebar>
+      <ApplyBanner isFullSize />
+    </PageContent>
   )
 }

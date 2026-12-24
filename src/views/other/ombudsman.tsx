@@ -1,5 +1,5 @@
-import { PageHeader } from 'components/PageHeader'
-import { WithSidebar } from 'components/layout/WithSidebar'
+import { PageHeading } from 'components/PageHeading'
+import { PageContent } from 'components/layout/PageContent'
 import { PersonCards } from 'components/PersonCards'
 
 export const title =
@@ -14,8 +14,8 @@ const PERSONS = [
 
 export default () => {
   return (
-    <WithSidebar shouldShowSidebar={true}>
-      <PageHeader>Офіс студентського омбудсмена</PageHeader>
+    <PageContent shouldShowSidebar={true}>
+      <PageHeading>Офіс студентського омбудсмена</PageHeading>
 
       <h2>Поточный склад</h2>
 
@@ -141,6 +141,6 @@ export default () => {
 
       <br />
       <br />
-    </WithSidebar>
+    </PageContent>
   )
 }

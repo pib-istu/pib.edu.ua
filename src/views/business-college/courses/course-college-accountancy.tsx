@@ -1,16 +1,16 @@
 import { ColumnList } from 'components/ColumnList'
 import { Course } from 'components/courses/Course'
-import { PageHeader } from 'components/PageHeader'
+import { PageHeading } from 'components/PageHeading'
 import { SectionHeading } from 'components/SectionHeading'
-import { WithSidebar } from 'components/layout/WithSidebar'
+import { PageContent } from 'components/layout/PageContent'
 import illustration from '../../assets/courses/accountancy.jpg?url'
 
 export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Бізнес-коледж - Облік і оподаткування'
 
 export default () => (
-  <WithSidebar shouldShowSidebar={true}>
-    <PageHeader>Облік і оподаткування </PageHeader>
+  <PageContent shouldShowSidebar={true}>
+    <PageHeading>Облік і оподаткування </PageHeading>
     <Course name="Облік і оподаткування" imageSrc={illustration}>
       <p>
         В сучасних умовах облік і аудит - інструменти управління, підвищення
@@ -185,5 +185,5 @@ export default () => (
         <li>Аналіз фінансово-господарської діяльності.</li>
       </ColumnList>
     </Course>
-  </WithSidebar>
+  </PageContent>
 )

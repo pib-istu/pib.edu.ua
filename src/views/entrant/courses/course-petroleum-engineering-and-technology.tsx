@@ -1,8 +1,8 @@
 import { Course } from 'components/courses/Course'
-import { PageHeader } from 'components/PageHeader'
-import { WithSidebar } from 'components/layout/WithSidebar'
-import ReadyBanner from 'components/ReadyBanner'
-import ReadyBanner2 from 'components/courses/ReadyBanner2'
+import { PageHeading } from 'components/PageHeading'
+import { PageContent } from 'components/layout/PageContent'
+import ApplyBanner from 'components/ApplyBanner'
+import CourseActions from 'components/courses/CourseActions'
 import illustration from '../../assets/courses/petroleum-engineering-and-technology.jpg?url'
 
 export const title =
@@ -10,8 +10,8 @@ export const title =
 
 export default () => {
   return (
-    <WithSidebar shouldShowSidebar={true}>
-      <PageHeader>Нафтогазова інженерія та технології </PageHeader>
+    <PageContent shouldShowSidebar={true}>
+      <PageHeading>Нафтогазова інженерія та технології </PageHeading>
       <Course
         name="Нафтогазова інженерія та технології"
         imageSrc={illustration}
@@ -52,8 +52,8 @@ export default () => {
         </p>
       </Course>
 
-      <ReadyBanner2 />
-      <ReadyBanner />
-    </WithSidebar>
+      <CourseActions />
+      <ApplyBanner />
+    </PageContent>
   )
 }

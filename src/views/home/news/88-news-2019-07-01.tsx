@@ -1,12 +1,12 @@
 import { ArticleHeader } from 'components/ArticleHeader'
-import { WithSidebar } from 'components/layout/WithSidebar'
+import { PageContent } from 'components/layout/PageContent'
 
 export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Висновок експертної комісії щодо акредитації за освітньо-кваліфікаційним рівнем «молодший спеціаліст» за програмою «Фізичне виховання та реабілітація»'
 
 export default () => {
   return (
-    <WithSidebar shouldShowSidebar={true}>
+    <PageContent shouldShowSidebar={true}>
       <div>
         <ArticleHeader
           date="01.07.2019"
@@ -38,6 +38,6 @@ export default () => {
           </a>
         </p>
       </div>
-    </WithSidebar>
+    </PageContent>
   )
 }

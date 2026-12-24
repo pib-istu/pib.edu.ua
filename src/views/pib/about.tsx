@@ -1,14 +1,14 @@
-import { PageHeader } from 'components/PageHeader'
-import { WithSidebar } from 'components/layout/WithSidebar'
-import ReadyBanner from 'components/ReadyBanner'
+import { PageHeading } from 'components/PageHeading'
+import { PageContent } from 'components/layout/PageContent'
+import ApplyBanner from 'components/ApplyBanner'
 import styles from './about.module.scss'
 
 export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Про ПІБ МНТУ'
 
 export default () => {
   return (
-    <WithSidebar shouldShowSidebar={true}>
-      <PageHeader>Про ПІБ МНТУ </PageHeader>
+    <PageContent shouldShowSidebar={true}>
+      <PageHeading>Про ПІБ МНТУ </PageHeading>
       <p>
         <span className="bold">МНТУ сьогодні</span> - це:
       </p>
@@ -186,7 +186,7 @@ export default () => {
       </ul>
       <div className={styles.end} />
 
-      <ReadyBanner />
-    </WithSidebar>
+      <ApplyBanner />
+    </PageContent>
   )
 }

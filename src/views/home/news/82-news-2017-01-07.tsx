@@ -1,12 +1,12 @@
 import { ArticleHeader } from 'components/ArticleHeader'
-import { WithSidebar } from 'components/layout/WithSidebar'
+import { PageContent } from 'components/layout/PageContent'
 
 export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Запрошуємо студентів відвідати конференцію'
 
 export default () => {
   return (
-    <WithSidebar shouldShowSidebar={true}>
+    <PageContent shouldShowSidebar={true}>
       <div>
         <ArticleHeader
           date="07.01.2017"
@@ -39,6 +39,6 @@ export default () => {
           .
         </p>
       </div>
-    </WithSidebar>
+    </PageContent>
   )
 }

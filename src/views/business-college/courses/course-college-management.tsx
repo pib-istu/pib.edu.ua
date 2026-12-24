@@ -1,15 +1,15 @@
 import { Course } from 'components/courses/Course'
-import { PageHeader } from 'components/PageHeader'
+import { PageHeading } from 'components/PageHeading'
 import { SectionHeading } from 'components/SectionHeading'
-import { WithSidebar } from 'components/layout/WithSidebar'
+import { PageContent } from 'components/layout/PageContent'
 import illustration from '../../assets/courses/management.jpg?url'
 
 export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Бізнес-коледж - Менеджмент'
 
 export default () => (
-  <WithSidebar shouldShowSidebar={true}>
-    <PageHeader>Менеджмент </PageHeader>
+  <PageContent shouldShowSidebar={true}>
+    <PageHeading>Менеджмент </PageHeading>
     <Course name="Менеджмент" imageSrc={illustration}>
       <p>
         <span className="bold">
@@ -60,5 +60,5 @@ export default () => (
         </li>
       </ul>
     </Course>
-  </WithSidebar>
+  </PageContent>
 )

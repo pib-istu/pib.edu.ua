@@ -1,15 +1,15 @@
 import { ArticleHeader } from 'components/ArticleHeader'
-import { PageHeader } from 'components/PageHeader'
-import { WithSidebar } from 'components/layout/WithSidebar'
+import { PageHeading } from 'components/PageHeading'
+import { PageContent } from 'components/layout/PageContent'
 
 export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Конференція на тему «Сучасні тенденції розвитку українського суспільства в ХXІ столітті: погляд молоді»'
 
 export default () => {
   return (
-    <WithSidebar shouldShowSidebar={true}>
+    <PageContent shouldShowSidebar={true}>
       <div>
-        <PageHeader>Розклад подій </PageHeader>
+        <PageHeading>Розклад подій </PageHeading>
         <ArticleHeader
           date="11.12.2013"
           title="Конференція на тему «Сучасні тенденції розвитку українського суспільства в ХXІ столітті: погляд молоді»"
@@ -116,6 +116,6 @@ export default () => {
           у конференції, тези доповіді (у електронному вигляді).
         </p>
       </div>
-    </WithSidebar>
+    </PageContent>
   )
 }

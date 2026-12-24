@@ -1,9 +1,9 @@
 import { ActionLink } from 'components/ActionLink'
-import FrontAction from 'components/home/FrontAction'
-import FrontPromo from 'components/home/FrontPromo'
-import FrontOpinions from 'components/home/FrontOpinions'
-import FrontNews from 'components/home/FrontNews'
-import FrontPhotos from 'components/home/FrontPhotos'
+import HomeActions from 'components/home/HomeActions'
+import HomeBenefits from 'components/home/HomeBenefits'
+import HomeOpinions from 'components/home/HomeOpinions'
+import HomeNews from 'components/home/HomeNews'
+import HomePhotos from 'components/home/HomePhotos'
 import styles from './index.module.scss'
 
 export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Головна'
@@ -12,7 +12,7 @@ export default () => {
   return (
     <>
       <div className={styles.main}>
-        <FrontPromo />
+        <HomeBenefits />
 
         <div id="front_info" className={styles.intro}>
           <h1 className={styles.introTitle}>«Почни життя з якісної освіти!»</h1>
@@ -63,12 +63,12 @@ export default () => {
         </div>
       </div>
 
-      <FrontOpinions />
+      <HomeOpinions />
 
-      <FrontAction />
+      <HomeActions />
       <div id="front_news" className={styles.news}>
-        <FrontNews />
-        <FrontPhotos />
+        <HomeNews />
+        <HomePhotos />
       </div>
     </>
   )

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { changeAutoplay, NEVER } from '../../../.storybook/play'
 import FrontHeader from './FrontHeader'
-import { Open } from './HeaderPseudo.stories'
+import { Open } from './TopBar.stories'
 import { Open as OpenNav } from './Nav.stories'
 
 const meta = {
@@ -13,7 +13,7 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-/** Without the script. `FrontTeaser` has a story with a working slider */
+/** Without the script. `HomeTeaser` has a story with a working slider */
 export const Default: Story = {}
 
 export const OpenMenu: Story = { play: OpenNav.play }

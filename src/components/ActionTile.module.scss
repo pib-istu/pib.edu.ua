@@ -1,0 +1,106 @@
+.root {
+  background-image: url('../assets/backgrounds/overlay-37.jpg');
+  border-radius: 3px;
+  transition: 120ms ease-in-out;
+
+  &:hover {
+    background-image: url('../assets/backgrounds/overlay-63.jpg');
+  }
+}
+
+.link {
+  display: block;
+  text-decoration: none;
+  background-repeat: no-repeat;
+  background-position-y: center;
+
+  // Sizes
+  // -----
+
+  &.small {
+    width: 203px;
+    height: 59px;
+    padding: 21px 0 0 80px;
+    font-size: 14px;
+  }
+
+  &.medium {
+    width: 200px;
+    height: 54px;
+    padding: 16px 0 0 90px;
+
+    &.isSingleLine {
+      height: 70px;
+      padding-top: 0;
+      line-height: 70px;
+    }
+  }
+
+  &.large {
+    width: 278px;
+    height: 59px;
+    padding: 22px 0 0 100px;
+
+    &.isSingleLine {
+      height: 81px;
+      padding-top: 0;
+      line-height: 81px;
+    }
+  }
+
+  // Icons
+  // -----
+  // They have different widths, so each has its own place
+
+  &.reasons {
+    background-image: url('./assets/ActionTile/reasons.png');
+    background-position-x: 25px;
+
+    &.large {
+      background-position-x: 36px;
+    }
+  }
+
+  &.student {
+    background-image: url('./assets/ActionTile/student.png');
+    background-position-x: 25px;
+  }
+
+  &.certificates {
+    background-image: url('./assets/ActionTile/certificates.png');
+    background-position-x: 27px;
+
+    &.large {
+      background-position-x: 34px;
+    }
+  }
+
+  &.faq {
+    background-image: url('./assets/ActionTile/faq.png');
+    background-position-x: 29px;
+  }
+
+  &.call {
+    background-image: url('./assets/ActionTile/call.png');
+    background-position-x: 23px;
+  }
+}
+
+.title {
+  font-size: 16px;
+  color: #b3d2f2;
+
+  .link:hover &,
+  .link:focus & {
+    color: #fff;
+  }
+}
+
+.description {
+  color: #578ec7;
+
+  .link:hover &,
+  .link:focus & {
+    color: #6ca7e4;
+  }
+}

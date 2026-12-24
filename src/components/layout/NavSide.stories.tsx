@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { forceHover } from '../../../.storybook/play'
 import { withPage } from '../../../.storybook/decorators'
 import NavSide from './NavSide'
-import styles from './WithSidebar.module.scss'
+import styles from './PageContent.module.scss'
 
 const meta = {
   component: NavSide,

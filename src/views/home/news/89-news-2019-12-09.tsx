@@ -1,12 +1,12 @@
 import { HighlightLink } from 'components/HighlightLink'
 import { ArticleHeader } from 'components/ArticleHeader'
-import { WithSidebar } from 'components/layout/WithSidebar'
+import { PageContent } from 'components/layout/PageContent'
 
 export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Пробне ЗНО-2020'
 
 export default () => {
   return (
-    <WithSidebar shouldShowSidebar={true}>
+    <PageContent shouldShowSidebar={true}>
       <div>
         <ArticleHeader
           date="09.12.2019"
@@ -22,6 +22,6 @@ export default () => {
           </HighlightLink>
         </p>
       </div>
-    </WithSidebar>
+    </PageContent>
   )
 }

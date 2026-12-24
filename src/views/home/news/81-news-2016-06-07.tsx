@@ -1,6 +1,6 @@
 import { ArticleHeader } from 'components/ArticleHeader'
 import { NewsPhotos } from 'components/gallery/NewsPhotos'
-import { WithSidebar } from 'components/layout/WithSidebar'
+import { PageContent } from 'components/layout/PageContent'
 import { PHOTOS } from '../../other/gallery/category/32-news-2016-06-07'
 
 export const title =
@@ -8,7 +8,7 @@ export const title =
 
 export default () => {
   return (
-    <WithSidebar shouldShowSidebar={true}>
+    <PageContent shouldShowSidebar={true}>
       <div>
         <ArticleHeader
           date="07.06.2016"
@@ -36,6 +36,6 @@ export default () => {
         />
         <div style={{ clear: 'both' }}> </div>
       </div>
-    </WithSidebar>
+    </PageContent>
   )
 }

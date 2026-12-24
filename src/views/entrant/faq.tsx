@@ -1,7 +1,7 @@
 import type { FC, PropsWithChildren } from 'react'
 
-import { PageHeader } from 'components/PageHeader'
-import { WithSidebar } from 'components/layout/WithSidebar'
+import { PageHeading } from 'components/PageHeading'
+import { PageContent } from 'components/layout/PageContent'
 import styles from './faq.module.scss'
 
 export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Часто запитують'
@@ -25,8 +25,8 @@ const Question: FC<PropsWithChildren<QuestionProps>> = ({
 
 export default () => {
   return (
-    <WithSidebar shouldShowSidebar={true}>
-      <PageHeader>Часто запитують </PageHeader>
+    <PageContent shouldShowSidebar={true}>
+      <PageHeading>Часто запитують </PageHeading>
       <div id="intro">
         <div className={styles.icon} />
         <p className={styles.intro}>
@@ -181,6 +181,6 @@ export default () => {
         </p>
       </Question>
       <div className={styles.end} />
-    </WithSidebar>
+    </PageContent>
   )
 }

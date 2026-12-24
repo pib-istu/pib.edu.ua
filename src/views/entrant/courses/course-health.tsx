@@ -1,9 +1,9 @@
 import { Course } from 'components/courses/Course'
-import { PageHeader } from 'components/PageHeader'
+import { PageHeading } from 'components/PageHeading'
 import { SectionHeading } from 'components/SectionHeading'
-import { WithSidebar } from 'components/layout/WithSidebar'
-import ReadyBanner from 'components/ReadyBanner'
-import ReadyBanner2 from 'components/courses/ReadyBanner2'
+import { PageContent } from 'components/layout/PageContent'
+import ApplyBanner from 'components/ApplyBanner'
+import CourseActions from 'components/courses/CourseActions'
 import illustration from '../../assets/courses/health.jpg?url'
 
 export const title =
@@ -11,8 +11,8 @@ export const title =
 
 export default () => {
   return (
-    <WithSidebar shouldShowSidebar={true}>
-      <PageHeader>Фізична терапія, ерготерапія </PageHeader>
+    <PageContent shouldShowSidebar={true}>
+      <PageHeading>Фізична терапія, ерготерапія </PageHeading>
       <Course name="Фізична терапія, ерготерапія" imageSrc={illustration}>
         <p>
           <span className="bold">
@@ -84,8 +84,8 @@ export default () => {
         </ul>
       </Course>
 
-      <ReadyBanner2 />
-      <ReadyBanner />
-    </WithSidebar>
+      <CourseActions />
+      <ApplyBanner />
+    </PageContent>
   )
 }

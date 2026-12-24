@@ -1,15 +1,15 @@
 import { Course } from 'components/courses/Course'
-import { PageHeader } from 'components/PageHeader'
+import { PageHeading } from 'components/PageHeading'
 import { SectionHeading } from 'components/SectionHeading'
-import { WithSidebar } from 'components/layout/WithSidebar'
+import { PageContent } from 'components/layout/PageContent'
 import illustration from '../../assets/courses/physical-education-and-sport.jpg?url'
 
 export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Бізнес-коледж - Фізична культура і спорт'
 
 export default () => (
-  <WithSidebar shouldShowSidebar={true}>
-    <PageHeader>Фізична культура і спорт </PageHeader>
+  <PageContent shouldShowSidebar={true}>
+    <PageHeading>Фізична культура і спорт </PageHeading>
     <Course
       label="спеціальність:"
       name="Фізична культура і спорт"
@@ -113,5 +113,5 @@ export default () => (
         <li>надання послуг, пов'язаних зі спортом та ін.</li>
       </ul>
     </Course>
-  </WithSidebar>
+  </PageContent>
 )

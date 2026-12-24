@@ -1,21 +1,21 @@
 import {
-  EntranceChoice,
-  EntranceChoices,
-} from 'components/admission/EntranceChoices'
-import { EntranceDetails } from 'components/admission/EntranceDetails'
+  AdmissionChoice,
+  AdmissionChoices,
+} from 'components/admission/AdmissionChoices'
+import { AdmissionDetails } from 'components/admission/AdmissionDetails'
 import {
-  EntranceDocuments,
+  AdmissionDocuments,
   HealthExemption,
   PersonalDocumentsNote,
-} from 'components/admission/EntranceDocuments'
-import { EntranceIntro } from 'components/admission/EntranceIntro'
-import { EntranceSection } from 'components/admission/EntranceSection'
-import { EntranceSectionFooter } from 'components/admission/EntranceSectionFooter'
-import { EntranceStepHeader } from 'components/admission/EntranceStep'
-import { EntranceTerms } from 'components/admission/EntranceTerms'
+} from 'components/admission/AdmissionDocuments'
+import { AdmissionIntro } from 'components/admission/AdmissionIntro'
+import { AdmissionSection } from 'components/admission/AdmissionSection'
+import { AdmissionSectionFooter } from 'components/admission/AdmissionSectionFooter'
+import { AdmissionStepHeader } from 'components/admission/AdmissionStep'
+import { AdmissionTerms } from 'components/admission/AdmissionTerms'
 import relatedCourses from 'components/admission/relatedCourses.module.scss'
-import { PageHeader } from 'components/PageHeader'
-import { WithSidebar } from 'components/layout/WithSidebar'
+import { PageHeading } from 'components/PageHeading'
+import { PageContent } from 'components/layout/PageContent'
 import styles from './entrance.module.scss'
 
 export const title =
@@ -30,37 +30,37 @@ const RULES = [
 
 export default () => {
   return (
-    <WithSidebar shouldShowSidebar={true}>
-      <PageHeader>Вступ до коледжу </PageHeader>
-      <EntranceIntro>
+    <PageContent shouldShowSidebar={true}>
+      <PageHeading>Вступ до коледжу </PageHeading>
+      <AdmissionIntro>
         На даній сторінці ви зможете знайти детальну інформацію щодо вступу до
         Полтавського бізнес-коледжу, а саме: умови вступу, перелік документів,
         перелік предметів, з яких подаються сертифікати та іншу важливу для вас
         інформацію.
-      </EntranceIntro>
-      <EntranceStepHeader
+      </AdmissionIntro>
+      <AdmissionStepHeader
         number={1}
         title="Будь-ласка, вкажіть випускником якого навчального закладу Ви є:"
       />
-      <EntranceChoices>
-        <EntranceChoice sectionId="entrance-item1">
+      <AdmissionChoices>
+        <AdmissionChoice sectionId="entrance-item1">
           <b> Випускник 9 класу</b>{' '}
           <small>з&nbsp;базовою загальною середньою освітою</small>
-        </EntranceChoice>
-        <EntranceChoice sectionId="entrance-item2">
+        </AdmissionChoice>
+        <AdmissionChoice sectionId="entrance-item2">
           <b>Випускник 11 класу</b>{' '}
           <small>з&nbsp;повною загальною середньою освітою</small>
-        </EntranceChoice>
-        <EntranceChoice
+        </AdmissionChoice>
+        <AdmissionChoice
           sectionId="entrance-item3"
           note="для продовження навчання за спорідненими спеціальностями"
         >
           <b>Випускник ПТНЗ</b>{' '}
           <small>з&nbsp;дипломом кваліфікованого робітника</small>
-        </EntranceChoice>
-      </EntranceChoices>
-      <EntranceSection id="entrance-item1">
-        <EntranceTerms>
+        </AdmissionChoice>
+      </AdmissionChoices>
+      <AdmissionSection id="entrance-item1">
+        <AdmissionTerms>
           {/* Prettier would join the space with the text, and the bold part would move by half a pixel */}
           {/* prettier-ignore */}
           <p>
@@ -111,8 +111,8 @@ export default () => {
               </tr>
             </tbody>
           </table>
-        </EntranceTerms>
-        <EntranceDocuments>
+        </AdmissionTerms>
+        <AdmissionDocuments>
           <ul className={styles.documents}>
             <li>
               – Заяву на ім'я директора із зазначенням обраної спеціальності
@@ -127,11 +127,11 @@ export default () => {
             <li>– Ідентифікаційний номер (дві копії)</li>
             <li>– Документ про освіту з додатком (оригінал та копія)</li>
           </ul>
-        </EntranceDocuments>
-        <EntranceSectionFooter rules={RULES} />
-      </EntranceSection>
-      <EntranceSection id="entrance-item2">
-        <EntranceTerms>
+        </AdmissionDocuments>
+        <AdmissionSectionFooter rules={RULES} />
+      </AdmissionSection>
+      <AdmissionSection id="entrance-item2">
+        <AdmissionTerms>
           <p>
             Особи, які здобули повну загальну середню освіту і бажають вступити
             до Полтавського бізнес-коледжу:
@@ -164,8 +164,8 @@ export default () => {
             Вступники мають право подавати сертифікат зовнішнього незалежного
             оцінювання, виданий у{' '}<span className="bold">2015</span> році.
           </p>
-        </EntranceTerms>
-        <EntranceDocuments>
+        </AdmissionTerms>
+        <AdmissionDocuments>
           <ul className={styles.documents}>
             <li>
               – Заяву на ім'я директора із зазначенням обраної спеціальності
@@ -184,18 +184,18 @@ export default () => {
           </ul>
           <PersonalDocumentsNote />
           <HealthExemption />
-        </EntranceDocuments>
-        <EntranceSectionFooter rules={RULES} />
-      </EntranceSection>
-      <EntranceSection id="entrance-item3">
-        <EntranceTerms>
+        </AdmissionDocuments>
+        <AdmissionSectionFooter rules={RULES} />
+      </AdmissionSection>
+      <AdmissionSection id="entrance-item3">
+        <AdmissionTerms>
           <p>
             Випускники професійно-технічних навчальних закладів, які бажають
             продовжити навчання за спорідненими професіями в Полтавському
             бізнес-коледжі, зараховуються за результатами{' '}
             <b>фахового вступного випробування</b>.
           </p>
-          <EntranceDetails
+          <AdmissionDetails
             id="entrance-spec"
             title="Споріднені професії кваліфікованого робітника"
           >
@@ -723,9 +723,9 @@ export default () => {
               бізнес-коледжу ПВНЗ «Міжнародний науково-технічний університет
               імені академіка Юрія Бугая» в 2015 році
             </p>
-          </EntranceDetails>
-        </EntranceTerms>
-        <EntranceDocuments>
+          </AdmissionDetails>
+        </AdmissionTerms>
+        <AdmissionDocuments>
           <ul className={styles.documents}>
             <li>
               – Заяву на ім'я директора із зазначенням обраної спеціальності
@@ -742,9 +742,9 @@ export default () => {
             <li>– Документ про освіту з додатком (оригінал та копія)</li>
           </ul>
           <PersonalDocumentsNote />
-        </EntranceDocuments>
-        <EntranceSectionFooter rules={RULES} />
-      </EntranceSection>
-    </WithSidebar>
+        </AdmissionDocuments>
+        <AdmissionSectionFooter rules={RULES} />
+      </AdmissionSection>
+    </PageContent>
   )
 }

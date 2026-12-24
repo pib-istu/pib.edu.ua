@@ -1,8 +1,8 @@
 import { Course } from 'components/courses/Course'
-import { PageHeader } from 'components/PageHeader'
-import { WithSidebar } from 'components/layout/WithSidebar'
-import ReadyBanner from 'components/ReadyBanner'
-import ReadyBanner2 from 'components/courses/ReadyBanner2'
+import { PageHeading } from 'components/PageHeading'
+import { PageContent } from 'components/layout/PageContent'
+import ApplyBanner from 'components/ApplyBanner'
+import CourseActions from 'components/courses/CourseActions'
 import illustration from '../../assets/courses/public-management-and-administration.jpg?url'
 
 export const title =
@@ -10,8 +10,8 @@ export const title =
 
 export default () => {
   return (
-    <WithSidebar shouldShowSidebar={true}>
-      <PageHeader>Публічне управління та адміністрування </PageHeader>
+    <PageContent shouldShowSidebar={true}>
+      <PageHeading>Публічне управління та адміністрування </PageHeading>
       <Course
         name="Публічне управління та адміністрування"
         imageSrc={illustration}
@@ -59,8 +59,8 @@ export default () => {
         </p>
       </Course>
 
-      <ReadyBanner2 />
-      <ReadyBanner />
-    </WithSidebar>
+      <CourseActions />
+      <ApplyBanner />
+    </PageContent>
   )
 }

@@ -1,5 +1,5 @@
-import { PageHeader } from 'components/PageHeader'
-import { WithSidebar } from 'components/layout/WithSidebar'
+import { PageHeading } from 'components/PageHeading'
+import { PageContent } from 'components/layout/PageContent'
 import { type FileItem, Files } from 'components/Files'
 
 export const title =
@@ -185,10 +185,10 @@ const FILES: readonly FileItem[] = [
 
 export default () => {
   return (
-    <WithSidebar shouldShowSidebar={true}>
-      <PageHeader>Публічна інформація</PageHeader>
+    <PageContent shouldShowSidebar={true}>
+      <PageHeading>Публічна інформація</PageHeading>
       <Files files={FILES} />
       <br />
-    </WithSidebar>
+    </PageContent>
   )
 }

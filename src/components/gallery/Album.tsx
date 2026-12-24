@@ -1,7 +1,7 @@
 import type { FC } from 'react'
 
-import { PageHeader } from '../PageHeader'
-import { WithSidebar } from '../layout/WithSidebar'
+import { PageHeading } from '../PageHeading'
+import { PageContent } from '../layout/PageContent'
 import type { Photo as PhotoUrls } from './Album.helpers'
 import styles from './Album.module.scss'
 import { Photo } from './Photo'
@@ -14,8 +14,8 @@ interface Props {
 }
 
 export const Album: FC<Props> = ({ title, photoTitle = title, photos }) => (
-  <WithSidebar shouldShowSidebar={false}>
-    <PageHeader>{`Фотоархів - ${title}`}</PageHeader>
+  <PageContent shouldShowSidebar={false}>
+    <PageHeading>{`Фотоархів - ${title}`}</PageHeading>
     <div className={styles.back}>
       <a href="/other/gallery" className={styles.backLink}>
         До фотоархіву
@@ -30,5 +30,5 @@ export const Album: FC<Props> = ({ title, photoTitle = title, photos }) => (
         />
       ))}
     </div>
-  </WithSidebar>
+  </PageContent>
 )

@@ -1,13 +1,13 @@
-import { PageHeader } from 'components/PageHeader'
-import { WithSidebar } from 'components/layout/WithSidebar'
+import { PageHeading } from 'components/PageHeading'
+import { PageContent } from 'components/layout/PageContent'
 
 export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Наукова діяльність'
 
 export default () => {
   return (
-    <WithSidebar shouldShowSidebar={true}>
-      <PageHeader>Наукова діяльність</PageHeader>
+    <PageContent shouldShowSidebar={true}>
+      <PageHeading>Наукова діяльність</PageHeading>
 
       <br />
 
@@ -22,6 +22,6 @@ export default () => {
           </a>
         </li>
       </ul>
-    </WithSidebar>
+    </PageContent>
   )
 }

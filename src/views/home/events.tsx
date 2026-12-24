@@ -1,14 +1,14 @@
 import { ArticleHeader } from 'components/ArticleHeader'
-import { PageHeader } from 'components/PageHeader'
-import { WithSidebar } from 'components/layout/WithSidebar'
+import { PageHeading } from 'components/PageHeading'
+import { PageContent } from 'components/layout/PageContent'
 
 export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Розклад подій'
 
 export default () => {
   return (
-    <WithSidebar shouldShowSidebar={true}>
+    <PageContent shouldShowSidebar={true}>
       <div>
-        <PageHeader>Розклад подій </PageHeader>
+        <PageHeading>Розклад подій </PageHeading>
 
         <ArticleHeader
           date="11.12.2013"
@@ -21,6 +21,6 @@ export default () => {
           href="/home/events/71-event-2013-10-28"
         />
       </div>
-    </WithSidebar>
+    </PageContent>
   )
 }

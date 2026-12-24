@@ -1,14 +1,14 @@
 import { ArticleHeader } from 'components/ArticleHeader'
-import { PageHeader } from 'components/PageHeader'
-import { WithSidebar } from 'components/layout/WithSidebar'
+import { PageHeading } from 'components/PageHeading'
+import { PageContent } from 'components/layout/PageContent'
 
 export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Новини'
 
 export default () => {
   return (
-    <WithSidebar shouldShowSidebar={true}>
+    <PageContent shouldShowSidebar={true}>
       <div>
-        <PageHeader>Новини ПІБ МНТУ </PageHeader>
+        <PageHeading>Новини ПІБ МНТУ </PageHeading>
 
         <ArticleHeader
           date="19.07.2020"
@@ -96,6 +96,6 @@ export default () => {
           href="/home/news/72-news-2013-08-08"
         />
       </div>
-    </WithSidebar>
+    </PageContent>
   )
 }

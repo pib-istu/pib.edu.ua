@@ -1,19 +1,19 @@
 import type { FC } from 'react'
 
-import HeaderPseudo from './HeaderPseudo'
-import Header from './Header'
+import TopBar from './TopBar'
+import SiteBrand from './SiteBrand'
 import Nav from './Nav'
-import FrontTeaser from '../home/FrontTeaser'
+import HomeTeaser from '../home/HomeTeaser'
 import styles from './FrontHeader.module.scss'
 
 const FrontHeader: FC = () => {
   return (
     <div className={styles.root}>
-      <HeaderPseudo />
+      <TopBar />
       <div className={styles.wrapper}>
-        <Header />
+        <SiteBrand />
         <Nav />
-        <FrontTeaser />
+        <HomeTeaser />
       </div>
       <div className={styles.bottom} />
     </div>

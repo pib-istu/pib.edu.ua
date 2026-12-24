@@ -1,5 +1,5 @@
-import { PageHeader } from 'components/PageHeader'
-import { WithSidebar } from 'components/layout/WithSidebar'
+import { PageHeading } from 'components/PageHeading'
+import { PageContent } from 'components/layout/PageContent'
 import rectorPhoto from './assets/contact/rector.jpg?url'
 import styles from './contact.module.scss'
 
@@ -7,8 +7,8 @@ export const title = 'ПІБ МНТУ - Полтавський інститут 
 
 export default () => {
   return (
-    <WithSidebar shouldShowSidebar={false}>
-      <PageHeader>Контакти </PageHeader>
+    <PageContent shouldShowSidebar={false}>
+      <PageHeading>Контакти </PageHeading>
       <div className={styles.content}>
         <div id="contacts-top" className={styles.main}>
           <div className={`${styles.mainTitle} ${styles.address}`}>Адреса:</div>
@@ -429,6 +429,6 @@ export default () => {
           </li>
         </ul>
       </div>
-    </WithSidebar>
+    </PageContent>
   )
 }
