@@ -1,5 +1,7 @@
+import clsx from 'clsx'
 import type { FC } from 'react'
 
+import entrance from './Entrance.module.scss'
 import { EntranceSectionFooter } from './EntranceSectionFooter'
 
 export const EntranceSection2: FC = () => {
@@ -12,7 +14,7 @@ export const EntranceSection2: FC = () => {
       <ul>
         <li className="entrance-terms">
           <div className="list-steps">
-            <div className="step float-left">2</div>
+            <div className={clsx('step float-left', entrance.step)}>2</div>
             <h2 className="block orange float-left"> Умови вступу:</h2>
           </div>
           <div className="content">
@@ -23,7 +25,7 @@ export const EntranceSection2: FC = () => {
               <span className="bold">фахового вступного випробування</span>.
             </p>
             <a
-              className="divslide3 gold arrow-down"
+              className={clsx('divslide3 gold arrow-down', entrance.expand)}
               href="#"
               data-rel3="#entrance-spec"
             >
@@ -68,7 +70,7 @@ export const EntranceSection2: FC = () => {
                     <td className="course-spec second first">
                       <span className="code">5.01020101</span> Фізичне виховання
                     </td>
-                    <td rowSpan={3} className="arrow">
+                    <td rowSpan={3} className={clsx('arrow', entrance.pointer)}>
                       &nbsp;&nbsp;&nbsp;&nbsp;
                     </td>
                     <td className="course-bachelor" rowSpan={3}>
@@ -106,7 +108,10 @@ export const EntranceSection2: FC = () => {
                       <span className="code">5.03050401</span> Економіка
                       підприємства
                     </td>
-                    <td rowSpan={10} className="arrow">
+                    <td
+                      rowSpan={10}
+                      className={clsx('arrow', entrance.pointer)}
+                    >
                       &nbsp;&nbsp;&nbsp;&nbsp;
                     </td>
                     <td className="course-bachelor" rowSpan={10}>
@@ -185,7 +190,7 @@ export const EntranceSection2: FC = () => {
                     <td className="course-spec second first">
                       <span className="code">5.03040101</span> Правознавство
                     </td>
-                    <td rowSpan={2} className="arrow">
+                    <td rowSpan={2} className={clsx('arrow', entrance.pointer)}>
                       &nbsp;&nbsp;&nbsp;&nbsp;
                     </td>
                     <td className="course-bachelor" rowSpan={2}>
@@ -213,7 +218,7 @@ export const EntranceSection2: FC = () => {
                       <span className="code">5.03060101</span> Організація
                       виробництва
                     </td>
-                    <td rowSpan={2} className="arrow">
+                    <td rowSpan={2} className={clsx('arrow', entrance.pointer)}>
                       &nbsp;&nbsp;&nbsp;&nbsp;
                     </td>
                     <td className="course-bachelor" rowSpan={2}>
@@ -241,7 +246,10 @@ export const EntranceSection2: FC = () => {
                       <span className="code">5.04010101</span> Аналітичний
                       контроль якості хімічних сполук
                     </td>
-                    <td rowSpan={10} className="arrow">
+                    <td
+                      rowSpan={10}
+                      className={clsx('arrow', entrance.pointer)}
+                    >
                       &nbsp;&nbsp;&nbsp;&nbsp;
                     </td>
                     <td className="course-bachelor" rowSpan={10}>
@@ -319,7 +327,7 @@ export const EntranceSection2: FC = () => {
                       <span className="code">5.05010101</span> Обслуговування
                       програмних систем і комплексів
                     </td>
-                    <td rowSpan={4} className="arrow">
+                    <td rowSpan={4} className={clsx('arrow', entrance.pointer)}>
                       &nbsp;&nbsp;&nbsp;&nbsp;
                     </td>
                     <td className="course-bachelor" rowSpan={4}>
@@ -361,7 +369,10 @@ export const EntranceSection2: FC = () => {
                       <span className="code">5.05030101</span> Відкрита розробка
                       корисних копалин
                     </td>
-                    <td rowSpan={13} className="arrow">
+                    <td
+                      rowSpan={13}
+                      className={clsx('arrow', entrance.pointer)}
+                    >
                       &nbsp;&nbsp;&nbsp;&nbsp;
                     </td>
                     <td className="course-bachelor" rowSpan={13}>
@@ -457,7 +468,10 @@ export const EntranceSection2: FC = () => {
                       виробництво та технічне обслуговування радіотехнічних
                       пристроїв
                     </td>
-                    <td rowSpan={15} className="arrow">
+                    <td
+                      rowSpan={15}
+                      className={clsx('arrow', entrance.pointer)}
+                    >
                       &nbsp;&nbsp;&nbsp;&nbsp;
                     </td>
                     <td className="course-bachelor" rowSpan={15}>
@@ -575,7 +589,7 @@ export const EntranceSection2: FC = () => {
               <span className="bold italic">зарахування поза конкурсом</span>.
             </p>
             <a
-              className="divslide3 gold arrow-down"
+              className={clsx('divslide3 gold arrow-down', entrance.expand)}
               href="#"
               data-rel3="#entrance-comp3"
             >
@@ -617,7 +631,7 @@ export const EntranceSection2: FC = () => {
         </li>
         <li className="entrance-documents">
           <div className="list-steps">
-            <div className="step float-left">3</div>
+            <div className={clsx('step float-left', entrance.step)}>3</div>
             <h2 className="block orange float-left">
               Перелік документів, що необхідно надати:
             </h2>

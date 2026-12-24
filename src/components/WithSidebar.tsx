@@ -1,7 +1,5 @@
-import clsx from 'clsx'
 import type { FC, PropsWithChildren } from 'react'
 
-import styles from './WithSidebar.module.scss'
 import NavSide from './NavSide'
 
 export const WithSidebar: FC<
@@ -13,7 +11,7 @@ export const WithSidebar: FC<
       {shouldShowSidebar && <NavSide />}
       <div
         id="other_content"
-        className={clsx(styles.root, shouldShowSidebar && 'menu-other')}
+        className={shouldShowSidebar ? 'menu-other' : undefined}
       >
         {children}
       </div>

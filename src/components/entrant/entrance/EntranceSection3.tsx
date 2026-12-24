@@ -1,5 +1,7 @@
+import clsx from 'clsx'
 import type { FC } from 'react'
 
+import entrance from './Entrance.module.scss'
 import { EntranceSectionFooter } from './EntranceSectionFooter'
 
 export const EntranceSection3: FC = () => {
@@ -12,7 +14,7 @@ export const EntranceSection3: FC = () => {
       <ul>
         <li className="entrance-terms">
           <div className="list-steps">
-            <div className="step float-left">2</div>
+            <div className={clsx('step float-left', entrance.step)}>2</div>
             <h2 className="block orange float-left"> Умови вступу:</h2>
           </div>
           <div className="content">
@@ -32,7 +34,7 @@ export const EntranceSection3: FC = () => {
               <span className="bold italic">зарахування поза конкурсом</span>.
             </p>
             <a
-              className="divslide3 gold arrow-down"
+              className={clsx('divslide3 gold arrow-down', entrance.expand)}
               href="#"
               data-rel3="#entrance-comp2"
             >
@@ -74,7 +76,7 @@ export const EntranceSection3: FC = () => {
         </li>
         <li className="entrance-documents">
           <div className="list-steps">
-            <div className="step float-left">3</div>
+            <div className={clsx('step float-left', entrance.step)}>3</div>
             <h2 className="block orange float-left">
               Перелік документів, що необхідно надати:
             </h2>

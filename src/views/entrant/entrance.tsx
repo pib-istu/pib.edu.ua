@@ -1,3 +1,6 @@
+import clsx from 'clsx'
+
+import entrance from 'components/entrant/entrance/Entrance.module.scss'
 import { EntranceSection1 } from 'components/entrant/entrance/EntranceSection1'
 import { EntranceSection2 } from 'components/entrant/entrance/EntranceSection2'
 import { EntranceSection3 } from 'components/entrant/entrance/EntranceSection3'
@@ -19,7 +22,7 @@ export default () => {
         </p>
       </div>
       <div className="list-steps clear-both">
-        <span className="step float-left">1</span>
+        <span className={clsx('step float-left', entrance.step)}>1</span>
         <h2 className="orange float-left">
           {' '}
           Будь-ласка, вкажіть випускником якого навчального закладу Ви є:
@@ -28,7 +31,7 @@ export default () => {
       <ul className="entrance-type">
         <li className="item1">
           <a
-            className="divslide2 block unline center"
+            className={clsx('divslide2 block unline center', entrance.tab)}
             href="#"
             data-rel2="#entrance-item1"
           >
@@ -37,7 +40,7 @@ export default () => {
         </li>
         <li className="item3">
           <a
-            className="divslide2 block unline center"
+            className={clsx('divslide2 block unline center', entrance.tab)}
             href="#"
             data-rel2="#entrance-item3"
           >
@@ -50,7 +53,7 @@ export default () => {
         </li>
         <li className="item2">
           <a
-            className="divslide2 block unline center"
+            className={clsx('divslide2 block unline center', entrance.tab)}
             href="#"
             data-rel2="#entrance-item2"
           >

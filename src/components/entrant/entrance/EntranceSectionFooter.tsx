@@ -1,13 +1,15 @@
+import clsx from 'clsx'
 import type { FC } from 'react'
 
 import { ActionLink } from 'components/ActionLink'
+import entrance from './Entrance.module.scss'
 
 export const EntranceSectionFooter: FC = () => {
   return (
     <>
       <li className="entrance-info">
         <div className="list-steps">
-          <div className="step float-left">4</div>
+          <div className={clsx('step float-left', entrance.step)}>4</div>
           <h2 className="block orange float-left"> Додаткова інформація:</h2>
         </div>
 

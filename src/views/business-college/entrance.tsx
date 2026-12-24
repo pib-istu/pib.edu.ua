@@ -1,5 +1,8 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Вступ до коледжу"
 
+import clsx from 'clsx'
+
+import entrance from 'components/entrant/entrance/Entrance.module.scss'
 import { ActionLink } from 'components/ActionLink'
 import { WithSidebar } from 'components/WithSidebar'
 
@@ -19,7 +22,7 @@ export default () => {
         </p>
       </div>
       <div className="list-steps clear-both">
-        <span className="step float-left">1</span>
+        <span className={clsx('step float-left', entrance.step)}>1</span>
         <h2 className="orange float-left">
           {' '}
           Будь-ласка, вкажіть випускником якого навчального закладу Ви є:
@@ -28,7 +31,7 @@ export default () => {
       <ul className="entrance-type">
         <li className="item1">
           <a
-            className="divslide2 block unline center"
+            className={clsx('divslide2 block unline center', entrance.tab)}
             href="#"
             data-rel2="#entrance-item1"
           >
@@ -38,7 +41,7 @@ export default () => {
         </li>
         <li className="item2">
           <a
-            className="divslide2 block unline center"
+            className={clsx('divslide2 block unline center', entrance.tab)}
             href="#"
             data-rel2="#entrance-item2"
           >
@@ -48,7 +51,7 @@ export default () => {
         </li>
         <li className="item3">
           <a
-            className="divslide2 block unline center"
+            className={clsx('divslide2 block unline center', entrance.tab)}
             href="#"
             data-rel2="#entrance-item3"
           >
@@ -69,7 +72,7 @@ export default () => {
         <ul>
           <li className="entrance-terms">
             <div className="list-steps">
-              <div className="step float-left">2</div>
+              <div className={clsx('step float-left', entrance.step)}>2</div>
               <h2 className="block orange float-left"> Умови вступу:</h2>
             </div>
             <div className="content">
@@ -130,7 +133,7 @@ export default () => {
           </li>
           <li className="entrance-documents">
             <div className="list-steps">
-              <div className="step float-left">3</div>
+              <div className={clsx('step float-left', entrance.step)}>3</div>
               <h2 className="block orange float-left">
                 Перелік документів, що необхідно надати:
               </h2>
@@ -154,7 +157,7 @@ export default () => {
           </li>
           <li className="entrance-info">
             <div className="list-steps">
-              <div className="step float-left">4</div>
+              <div className={clsx('step float-left', entrance.step)}>4</div>
               <h2 className="block orange float-left">
                 {' '}
                 Додаткова інформація:
@@ -222,7 +225,7 @@ export default () => {
         <ul>
           <li className="entrance-terms">
             <div className="list-steps">
-              <div className="step float-left">2</div>
+              <div className={clsx('step float-left', entrance.step)}>2</div>
               <h2 className="block orange float-left"> Умови вступу:</h2>
             </div>
             <div className="content">
@@ -261,7 +264,7 @@ export default () => {
           </li>
           <li className="entrance-documents">
             <div className="list-steps">
-              <div className="step float-left">3</div>
+              <div className={clsx('step float-left', entrance.step)}>3</div>
               <h2 className="block orange float-left">
                 Перелік документів, що необхідно надати:
               </h2>
@@ -310,7 +313,7 @@ export default () => {
           </li>
           <li className="entrance-info">
             <div className="list-steps">
-              <div className="step float-left">4</div>
+              <div className={clsx('step float-left', entrance.step)}>4</div>
               <h2 className="block orange float-left">
                 {' '}
                 Додаткова інформація:
@@ -378,7 +381,7 @@ export default () => {
         <ul>
           <li className="entrance-terms">
             <div className="list-steps">
-              <div className="step float-left">2</div>
+              <div className={clsx('step float-left', entrance.step)}>2</div>
               <h2 className="block orange float-left"> Умови вступу:</h2>
             </div>
             <div className="content">
@@ -389,7 +392,7 @@ export default () => {
                 <b>фахового вступного випробування</b>.
               </p>
               <a
-                className="divslide3 gold arrow-down"
+                className={clsx('divslide3 gold arrow-down', entrance.expand)}
                 href="#"
                 data-rel3="#entrance-spec"
               >
@@ -426,7 +429,10 @@ export default () => {
                         <span className="code">4121</span> Обліковець з
                         реєстрації бухгалтерських даних
                       </td>
-                      <td rowSpan={27} className="arrow">
+                      <td
+                        rowSpan={27}
+                        className={clsx('arrow', entrance.pointer)}
+                      >
                         &nbsp;&nbsp;&nbsp;&nbsp;
                       </td>
                       <td rowSpan={27} className="course-bachelor">
@@ -597,7 +603,10 @@ export default () => {
                         <span className="code">6131</span> Робітник фермерського
                         господарства
                       </td>
-                      <td rowSpan={23} className="arrow">
+                      <td
+                        rowSpan={23}
+                        className={clsx('arrow', entrance.pointer)}
+                      >
                         &nbsp;&nbsp;&nbsp;&nbsp;
                       </td>
                       <td rowSpan={23} className="course-bachelor">
@@ -738,7 +747,10 @@ export default () => {
                         <span className="code">5132</span> Молодша медична
                         ссестра з догляду за хворими
                       </td>
-                      <td rowSpan={5} className="arrow">
+                      <td
+                        rowSpan={5}
+                        className={clsx('arrow', entrance.pointer)}
+                      >
                         &nbsp;&nbsp;&nbsp;&nbsp;
                       </td>
                       <td rowSpan={5} className="course-bachelor">
@@ -785,7 +797,10 @@ export default () => {
                         <span className="code">8290.2</span> Оператор
                         електронно-обчислювальних та обчислювальних машин
                       </td>
-                      <td rowSpan={13} className="arrow">
+                      <td
+                        rowSpan={13}
+                        className={clsx('arrow', entrance.pointer)}
+                      >
                         &nbsp;&nbsp;&nbsp;&nbsp;
                       </td>
                       <td rowSpan={13} className="course-bachelor">
@@ -887,7 +902,7 @@ export default () => {
           </li>
           <li className="entrance-documents">
             <div className="list-steps">
-              <div className="step float-left">3</div>
+              <div className={clsx('step float-left', entrance.step)}>3</div>
               <h2 className="block orange float-left">
                 Перелік документів, що необхідно надати:
               </h2>
@@ -917,7 +932,7 @@ export default () => {
           </li>
           <li className="entrance-info">
             <div className="list-steps">
-              <div className="step float-left">4</div>
+              <div className={clsx('step float-left', entrance.step)}>4</div>
               <h2 className="block orange float-left">
                 {' '}
                 Додаткова інформація:
