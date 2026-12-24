@@ -1,6 +1,8 @@
 @use 'sass:math';
 
 $noise: url('./assets/backgrounds/noise.jpg');
+
+// The tile is taller than the illustrated panels to avoid rows of matching flecks.
 $grain: url('./assets/backgrounds/grain.png');
 
 // The monochrome tile includes the 28% Color Dodge strength in its grey

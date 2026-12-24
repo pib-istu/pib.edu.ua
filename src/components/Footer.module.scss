@@ -5,6 +5,7 @@
   position: relative;
   isolation: isolate;
   overflow: clip;
+  background-color: #13263b;
 
   &::before {
     content: '';
@@ -12,14 +13,17 @@
     z-index: -1;
     inset: 0;
 
+    // The blue layer covers this backing except along fractional edge pixels.
+    box-shadow: inset 0 6px #1c2e44;
+
     // The top vertex lands 73px below the sawtooth texture's origin.
     background:
       surface.diamonds(73, 129, rgb(0 0 0 / 20%)),
       surface.$facets 0 73px,
       surface.$shimmer,
       linear-gradient(
-        #141c1b 57%,
-        #131c1b 62%,
+        #141b1a 57%,
+        #141c1b 62%,
         #131b1a 68%,
         #121918 73%,
         #101515 79%
@@ -90,10 +94,16 @@
         no-repeat,
       radial-gradient(ellipse 120px 66px at 100% 31px, #0002, transparent)
         no-repeat,
-      surface.$grain,
       surface.diamonds(53, 127, rgb(0 0 0 / 20%)),
       // The panel has its own grid, offset from the pattern in the margins.
       surface.$facets 89px -37px,
+      linear-gradient(
+          rgb(30 45 44 / 40%) 2px,
+          rgb(21 30 29 / 30%) 60px,
+          transparent 100px
+        )
+        center 2px / 100% 100px no-repeat,
+      surface.$grain,
       linear-gradient(
         #2c4642 1px,
         #2c4340 2px,
@@ -106,8 +116,8 @@
       ),
       #141d1c;
     background-blend-mode:
-      normal, normal, normal, normal, normal, overlay, normal, normal, overlay,
-      normal;
+      normal, normal, normal, normal, normal, normal, normal, overlay, normal,
+      overlay, normal;
   }
 }
 

@@ -36,7 +36,7 @@
     surface.$noise left bottom,
     #040506;
   background-blend-mode: color-dodge, screen;
-  mask-image: linear-gradient(transparent, #000);
 
-  @include surface.bleed;
+  // Extending this fade past the bottom would scroll the content above the footer.
+  mask-image: linear-gradient(transparent, #000);
 }
