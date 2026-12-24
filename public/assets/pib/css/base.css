@@ -1,6 +1,5 @@
 /* css3 transactions */
 
-a,
 #front_action_wrapper a.button,
 #front_info a.button,
 #front_action_wrapper a.button,
@@ -45,53 +44,9 @@ ul.front_promo a {
 	transition-timing-function: ease-in-out;
 }
 
-body {
-	font-family: PT Sans, Arial, Helvetica, sans-serif;
-	color: #FFF;
-	font-size:14px;
-}
-td {
-	font-family: PT Sans, Arial, Helvetica, sans-serif;
-	font-size:15px;
-}
-html,body {
-	height: 100%;
-}
-body {
-	background-color: #1d304d;
-	background-image: url(../img/bg_noise.jpg);
-	margin: 0px;
-	padding: 0px;
-	width: 100%;
-	display: table;
-}
-
 /* Resetting elements */
 
-img {
-	border: 0px;
-}
-* {
-	margin: 0;
-	padding: 0;
-}
-ol, ul {
-	list-style: none;
-}
-
 /* Links styling */
-
-a {
-	text-decoration: underline;
-	color: #fff;
-}
-a:hover, a:focus {
-	color: #fbd291;
-}
-a.external {
-	background: url(../img/icon_external.gif) right center no-repeat;
-	padding: 0 15px 0 0;
-}
 a.arrow-down {
 	background: url(../img/arrow_blue_18px_vert-down.png) right center no-repeat;
 	padding: 0 13px 0 0;
@@ -151,32 +106,14 @@ div.highlight.blue {
 .unline {
 	text-decoration: none;
 }
-.center {
-	text-align: center;
-}
 .right {
 	text-align: right;
-}
-.gold {
-	color: #fbd291;
-}
-a.gold:hover, a.gold:focus {
-	color: #FFF;
-}
-.orange {
-	color: #f69a0b;
 }
 .light {
 	color: #8DC4FF;
 }
-.bold {
-	font-weight: bold;
-}
 .unbold {
 	font-weight: normal;
-}
-.italic {
-	font-style: italic;
 }
 .indent {
 	text-indent: -9999px;

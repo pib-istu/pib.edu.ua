@@ -5,7 +5,6 @@ export const LEGACY_STYLESHEETS = [
   '/assets/pib/css/base.css?v7',
   '/assets/pib/css/other.css?v7',
   '/assets/pib/css/joomla.css',
-  '/assets/pib/css/ptsans.css',
   '/assets/pib/css/main.css',
 ]
 

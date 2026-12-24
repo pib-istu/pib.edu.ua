@@ -3,6 +3,8 @@
 // only to a document written here. Everything visible belongs to `App.tsx` and `views/`.
 import type { InferGetStaticPropsType } from 'astro'
 
+// Comes before styles of components
+import '../global.scss'
 import App from '../App'
 import { LEGACY_SCRIPTS, LEGACY_STYLESHEETS } from '../legacyAssets'
 import { ROUTES } from '../routes'
