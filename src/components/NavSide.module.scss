@@ -9,7 +9,7 @@ $grain: surface.$grain 3px 0 content-box;
 
 // The outline fades around the rounded end before meeting the straight edge.
 $outline: linear-gradient(to right, #0b1725 4px, #060d15 18px) padding-box;
-$bevel: linear-gradient(to right, rgb(55 127 224 / 5%) 1px, transparent 3px)
+$bevel: linear-gradient(to right, rgb(55 127 224 / 5%) 0, transparent 3px)
   content-box;
 $light: radial-gradient(
     ellipse 65% 125% at 42% 0,
@@ -136,13 +136,15 @@ $width: 314px;
 
     padding: 1px;
     border-radius: 7px 0 0 7px;
+
+    // Leave room on the rounded end for the shadow cast by the lower face.
     clip-path: polygon(
-      0 0,
+      -3px 0,
       calc(100% - 25px) 0,
       100% 25px,
       100% 26px,
       calc(100% - 25px) 100%,
-      0 100%
+      -3px 100%
     );
     opacity: 0;
     transition: opacity 120ms ease-in-out;
@@ -164,6 +166,7 @@ $width: 314px;
 
   &::before {
     content: '';
+    filter: drop-shadow(0 0.5px 0.8px #0006);
     background:
       $stitch,
       url('./assets/NavSide/nav-tip.svg') right center no-repeat border-box,
@@ -198,7 +201,8 @@ $width: 314px;
             #102541 50%,
             #10243c 78%,
             #10243f 94%,
-            #122948 calc(100% - 1.5px)
+            #112843 calc(100% - 1.5px) calc(100% - 0.5px),
+            #0b182c
           )
           no-repeat content-box,
         $outline;
@@ -212,7 +216,7 @@ $width: 314px;
         $stitch,
         surface.$shimmer 3px 0 content-box,
         $stripe,
-        linear-gradient(to right, rgb(55 127 224 / 7%) 1px, transparent 3px)
+        linear-gradient(to right, rgb(55 127 224 / 7%) 0, transparent 3px)
           content-box,
         $light,
         linear-gradient(
@@ -221,7 +225,8 @@ $width: 314px;
             #153365 24%,
             #0f2648 50%,
             #102544 78% 94%,
-            #132c51 calc(100% - 1.5px)
+            #122b4e calc(100% - 1.5px) calc(100% - 0.5px),
+            #0b182c
           )
           no-repeat content-box,
         $outline;
