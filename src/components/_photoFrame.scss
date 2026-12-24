@@ -26,6 +26,7 @@ $glow:
     box-shadow: $glow;
   }
 
+  // Keep this separate so browsers without :has() still apply the hover rule.
   &:has(:focus-visible)::before {
     box-shadow: $glow;
   }
