@@ -46,7 +46,7 @@ Two TypeScript versions are installed on purpose: `@typescript/native` is TypeSc
 - `site` and `browser` can't import files of other projects. If both need a file, add it to `include` of `tsconfig.browser.json`, so it's checked in both environments
 - ESLint fails on a TypeScript file that belongs to no project. Tool configs are written in TypeScript where the tool can load it
 
-`public/` is about 1.4 GB and every build copies it to `dist/`. Don't keep extra copies of `dist/`. Linters skip `public/`.
+`public/` is large and every build copies it to `dist/`. Don't keep extra copies of `dist/`. Linters skip `public/`.
 
 ## Architecture
 
