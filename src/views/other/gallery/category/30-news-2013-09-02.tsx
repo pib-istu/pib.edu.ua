@@ -7,12 +7,20 @@ export const title =
 /** The news about this event shows them too */
 export const PHOTOS = findPhotos(
   '30-news-2013-09-02',
-  import.meta.glob<string>('./{large,medium}/*', {
-    base: '../../../../assets/gallery/30-news-2013-09-02',
-    query: '?url',
-    import: 'default',
-    eager: true,
-  }),
+  {
+    originals: import.meta.glob<string>('./*', {
+      base: '../../../../assets/gallery/30-news-2013-09-02',
+      query: '?url',
+      import: 'default',
+      eager: true,
+    }),
+    previews: import.meta.glob<string>('./*', {
+      base: '../../../../assets/gallery/30-news-2013-09-02',
+      query: '?preview',
+      import: 'default',
+      eager: true,
+    }),
+  },
   ['img_3545.jpg', 'img_3541.jpg', 'img_3526.jpg', 'img_3524.jpg'],
 )
 

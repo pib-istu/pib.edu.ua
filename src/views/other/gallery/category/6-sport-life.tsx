@@ -6,12 +6,20 @@ export const title =
 
 const PHOTOS = findPhotos(
   '6-sport-life',
-  import.meta.glob<string>('./{large,medium}/*', {
-    base: '../../../../assets/gallery/6-sport-life',
-    query: '?url',
-    import: 'default',
-    eager: true,
-  }),
+  {
+    originals: import.meta.glob<string>('./*', {
+      base: '../../../../assets/gallery/6-sport-life',
+      query: '?url',
+      import: 'default',
+      eager: true,
+    }),
+    previews: import.meta.glob<string>('./*', {
+      base: '../../../../assets/gallery/6-sport-life',
+      query: '?preview',
+      import: 'default',
+      eager: true,
+    }),
+  },
   [
     'P5196207.JPG',
     'P5196202.JPG',

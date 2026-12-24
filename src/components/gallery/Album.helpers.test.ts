@@ -4,39 +4,40 @@ import { findPhotos } from './Album.helpers'
 
 describe('findPhotos', () => {
   const urls = {
-    './large/1.jpg': '/large-1.jpg',
-    './large/2.jpg': '/large-2.jpg',
-    './medium/1.jpg': '/medium-1.jpg',
-    './medium/2.jpg': '/medium-2.jpg',
+    originals: { './1.jpg': '/original-1.jpg', './2.jpg': '/original-2.jpg' },
+    previews: { './1.jpg': '/preview-1.jpg', './2.jpg': '/preview-2.jpg' },
   }
 
   it('keeps the order of names', () => {
     expect(findPhotos('10-military', urls, ['2.jpg', '1.jpg'])).toEqual([
-      { large: '/large-2.jpg', medium: '/medium-2.jpg' },
-      { large: '/large-1.jpg', medium: '/medium-1.jpg' },
+      { original: '/original-2.jpg', preview: '/preview-2.jpg' },
+      { original: '/original-1.jpg', preview: '/preview-1.jpg' },
     ])
   })
 
-  it.each(['./large/1.jpg', './medium/1.jpg'] as const)(
-    'fails without %s',
-    (path) => {
-      const { [path]: _url, ...otherUrls } = urls
+  it.each(['originals', 'previews'] as const)(
+    'fails when a photo is not in %s',
+    (key) => {
+      const { './1.jpg': _url, ...otherUrls } = urls[key]
 
       expect(() =>
-        findPhotos('10-military', otherUrls, ['1.jpg', '2.jpg']),
-      ).toThrow(`Photo ${path} of album 10-military is missing`)
+        findPhotos('10-military', { ...urls, [key]: otherUrls }, [
+          '1.jpg',
+          '2.jpg',
+        ]),
+      ).toThrow('Photo 1.jpg of album 10-military is missing')
     },
   )
 
   it('fails when a photo is listed twice', () => {
     expect(() =>
       findPhotos('10-military', urls, ['1.jpg', '2.jpg', '1.jpg']),
-    ).toThrow('Photo ./large/1.jpg of album 10-military is listed twice')
+    ).toThrow('Photo 1.jpg of album 10-military is listed twice')
   })
 
   it('fails when a file is not in the list', () => {
     expect(() => findPhotos('10-military', urls, ['1.jpg'])).toThrow(
-      'Unlisted files in album 10-military: ./large/2.jpg, ./medium/2.jpg',
+      'Unlisted files in album 10-military: ./2.jpg',
     )
   })
 })

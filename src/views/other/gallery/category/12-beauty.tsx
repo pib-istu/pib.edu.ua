@@ -6,12 +6,20 @@ export const title =
 
 const PHOTOS = findPhotos(
   '12-beauty',
-  import.meta.glob<string>('./{large,medium}/*', {
-    base: '../../../../assets/gallery/12-beauty',
-    query: '?url',
-    import: 'default',
-    eager: true,
-  }),
+  {
+    originals: import.meta.glob<string>('./*', {
+      base: '../../../../assets/gallery/12-beauty',
+      query: '?url',
+      import: 'default',
+      eager: true,
+    }),
+    previews: import.meta.glob<string>('./*', {
+      base: '../../../../assets/gallery/12-beauty',
+      query: '?preview',
+      import: 'default',
+      eager: true,
+    }),
+  },
   [
     'photo_ar.jpg',
     'photo039.jpg',

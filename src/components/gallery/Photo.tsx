@@ -11,10 +11,10 @@ interface Props {
 }
 
 /** Photo of an album that opens in full size */
-export const Photo: FC<Props> = ({ photo: { large, medium }, title }) => (
+export const Photo: FC<Props> = ({ photo: { original, preview }, title }) => (
   <div className={`${styles.root} ${photoBox.root}`}>
-    <a className={styles.link} title={title} href={large}>
-      <img src={medium} alt={title} />
+    <a className={styles.link} title={title} href={original}>
+      <img src={preview} alt={title} />
     </a>
   </div>
 )

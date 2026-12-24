@@ -6,12 +6,20 @@ export const title =
 
 const PHOTOS = findPhotos(
   '10-military',
-  import.meta.glob<string>('./{large,medium}/*', {
-    base: '../../../../assets/gallery/10-military',
-    query: '?url',
-    import: 'default',
-    eager: true,
-  }),
+  {
+    originals: import.meta.glob<string>('./*', {
+      base: '../../../../assets/gallery/10-military',
+      query: '?url',
+      import: 'default',
+      eager: true,
+    }),
+    previews: import.meta.glob<string>('./*', {
+      base: '../../../../assets/gallery/10-military',
+      query: '?preview',
+      import: 'default',
+      eager: true,
+    }),
+  },
   [
     'SAM_1223.JPG',
     'PICT2352.JPG',

@@ -6,12 +6,20 @@ export const title =
 
 const PHOTOS = findPhotos(
   '19-activists',
-  import.meta.glob<string>('./{large,medium}/*', {
-    base: '../../../../assets/gallery/19-activists',
-    query: '?url',
-    import: 'default',
-    eager: true,
-  }),
+  {
+    originals: import.meta.glob<string>('./*', {
+      base: '../../../../assets/gallery/19-activists',
+      query: '?url',
+      import: 'default',
+      eager: true,
+    }),
+    previews: import.meta.glob<string>('./*', {
+      base: '../../../../assets/gallery/19-activists',
+      query: '?preview',
+      import: 'default',
+      eager: true,
+    }),
+  },
   [
     'P9253015.JPG',
     'P9253008.JPG',

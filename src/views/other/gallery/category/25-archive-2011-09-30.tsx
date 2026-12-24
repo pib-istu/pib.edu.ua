@@ -6,12 +6,20 @@ export const title =
 
 const PHOTOS = findPhotos(
   '25-archive-2011-09-30',
-  import.meta.glob<string>('./{large,medium}/*', {
-    base: '../../../../assets/gallery/25-archive-2011-09-30',
-    query: '?url',
-    import: 'default',
-    eager: true,
-  }),
+  {
+    originals: import.meta.glob<string>('./*', {
+      base: '../../../../assets/gallery/25-archive-2011-09-30',
+      query: '?url',
+      import: 'default',
+      eager: true,
+    }),
+    previews: import.meta.glob<string>('./*', {
+      base: '../../../../assets/gallery/25-archive-2011-09-30',
+      query: '?preview',
+      import: 'default',
+      eager: true,
+    }),
+  },
   [
     'IMG_1157.JPG',
     '9.jpg',

@@ -12,7 +12,7 @@ interface Props {
 export const NewsPhotos: FC<Props> = ({ title, photos }) => (
   <div>
     {photos.map((photo) => (
-      <Photo key={photo.large} photo={photo} title={title} />
+      <Photo key={photo.original} photo={photo} title={title} />
     ))}
   </div>
 )

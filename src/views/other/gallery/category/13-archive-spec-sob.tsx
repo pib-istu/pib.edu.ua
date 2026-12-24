@@ -6,12 +6,20 @@ export const title =
 
 const PHOTOS = findPhotos(
   '13-archive-spec-sob',
-  import.meta.glob<string>('./{large,medium}/*', {
-    base: '../../../../assets/gallery/13-archive-spec-sob',
-    query: '?url',
-    import: 'default',
-    eager: true,
-  }),
+  {
+    originals: import.meta.glob<string>('./*', {
+      base: '../../../../assets/gallery/13-archive-spec-sob',
+      query: '?url',
+      import: 'default',
+      eager: true,
+    }),
+    previews: import.meta.glob<string>('./*', {
+      base: '../../../../assets/gallery/13-archive-spec-sob',
+      query: '?preview',
+      import: 'default',
+      eager: true,
+    }),
+  },
   [
     'img_116.jpg',
     'img_115.JPG',
