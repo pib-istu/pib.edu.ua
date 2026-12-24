@@ -189,8 +189,9 @@ Styles are global CSS files in `public/assets/pib/css/`, listed in `src/legacyAs
 
 - Put stories next to the component in `<Component>.stories.tsx`. `.storybook/preview.tsx` adds the site's stylesheets
 - Many styles depend on the parent's ID. Recreate that parent in a decorator, as in `Nav.stories.tsx`
-- `parameters.pathname` sets the current path
-- `parameters.clientScript` runs `<Component>.client.ts` after the component renders, with legacy scripts loaded before it. The page reloads when such a story closes, because client scripts run once per page
+- `parameters.site.pathname` sets the current path
+- `parameters.site.clientScript` runs `<Component>.client.ts` after the component renders, with legacy scripts loaded before it. The page reloads when such a story closes, because client scripts run once per page
+- Behaviour tests of a component with a `clientScript` need one story per file. Vitest can't reload the page, so the client script runs only for the first story in a file
 - Stylesheets that only some pages add, such as slider themes, belong in the story's decorator
 
 ## Verifying Changes
