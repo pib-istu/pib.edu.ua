@@ -21,8 +21,8 @@ export default {
   tags: ['autodocs'],
   decorators: [withSite],
   // Also runs when args change, but the cleanup runs only when the story goes away
-  beforeEach: async ({ parameters }) => {
-    const { clientScript } = parameters.site ?? {}
+  beforeEach: async (context) => {
+    const { clientScript } = context.parameters.site ?? {}
 
     await loadLegacyStylesheets()
 
@@ -31,22 +31,22 @@ export default {
 
     await loadLegacyScripts()
 
+    const { mount } = context
+
+    // Client scripts need the rendered component. Unlike effects, `mount` is awaited, so an error in a script fails its story
+    context.mount = async (...args) => {
+      const canvas = await mount(...args)
+
+      await clientScript()
+      return canvas
+    }
+
     // Vitest gives every file its own page and fails if a test reloads it
     if ('__vitest_browser__' in window) return removeLegacyStylesheets
 
     // Client scripts run once per page and legacy scripts change built-in objects,
     // so whatever renders next needs a fresh page
     return () => location.reload()
-  },
-  // Replaces the default `mount` of `@storybook/react`. Client scripts need the rendered component, and unlike effects,
-  // `mount` is awaited, so an error in a script fails its story
-  mount: (context) => async (ui) => {
-    if (ui) context.originalStoryFn = () => ui
-
-    // Missing in the types of Storybook
-    await (context.renderToCanvas as () => Promise<void>)()
-    await context.parameters.site?.clientScript?.()
-    return context.canvas
   },
   parameters: {
     layout: 'fullscreen',
