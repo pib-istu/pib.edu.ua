@@ -79,6 +79,21 @@ export default defineConfig(
         { blankLine: 'always', prev: ['const', 'let'], next: '*' },
         { blankLine: 'any', prev: ['const', 'let'], next: ['const', 'let'] },
       ],
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector:
+            ':matches(ImportDeclaration, ImportExpression, ExportNamedDeclaration, ExportAllDeclaration)[source.value=/\\.(?:avif|gif|jpe?g|png|svg|webp)$/i]',
+          message:
+            "Add `?url` to the image path: `import logo from './logo.png?url'`. Without it Astro gives an object instead of a URL.",
+        },
+        {
+          selector:
+            "CallExpression[callee.property.name='glob']:has(Literal[value=/\\/assets\\//]):not(:has(Property[key.name='query'] > Literal[value='?url']))",
+          message:
+            "Add `query: '?url'` to the glob of images. Without it Astro gives objects instead of URLs.",
+        },
+      ],
       '@typescript-eslint/consistent-type-exports': [
         'error',
         { fixMixedExportsWithInlineTypeSpecifier: true },
