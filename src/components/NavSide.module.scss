@@ -200,14 +200,21 @@ $width: 314px;
     .isActive > & {
       opacity: 1;
       background-blend-mode:
-        normal, overlay, normal, normal, normal, normal, normal, normal;
+        normal, overlay, normal, normal, normal, normal, normal, normal, normal;
       background:
         $stitch,
         $grain,
         $stripe,
         radial-gradient(
-            ellipse 2px 80% at 1.25px 0,
-            rgb(58 136 247 / 13%),
+            ellipse 2px 65% at 1.25px 0,
+            rgb(58 136 247 / 15%),
+            transparent
+          )
+          content-box,
+        // Light spills from the bevel as far as the start of the label.
+        radial-gradient(
+            ellipse 28px 20px at 22px 0,
+            rgb(55 127 224 / 6%),
             transparent
           )
           content-box,
