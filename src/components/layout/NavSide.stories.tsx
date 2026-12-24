@@ -54,7 +54,13 @@ export const Hover: Story = {
 }
 export const Focus: Story = {
   ...Default,
-  play: ({ canvas }) => canvas.getAllByRole('link')[1]?.focus(),
+  play: ({ canvas }) => {
+    const link = canvas.getAllByRole('link')[1]
+
+    if (!link) throw new Error('Second link missing')
+
+    link.focus()
+  },
 }
 
 export const ActiveHover: Story = {

@@ -4,11 +4,8 @@ import styles from './HomeBenefits.module.scss'
 
 export const HomeBenefits: FC = () => (
   <ul className={styles.root}>
-    <li className={styles.item}>
-      <a
-        className={`${styles.link} ${styles.quality}`}
-        href="/pib/benefits/#anchor1"
-      >
+    <li className={`${styles.item} ${styles.quality}`}>
+      <a className={styles.link} href="/pib/benefits/#anchor1">
         <span className={styles.title}>
           Якість та
           <br />
@@ -20,11 +17,8 @@ export const HomeBenefits: FC = () => (
         </span>
       </a>
     </li>
-    <li className={styles.item}>
-      <a
-        className={`${styles.link} ${styles.diploma}`}
-        href="/pib/benefits/#anchor2"
-      >
+    <li className={`${styles.item} ${styles.diploma}`}>
+      <a className={styles.link} href="/pib/benefits/#anchor2">
         <span className={styles.title}>
           Диплом
           <br />
@@ -36,11 +30,8 @@ export const HomeBenefits: FC = () => (
         </span>
       </a>
     </li>
-    <li className={styles.item}>
-      <a
-        className={`${styles.link} ${styles.professionalism}`}
-        href="/pib/benefits/#anchor3"
-      >
+    <li className={`${styles.item} ${styles.professionalism}`}>
+      <a className={styles.link} href="/pib/benefits/#anchor3">
         <span className={styles.title}>Професіоналізм</span>
         <br />
         <span className={styles.text}>
