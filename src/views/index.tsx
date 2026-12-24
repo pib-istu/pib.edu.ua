@@ -1,3 +1,4 @@
+import { ApplyButton } from 'components/ApplyButton'
 import FrontOpinions from 'components/FrontOpinions'
 import FrontNews from 'components/FrontNews'
 import FrontPhotos from 'components/FrontPhotos'
@@ -53,7 +54,7 @@ export default () => {
             </a>
           </li>
         </ul>
-        <div className={styles.intro}>
+        <div id="front_info" className={styles.intro}>
           <h1 className={styles.introTitle}>«Почни життя з якісної освіти!»</h1>
           <p className={styles.introText}>
             Успішна кар'єра починається з якісного навчання. Всіх наших
@@ -103,7 +104,7 @@ export default () => {
 
       <FrontOpinions />
 
-      <div className={styles.actions}>
+      <div id="front_action" className={styles.actions}>
         <div className={styles.actionsWrapper}>
           <div className={styles.action}>
             <a className={styles.actionTitle} href="/pib#courses">
@@ -152,14 +153,12 @@ export default () => {
               Вступ до ПІБ МНТУ
             </a>
             <span className={styles.actionArrow}>&nbsp;»</span>
-            <a className={styles.actionButton} href="/entrant/apply">
-              Подати заявку на вступ
-            </a>
+            <ApplyButton className={styles.applyButton} />
           </div>
         </div>
       </div>
 
-      <div className={styles.news}>
+      <div id="front_news" className={styles.news}>
         <FrontNews />
         <FrontPhotos />
       </div>

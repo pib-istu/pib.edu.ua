@@ -60,8 +60,8 @@ Two TypeScript versions are installed on purpose: `@typescript/native` is TypeSc
 | `src/routes.ts`             | List of views, used for pages and the sitemap                           |
 | `src/client.ts`             | Entry of the browser bundle                                             |
 | `src/pages/[...path].astro` | HTML document of every page                                             |
-| `src/global.scss`           | Fonts and default styles of elements                                    |
-| `src/assets/`               | Images that both components and views use, and all gallery photos       |
+| `src/global.scss`           | Fonts, defaults of elements and classes for plain text                  |
+| `src/assets/`               | Images that both components and views use, gallery photos and fonts     |
 | `public/`                   | Files copied to the site as they are                                    |
 
 - **Write TSX, not `.astro`.** `src/pages/[...path].astro` is the only `.astro` file. It exists because Astro can't route to `.tsx` and adds bundled scripts and styles only to a document written in `.astro`.
@@ -87,6 +87,8 @@ Two TypeScript versions are installed on purpose: `@typescript/native` is TypeSc
 ### URLs
 
 Keep existing URLs of pages and documents, including the trailing slash, `/sitemap.xml` and `/404.html`. Many file names are Cyrillic and contain spaces. The site is built and hosted on Linux, where names are case-sensitive, unlike on macOS.
+
+IDs of page sections, such as `#opinions` or `#contacts-other`, are targets of links, also from other sites. Keep them, but style with classes. Headers, footers and wrappers don't need one.
 
 ## Code Guidelines
 
@@ -199,7 +201,7 @@ Keep one term per concept everywhere: component, prop, CSS class, element ID, fi
 
 ### Styling
 
-New styles go into SCSS modules, `<Component>.module.scss` next to the component. `src/global.scss` has only fonts and defaults of elements. Stylelint checks CSS and SCSS in `src/`.
+Styles live in SCSS modules, `<Component>.module.scss` next to the component or view. `src/global.scss` is only for what every page needs. Its defaults and text classes are in `@layer global`, so any class of a module overrides them. Stylelint checks CSS and SCSS in `src/`.
 
 - **The component's top element uses the class `.root`** when it has styles
 - **Keep states and variations with the element they change**, using `.parent… &`. This includes hover, focus, active, modifier classes and pseudo-elements:
@@ -276,7 +278,7 @@ Browser scripts and the build log with `console`.
 ## Storybook
 
 - Put stories next to the component in `<Component>.stories.tsx`. `.storybook/preview.tsx` adds the site's stylesheets
-- Many styles depend on the parent's ID. Recreate that parent with a decorator from `.storybook/decorators.tsx`. They must match the markup of `App.tsx` and `OtherHeader.tsx`
+- Parents set the width, the background and defaults of text. Recreate them with a decorator from `.storybook/decorators.tsx`. They must match the markup of `App.tsx` and `OtherHeader.tsx`
 - `parameters.site.pathname` sets the current path
 - `parameters.site.hasClientScript` runs `src/client.ts` after the component renders, as on the site. The page reloads when such a story closes, because client scripts run once per page
 - Put at most one story with `hasClientScript` in a file, and put it last. Vitest uses one page per file without reloading it, so the client script runs only once

@@ -5,14 +5,12 @@ import styles from './EntranceDetails.module.scss'
 interface Props {
   readonly id: string
   readonly title: string
-  readonly contentClassName?: string
 }
 
 /** Content that opens on a click on its title */
 export const EntranceDetails: FC<PropsWithChildren<Props>> = ({
   id,
   title,
-  contentClassName,
   children,
 }) => (
   <>
@@ -25,7 +23,7 @@ export const EntranceDetails: FC<PropsWithChildren<Props>> = ({
     >
       {title}
     </button>
-    <div id={id} className={contentClassName} hidden data-shown-without-script>
+    <div id={id} hidden data-shown-without-script>
       {children}
     </div>
   </>

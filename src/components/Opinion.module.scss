@@ -75,22 +75,12 @@ $corner: 10px;
     font-size: 16px;
     font-style: italic;
     color: #e9f0f5;
-  }
 
-  .isCompact & p {
-    padding-left: 5px;
-    line-height: 18px;
+    .isCompact & {
+      padding-left: 5px;
+      line-height: 18px;
+    }
   }
-}
-
-.quote {
-  float: left;
-  width: 51px;
-  height: 33px;
-  overflow: hidden;
-  font-size: 120px;
-  line-height: 105px;
-  color: #2c609c;
 }
 
 .author {

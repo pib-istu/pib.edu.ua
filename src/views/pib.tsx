@@ -3,7 +3,7 @@ import { WithSidebar } from 'components/WithSidebar'
 import Courses from 'components/Courses'
 import { CoursesSection } from 'components/CoursesSection'
 import { OverlayLink } from 'components/OverlayLink'
-import ReadyBannerFullSize from 'components/ReadyBannerFullSize'
+import ReadyBanner from 'components/ReadyBanner'
 import styles from './pib.module.scss'
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - ПІБ МНТУ"
 
@@ -11,7 +11,7 @@ export default () => {
   return (
     <WithSidebar shouldShowSidebar={false}>
       <PageHeader>ПІБ МНТУ </PageHeader>
-      <ul className={styles.top}>
+      <ul id="pib-buttons-top" className={styles.top}>
         <li className={styles.card}>
           <a href="/pib/about" className={`${styles.cardLink} ${styles.about}`}>
             <span className={styles.cardTitle}>Про ПІБ МНТУ</span>
@@ -44,12 +44,14 @@ export default () => {
               title="Чому ПІБ МНТУ"
               description="Дізнайтеся про наші ключові переваги"
               className={styles.benefits}
-              linkClassName={styles.benefitsLink}
+              icon="reasons"
+              size="large"
             />
             <OverlayLink
               href="/pib/public-info"
               title="Публічна інформація"
-              linkClassName={styles.publicInfoLink}
+              icon="certificates"
+              size="large"
             />
           </ul>
         </li>
@@ -64,7 +66,7 @@ export default () => {
         <div className={styles.end} />
         <Courses />
       </CoursesSection>
-      <ul className={styles.bottom}>
+      <ul id="pib-buttons-bottom" className={styles.bottom}>
         <li className={styles.card}>
           <a
             href="/business-college/about"
@@ -92,7 +94,7 @@ export default () => {
       </ul>
       <div className={styles.end} />
 
-      <ReadyBannerFullSize />
+      <ReadyBanner isFullSize />
     </WithSidebar>
   )
 }

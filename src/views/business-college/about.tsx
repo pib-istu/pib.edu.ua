@@ -1,7 +1,7 @@
 import { CourseLink, CourseList } from 'components/CourseList'
 import { CoursesSection } from 'components/CoursesSection'
 import { PageHeader } from 'components/PageHeader'
-import ReadyBannerFullSize from 'components/ReadyBannerFullSize'
+import ReadyBanner from 'components/ReadyBanner'
 import { WithSidebar } from 'components/WithSidebar'
 import styles from './about.module.scss'
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Бізнес-коледж"
@@ -10,8 +10,8 @@ export default () => {
   return (
     <WithSidebar shouldShowSidebar={false}>
       <PageHeader>Полтавський бізнес-коледж </PageHeader>
-      <div className={styles.root}>
-        <div>
+      <div className={styles.content}>
+        <div id="intro">
           <div className={styles.icon} />
           <p className={`${styles.intro} ${styles.start}`}>
             Полтавський бізнес-коледж Міжнародного науково-технічного
@@ -30,7 +30,7 @@ export default () => {
             <span className={styles.label}>Форма навчання:</span> денна.
           </p>
         </div>
-        <div className={styles.benefits}>
+        <div id="benefits" className={styles.benefits}>
           <h2 className={styles.benefitsTitle}>Наші переваги:</h2>
           <ul className={`list-dots ${styles.benefitList}`}>
             <li>
@@ -140,7 +140,7 @@ export default () => {
         </CourseList>
       </CoursesSection>
       <div className={styles.end} />
-      <ReadyBannerFullSize />
+      <ReadyBanner isFullSize />
     </WithSidebar>
   )
 }

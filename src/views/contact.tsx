@@ -8,8 +8,8 @@ export default () => {
   return (
     <WithSidebar shouldShowSidebar={false}>
       <PageHeader>Контакти </PageHeader>
-      <div className={styles.root}>
-        <div className={styles.main}>
+      <div className={styles.content}>
+        <div id="contacts-top" className={styles.main}>
           <div className={`${styles.mainTitle} ${styles.address}`}>Адреса:</div>
           <div className={styles.addressText}>
             <a
@@ -67,7 +67,7 @@ export default () => {
           </div>
         </div>
         <div className={styles.clear} />
-        <ul className={styles.other}>
+        <ul id="contacts-other" className={styles.other}>
           <li className={`${styles.item} ${styles.departments}`}>
             <h2 className={styles.title}>Відділи ПІБ МНТУ</h2>
             <table
@@ -136,8 +136,8 @@ export default () => {
               </tbody>
             </table>
             <p className={styles.lunchBreak}>
-              <span className={`${styles.dim} bold`}>Обідня перерва:</span>{' '}
-              12:00 <span className={styles.dim}>–</span> 13:00
+              <span className={`${styles.dim} bold`}>Обідня перерва:</span>
+              {' 12:00'} <span className={styles.dim}>–</span> 13:00
             </p>
           </li>
           <li className={`${styles.item} ${styles.requisites}`}>

@@ -17,30 +17,6 @@
   line-height: 23px;
 }
 
-.link {
-  width: 200px;
-  height: 54px;
-  padding: 16px 0 0 90px;
-
-  &.faq {
-    background: url('./assets/EntranceSectionFooter/faq.png') 29px center
-      no-repeat;
-  }
-
-  &.publicInfo {
-    height: 70px;
-    padding-top: 0;
-    line-height: 70px;
-    background: url('../../../assets/icons/certificates.png') 27px center
-      no-repeat;
-  }
-
-  &.contact {
-    background: url('./assets/EntranceSectionFooter/call.png') 23px center
-      no-repeat;
-  }
-}
-
 .benefits {
   clear: both;
   font-size: 14px;

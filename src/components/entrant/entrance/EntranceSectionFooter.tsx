@@ -50,20 +50,23 @@ export const EntranceSectionFooter: FC<Props> = ({ rules = RULES }) => (
           title="Часто запитують"
           description="Відповіді на часті запитання"
           className={styles.item}
-          linkClassName={`${styles.link} ${styles.faq}`}
+          icon="faq"
+          size="medium"
         />
         <OverlayLink
           href="/pib/public-info"
           title="Публічна інформація"
           className={styles.item}
-          linkClassName={`${styles.link} ${styles.publicInfo}`}
+          icon="certificates"
+          size="medium"
         />
         <OverlayLink
           href="/contact"
           title="Є запитання?"
           description="Зв’яжіться з нами"
           className={styles.item}
-          linkClassName={`${styles.link} ${styles.contact}`}
+          icon="call"
+          size="medium"
         />
       </ul>
       <p className={styles.benefits}>

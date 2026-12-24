@@ -4,6 +4,7 @@ import type { FC, PropsWithChildren } from 'react'
 
 import { PageHeader } from 'components/PageHeader'
 import { WithSidebar } from 'components/WithSidebar'
+import { QuoteMark } from 'components/QuoteMark'
 import ReadyBanner from 'components/ReadyBanner'
 import styles from './benefits.module.scss'
 
@@ -150,7 +151,7 @@ export default () => {
             високопрофесійними фахівцями своєї справи, українською елітою.
           </p>
         </Benefit>
-        <div>
+        <div id="opinions">
           <h2 className={styles.opinionsTitle}>
             Ось що відповідають наші студенти на запитання
             <br />
@@ -158,7 +159,7 @@ export default () => {
             ВУЗ?»{' '}
           </h2>
           <h3 className={styles.author}>Чугуй Максим: </h3>
-          <div className={styles.quote}>“</div>
+          <QuoteMark />
           <p className={styles.opinion}>
             Вибрав Полтавський інститут бізнесу, тому що його порадили знайомі.
             Вуз дуже хороший, хоча й структурний підрозділ. Після закінчення
@@ -170,7 +171,7 @@ export default () => {
             вдома.
           </p>
           <h3 className={styles.author}>Власенко Сергій: </h3>
-          <div className={styles.quote}>“</div>
+          <QuoteMark />
           <p className={styles.opinion}>
             Вчуся в ПІБ МНТУ. У мене не було можливості виїхати в інше місто для
             отримання вищої освіти. Якість освіти, репутація ПІБ МНТУ— все
@@ -186,7 +187,7 @@ export default () => {
             цікаво і вчитися, і проводити час з однокурсниками.
           </p>
           <h3 className={styles.author}> Сімонова Наталія: </h3>
-          <div className={styles.quote}>“</div>
+          <QuoteMark />
           <p className={styles.opinion}>
             Навчаюся в факультеті соціально-технічних наук та управління за
             напрямом «Менеджмент». Вибрала цей вуз тому, що він знаходиться в
@@ -195,7 +196,7 @@ export default () => {
             подобається. Я не жалкую, що вибрала цей вуз.
           </p>
           <h3 className={styles.author}>Макаренко Володимир: </h3>
-          <div className={styles.quote}>“</div>
+          <QuoteMark />
           <p className={styles.opinion}>
             Навчаюся на факультеті соціально-технічних наук та управління за
             напрямом «Програмна інженерія». Чим мене зацікав цей вуз, бо тут є
@@ -208,7 +209,6 @@ export default () => {
             студентського парламенту активних, енергійних абітурієнтів.
           </p>
         </div>
-        {/* <div className="center button"><span className="highlight"><a href="/home/reviews" className="gold arrow-blue unline unbold">Інші відгуки про ПІБ МНТУ</a></span></div> */}
       </div>
 
       <ReadyBanner />

@@ -60,9 +60,11 @@ export default () => {
       </EntranceChoices>
       <EntranceSection id="entrance-item1">
         <EntranceTerms>
+          {/* Prettier would join the space with the text, and the bold part would move by half a pixel */}
+          {/* prettier-ignore */}
           <p>
             Особи які здобули базову загальну середню освіту і бажають вступити
-            до Полтавського бізнес-коледжу <b>здають вступні випробування</b>:
+            до Полтавського бізнес-коледжу{' '}<b>здають вступні випробування</b>:
           </p>
           <table style={{ border: 0 }} cellSpacing={0} cellPadding={0}>
             <tbody>
@@ -155,9 +157,11 @@ export default () => {
               </span>
             </p>
           </div>
+          {/* Like above, the space has to be separate */}
+          {/* prettier-ignore */}
           <p style={{ paddingTop: '15px' }}>
             Вступники мають право подавати сертифікат зовнішнього незалежного
-            оцінювання, виданий у <span className="bold">2015</span> році.
+            оцінювання, виданий у{' '}<span className="bold">2015</span> році.
           </p>
         </EntranceTerms>
         <EntranceDocuments>
@@ -193,9 +197,8 @@ export default () => {
           <EntranceDetails
             id="entrance-spec"
             title="Споріднені професії кваліфікованого робітника"
-            contentClassName={relatedCourses.root}
           >
-            <p className="italic">
+            <p className={`italic ${relatedCourses.intro}`}>
               Перелік спеціальностей для прийому на навчання на перший (зі
               скороченим терміном навчання) або другий курс (з нормативним
               терміном навчання на вакантні місця) осіб, які здобули
@@ -231,8 +234,8 @@ export default () => {
                     &nbsp;&nbsp;&nbsp;&nbsp;
                   </td>
                   <td rowSpan={27} className={relatedCourses.nextCourse}>
-                    <span className={relatedCourses.code}>5.03050901</span>{' '}
-                    Бухгалтерський облік
+                    <span className={relatedCourses.code}>5.03050901</span>
+                    {' Бухгалтерський облік'}
                   </td>
                   <td rowSpan={27} className="center">
                     2
@@ -245,8 +248,8 @@ export default () => {
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4121</span>{' '}
-                    Конторський службовець
+                    <span className={relatedCourses.code}>4121</span>
+                    {' Конторський службовець'}
                   </td>
                 </tr>
                 <tr>
@@ -257,8 +260,8 @@ export default () => {
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4211</span>{' '}
-                    Конторський службовець (бухгалтерія)
+                    <span className={relatedCourses.code}>4211</span>
+                    {' Конторський службовець (бухгалтерія)'}
                   </td>
                 </tr>
                 <tr>
@@ -278,14 +281,14 @@ export default () => {
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4121</span>{' '}
-                    Таксувальник
+                    <span className={relatedCourses.code}>4121</span>
+                    {' Таксувальник'}
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4211</span>{' '}
-                    Контролер-касир
+                    <span className={relatedCourses.code}>4211</span>
+                    {' Контролер-касир'}
                   </td>
                 </tr>
                 <tr>
@@ -325,8 +328,8 @@ export default () => {
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4121</span>{' '}
-                    Конторський (офісний) службовець (бухгалтерія)
+                    <span className={relatedCourses.code}>4121</span>
+                    {' Конторський (офісний) службовець (бухгалтерія)'}
                   </td>
                 </tr>
                 <tr>
@@ -337,64 +340,66 @@ export default () => {
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>3432</span>{' '}
-                    Конторський (офісний) службовець (страхування)
+                    <span className={relatedCourses.code}>3432</span>
+                    {' Конторський (офісний) службовець (страхування)'}
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4121</span>{' '}
-                    Конторський (офісний) службовець (аудит)
+                    <span className={relatedCourses.code}>4121</span>
+                    {' Конторський (офісний) службовець (аудит)'}
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4121</span>{' '}
-                    Конторський (офісний) службовець (каса)
+                    <span className={relatedCourses.code}>4121</span>
+                    {' Конторський (офісний) службовець (каса)'}
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4121</span>{' '}
-                    Конторський (офісний) службовець (розрахунок собівартості)
+                    <span className={relatedCourses.code}>4121</span>
+                    {
+                      ' Конторський (офісний) службовець (розрахунок собівартості)'
+                    }
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4122</span>{' '}
-                    Конторський (офісний) службовець (боргові зобов’язання)
+                    <span className={relatedCourses.code}>4122</span>
+                    {' Конторський (офісний) службовець (боргові зобов’язання)'}
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4122</span>{' '}
-                    Конторський (офісний) службовець (застава та іпотека)
+                    <span className={relatedCourses.code}>4122</span>
+                    {' Конторський (офісний) службовець (застава та іпотека)'}
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4122</span>{' '}
-                    Конторський (офісний) службовець (інвестиції)
+                    <span className={relatedCourses.code}>4122</span>
+                    {' Конторський (офісний) службовець (інвестиції)'}
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4122</span>{' '}
-                    Конторський (офісний) службовець (кредит)
+                    <span className={relatedCourses.code}>4122</span>
+                    {' Конторський (офісний) службовець (кредит)'}
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4122</span>{' '}
-                    Конторський (офісний) службовець (оцінка вартості)
+                    <span className={relatedCourses.code}>4122</span>
+                    {' Конторський (офісний) службовець (оцінка вартості)'}
                   </td>
                 </tr>
                 <tr>
                   <td
                     className={`${relatedCourses.course} ${relatedCourses.isLast}`}
                   >
-                    <span className={relatedCourses.code}>4122</span>{' '}
-                    Конторський (офісний) службовець (статистика)
+                    <span className={relatedCourses.code}>4122</span>
+                    {' Конторський (офісний) службовець (статистика)'}
                   </td>
                 </tr>
                 <tr>
@@ -411,8 +416,8 @@ export default () => {
                     &nbsp;&nbsp;&nbsp;&nbsp;
                   </td>
                   <td rowSpan={23} className={relatedCourses.nextCourse}>
-                    <span className={relatedCourses.code}>5.03060101</span>{' '}
-                    Організація виробництва
+                    <span className={relatedCourses.code}>5.03060101</span>
+                    {' Організація виробництва'}
                   </td>
                   <td rowSpan={23} className="center">
                     2
@@ -436,8 +441,8 @@ export default () => {
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4131</span>{' '}
-                    Приймальник сільськогосподарської продукції та сировини
+                    <span className={relatedCourses.code}>4131</span>
+                    {' Приймальник сільськогосподарської продукції та сировини'}
                   </td>
                 </tr>
                 <tr>
@@ -463,14 +468,14 @@ export default () => {
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4222</span>{' '}
-                    Адміністратор
+                    <span className={relatedCourses.code}>4222</span>
+                    {' Адміністратор'}
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4222</span>{' '}
-                    Адміністратор залу
+                    <span className={relatedCourses.code}>4222</span>
+                    {' Адміністратор залу'}
                   </td>
                 </tr>
                 <tr>
@@ -486,8 +491,8 @@ export default () => {
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4222</span>{' '}
-                    Адміністратор черговий
+                    <span className={relatedCourses.code}>4222</span>
+                    {' Адміністратор черговий'}
                   </td>
                 </tr>
                 <tr>
@@ -498,20 +503,20 @@ export default () => {
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4111</span>{' '}
-                    Стенографіст
+                    <span className={relatedCourses.code}>4111</span>
+                    {' Стенографіст'}
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4115</span>{' '}
-                    Секретар-стенографіст
+                    <span className={relatedCourses.code}>4115</span>
+                    {' Секретар-стенографіст'}
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4115</span>{' '}
-                    Секретар-друкарка
+                    <span className={relatedCourses.code}>4115</span>
+                    {' Секретар-друкарка'}
                   </td>
                 </tr>
                 <tr>
@@ -534,8 +539,8 @@ export default () => {
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4143</span>{' '}
-                    Кодифікатор
+                    <span className={relatedCourses.code}>4143</span>
+                    {' Кодифікатор'}
                   </td>
                 </tr>
                 <tr>
@@ -565,8 +570,8 @@ export default () => {
                     &nbsp;&nbsp;&nbsp;&nbsp;
                   </td>
                   <td rowSpan={5} className={relatedCourses.nextCourse}>
-                    <span className={relatedCourses.code}>5.01020101</span>{' '}
-                    Фізичне виховання
+                    <span className={relatedCourses.code}>5.01020101</span>
+                    {' Фізичне виховання'}
                   </td>
                   <td rowSpan={5} className="center">
                     2
@@ -599,8 +604,8 @@ export default () => {
                   <td
                     className={`${relatedCourses.course} ${relatedCourses.isLast}`}
                   >
-                    <span className={relatedCourses.code}>7129.2</span>{' '}
-                    Ремонтувальник площинних спортивних споруд
+                    <span className={relatedCourses.code}>7129.2</span>
+                    {' Ремонтувальник площинних спортивних споруд'}
                   </td>
                 </tr>
                 <tr>
@@ -617,8 +622,8 @@ export default () => {
                     &nbsp;&nbsp;&nbsp;&nbsp;
                   </td>
                   <td rowSpan={13} className={relatedCourses.nextCourse}>
-                    <span className={relatedCourses.code}>5.05010301</span>{' '}
-                    Розробка програмного забезпечення
+                    <span className={relatedCourses.code}>5.05010301</span>
+                    {' Розробка програмного забезпечення'}
                   </td>
                   <td rowSpan={13} className="center">
                     2
@@ -667,16 +672,18 @@ export default () => {
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>7241,2</span>{' '}
-                    Електромеханік з ремонту та обслуговування устаткування
-                    інформаційних систем
+                    <span className={relatedCourses.code}>7241,2</span>
+                    {
+                      ' Електромеханік з ремонту та обслуговування устаткування інформаційних систем'
+                    }
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>7241</span>{' '}
-                    Електромеханік з ремонту та обслуговування
-                    лічильно-обчислювальних машин
+                    <span className={relatedCourses.code}>7241</span>
+                    {
+                      ' Електромеханік з ремонту та обслуговування лічильно-обчислювальних машин'
+                    }
                   </td>
                 </tr>
                 <tr>
@@ -693,16 +700,16 @@ export default () => {
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4112</span>{' '}
-                    Укладальник тексту
+                    <span className={relatedCourses.code}>4112</span>
+                    {' Укладальник тексту'}
                   </td>
                 </tr>
                 <tr>
                   <td
                     className={`${relatedCourses.course} ${relatedCourses.isLast}`}
                   >
-                    <span className={relatedCourses.code}>4112</span>{' '}
-                    Шифрувальник
+                    <span className={relatedCourses.code}>4112</span>
+                    {' Шифрувальник'}
                   </td>
                 </tr>
                 <tr>
