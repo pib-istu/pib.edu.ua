@@ -98,13 +98,20 @@ jobs:
           DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
           DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: |
+          ssh_command="ssh -p $DEPLOY_PORT -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
+
+          # `--links`, so that a symlink is noticed instead of skipped
+          rsync --links --ignore-missing-args -e "$ssh_command" "$DEPLOY_USER@$DEPLOY_HOST:${DEPLOY_PATH%/}/.htaccess" "$RUNNER_TEMP/server.htaccess"
+          .github/scripts/keep-php-version.sh "$RUNNER_TEMP/server.htaccess" dist/.htaccess
+
           rsync --recursive --links --checksum --compress \
             --delete-delay --delay-updates \
             --itemize-changes --human-readable --stats \
             --filter='P /.well-known/' \
             --filter='P /cgi-bin/' \
             --filter='P /.htaccess' \
+            --filter='P /media/schedule' \
             --filter='P error_log' \
             ${DRY_RUN:+"$DRY_RUN"} \
-            -e "ssh -p $DEPLOY_PORT -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
+            -e "$ssh_command" \
             dist/ "$DEPLOY_USER@$DEPLOY_HOST:${DEPLOY_PATH%/}/"

@@ -18,6 +18,7 @@ export default () => {
     }
 
     window.fetch('https://pib.edu.ua/api/schedule-files/', {
+      cache: 'no-cache',
       // mode: 'no-cors',
       headers: {
         'Content-Type': 'application/json'
