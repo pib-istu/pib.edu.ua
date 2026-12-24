@@ -11,40 +11,37 @@ React runs only at build time. The browser gets plain HTML and one small bundle 
 ## Development Commands
 
 ```bash
-npm start                  # Development server on port 3000
-npm run build              # Production build into dist/
+npm start                  # Development server on port 3000, or the next free one
+npm run verify             # Everything that CI checks: types, linters, tests and both builds
+npm run build              # Production build into dist/, then check:site
+npm run check:site         # Links, files and class names in dist/
 npm run serve              # Serve the production build on port 3000
-npm run check:types        # All type checks
-npm run check:types:ts     # Only `.ts` and `.tsx`, with TypeScript 7
-npm run check:types:astro  # Only `tsconfig.astro.json`, including `.astro`, with TypeScript 6
+npm run check:types        # Types. Add `:ts` or `:astro` for a part
 npm run lint               # ESLint, Stylelint and Prettier
 npm run lint:fix           # The same, with automatic fixes
-npm run format             # Only Prettier
 npm test                   # All tests
-npm run test:unit          # Only unit tests
-npm run test:unit:watch    # Unit tests in watch mode
+npm run test:unit          # Only unit tests. Add `:watch` for watch mode
 npm run test:stories       # Only stories, in Chromium
-npm run screenshots:save   # Take screenshots of all stories
-npm run screenshots:compare # Compare all stories with the saved screenshots
 npm run storybook          # Storybook on port 6006
-npm run build:storybook    # Static Storybook in storybook-static/, only to check that it builds
+npm run build:storybook    # Only to check that it builds
 ```
 
-Prefer npm scripts from `package.json` to running tools directly.
+Prefer npm scripts from `package.json` to running tools directly. `README.md` explains the setup, several copies at once, screenshots, and how to publish a page, a news item or an album.
 
-Two TypeScript versions are installed on purpose: `@typescript/native` is TypeScript 7 and checks the code, while `typescript` stays on version 6 because `@astrojs/check` and `typescript-eslint` don't support 7 yet.
+Two TypeScript versions are installed on purpose: `@typescript/native` is TypeScript 7 and checks `.ts` and `.tsx`, while `typescript` stays on version 6 because `@astrojs/check` and `typescript-eslint` don't support 7 yet.
 
-`tsconfig.json` only lists the projects below, so `check:types:ts` needs `tsc --build`. Shared options are in `tsconfig.base.json`. The configs only check types: Astro, Vite and Storybook do the building.
+`tsconfig.json` only lists the projects below, and `tsconfig.base.json` has their shared options. They only check types: Astro, Vite and Storybook do the building.
 
-| Project                 | Files                                                                | Can use                     |
-| ----------------------- | -------------------------------------------------------------------- | --------------------------- |
-| `tsconfig.site.json`    | Everything in `src/` that isn't listed below                         | Neither the DOM nor Node.js |
-| `tsconfig.browser.json` | `src/client.ts`, `*.client.ts` and files they share with views       | The DOM                     |
-| `tsconfig.astro.json`   | `src/pages/`, `src/middleware.ts`                                    | Node.js, Astro's modules    |
-| `tsconfig.test.json`    | Unit tests, stories, `.storybook/`                                   | The DOM, Node.js            |
-| `tsconfig.tooling.json` | `*.config.ts`, `stylelint/`, `vite/`, Node.js files of `.storybook/` | Node.js                     |
+| Project                 | Files                                                                           | Can use                     |
+| ----------------------- | ------------------------------------------------------------------------------- | --------------------------- |
+| `tsconfig.site.json`    | Everything in `src/` that isn't listed below                                    | Neither the DOM nor Node.js |
+| `tsconfig.browser.json` | `src/client.ts`, `*.client.ts` and files they share with views                  | The DOM                     |
+| `tsconfig.astro.json`   | `src/pages/`, `src/middleware.ts`                                               | Node.js, Astro's modules    |
+| `tsconfig.test.json`    | Unit tests, stories, `.storybook/`, `scripts/`                                  | The DOM, Node.js            |
+| `tsconfig.tooling.json` | `*.config.ts`, `eslint/`, `stylelint/`, `vite/`, Node.js files of `.storybook/` | Node.js                     |
 
 - Components can use neither the DOM nor Node.js, because they render in Node.js during the build and in a browser in Storybook
+- `astro` and `test` cover both environments, so ESLint checks there that pages don't use the browser and stories don't use Node.js
 - `site` and `browser` can't import files of other projects. If both need a file, add it to `include` of `tsconfig.browser.json`, so it's checked in both environments
 - ESLint fails on a TypeScript file that belongs to no project. Tool configs are written in TypeScript where the tool can load it
 
@@ -63,11 +60,14 @@ Photos of the gallery are about 1 GB, `public/` is about 250 MB, and every build
 | `src/global.scss`           | Fonts, defaults of elements and classes for plain text                  |
 | `src/assets/`               | Images that both components and views use, gallery photos and fonts     |
 | `vite/`                     | Vite plugin that makes previews of photos                               |
+| `eslint/`, `stylelint/`     | Lint rules of this project                                              |
+| `scripts/`                  | Check of the built site                                                 |
 | `public/`                   | Files copied to the site as they are                                    |
 
-- **Write TSX, not `.astro`.** `src/pages/[...path].astro` is the only `.astro` file. It exists because Astro can't route to `.tsx` and adds bundled scripts and styles only to a document written in `.astro`.
+- **Dependencies point one way.** Views use components, never the reverse. Stories may show content of views.
+- **Write TSX, not `.astro`.** `src/pages/[...path].astro` is the only exception, because Astro can't route to `.tsx` and adds bundled scripts and styles only to a document written in `.astro`.
 - **A view** exports a component by default and, optionally, `title`.
-- **Hooks with effects or state and event handlers do nothing**, because components never run in the browser. Put behaviour into `<Component>.client.ts` next to the component and import it in `src/client.ts`. Every page loads that bundle, so check that the elements exist before using them. An error in one module stops the modules after it.
+- **Hooks with effects or state and event handlers do nothing**, because components never run in the browser. Put behaviour into `<Component>.client.ts` next to the component and import it in `src/client.ts`. Every page loads all modules, so check that the elements exist, and an error in one stops those after it.
 - **Scripts find elements by `data-` attributes**, such as `data-teaser`, never by classes or by IDs written in the script. Styles don't use these attributes. Name them after what the element is, not after what the script does. State lives in attributes that assistive technology knows, such as `aria-expanded`, `aria-current`, `hidden` and `inert`, and both scripts and styles may use them. For any other state, a script sets an attribute that starts with `data-is-`.
 - **Content stays reachable without scripts.** Mark content that a script opens with `data-shown-without-script`, and the document shows it when `src/client.ts` can't run or breaks.
 - **Stories and tests** (`*.stories.tsx`, `*.test.tsx`) are excluded from pages in `src/routes.ts`.
@@ -75,20 +75,16 @@ Photos of the gallery are about 1 GB, `public/` is about 250 MB, and every build
 
 ### Files in `public/`
 
-- Pages load no scripts, styles or images of components from `public/`, only documents and a few photos. Keep it so.
-- Files without references in the code may still have links from other sites. Don't delete or rename anything in `public/media` or `public/images` unless asked to.
+Pages use it only for documents and a few photos, never for scripts, styles or images of components. Files that nothing uses may still have links from other sites, so don't delete or rename anything in `public/media` or `public/images` unless asked to.
 
 ### Images
 
 - Images live in an `assets` folder next to the components that use them, or in the closest folder that holds all of these components. Name them in Latin letters without spaces.
-- **Import images with `?url`**: `import logo from './assets/Header/logo.png?url'`. It gives a URL string everywhere, while Astro turns an import without `?url` into an object, so ESLint rejects it. A wrong path fails the build. Use the same import for links to full-size images.
-- **Gallery albums** are in `src/assets/gallery/`, named like their view. They hold only originals, which open when a visitor clicks a photo. `<album>.photos.ts` next to the view lists file names in the order of the album. The build fails if a file is missing, listed twice or isn't in the list. The list has its own file because `src/views/other/gallery.tsx` counts photos with it. If it imported the view instead, its story would load every photo.
-- **Previews of photos aren't in the repository.** `vite/photoPreviews.ts` makes them from originals: `photo.jpg?preview` is 162×140 pixels for album pages and news, `photo.jpg?square-preview` is 121×121 for album covers and the home page. Both are cropped around the centre. A build takes a few seconds to make them all, so there's no cache. Tools that load images need this plugin in their Vite config, otherwise they show originals instead of previews.
-- **`sharp` must stay on the version that Astro installs** (`npm ls sharp`). Update it only together with Astro, otherwise two versions are installed.
-- **To add a photo**, put the original into the folder of its album and add its name to `<album>.photos.ts`.
-- **To add an album**, create its folder, and a view and a list in `src/views/other/gallery/category/` with the same name, using another album as an example. Then add an `AlbumCard` with a `?square-preview` cover to `src/views/other/gallery.tsx`.
-- Visitors can download originals with everything stored in them. Remove the location from new photos before adding them.
-- `public/` keeps documents and images that nothing uses.
+- **Import images with `?url`**: `import logo from './assets/Header/logo.png?url'`. It gives a URL string everywhere, while Astro turns an import without it into an object. A wrong path fails the build. Use the same import for links to full-size images.
+- **Gallery albums** are in `src/assets/gallery/`, named like their view. They hold only originals, which open when a visitor clicks a photo. `<album>.photos.ts` next to the view lists them in order, and the build fails if the list and the folder differ. It's a separate file so that `src/views/other/gallery.tsx` can count photos without loading them all.
+- **Previews aren't in the repository.** `vite/photoPreviews.ts` makes them from originals, cropped around the centre: `photo.jpg?preview` is 162×140 pixels for album pages and news, `photo.jpg?square-preview` is 121×121 for album covers and the home page. Tools that load images need this plugin in their Vite config, otherwise they show originals.
+- **`sharp` must stay on the version that Astro installs** (`npm ls sharp`). Update them together, otherwise two versions are installed.
+- Visitors can download originals with everything stored in them, so remove the location from new photos. The steps for adding photos and albums are in `README.md`.
 
 ### URLs
 
@@ -101,6 +97,7 @@ IDs of page sections, such as `#opinions` or `#contacts-other`, are targets of l
 ### Always Do
 
 - Read files before modifying them and understand the existing code first
+- Update docs in the same pull request as the behaviour they describe. Rewrite or shorten the affected passage instead of appending history
 - Use `zod` to validate unknown input, such as API responses. Import `zod/mini` in code for the browser to keep the bundle small
 - Create a story file next to every new component
 - Check a pattern in legacy code before copying it: much of it doesn't follow these rules
@@ -114,7 +111,7 @@ Check if removed functions, constants and types are used elsewhere and clean the
 
 ### When Renaming
 
-Keep one term per concept everywhere: component, prop, CSS class, element ID, file name. TypeScript doesn't read CSS or `data-` attributes that scripts look for, so a rename that stops at type-checked files compiles and then fails in the browser. Search for the raw string across every file type before calling the rename done.
+Keep one term per concept everywhere: component, prop, CSS class, element ID, file name. TypeScript doesn't read `data-` attributes that scripts look for, so a rename can compile and then fail in the browser. Search for the raw string across every file type before calling it done.
 
 ### Never Do
 
@@ -128,7 +125,7 @@ Keep one term per concept everywhere: component, prop, CSS class, element ID, fi
 
 - **Dumb components** - Presentational components that get everything through props
 - **Proper HTML elements** - `<button>` and `<input>` over divs with handlers
-- **Early returns** - Use them instead of `else if` chains for cleaner control flow
+- **Early returns** - Use them instead of `else if` chains
 - **Inline until extraction pays** - A constant, helper, component or file exists because several places need the same behaviour and should change together, or because it is substantial enough to read on its own. Code that only looks alike stays separate, because it usually diverges. A unit test or a shorter file alone is no reason to extract
 - **Plain constructs** - Model mutually exclusive steps or modes as one discriminated union, not as overlapping boolean checks. Use a direct expression rather than a generic helper that callers have to unpack
 
@@ -171,7 +168,7 @@ Keep one term per concept everywhere: component, prop, CSS class, element ID, fi
 
 ### TypeScript
 
-- **Avoid type casting** - Fix the types instead of using `as Type`. Casting should be the last resort.
+- **Avoid type casting** - Fix the types instead of using `as Type`. As the last resort, disable the lint rule with the reason.
 - **Avoid unnecessary type aliases** - Prefer `MyType | null` directly instead of `type MyNullableType = MyType | null`.
 - **Exhaustive switch statements** - Use `satisfies never` in the `default` case to catch unhandled values at compile time. Always include a fallback return after the check:
 
@@ -186,7 +183,7 @@ Keep one term per concept everywhere: component, prop, CSS class, element ID, fi
   ```
 
 - **`const` arrow functions** - Write `const foo = () => {}`, not `function foo() {}`. Use `function` only where an arrow can't work (own `this`, generators, overloads).
-- **Classes for state and values** - State with a lifecycle (changing fields, timers, listeners) is a class, not module-level `let` variables or a factory returning closures. A small utility around one timer can stay a function. A function that works on a class's own data and rules is its method, while a decision of the caller stays with the caller. Decoded API data stays plain, and a class is not a namespace for static functions.
+- **Classes for state and values** - State with a lifecycle (changing fields, timers, listeners) is a class, not module-level `let` variables or a factory returning closures. A small utility around one timer can stay a function. A value with an invariant, a unit that callers convert or derived values is an immutable class with static constructors. A function that works on a class's own data and rules is its method, while a decision of the caller stays with the caller. Decoded API data stays plain, and a class is not a namespace for static functions.
 - **Clean up timers and listeners** - Remove them when an interaction ends or starts again, so a late callback can't change a newer one.
 
 ### Naming
@@ -194,6 +191,8 @@ Keep one term per concept everywhere: component, prop, CSS class, element ID, fi
 - **Booleans** - Prefix boolean values with `is`, `has`, `can`, `should` or similar: `shouldShowSidebar`, not `showSidebar`.
 - **Functions** - Start function names with a verb, so they don't read as values: `findFileInfo`, not `fileInfo`. Components and callback props keep their conventions (`FrontNews`, `onClick`).
 - **Constants** - Fixed module-level values such as limits, settings and lookup tables are `SCREAMING_SNAKE_CASE`. Functions and computed values stay camelCase.
+- **Time values** - End the name with the unit: `durationMs`, `TIMEOUT_MS`. Options of browser APIs and libraries keep their names.
+- **Validation schemas** - PascalCase with `Schema` at the end, although declared with `const`: `ScheduleFilesSchema`.
 
 ### Components
 
@@ -234,23 +233,25 @@ Styles live in SCSS modules, `<Component>.module.scss` next to the component or 
   }
   ```
 
-- Style variants are modifier classes, such as `.isActive` above
-- **CSS custom properties need a reason.** Use one only when plain CSS can't do the job otherwise: for a value that a script or an inline style sets in the browser, or one that descendants must inherit. Don't use them to pass colors, gradients or sizes of a variant from `.root` to a child, or to name a value used once. Put each changed declaration with the element it changes: `.face { .root.isCompact & { … } }`. For a fixed value that several rules share, use a SCSS variable
+- Style variants are modifier classes
+- **CSS custom properties need a reason.** Use one only for a value that a script or an inline style sets in the browser, or one that descendants must inherit, and give the reason in the comment that disables the lint rule. Don't use them to pass colors, gradients or sizes of a variant from `.root` to a child, or to name a value used once: put each changed declaration with the element it changes, `.face { .root.isCompact & { … } }`. For a fixed value that several rules share, use a SCSS variable
 - Don't override styles of a child component from its parent
 - Keep selectors simple and flat
 - Use mobile-first media queries (`width >= 600px`, not `width < 600px`)
 - Explain magic numbers with a SCSS variable or a comment
-- Prefer unitless `line-height` (`1.5`, not `24px`), so it scales with font size
+- Prefer unitless `line-height` (`1.5`, not `24px`), so it scales with font size. Old pixel values stay until their file changes
 - Use `background-color` (not the `background` shorthand) when setting only a solid color
 - Avoid wildcard selectors (`> *`). Use specific classes instead
 - Don't add CSS properties without a clear purpose
 - **Disabled elements**: Prefer `cursor: default` (not `not-allowed`) and `:disabled` (not a `.disabled` class) for native form elements
 - **Hover on disabled**: Use `&:hover:not(:disabled)`, so hover styles don't apply to disabled elements
-- Static SVG graphics live in `.svg` files next to the component that uses them, even when used once. Don't write them as inline `<svg>` markup or path strings. Style them through classes inside the `.svg` file, and don't create a component that only draws one
+- Static SVG graphics live in `.svg` files next to the component that uses them, even when used once, and are styled through classes inside the file. Don't write inline `<svg>` markup, path strings or a component that only draws one
 
 ### Error Handling
 
 - **Error messages** - Name the condition (`Connection timeout`) or the step that failed. Don't start them with `Failed to`, because the log message already says that
+- **Error classes** - A plain `Error` is enough until code has to tell one failure from another. Then create a specific class next to the code that throws it, named after its component: `ScheduleError`, not `HttpError`
+- **Each layer adds new information** - The log message says what the code was trying to do, the error says which step went wrong, and the original error goes into `cause`. Don't repeat one in another
 - **Handle once** - Either log an error or propagate it, not both
 - **Don't discard promises with `void`** - Catch and log instead: `promise.catch((error) => console.error('Failed to load the schedule', error))`. `void` is fine in tests and stories
 - **Error variable name** - Use `error`, not `err` or `e`
@@ -259,14 +260,12 @@ Styles live in SCSS modules, `<Component>.module.scss` next to the component or 
 
 Browser scripts and the build log with `console`.
 
-- **Clear on its own** - A message makes sense without reading the code
+- **Clear on its own** - A message makes sense without reading the code, and calls things as their components are called: "schedule" for `Schedule`, not "timetable"
 - **Levels** - `error` for a failed operation, `warn` when something is degraded but continues, `info` for significant changes that help to understand a later failure. Expected failures aren't errors
-- **Changes, not state** - Log when something happens or changes, not the current state on every tick or event
+- **Changes, not state** - Log when something happens, not the current state on every tick or event
 - **Format: "what happened: reason"** - Use a colon only before a reason: `Failed to load the schedule: the server has no folder for it`, but `Opened the schedule`, not `Schedule: opened`. Start failures with `Failed to X`, not `Unable to X`
-- **Actions and events** - Start with the verb for what the code does (`Opened the schedule`) and with the subject for what happens to it (`Slide changed from 1 to 2`)
-- **Tense** - Past for finished actions (`Loaded the schedule`), present participle for running ones (`Loading the schedule`). Describe transitions in plain words: `Slide changed from 1 to 2`, not `Slide: 1 -> 2`
+- **Wording** - Start with the verb for what the code does, in the past tense when finished (`Loaded the schedule`) and as a present participle while running (`Loading the schedule`). Start with the subject for what happens to it, in plain words: `Slide changed from 1 to 2`, not `Slide: 1 -> 2`
 - **Searchable** - Every message has a static phrase, and the same event always gets the same message. Pass the error and noisy data as separate arguments: `console.error('Failed to load the schedule', error)`
-- **Names** - Call things as their components are called: "schedule" for `Schedule`, not "timetable"
 
 ### Where Code Lives
 
@@ -278,6 +277,8 @@ Browser scripts and the build log with `console`.
 
 ### Linters
 
+ESLint and Stylelint check many of the rules above. They also check that `styles.foo` exists in the SCSS module, and that a component uses every class of its own module.
+
 - Fix violations instead of disabling rules. If a rule doesn't fit the project, turn it off in the config with a reason
 - `eslint.config.ts` turns off some accessibility rules for listed files with legacy markup. Remove a file from the list when its markup is fixed, and don't add new ones
 
@@ -285,20 +286,18 @@ Browser scripts and the build log with `console`.
 
 - Put stories next to the component in `<Component>.stories.tsx`. `.storybook/preview.tsx` adds the site's stylesheets
 - Parents set the width, the background and defaults of text. Recreate them with a decorator from `.storybook/decorators.tsx`. They must match the markup of `App.tsx` and `OtherHeader.tsx`
-- `parameters.site.pathname` sets the current path
-- `parameters.site.hasClientScript` runs `src/client.ts` after the component renders, as on the site. The page reloads when such a story closes, because client scripts run once per page
-- Put at most one story with `hasClientScript` in a file, and put it last. Vitest uses one page per file without reloading it, so the client script runs only once
+- `parameters.site.pathname` sets the current path, and `parameters.site.hasClientScript` runs `src/client.ts` after the component renders
+- Put at most one story with `hasClientScript` in a file, and put it last, because the client script runs once per page and Vitest uses one page per file
 - Steps for `play` functions are in `.storybook/play.ts`. `waitUntilShown` also waits until an animation is over and checks that nothing covers the element, so prefer it to `toBeVisible`. `forceHover` shows `:hover` styles, which `userEvent.hover` doesn't
 - Stories of whole pages live next to the view. Add one only for markup or styles that no other story has
 
 ## Testing
 
-Vitest runs two projects from `vitest.config.ts`: `unit` in Node.js and `storybook` in Chromium. `test:stories` needs the browser from `npx playwright install --only-shell chromium`.
-
-- **Unit tests** go next to the source file in `<File>.test.ts(x)`. Tests that need a DOM start with `// @vitest-environment jsdom`. Never put tests into `src/pages/`, because Astro turns every file there into a page
-- **Stories** are tests without extra code: each must render without errors and pass accessibility checks. For behaviour that needs a real browser, such as sizes and animations, add a `play` function. The client script has already run when `play` starts, but wait for anything it delays with `waitFor`
+- **Unit tests** run in Node.js and go next to the source file in `<File>.test.ts(x)`. Tests that need a DOM start with `// @vitest-environment jsdom`. Never put tests into `src/pages/`, because Astro turns every file there into a page
+- **Stories** are tests in Chromium without extra code: each must render without errors and pass accessibility checks. For behaviour that needs a real browser, such as sizes and animations, add a `play` function. The client script has already run when `play` starts, but wait for anything it delays with `waitFor`
 - **Check the users of a component too.** After changing one, look at the stories of the components that use it, not only at its own
 - **Test logic and behaviour**: what visitors or other code can notice, not implementation details
+- **Test interruptions of interactions**: a newer click, a late callback and cleanup, in the class that handles them
 - **Test each decision once**, where it's made. Don't test that React rendered a prop, that a library works or that a constant equals itself. A component that only maps props to markup needs no test file, and coverage is no reason to add one
 - **Mocks are as strict as what they replace.** If the real call rejects unknown input, so does the mock. Otherwise it hides the mistake it should catch. Take the accepted values from the real source where the test can read it
 - **Sample data** that several tests or stories share goes into `<Owner>.fixtures.ts` next to them
@@ -307,7 +306,7 @@ Vitest runs two projects from `vitest.config.ts`: `unit` in Node.js and `storybo
 
 ### Accessibility Checks
 
-Violations fail the test, because a report that fails nothing isn't visible in the console or CI. If legacy markup can't be fixed in the same change, turn off only the broken rule and only in that story:
+Violations fail the test. If legacy markup can't be fixed in the same change, turn off only the broken rule and only in that story:
 
 ```tsx
 parameters: {
@@ -320,9 +319,9 @@ parameters: {
 
 Tests cover only a part of the site. After a change:
 
-1. Run `npm run check:types`, `npm run lint`, `npm test` and `npm run build`. If you touched components, stories or styles, also run `npm run build:storybook`.
+1. Run `npm run verify`. While working, its parts are faster on their own.
 2. Open the affected pages from `npm run serve` in a browser and check the console for new errors.
-3. If the look shouldn't change, run `npm run screenshots:save` before the change and `npm run screenshots:compare` after it. `README.md` explains the details.
+3. If the look shouldn't change, compare screenshots from before and after, as `README.md` explains.
 4. If you touched shared markup, styles or scripts, also check the home page sliders, the schedule popup in the top bar, the accordions on `/entrant/entrance/` and `/business-college/entrance/`, and the active menu items.
 
 ## Git & PR Workflow
@@ -339,10 +338,17 @@ Tests cover only a part of the site. After a change:
 - Focus on **what** changed and **why**. Don't list changed files
 - Don't amend commits that were already pushed, unless asked to
 
+### Pulling Upstream
+
+- Rebase a branch that only you use. Merge the base branch instead when others work on the branch or other pull requests are stacked on it, because a rebase would rewrite commits they have
+- Never rewrite commit `185440e`, neither with a rebase nor with a squash: `.git-blame-ignore-revs` refers to its hash. Merge the pull request that contains it with a merge commit
+
 ### Pull Requests
 
 - Keep them small and focused. Don't mix features with refactoring
-- CI checks types, lints, runs all tests and builds the site and Storybook for every pull request. Merging to `master` deploys to production
+- Title them like commits: `feat(teasers): update teasers`
+- Assign the pull request to whoever requested the work. Request a review only when asked to
+- CI runs the checks of `npm run verify` for every pull request
 - The description is a self-contained, high-level summary:
 
   - **What changed**: the effect on the site, not code mechanics
@@ -351,6 +357,7 @@ Tests cover only a part of the site. After a change:
   - **Testing**: how the change was checked
   - **Scope boundaries**: what's intentionally left out or deferred
   - **Review focus**: parts that need a careful look
+  - **Context links**: related issues, pull requests, documents or designs. Summarize what matters, so nobody has to open them
   - **Visuals**: screenshots for visible changes
 
 - Update the title and description when pushing changes that affect the scope. Read the current description again before editing, so you don't override someone's edits
