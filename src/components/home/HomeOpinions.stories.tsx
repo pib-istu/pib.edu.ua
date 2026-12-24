@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { userEvent } from 'storybook/test'
 
 import { changeAutoplay, NEVER, waitUntilShown } from '../../../.storybook/play'
+import { OPINIONS } from '../opinions'
 import { HomeOpinions } from './HomeOpinions'
 
 const meta = {
@@ -18,9 +19,13 @@ export const Default: Story = {
     changeAutoplay(3_000)
   },
   play: async ({ canvas }) => {
-    const first = canvas.getByText(/^-\sВячеслав Стрюк/)
-    const second = canvas.getByText(/^-\sІщенко Роман Сергійович/)
-    const last = canvas.getByText(/^-\sНечупієнко Єлізавета Володимирівна/)
+    const findAuthor = (position: number) =>
+      canvas.getByText((text) =>
+        text.startsWith(`- ${OPINIONS.at(position)?.name}`),
+      )
+    const first = findAuthor(0)
+    const second = findAuthor(1)
+    const last = findAuthor(-1)
     const next = canvas.getByRole('button', { name: 'Наступний відгук' })
     const previous = canvas.getByRole('button', { name: 'Попередній відгук' })
 
