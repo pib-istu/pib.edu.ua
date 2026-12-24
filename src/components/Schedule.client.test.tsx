@@ -62,6 +62,15 @@ it('fills only the schedule lists, with one request', async () => {
   expect(fetchMock).toHaveBeenCalledOnce()
 })
 
+it('requests nothing on a page without a schedule', async () => {
+  const fetchMock = stubServer(() => Response.json([PDF]))
+
+  document.body.innerHTML = renderToStaticMarkup(<Files files={[]} />)
+  await runClientScript()
+
+  expect(fetchMock).not.toHaveBeenCalled()
+})
+
 it('asks the server for changes instead of trusting a cached list', async () => {
   const fetchMock = stubServer(() => Response.json([PDF]))
 

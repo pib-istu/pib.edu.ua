@@ -68,6 +68,9 @@ const loadSchedule = async (lists: NodeListOf<Element>) => {
   lists.forEach((list) => list.replaceChildren(...files.map(createFileItem)))
 }
 
-loadSchedule(document.querySelectorAll('[data-schedule] ul')).catch((error) =>
-  console.error('Failed to load the schedule', error),
-)
+const lists = document.querySelectorAll('[data-schedule] ul')
+
+if (lists.length > 0)
+  loadSchedule(lists).catch((error) =>
+    console.error('Failed to load the schedule', error),
+  )
