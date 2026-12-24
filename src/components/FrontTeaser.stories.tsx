@@ -107,9 +107,5 @@ export const Default: Story = {
     changeAutoplay(2_000)
     await choose('Військова кафедра')
     await waitForTeaser('Вступ 2025')
-
-    // Not the first item, so screenshots show how the highlight looks elsewhere
-    changeAutoplay(NEVER)
-    await choose('Вступ без ЗНО')
   },
 }

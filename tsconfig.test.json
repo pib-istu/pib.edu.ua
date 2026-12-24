@@ -15,9 +15,5 @@
     "src/legacy.d.ts",
     ".storybook/**/*"
   ],
-  "exclude": [
-    ".storybook/main.ts",
-    ".storybook/ScreenshotsReporter.ts",
-    ".storybook/*.config.ts"
-  ]
+  "exclude": [".storybook/main.ts", ".storybook/*.config.ts"]
 }
