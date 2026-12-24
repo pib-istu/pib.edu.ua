@@ -13,6 +13,14 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 import globals from 'globals'
 import tseslint from 'typescript-eslint'
 
+import { cssModuleClasses } from './eslint/cssModuleClasses.ts'
+
+/** Files that run only in a browser, but share a TypeScript project with files for Node.js */
+const STORYBOOK_BROWSER_FILES = [
+  'src/**/*.{stories,fixtures}.{ts,tsx}',
+  '.storybook/{decorators,play,preview,screenshots,stylesheet}.{ts,tsx}',
+]
+
 export default defineConfig(
   globalIgnores([
     '.astro/',
@@ -24,7 +32,6 @@ export default defineConfig(
 
   {
     languageOptions: {
-      globals: globals.browser,
       parserOptions: { projectService: true },
     },
     linterOptions: {
@@ -72,7 +79,14 @@ export default defineConfig(
   },
 
   {
+    plugins: { pib: { rules: { 'css-module-classes': cssModuleClasses } } },
+    rules: { 'pib/css-module-classes': 'error' },
+  },
+
+  {
     rules: {
+      'func-style': ['error', 'expression'],
+      'no-else-return': ['error', { allowElseIf: false }],
       'padding-line-between-statements': [
         'error',
         { blankLine: 'always', prev: '*', next: 'if' },
@@ -94,12 +108,25 @@ export default defineConfig(
           message:
             "Add `query: '?url'` or `query: '?preview'` to the glob of images. Without it Astro gives objects instead of URLs.",
         },
+        {
+          selector: "JSXOpeningElement[name.name='svg']",
+          message:
+            "Move the graphic to an `.svg` file next to the component: `import icon from './assets/icon.svg?url'`",
+        },
+      ],
+      '@typescript-eslint/consistent-type-assertions': [
+        'error',
+        { assertionStyle: 'never' },
       ],
       '@typescript-eslint/consistent-type-exports': [
         'error',
         { fixMixedExportsWithInlineTypeSpecifier: true },
       ],
       '@typescript-eslint/consistent-type-imports': 'error',
+      '@typescript-eslint/no-floating-promises': [
+        'error',
+        { ignoreVoid: false },
+      ],
       '@typescript-eslint/no-non-null-assertion': 'error',
       // Rest siblings are how an object drops a key: `const { id: _id, ...rest } = obj`
       '@typescript-eslint/no-unused-vars': [
@@ -120,6 +147,65 @@ export default defineConfig(
       '@eslint-react/static-components': 'off',
       '@eslint-react/unsupported-syntax': 'off',
       '@eslint-react/use-memo': 'off',
+    },
+  },
+
+  {
+    files: ['src/**/*.{stories,test}.{ts,tsx}', '.storybook/**'],
+    rules: {
+      '@typescript-eslint/no-floating-promises': 'error',
+    },
+  },
+
+  // Types allow these mistakes, because each TypeScript project covers files of both environments
+  {
+    files: STORYBOOK_BROWSER_FILES,
+    languageOptions: { globals: globals.browser },
+    rules: {
+      'no-undef': 'error',
+      'import-x/no-nodejs-modules': 'error',
+    },
+  },
+  {
+    files: ['src/pages/**/*.ts', 'src/middleware.ts'],
+    languageOptions: { globals: globals.nodeBuiltin },
+    rules: {
+      'no-undef': 'error',
+    },
+  },
+  {
+    files: ['src/pages/**', 'src/middleware.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              regex: '(?:/|\\.)client(?:\\.ts)?$',
+              message:
+                'Scripts for the browser fail here, because pages render in Node.js. Import them in `src/client.ts`.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    files: ['src/components/**'],
+    ignores: ['**/*.{stories,test}.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              regex: '(?:^|/)views/',
+              message:
+                'Views use components, never the reverse. Move what both need into `src/components/`.',
+            },
+          ],
+        },
+      ],
     },
   },
 
