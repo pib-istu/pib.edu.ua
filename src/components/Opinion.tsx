@@ -1,5 +1,6 @@
 import type { FC, HTMLAttributes, ReactNode } from 'react'
 
+import { QuoteMark } from './QuoteMark'
 import styles from './Opinion.module.scss'
 
 interface Props extends HTMLAttributes<HTMLDivElement> {
@@ -33,7 +34,7 @@ export const Opinion: FC<Props> = ({
         <div className={styles.edge} />
         <div className={styles.topRight} />
         <div className={styles.content}>
-          <div className={styles.quote}>“</div>
+          <QuoteMark />
           {children}
         </div>
         <div className={styles.bottomLeft} />
