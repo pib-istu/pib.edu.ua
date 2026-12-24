@@ -12,6 +12,7 @@ import { AdmissionSectionFooter } from '../AdmissionSectionFooter'
 import { AdmissionTerms } from '../AdmissionTerms'
 import styles from '../relatedCourses.module.scss'
 
+/** For graduates of colleges, which the page calls institutions of accreditation levels I–II */
 export const CollegeGraduatesSection: FC = () => {
   return (
     <AdmissionSection id="entrance-item3">

@@ -41,7 +41,7 @@ To work on several branches at the same time, give each its own folder: `git wor
 | Path                            | Purpose                                                                 |
 | ------------------------------- | ----------------------------------------------------------------------- |
 | `src/views/`                    | Pages. The file path is the URL: `views/pib/about.tsx` is `/pib/about/` |
-| `src/components/`               | React components, rendered to HTML at build time                        |
+| `src/components/`               | React components, rendered to HTML at build time, in folders by purpose |
 | `src/components/**/*.client.ts` | Behaviour of components in the browser, loaded through `src/client.ts`  |
 | `src/App.tsx`                   | Header, footer and page frame                                           |
 | `src/**/*.module.scss`          | Styles, next to the components and pages that use them                  |
@@ -62,8 +62,8 @@ Before committing, run `npm run lint:fix` to format the files and `npm run build
 
 ### A page
 
-1. Add a view to `src/views/`. It exports a component by default and a `title` that no other page has. Wrap the content in `WithSidebar` and start it with `PageHeader`, as `src/views/pib/about.tsx` does.
-2. Link it in the menus where it belongs: `Nav.tsx` (top), `NavSide.tsx` (side) and `Footer.tsx` in `src/components/`.
+1. Add a view to `src/views/`. It exports a component by default and a `title` that no other page has. Wrap the content in `PageContent` and start it with `PageHeading`, as `src/views/pib/about.tsx` does.
+2. Link it in the menus where it belongs: `Nav.tsx` (top), `NavSide.tsx` (side) and `Footer.tsx` in `src/components/layout/`.
 
 ### A news item
 
@@ -78,7 +78,7 @@ Before committing, run `npm run lint:fix` to format the files and `npm run build
    Without photos, remove `PHOTOS`, `<NewsPhotos>` and their two imports.
 
 4. Add an `ArticleHeader` with the same `date`, `title` and `href` to the top of `src/views/home/news.tsx`, the archive.
-5. Add it to the top of the list in `src/components/FrontNews.tsx`, the home page, and remove the oldest one there.
+5. Add it to the top of the list in `src/components/home/HomeNews.tsx`, the home page, and remove the oldest one there.
 
 ### An album
 
@@ -87,7 +87,7 @@ Albums are in `src/assets/gallery/`, one folder of originals for each. The build
 1. Put the photos into `src/assets/gallery/<album>/`.
 2. In `src/views/other/gallery/category/`, copy `<album>.tsx` and `<album>.photos.ts` of another album and name both after the folder. In the view, change the import of the list, both titles, the album name and both `base` folders. In the list, change the file names, which set the order of photos.
 3. In `src/views/other/gallery.tsx`, import a cover, `<photo>.jpg?square-preview`, and `PHOTO_NAMES` of the album, and add an `AlbumCard` with them to the top.
-4. To show the album on the home page, replace the photos in `src/components/FrontPhotos.tsx`.
+4. To show the album on the home page, replace the photos in `src/components/home/HomePhotos.tsx`.
 
 To add a photo to an existing album, put it into the folder and add its name to `<album>.photos.ts`. The build fails when the list and the folder differ.
 
@@ -128,7 +128,7 @@ git switch my-branch
 npm run screenshots:compare  # Fails for every story that looks different
 
 # Only one story file, which is faster while you're fixing it
-npm run screenshots:compare -- src/components/Nav.stories.tsx
+npm run screenshots:compare -- src/components/layout/Nav.stories.tsx
 ```
 
 Each story is captured with the window 1440 pixels wide and 980 pixels wide. The second is what phones use, because pages have no viewport tag. Differences are in `.screenshots/changed/`: `*-actual.png` is the new look and `*-diff.png` marks changed pixels. Every run clears them first.

@@ -13,6 +13,7 @@ import { AdmissionTerms } from '../AdmissionTerms'
 
 const CURRENT_YEAR = new Date().getFullYear()
 
+/** For graduates of secondary schools */
 export const SchoolGraduatesSection: FC = () => {
   return (
     <AdmissionSection id="entrance-item1">

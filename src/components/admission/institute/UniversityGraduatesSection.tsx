@@ -10,6 +10,7 @@ import { AdmissionSection } from '../AdmissionSection'
 import { AdmissionSectionFooter } from '../AdmissionSectionFooter'
 import { AdmissionTerms } from '../AdmissionTerms'
 
+/** For graduates of universities, which the page calls institutions of accreditation levels III–IV */
 export const UniversityGraduatesSection: FC = () => {
   return (
     <AdmissionSection id="entrance-item2">
