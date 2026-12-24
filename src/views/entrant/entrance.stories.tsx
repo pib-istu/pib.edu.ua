@@ -59,7 +59,6 @@ export const Default: Story = {
     await userEvent.click(findTrigger(/ІІІ-ІУ рівня акредитації/))
     await waitUntilShown(university)
 
-    // The story ends with both levels open, so screenshots show their active items
     await userEvent.click(findTrigger(/І-ІІ рівня акредитації/))
     await waitUntilShown(college)
     await waitUntilHidden(specialties)
