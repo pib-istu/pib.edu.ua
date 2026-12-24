@@ -12,6 +12,12 @@
 
   &[data-is-started] {
     overflow: hidden;
+
+    // Focus and scripts can still scroll `hidden`, and inactive slides are next to the frame.
+    // Apart from it, because the build drops a repeated property that older browsers need
+    @supports (overflow: clip) {
+      overflow: clip;
+    }
   }
 }
 

@@ -41,6 +41,8 @@ export class Slider {
     )
     frame?.toggleAttribute('data-is-started', true)
 
+    // The pointer can be there before the script starts
+    this.#isHovered = frame?.matches(':hover') ?? false
     frame?.addEventListener('mouseenter', () => {
       this.#isHovered = true
       this.#stop()
@@ -55,7 +57,12 @@ export class Slider {
     root.addEventListener('focusout', () => {
       if (!this.#timer) this.play()
     })
-    this.#reducedMotion.addEventListener('change', () => this.play())
+    this.#reducedMotion.addEventListener('change', () => {
+      if (this.#reducedMotion.matches)
+        this.#animations.forEach((animation) => animation.finish())
+
+      this.play()
+    })
   }
 
   get index() {
@@ -63,7 +70,11 @@ export class Slider {
   }
 
   get isMoving() {
-    return this.#slides.some((slide) => slide.getAnimations().length > 0)
+    return this.#animations.length > 0
+  }
+
+  get #animations() {
+    return this.#slides.flatMap((slide) => slide.getAnimations())
   }
 
   /** A click focuses a button too, but doesn't make its focus visible */
@@ -123,10 +134,12 @@ export class Slider {
   }
 
   #setActive(slide: HTMLElement, isActive: boolean) {
-    // Styles hide the slide by this attribute, because browsers from 2022 don't know `inert`
     slide.toggleAttribute('data-is-inactive', !isActive)
-    // Keeps focus out of a slide that is still moving away
     slide.inert = !isActive
+    // Browsers from 2022 don't know `inert`, and links stay visible for a moment after their slide
+    slide.querySelectorAll('a').forEach((link) => {
+      link.tabIndex = isActive ? 0 : -1
+    })
   }
 
   /** Replaces the previous movement of the slide */
