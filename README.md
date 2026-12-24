@@ -6,12 +6,20 @@ Static website built with [Astro](https://astro.build) and React. Ported from Jo
 
 ## Development
 
-Use the Node version from `.nvmrc`.
+You need the Node.js version from `.nvmrc`, for example with [nvm](https://github.com/nvm-sh/nvm), and Chromium for tests:
 
 ```bash
+nvm install                                  # Installs and selects the version from `.nvmrc`
 npm ci
+npx playwright install --only-shell chromium # Again after Playwright updates
+npm run verify                               # Everything that CI checks. Passes on a fresh copy
+```
+
+Then:
+
+```bash
 npm start            # Development server on http://localhost:3000
-npm run build        # Production build into `dist/`, about 1.3 GB because of photos
+npm run build        # Production build into `dist/`, about 1.4 GB because of photos. Fails on broken links
 npm run serve        # Serve the production build on http://localhost:3000
 npm run check:types  # Check types
 npm run lint         # Check code, styles and formatting
@@ -21,6 +29,12 @@ npm run storybook    # Storybook on http://localhost:6006
 ```
 
 Run `git config blame.ignoreRevsFile .git-blame-ignore-revs` once, so `git blame` skips commits that only change formatting. GitHub does it on its own.
+
+### Several copies at once
+
+To work on several branches at the same time, give each its own folder: `git worktree add ../pib-news my-branch`. Each needs its own `npm ci`, about 0.5 GB, and has its own `dist/` and `.screenshots/`, so delete builds you don't need.
+
+`npm start` takes the next free port on its own. Choose one for Storybook: `npm run storybook -- --port 6007`.
 
 ## Structure
 
@@ -36,20 +50,35 @@ Run `git config blame.ignoreRevsFile .git-blame-ignore-revs` once, so `git blame
 | `src/**/assets/`                | Images and fonts, next to the code that uses them                       |
 | `public/`                       | Files copied to the site as they are                                    |
 
-To add a page, add a file to `src/views/`. It exports a component by default and, optionally, a `title`.
-
-### Photos
-
-Albums of the gallery are in `src/assets/gallery/`, one folder with originals for each. The build makes small previews from them, so don't add resized copies.
-
-- **To add a photo**, put it into the folder of its album and add its name to `src/views/other/gallery/category/<album>.photos.ts`. The list sets the order.
-- **To add an album**, name everything after it: a folder in `src/assets/gallery/`, a view `src/views/other/gallery/category/<album>.tsx` and a list of photos `<album>.photos.ts` next to it. The easiest way is to copy another album. Then add its card to `src/views/other/gallery.tsx`, with a cover imported as `<photo>.jpg?square-preview`.
-
-The build fails when the list of an album and its files differ. Visitors get originals as they are, so remove the location from new photos first.
-
 Type checks know where each file runs: for example, components can't use `document`, and browser scripts can't use Node.js. `AGENTS.md` lists the TypeScript projects.
 
 React runs only during the build, so hooks such as `useEffect` and event handlers do nothing on the site. Put browser behaviour into a `*.client.ts` file next to the component and import it in `src/client.ts`.
+
+## Publishing
+
+Merging to `master` publishes the changes. Nothing reminds you to link a new page, so add it to every list below. The sitemap needs nothing.
+
+### A page
+
+1. Add a view to `src/views/`. It exports a component by default and, optionally, a `title`.
+2. Link it in the menus where it belongs: `Nav.tsx` (top), `NavSide.tsx` (side) and `Footer.tsx` in `src/components/`.
+
+### A news item
+
+1. Copy a view in `src/views/home/news/` and name it `<next number>-news-<date>.tsx`. Its photos go into `assets/<name of the view>/` next to it.
+2. Add it to the top of `src/views/home/news.tsx`, the archive.
+3. Add it to the top of `src/components/FrontNews.tsx`, the home page, and remove the oldest one there.
+
+### An album
+
+Albums are in `src/assets/gallery/`, one folder of originals for each. The build makes small previews from them, so don't add resized copies. Visitors get originals as they are, so remove the location from photos first.
+
+1. Put the photos into `src/assets/gallery/<album>/`.
+2. In `src/views/other/gallery/category/`, copy `<album>.tsx` and `<album>.photos.ts` of another album, name both after the folder, and change the folder and the titles inside. The list sets the order of photos.
+3. Add an `AlbumCard` to the top of `src/views/other/gallery.tsx`, with a cover imported as `<photo>.jpg?square-preview`.
+4. To show the album on the home page, replace the photos in `src/components/FrontPhotos.tsx`.
+
+To add a photo to an existing album, put it into the folder and add its name to `<album>.photos.ts`. The build fails when the list and the folder differ.
 
 ## Storybook
 
@@ -69,11 +98,10 @@ Storybook is only for development and isn't published. `npm run build:storybook`
 Tests run with [Vitest](https://vitest.dev). Stories are tests too: each one is rendered in Chromium, runs its `play` function and is checked for accessibility.
 
 ```bash
-npx playwright install --only-shell chromium # Once, and after Playwright updates
-npm test                                     # Everything
-npm run test:unit                            # Only `*.test.ts(x)`, without a browser
-npm run test:unit:watch                      # The same, again after every change
-npm run test:stories                         # Only stories
+npm test                 # Everything
+npm run test:unit        # Only `*.test.ts(x)`, without a browser
+npm run test:unit:watch  # The same, again after every change
+npm run test:stories     # Only stories
 ```
 
 Tests need no internet: the browser can't reach other hosts.
@@ -83,7 +111,7 @@ Tests need no internet: the browser can't reach other hosts.
 Changes that shouldn't be visible, such as moving styles, can be checked by comparing screenshots of all stories before and after:
 
 ```bash
-git switch master            # Or any other commit to compare with
+git switch --detach <commit> # The last commit before your change
 npm run screenshots:save     # Takes screenshots of all stories
 git switch my-branch
 npm run screenshots:compare  # Fails for every story that looks different
@@ -100,8 +128,8 @@ The comparison also fails when:
 - An image doesn't load
 - The width of the page changes, because phones zoom out to show content that is wider than the page
 
-Both commits need the screenshot commands and the same stories. Compare on one computer, because fonts look different on others. That's why screenshots aren't committed and CI doesn't compare them.
+Both commits need these commands and the same stories, so commit new stories before the change. Run `npm ci` after switching if `package-lock.json` differs. Compare on one computer, because fonts look different on others. That's why screenshots aren't committed and CI doesn't compare them.
 
 ## Deployment
 
-Every push to `master` is built and deployed to production by [GitHub Actions](.github/workflows/build.yaml). Pull requests are only checked, tested and built.
+Every push to `master` is built and deployed to production by [GitHub Actions](.github/workflows/build.yaml). A failed check holds the deploy back. Pull requests are only checked, tested and built.
