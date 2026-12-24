@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import homeStyles from '../views/index.module.scss'
 import FrontNews from './FrontNews'
 
 const meta = {
@@ -7,7 +8,7 @@ const meta = {
   decorators: [
     // As on the home page
     (Story) => (
-      <div id="front_news">
+      <div className={homeStyles.news}>
         <Story />
       </div>
     ),

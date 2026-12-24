@@ -1,0 +1,275 @@
+.main {
+  position: relative;
+  width: 975px;
+  height: 520px;
+  margin: 0 auto;
+}
+
+// Reasons to study here
+// =====================
+
+.promo {
+  position: absolute;
+  top: -65px;
+  left: 15px;
+  width: 945px;
+  height: 244px;
+}
+
+.promoItem {
+  float: left;
+  width: 315px;
+  height: 122px;
+}
+
+.promoLink {
+  display: block;
+  width: 240px;
+  height: 122px;
+  padding-left: 75px;
+  font-size: 17px;
+  color: #cedcef;
+  text-decoration: none;
+  transition-duration: 150ms;
+
+  &:hover {
+    width: 290px;
+    padding-left: 25px;
+  }
+
+  &.quality {
+    background-image: url('./assets/home/promo-1.jpg');
+
+    &:hover,
+    &:focus {
+      background-image: url('./assets/home/promo-1-hover.jpg');
+    }
+  }
+
+  &.diploma {
+    background-image: url('./assets/home/promo-2.jpg');
+
+    &:hover,
+    &:focus {
+      background-image: url('./assets/home/promo-2-hover.jpg');
+    }
+  }
+
+  &.professionalism {
+    background-image: url('./assets/home/promo-3.jpg');
+
+    &:hover,
+    &:focus {
+      background-image: url('./assets/home/promo-3-hover.jpg');
+    }
+  }
+}
+
+.promoTitle {
+  display: block;
+  padding: 25px 0 3px;
+  font-size: 19px;
+  line-height: 18px;
+  color: #f69a0b;
+  text-transform: uppercase;
+}
+
+.promoText {
+  display: block;
+  width: 226px;
+  margin-top: -20px;
+  font-size: 13px;
+  color: #7fa1be;
+}
+
+// Introduction
+// ============
+
+.intro {
+  position: absolute;
+  top: 90px;
+  right: 58px;
+  width: 862px;
+  height: 297px;
+}
+
+.introTitle {
+  padding: 10px 0 5px;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 25px;
+  color: #fbd291;
+  text-align: center;
+}
+
+.introText {
+  padding: 0;
+  margin: 8px;
+  font-size: 15px;
+  line-height: 20px;
+  color: #bed5e9;
+
+  &.motto {
+    padding: 15px 0;
+    font-size: 17px;
+    font-style: italic;
+    font-weight: 700;
+  }
+}
+
+.aboutButton {
+  display: block;
+  float: right;
+  width: 156px;
+  height: 36px;
+  margin-top: 37px;
+  text-indent: -9999px;
+  background-image: url('./assets/home/about-button.png');
+
+  &:hover,
+  &:focus {
+    background-image: url('./assets/home/about-button-hover.png');
+  }
+
+  &:active {
+    background-position: 0 2px;
+  }
+}
+
+// Actions
+// =======
+
+.actions {
+  position: relative;
+  height: 307px;
+  background: url('./assets/home/actions.jpg') center no-repeat;
+}
+
+.actionsWrapper {
+  position: relative;
+  width: 950px;
+  height: 275px;
+  padding-top: 32px;
+  padding-left: 10px;
+  margin: 0 auto;
+}
+
+.action {
+  float: left;
+  width: 312px;
+
+  &.juridicalHelp {
+    width: 311px;
+    padding: 0 5px;
+  }
+}
+
+.actionTitle {
+  padding-bottom: 1px;
+  margin-left: 18px;
+  font-size: 23px;
+  color: #f69a0b;
+  text-decoration: none;
+  border-bottom: 1px dashed #5e502d;
+
+  &:hover,
+  &:focus {
+    color: #fbd291;
+    border-bottom: 0;
+  }
+}
+
+.actionTitleEnd {
+  clear: both;
+}
+
+// Room for the picture, which is a part of the background
+.applyIcon {
+  display: block;
+  float: left;
+  width: 90px;
+  height: 125px;
+  text-indent: -9999px;
+}
+
+.actionText {
+  padding: 0 20px 0 131px;
+  margin: 13px 0 10px;
+  font-size: 14px;
+  line-height: 20px;
+  color: #91abc1;
+
+  .juridicalHelp & {
+    padding-left: 105px;
+  }
+
+  .apply & {
+    padding-left: 93px;
+  }
+}
+
+.actionLink {
+  margin-left: 28px;
+  font-size: 16px;
+  text-decoration: none;
+  border-bottom: 1px dashed #939daa;
+
+  &:hover,
+  &:focus {
+    border-bottom: 0;
+  }
+}
+
+.actionArrow {
+  font-size: 16px;
+}
+
+.actionButton {
+  position: absolute;
+  top: 230px;
+  left: 71px;
+  display: block;
+  width: 185px;
+  height: 42px;
+  text-indent: -9999px;
+  background-image: url('./assets/home/courses-button.png');
+
+  &:hover,
+  &:focus {
+    background-image: url('./assets/home/courses-button-hover.png');
+  }
+
+  &:active {
+    background-position: 0 2px;
+  }
+
+  .juridicalHelp & {
+    left: 388px;
+    background-image: url('./assets/home/juridical-help-button.png');
+
+    &:hover,
+    &:focus {
+      background-image: url('./assets/home/juridical-help-button-hover.png');
+    }
+  }
+
+  .apply & {
+    top: 227px;
+    left: 677px;
+    width: 239px;
+    height: 48px;
+    background-image: url('../assets/buttons/apply.png');
+
+    &:hover,
+    &:focus {
+      background-image: url('../assets/buttons/apply-hover.png');
+    }
+  }
+}
+
+// News and photos
+// ===============
+
+.news {
+  background: url('../assets/backgrounds/bottom-fade.jpg') bottom repeat-x;
+}

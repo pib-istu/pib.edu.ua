@@ -1,8 +1,5 @@
 /* css3 transactions */
 
-#front_action_wrapper a.button,
-#front_info a.button,
-#front_action_wrapper a.button,
 .button-overlay,
 #other_main ul.pib-courses li a,
 #phocagallery-categories-detail ul li {
@@ -16,23 +13,6 @@
 	-o-transition-timing-function: ease-in-out;
 
 	transition-duration: 120ms;
-	transition-timing-function: ease-in-out;
-}
-
-
-ul.front_promo a {
-
-
-	-webkit-transition-duration: 150ms;
-	-webkit-transition-timing-function: ease-in-out;
-
-	-moz-transition-duration: 150ms;
-	-moz-transition-timing-function: ease-in-out;
-
-	-o-transition-duration: 150ms;
-	-o-transition-timing-function: ease-in-out;
-
-	transition-duration: 150ms;
 	transition-timing-function: ease-in-out;
 }
 
@@ -193,77 +173,6 @@ table tr.first, table td.first {
 table tr.second, table td.second {
 	background: url(../img/bg-overlay-24.jpg);
 }
-
-.opinions {
-	padding-right:13px;
-	background-image: url(../img/front_op_bg_arrow.jpg);
-	background-repeat: no-repeat;
-	background-position: right 32px;
-	overflow: auto;
-	margin-top: 4px;
-}
-.opinions_photo {
-	float: right;
-	width: 149px;
-	height: 199px;
-	padding: 4px;
-	margin-left: 16px;
-	background-image: url(../img/front_op_photo_shadow.jpg);
-	background-repeat: no-repeat;
-}
-.opinions_author {
-	padding-top: 12px;
-	line-height: 15px;
-	float: right;
-	margin-right: 21px;
-}
-.opinions_wrapper {
-	position: relative;
-}
-.opinions_tl, .opinions_tr, .opinions_bl, .opinions_br {
-	width: 10px;
-	height: 10px;
-	background-repeat: no-repeat;
-}
-.opinions_tl {
-	float: left;
-	background-image: url(../img/front_op_bg_tl.jpg);
-}
-.opinions_tr {
-	position: absolute;
-	right: 0px;
-	top: 0px;
-	background-image: url(../img/front_op_bg_tr.jpg);
-}
-.opinions_bl {
-	float: left;
-	background-image: url(../img/front_op_bg_bl.jpg);
-}
-.opinions_br {
-	position: absolute;
-	right: 0px;
-	bottom: 0px;
-	background-image: url(../img/front_op_bg_br.jpg);
-}
-.opinions_tbg, .opinions_bbg {
-	margin: 0 10px 0 10px;
-	height: 10px;
-	background-image: url(../img/front_op_bg.jpg);
-}
-.opinions_content {
-	background-image: url(../img/front_op_bg.jpg);
-	padding: 3px 14px 0px 8px;
-	/* height: 136px; */
-	overflow: hidden;
-}
-.opinions_content p {
-	padding-left: 5px;
-	padding-bottom: 11px;
-	color: #e9f0f5;
-	font-style: italic;
-	font-size: 16px;
-	line-height: 18px;
-}
 .opinions_quote {
 	float: left;
 	width: 51px;
@@ -272,11 +181,6 @@ table tr.second, table td.second {
 	line-height: 105px;
 	color: #2c609c;
 	overflow: hidden;
-}
-#front_news_wrapper .vline {
-	float:left;
-	width: 5px;
-	height: 213px;
 }
 
 .img_float_left {

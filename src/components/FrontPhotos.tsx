@@ -8,18 +8,19 @@ import photo0048Large from '../assets/gallery/32-news-2016-06-07/large/DSC_0048.
 import photo0048Small from '../assets/gallery/32-news-2016-06-07/small/DSC_0048.JPG?url'
 import photo0057Large from '../assets/gallery/32-news-2016-06-07/large/DSC_0057.JPG?url'
 import photo0057Small from '../assets/gallery/32-news-2016-06-07/small/DSC_0057.JPG?url'
+import styles from './FrontPhotos.module.scss'
 
 export default () => {
   return (
-    <div id="front_photo_wrapper">
-      <div className="header">
+    <div className={styles.root}>
+      <div className={styles.header}>
         Останні фото:
         <br />
-        <a className="link" href="/other/gallery">
+        <a className={styles.link} href="/other/gallery">
           фотоархів
         </a>
       </div>
-      <div className="mosaic" style={{ float: 'left', width: '121px' }}>
+      <div className={styles.photo}>
         <a
           className="shadowbox-button-rim"
           title="Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016"
@@ -34,7 +35,7 @@ export default () => {
           />
         </a>
       </div>
-      <div className="mosaic" style={{ float: 'left', width: '121px' }}>
+      <div className={styles.photo}>
         <a
           className="shadowbox-button-rim"
           title="Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016"
@@ -49,7 +50,7 @@ export default () => {
           />
         </a>
       </div>
-      <div className="mosaic" style={{ float: 'left', width: '121px' }}>
+      <div className={styles.photo}>
         <a
           className="shadowbox-button-rim"
           title="Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016"
@@ -64,7 +65,7 @@ export default () => {
           />
         </a>
       </div>
-      <div className="mosaic" style={{ float: 'left', width: '121px' }}>
+      <div className={styles.photo}>
         <a
           className="shadowbox-button-rim"
           title="Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016"
@@ -79,7 +80,7 @@ export default () => {
           />
         </a>
       </div>
-      <div className="mosaic" style={{ float: 'left', width: '121px' }}>
+      <div className={styles.photo}>
         <a
           className="shadowbox-button-rim"
           title="Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016"
