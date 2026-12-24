@@ -1,6 +1,6 @@
 import { HighlightLink } from 'components/HighlightLink'
 import { ArticleHeader } from 'components/ArticleHeader'
-import { WithSidebar } from 'components/WithSidebar'
+import { WithSidebar } from 'components/layout/WithSidebar'
 
 export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Пробне ЗНО-2020'
 

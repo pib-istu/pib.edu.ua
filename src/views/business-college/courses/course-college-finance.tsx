@@ -1,7 +1,7 @@
-import { Course } from 'components/Course'
+import { Course } from 'components/courses/Course'
 import { PageHeader } from 'components/PageHeader'
 import { SectionHeading } from 'components/SectionHeading'
-import { WithSidebar } from 'components/WithSidebar'
+import { WithSidebar } from 'components/layout/WithSidebar'
 import illustration from '../../assets/courses/finance.jpg?url'
 
 export const title =

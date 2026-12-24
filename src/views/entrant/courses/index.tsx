@@ -1,7 +1,7 @@
 import { PageHeader } from 'components/PageHeader'
-import { WithSidebar } from 'components/WithSidebar'
-import ReadyBanner2 from 'components/ReadyBanner2'
-import Courses from 'components/Courses'
+import { WithSidebar } from 'components/layout/WithSidebar'
+import ReadyBanner2 from 'components/courses/ReadyBanner2'
+import Courses from 'components/courses/Courses'
 import ReadyBanner from 'components/ReadyBanner'
 
 export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Спеціальності'

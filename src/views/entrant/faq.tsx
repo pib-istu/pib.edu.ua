@@ -1,7 +1,7 @@
 import type { FC, PropsWithChildren } from 'react'
 
 import { PageHeader } from 'components/PageHeader'
-import { WithSidebar } from 'components/WithSidebar'
+import { WithSidebar } from 'components/layout/WithSidebar'
 import styles from './faq.module.scss'
 
 export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Часто запитують'

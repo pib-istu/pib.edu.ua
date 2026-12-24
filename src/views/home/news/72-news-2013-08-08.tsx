@@ -1,6 +1,6 @@
 import { ArticleHeader } from 'components/ArticleHeader'
 import { NewsPhotos } from 'components/gallery/NewsPhotos'
-import { WithSidebar } from 'components/WithSidebar'
+import { WithSidebar } from 'components/layout/WithSidebar'
 import { PHOTOS } from '../../other/gallery/category/29-news-2013-08-08'
 
 export const title =

@@ -1,6 +1,6 @@
 import { ArticleHeader } from 'components/ArticleHeader'
 import { findPhotos } from 'components/gallery/Album.helpers'
-import { WithSidebar } from 'components/WithSidebar'
+import { WithSidebar } from 'components/layout/WithSidebar'
 
 export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Акредитація спеціальності «Розробка програмного забезпечення»'

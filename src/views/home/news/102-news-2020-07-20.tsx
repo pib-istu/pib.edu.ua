@@ -1,7 +1,7 @@
 import { ArticleHeader } from 'components/ArticleHeader'
 import { findPhotos } from 'components/gallery/Album.helpers'
 import { NewsPhotos } from 'components/gallery/NewsPhotos'
-import { WithSidebar } from 'components/WithSidebar'
+import { WithSidebar } from 'components/layout/WithSidebar'
 
 export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Похід в Музей військових конфліктів'

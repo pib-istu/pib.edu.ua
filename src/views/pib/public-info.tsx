@@ -1,5 +1,5 @@
 import { PageHeader } from 'components/PageHeader'
-import { WithSidebar } from 'components/WithSidebar'
+import { WithSidebar } from 'components/layout/WithSidebar'
 import { type FileItem, Files } from 'components/Files'
 
 export const title =

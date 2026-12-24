@@ -1,6 +1,6 @@
 import { PageHeader } from 'components/PageHeader'
-import { WithSidebar } from 'components/WithSidebar'
-import { PersonCards } from 'components/other/PersonCards'
+import { WithSidebar } from 'components/layout/WithSidebar'
+import { PersonCards } from 'components/PersonCards'
 
 export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Офіс студентського омбудсмена'

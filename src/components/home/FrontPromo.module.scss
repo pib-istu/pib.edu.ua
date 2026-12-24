@@ -1,0 +1,134 @@
+@use '../../surface';
+
+.root {
+  position: absolute;
+  top: -65px;
+  left: 15px;
+  width: 945px;
+  height: 244px;
+}
+
+.promoItem {
+  float: left;
+  width: 315px;
+  height: 122px;
+}
+
+.promoLink {
+  position: relative;
+  isolation: isolate;
+
+  display: block;
+  width: 240px;
+  height: 122px;
+  padding-left: 75px;
+  font-size: 17px;
+  color: #cedcef;
+  text-decoration: none;
+
+  // Fade the icon and the chevron on the same curve as the sliding text.
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 150ms ease-in-out;
+  }
+
+  &:hover:not(:disabled)::before,
+  &:hover:not(:disabled)::after,
+  &:focus::before,
+  &:focus::after {
+    opacity: 1;
+  }
+
+  &::before {
+    inset: 0;
+    background:
+      surface.$double-grain,
+      surface.diamonds(183.5, 15.5, rgb(0 3 12 / 39%)),
+      linear-gradient(
+        #081220 1px,
+        #2058bf 1px 2px,
+        transparent 2px,
+        transparent calc(100% - 1px),
+        #11295c 0
+      ),
+      linear-gradient(#1f60bc, #13387c 16%, #0b295d 45%, #0e2456 69%, #122a56)
+        left / 1px 100% no-repeat,
+      linear-gradient(#265195, #173a7e 33%, #0e2c5e 65%, #122e60) right / 1px
+        100% no-repeat,
+      linear-gradient(to left, rgb(31 84 166 / 20%), transparent 26%),
+      linear-gradient(to right, rgb(18 42 79 / 24%), transparent 26%),
+      linear-gradient(
+        #12294f,
+        #0e2246 18%,
+        #0b1b3b 33%,
+        #081633 50%,
+        #08142d 68%,
+        #08152f 82%,
+        #0a1730
+      );
+    background-blend-mode:
+      overlay, soft-light, normal, normal, normal, normal, normal, normal,
+      normal, normal;
+  }
+
+  // Leave each dotted separator visible. Only the two outside edges have a shadow.
+  &.quality::before {
+    right: 1px;
+    border-left: 1px solid #091523;
+  }
+
+  &.professionalism::before {
+    left: 1px;
+    border-right: 1px solid #091523;
+  }
+
+  &::after {
+    right: 22px;
+    top: 43px;
+    width: 24px;
+    height: 33px;
+    background: url('./assets/FrontPromo/chevrons.svg') no-repeat;
+  }
+
+  &.quality {
+    background-image: url('./assets/FrontPromo/promo-1.jpg');
+  }
+
+  &.diploma {
+    background-image: url('./assets/FrontPromo/promo-2.jpg');
+  }
+
+  &.professionalism {
+    background-image: url('./assets/FrontPromo/promo-3.jpg');
+  }
+}
+
+.promoTitle,
+.promoText {
+  transition: transform 150ms ease-in-out;
+
+  .promoLink:hover:not(:disabled) & {
+    transform: translateX(-50px);
+  }
+}
+
+.promoTitle {
+  display: block;
+  padding: 25px 0 3px;
+  font-size: 19px;
+  line-height: 18px;
+  color: #f69a0b;
+  text-transform: uppercase;
+}
+
+.promoText {
+  display: block;
+  width: 226px;
+  margin-top: -20px;
+  font-size: 13px;
+  color: #7fa1be;
+}

@@ -1,0 +1,96 @@
+// Table of courses that entrants with a diploma can continue
+
+.intro {
+  padding-top: 20px;
+}
+
+.header {
+  height: 60px;
+  font-weight: 700;
+  color: #578ec7;
+  text-align: center;
+  vertical-align: middle;
+  background-image: url('../../assets/backgrounds/overlay-63.jpg');
+}
+
+.headerCell {
+  padding: 15px 10px;
+  font-family: 'Trebuchet MS', Arial, Helvetica, sans-serif;
+  font-size: 12px;
+
+  &:first-child {
+    border-top-left-radius: 5px;
+    border-bottom-left-radius: 5px;
+  }
+
+  &:last-child {
+    border-top-right-radius: 5px;
+  }
+}
+
+.studyForms {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.spacer {
+  height: 30px;
+}
+
+.course {
+  width: 50%;
+  padding: 5px 10px 5px 12px;
+  font-size: 14px;
+  color: #f69a0b;
+  vertical-align: top;
+  background-image: url('../../assets/backgrounds/overlay-24.jpg');
+
+  &.isFirst {
+    padding-top: 12px;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+  }
+
+  &.isLast {
+    padding-bottom: 12px;
+    border-bottom-right-radius: 5px;
+    border-bottom-left-radius: 5px;
+  }
+}
+
+.arrow {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    margin-block: auto;
+    width: 15px;
+    height: 30px;
+    background: url('../../assets/backgrounds/overlay-37.jpg');
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+}
+
+.nextCourse {
+  width: 50%;
+  padding-left: 10px;
+  color: #f69a0b;
+  vertical-align: middle;
+}
+
+.code {
+  color: #60481a;
+}
+
+.footnote {
+  padding: 15px 20px 0;
+  font-size: 14px;
+  font-style: italic;
+}
+
+.after {
+  padding: 20px 0;
+}

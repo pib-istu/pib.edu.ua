@@ -1,5 +1,5 @@
 import { PageHeader } from 'components/PageHeader'
-import { WithSidebar } from 'components/WithSidebar'
+import { WithSidebar } from 'components/layout/WithSidebar'
 import Schedule from 'components/Schedule'
 
 export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Розклад занять'

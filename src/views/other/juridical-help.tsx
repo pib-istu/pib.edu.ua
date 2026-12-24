@@ -1,6 +1,6 @@
 import { PageHeader } from 'components/PageHeader'
 import { SectionHeading } from 'components/SectionHeading'
-import { WithSidebar } from 'components/WithSidebar'
+import { WithSidebar } from 'components/layout/WithSidebar'
 import styles from './juridical-help.module.scss'
 
 export const title =

@@ -1,0 +1,94 @@
+import type { FC } from 'react'
+
+import {
+  DocumentList,
+  EntranceDocuments,
+  HealthExemption,
+  PersonalDocumentsNote,
+} from '../EntranceDocuments'
+import { EntranceExemptions } from '../EntranceExemptions'
+import { EntranceSection } from '../EntranceSection'
+import { EntranceSectionFooter } from '../EntranceSectionFooter'
+import { EntranceTerms } from '../EntranceTerms'
+
+const CURRENT_YEAR = new Date().getFullYear()
+
+export const EntranceSection1: FC = () => {
+  return (
+    <EntranceSection id="entrance-item1">
+      <EntranceTerms>
+        <p>
+          Особи, які здобули повну загальну середню освіту і бажають вступити до
+          ПІБ МНТУ:
+        </p>
+
+        <div className="center">
+          <p>
+            <span className="bold">
+              подають документи, що підтверджують їх право брати участь у
+              конкурсі за результатами зовнішнього незалежного оцінювання
+            </span>
+          </p>
+        </div>
+        <div className="center">
+          <p>
+            <span className="italic">або</span>
+          </p>
+        </div>
+        <div className="center">
+          {' '}
+          <p>
+            <span className="bold">
+              поступають за результатами вступних іспитів з конкурсних предметів
+              в МНТУ
+            </span>
+          </p>
+        </div>
+        <div className="center">
+          <p>
+            <span className="italic">за власним вибором</span>.
+          </p>
+        </div>
+
+        <p style={{ paddingTop: '15px' }}>
+          Вступники мають право подавати сертифікат зовнішнього незалежного
+          оцінювання, виданий у <span className="bold">{CURRENT_YEAR}</span>{' '}
+          році.
+        </p>
+        <p>
+          Звертаємо Вашу увагу на те, що законодавством України певним
+          категоріям громадян надано право на{' '}
+          <span className="bold italic">зарахування поза конкурсом</span>.
+        </p>
+
+        <EntranceExemptions id="entrance-comp" />
+      </EntranceTerms>
+
+      <EntranceDocuments>
+        <DocumentList>
+          <li>
+            Заяву на ім'я ректора із зазначенням обраної спеціальності та форми
+            навчання
+            <br />
+            &nbsp;&nbsp;&nbsp;&nbsp;
+            <span className="italic">
+              (заповнюється безпосередньо в приймальній комісії)
+            </span>
+          </li>
+          <li>6 фотокарток 3х4</li>
+          <li>Паспорт (дві копії 1, 2, 11 стор.)</li>
+          <li>Ідентифікаційний номер (дві копії)</li>
+          <li>Копію військового квитка (приписного свідоцтва)</li>
+          <li>Документ про освіту з додатком (оригінал та копія)</li>
+          <li>Сертифікат Українського центру оцінювання якості освіти</li>
+        </DocumentList>
+
+        <PersonalDocumentsNote />
+
+        <HealthExemption />
+      </EntranceDocuments>
+
+      <EntranceSectionFooter />
+    </EntranceSection>
+  )
+}

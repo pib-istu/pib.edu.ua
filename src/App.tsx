@@ -1,8 +1,8 @@
 import type { ComponentType, FC } from 'react'
 
-import FrontHeader from 'components/FrontHeader'
-import OtherHeader from 'components/OtherHeader'
-import Footer from 'components/Footer'
+import FrontHeader from 'components/layout/FrontHeader'
+import OtherHeader from 'components/layout/OtherHeader'
+import Footer from 'components/layout/Footer'
 import { PathnameContext } from './PathnameContext'
 import styles from './App.module.scss'
 

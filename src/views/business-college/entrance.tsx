@@ -1,21 +1,21 @@
 import {
   EntranceChoice,
   EntranceChoices,
-} from 'components/entrant/entrance/EntranceChoices'
-import { EntranceDetails } from 'components/entrant/entrance/EntranceDetails'
+} from 'components/admission/EntranceChoices'
+import { EntranceDetails } from 'components/admission/EntranceDetails'
 import {
   EntranceDocuments,
   HealthExemption,
   PersonalDocumentsNote,
-} from 'components/entrant/entrance/EntranceDocuments'
-import { EntranceIntro } from 'components/entrant/entrance/EntranceIntro'
-import { EntranceSection } from 'components/entrant/entrance/EntranceSection'
-import { EntranceSectionFooter } from 'components/entrant/entrance/EntranceSectionFooter'
-import { EntranceStepHeader } from 'components/entrant/entrance/EntranceStep'
-import { EntranceTerms } from 'components/entrant/entrance/EntranceTerms'
-import relatedCourses from 'components/entrant/entrance/relatedCourses.module.scss'
+} from 'components/admission/EntranceDocuments'
+import { EntranceIntro } from 'components/admission/EntranceIntro'
+import { EntranceSection } from 'components/admission/EntranceSection'
+import { EntranceSectionFooter } from 'components/admission/EntranceSectionFooter'
+import { EntranceStepHeader } from 'components/admission/EntranceStep'
+import { EntranceTerms } from 'components/admission/EntranceTerms'
+import relatedCourses from 'components/admission/relatedCourses.module.scss'
 import { PageHeader } from 'components/PageHeader'
-import { WithSidebar } from 'components/WithSidebar'
+import { WithSidebar } from 'components/layout/WithSidebar'
 import styles from './entrance.module.scss'
 
 export const title =

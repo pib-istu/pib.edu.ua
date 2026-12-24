@@ -1,7 +1,7 @@
 import type { FC } from 'react'
 
 import { PageHeader } from '../PageHeader'
-import { WithSidebar } from '../WithSidebar'
+import { WithSidebar } from '../layout/WithSidebar'
 import type { Photo as PhotoUrls } from './Album.helpers'
 import styles from './Album.module.scss'
 import { Photo } from './Photo'

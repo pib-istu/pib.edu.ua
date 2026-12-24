@@ -1,5 +1,5 @@
 import { PageHeader } from 'components/PageHeader'
-import { WithSidebar } from 'components/WithSidebar'
+import { WithSidebar } from 'components/layout/WithSidebar'
 import ReadyBanner from 'components/ReadyBanner'
 import studentsPhoto from './assets/military/students.jpg?url'
 import lozaPhoto from './assets/military/loza.jpg?url'

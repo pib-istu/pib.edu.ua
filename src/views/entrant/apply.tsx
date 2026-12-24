@@ -1,6 +1,6 @@
 import { HighlightLink } from 'components/HighlightLink'
 import { PageHeader } from 'components/PageHeader'
-import { WithSidebar } from 'components/WithSidebar'
+import { WithSidebar } from 'components/layout/WithSidebar'
 
 export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Подати заявку на вступ'

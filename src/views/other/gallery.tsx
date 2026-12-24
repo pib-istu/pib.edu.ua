@@ -1,6 +1,6 @@
 import { AlbumCard } from 'components/gallery/AlbumCard'
 import { PageHeader } from 'components/PageHeader'
-import { WithSidebar } from 'components/WithSidebar'
+import { WithSidebar } from 'components/layout/WithSidebar'
 import album20160607Cover from '../../assets/gallery/32-news-2016-06-07/DSC_0001.JPG?square-preview'
 import album20160519Cover from '../../assets/gallery/31-news-2016-05-19/img_9645.jpg?square-preview'
 import album20130902Cover from '../../assets/gallery/30-news-2013-09-02/img_3524.jpg?square-preview'

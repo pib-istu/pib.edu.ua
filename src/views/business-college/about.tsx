@@ -1,8 +1,8 @@
-import { CourseLink, CourseList } from 'components/CourseList'
-import { CoursesSection } from 'components/CoursesSection'
+import { CourseLink, CourseList } from 'components/courses/CourseList'
+import { CoursesSection } from 'components/courses/CoursesSection'
 import { PageHeader } from 'components/PageHeader'
 import ReadyBanner from 'components/ReadyBanner'
-import { WithSidebar } from 'components/WithSidebar'
+import { WithSidebar } from 'components/layout/WithSidebar'
 import styles from './about.module.scss'
 
 export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Бізнес-коледж'

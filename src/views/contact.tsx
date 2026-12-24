@@ -1,5 +1,5 @@
 import { PageHeader } from 'components/PageHeader'
-import { WithSidebar } from 'components/WithSidebar'
+import { WithSidebar } from 'components/layout/WithSidebar'
 import rectorPhoto from './assets/contact/rector.jpg?url'
 import styles from './contact.module.scss'
 

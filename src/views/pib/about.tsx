@@ -1,5 +1,5 @@
 import { PageHeader } from 'components/PageHeader'
-import { WithSidebar } from 'components/WithSidebar'
+import { WithSidebar } from 'components/layout/WithSidebar'
 import ReadyBanner from 'components/ReadyBanner'
 import styles from './about.module.scss'
 

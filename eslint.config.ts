@@ -215,7 +215,7 @@ export default defineConfig(
   {
     // Links to `#` and links without `href`
     // @todo Remove files from the list once their legacy markup is replaced
-    files: ['src/components/{Nav,NavSide}.tsx'],
+    files: ['src/components/layout/{Nav,NavSide}.tsx'],
     rules: {
       'jsx-a11y-x/anchor-is-valid': 'off',
     },

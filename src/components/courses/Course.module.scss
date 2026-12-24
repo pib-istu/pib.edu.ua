@@ -1,0 +1,63 @@
+@mixin box {
+  overflow: auto;
+  background-image: url('../../assets/backgrounds/overlay-24.jpg');
+  border-radius: 5px;
+}
+
+.root {
+  padding-bottom: 30px;
+  overflow: auto;
+}
+
+.field {
+  @include box;
+
+  margin-bottom: 15px;
+}
+
+.label {
+  float: left;
+  width: 114px;
+  padding: 12px 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #3e6087;
+  text-align: center;
+}
+
+.name {
+  float: left;
+  width: 516px;
+  padding: 12px 10px;
+  font-size: 17px;
+  color: #8dc4ff;
+  text-align: center;
+  background-image: url('../../assets/backgrounds/overlay-63.jpg');
+}
+
+.picture {
+  @include box;
+
+  margin: 10px 40px 15px;
+}
+
+.pictureWrapper {
+  display: flex;
+  align-content: center;
+  align-items: center;
+  justify-content: center;
+  max-height: 200px;
+  padding: 30px;
+}
+
+.image {
+  max-height: 200px;
+}
+
+.headerEnd {
+  clear: both;
+
+  + p {
+    padding-top: 11px;
+  }
+}

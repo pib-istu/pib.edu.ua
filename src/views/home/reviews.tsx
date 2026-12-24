@@ -1,6 +1,6 @@
 import { PageHeader } from 'components/PageHeader'
 import { Opinion } from 'components/Opinion'
-import { WithSidebar } from 'components/WithSidebar'
+import { WithSidebar } from 'components/layout/WithSidebar'
 import strukPhoto from '../../assets/opinions/V-Struk.jpg?url'
 import shenkoPhoto from '../../assets/opinions/R-S-Shenko.jpg?url'
 import lavkaPhoto from '../../assets/opinions/I-Lavka.jpg?url'

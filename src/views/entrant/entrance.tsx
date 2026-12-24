@@ -2,13 +2,13 @@ import { PageHeader } from 'components/PageHeader'
 import {
   EntranceChoice,
   EntranceChoices,
-} from 'components/entrant/entrance/EntranceChoices'
-import { EntranceIntro } from 'components/entrant/entrance/EntranceIntro'
-import { EntranceStepHeader } from 'components/entrant/entrance/EntranceStep'
-import { EntranceSection1 } from 'components/entrant/entrance/EntranceSection1'
-import { EntranceSection2 } from 'components/entrant/entrance/EntranceSection2'
-import { EntranceSection3 } from 'components/entrant/entrance/EntranceSection3'
-import { WithSidebar } from 'components/WithSidebar'
+} from 'components/admission/EntranceChoices'
+import { EntranceIntro } from 'components/admission/EntranceIntro'
+import { EntranceStepHeader } from 'components/admission/EntranceStep'
+import { EntranceSection1 } from 'components/admission/institute/EntranceSection1'
+import { EntranceSection2 } from 'components/admission/institute/EntranceSection2'
+import { EntranceSection3 } from 'components/admission/institute/EntranceSection3'
+import { WithSidebar } from 'components/layout/WithSidebar'
 
 export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Вступ до ПІБ МНТУ'

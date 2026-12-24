@@ -1,8 +1,8 @@
 import { ColumnList } from 'components/ColumnList'
-import { Course } from 'components/Course'
+import { Course } from 'components/courses/Course'
 import { PageHeader } from 'components/PageHeader'
 import { SectionHeading } from 'components/SectionHeading'
-import { WithSidebar } from 'components/WithSidebar'
+import { WithSidebar } from 'components/layout/WithSidebar'
 import illustration from '../../assets/courses/accountancy.jpg?url'
 
 export const title =

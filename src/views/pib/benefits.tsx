@@ -1,7 +1,7 @@
 import type { FC, PropsWithChildren } from 'react'
 
 import { PageHeader } from 'components/PageHeader'
-import { WithSidebar } from 'components/WithSidebar'
+import { WithSidebar } from 'components/layout/WithSidebar'
 import { QuoteMark } from 'components/QuoteMark'
 import ReadyBanner from 'components/ReadyBanner'
 import styles from './benefits.module.scss'

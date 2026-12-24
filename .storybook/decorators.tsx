@@ -3,8 +3,8 @@
 import type { Decorator } from '@storybook/react-vite'
 
 import pageStyles from '../src/App.module.scss'
-import headerStyles from '../src/components/OtherHeader.module.scss'
-import { WithSidebar } from '../src/components/WithSidebar'
+import headerStyles from '../src/components/layout/OtherHeader.module.scss'
+import { WithSidebar } from '../src/components/layout/WithSidebar'
 
 /** Header of every page except the home page */
 export const withHeader: Decorator = (Story) => (
