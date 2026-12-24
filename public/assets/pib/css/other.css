@@ -167,20 +167,6 @@
 			padding-bottom: 20px;
 		}
 
-		   /* Button-apply styling */
-
-a.button-apply {
-	width: 239px;
-	height: 48px;
-	background: url(../img/b/front_action_button_3.png);
-}
-	a.button-apply:hover, a.button-apply:focus {
-		background: url(../img/b/h/front_action_button_3.png) no-repeat;
-	}
-	a.button-apply:active {
-		background-position: 0px 2px;
-	}
-
 #other_main #ready-apply {
 	padding: 23px 0 30px 77px;
 	margin: 51px 0 41px;

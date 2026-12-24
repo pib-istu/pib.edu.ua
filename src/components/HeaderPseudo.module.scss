@@ -1,0 +1,81 @@
+.schedule {
+  text-decoration: none;
+  text-transform: uppercase;
+  font:
+    700 12px / 1 'PT Sans',
+    sans-serif;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  --light: rgb(255 14 29 / 56%);
+  --edge: #740916;
+  --fill: linear-gradient(
+    #44060e,
+    #39050a 50%,
+    #45050c 80%,
+    #52060e 94%,
+    #850917
+  );
+
+  letter-spacing: 0.1px;
+  white-space: nowrap;
+  width: 121px;
+  height: 23px;
+  padding-inline: 13px 8px;
+  margin-left: 8px;
+  color: #e4e4e4;
+  -webkit-font-smoothing: antialiased;
+  border: 1px solid #14253d;
+  border-top: 0;
+  border-radius: 0 0 4px 4px;
+  background:
+    radial-gradient(
+      ellipse 42px 15px at left bottom,
+      var(--light),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 42px 15px at right bottom,
+      var(--light),
+      transparent
+    ),
+    linear-gradient(
+      to right,
+      var(--edge),
+      transparent 10%,
+      transparent 90%,
+      var(--edge)
+    ),
+    var(--fill);
+  box-shadow: 0 2px 3px rgb(0 0 0 / 32%);
+
+  &::after {
+    content: '';
+    flex: none;
+    width: 14px;
+    height: 15px;
+    margin-top: -3px;
+    background: url('./calendar.svg') no-repeat;
+    filter: drop-shadow(0 0 2px #140103);
+  }
+
+  .schedule:hover:not(:disabled) &,
+  .schedule:focus & {
+    --light: rgb(255 14 29 / 75%);
+    --edge: #9b0d17;
+    --fill: linear-gradient(
+      #4b060e,
+      #390409 55%,
+      #45050a 80%,
+      #6a070e 94%,
+      #cb0a15
+    );
+
+    color: #fff;
+    padding-top: 2px;
+  }
+}

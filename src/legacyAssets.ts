@@ -3,10 +3,10 @@
 export const LEGACY_STYLESHEETS = [
   '/modules/mod_icemegamenu/themes/css3/css/css3_icemegamenu.css',
   '/assets/pib/css/base.css?v8',
-  '/assets/pib/css/other.css?v7',
+  '/assets/pib/css/other.css?v8',
   '/assets/pib/css/joomla.css',
   '/assets/pib/css/ptsans.css',
-  '/assets/pib/css/main.css',
+  '/assets/pib/css/main.css?v1',
 ]
 
 /** MooTools owns `$`, so jQuery has to load after it and give `$` back with `noConflict` */

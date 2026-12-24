@@ -1,3 +1,4 @@
+import { ApplyLink } from 'components/ActionLink'
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Вступ до коледжу"
 
 import { WithSidebar } from 'components/WithSidebar'
@@ -198,9 +199,7 @@ export default () => {
             </div>
           </li>
           <li className="entrance-apply">
-            <a href="/entrant/apply" className="button-apply block indent">
-              Подати заявку на вступ
-            </a>
+            <ApplyLink />
             <p className="center">
               або зателефонуйте до приймальної комісії за номером
               <br />
@@ -350,9 +349,7 @@ export default () => {
             </div>
           </li>
           <li className="entrance-apply">
-            <a href="/entrant/apply" className="button-apply block indent">
-              Подати заявку на вступ
-            </a>
+            <ApplyLink />
             <p className="center">
               або зателефонуйте до приймальної комісії за номером
               <br />
@@ -953,9 +950,7 @@ export default () => {
             </div>
           </li>
           <li className="entrance-apply">
-            <a href="/entrant/apply" className="button-apply block indent">
-              Подати заявку на вступ
-            </a>
+            <ApplyLink />
             <p className="center">
               або зателефонуйте до приймальної комісії за номером
               <br />

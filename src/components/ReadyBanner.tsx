@@ -1,3 +1,4 @@
+import { ApplyLink } from 'components/ActionLink'
 export default () => {
   return (
     <div className="custom">
@@ -8,9 +9,7 @@ export default () => {
           Подай заявку на вступ!
         </div>
         <div className="apply float-left">
-          <a href="/entrant/apply" className="button-apply block indent">
-            Подати заявку на вступ
-          </a>
+          <ApplyLink />
         </div>
       </div>
     </div>

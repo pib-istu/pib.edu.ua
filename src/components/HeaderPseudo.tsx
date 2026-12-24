@@ -1,3 +1,4 @@
+import styles from './HeaderPseudo.module.scss'
 import Schedule from './Schedule'
 
 export default () => {
@@ -5,13 +6,13 @@ export default () => {
     <div id="header_pseudo">
       <div className="wrapper">
         <a
-          className="schedule divslide"
+          className={`schedule divslide ${styles.schedule}`}
           style={{ float: 'right', marginRight: '100px' }}
           href="#"
           data-rel="#header_pseudo_schedule_box"
           title="Розклад занять"
         >
-          Розклад занять
+          <span className={styles.tab}>Розклад занять</span>
         </a>
         {/* <div id="header_pseudo_search_box" className="toggleDiv tooltip-box" style={{display: 'none'}}>
             <div className="arrow" />

@@ -1,3 +1,4 @@
+import { ActionLink } from 'components/ActionLink'
 import FrontOpinions from 'components/FrontOpinions'
 import FrontNews from 'components/FrontNews'
 import FrontPhotos from 'components/FrontPhotos'
@@ -83,13 +84,14 @@ export default () => {
             Ви зараз знаходитесь на надзвичайно важливому етапі вашого
             самостійного життя - виборі майбутньої професії.
           </p>
-          <a
+          <ActionLink
+            variant="compact"
             className="button block"
             href="/pib/about"
             title="Дізнатися більше про ПІБ МНТУ"
           >
-            Дізнатися більше про ПІБ МНТУ
-          </a>
+            Дізнатися більше
+          </ActionLink>
           <p className="bold italic">
             Тож зробіть правильний вибір!
             <br />
@@ -115,9 +117,9 @@ export default () => {
               Пропонуємо <span className="bold">6 спеціальностей</span>, за
               якими здійснюється підготовка фахівців у ПІБ МНТУ
             </p>
-            <a className="button" href="/pib#courses">
+            <ActionLink variant="split" className="button" href="/pib#courses">
               Ознайомитись
-            </a>
+            </ActionLink>
           </div>
           <div className="slot2">
             <a className="title" href="/other/juridical-help">
@@ -129,9 +131,13 @@ export default () => {
               платною допомогою? Скористайтеся послугами безкоштовної юридичної
               студентської клініки!
             </p>
-            <a className="button" href="/other/juridical-help">
+            <ActionLink
+              variant="split"
+              className="button"
+              href="/other/juridical-help"
+            >
               Детальніше
-            </a>
+            </ActionLink>
           </div>
           <div className="slot3">
             <a className="title" href="/entrant/apply">
@@ -153,9 +159,9 @@ export default () => {
               Вступ до ПІБ МНТУ
             </a>
             <span className="arrow">&nbsp;»</span>
-            <a className="button" href="/entrant/apply">
+            <ActionLink variant="wide" className="button" href="/entrant/apply">
               Подати заявку на вступ
-            </a>
+            </ActionLink>
           </div>
         </div>
       </div>

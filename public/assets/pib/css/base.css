@@ -302,16 +302,11 @@ table tr.second, table td.second {
 	display: block;
 	width: 156px;
 	height: 29px;
-	background: url(../img/b/header_pseudo_schedule.png?v.1);
-	text-indent: -9999px;
 	border: 0px;
 	float: left;
 	z-index: 999;
 	position: relative;
 
-}
-#header_pseudo a.schedule:hover, #header_pseudo a.schedule:focus {
-	background: url(../img/b/h/header_pseudo_schedule.png?v.1);
 }
 
 .tooltip-box {

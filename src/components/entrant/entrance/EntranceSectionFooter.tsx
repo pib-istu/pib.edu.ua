@@ -1,3 +1,4 @@
+import { ApplyLink } from 'components/ActionLink'
 import type { FC } from 'react'
 
 export const EntranceSectionFooter: FC = () => {
@@ -57,9 +58,7 @@ export const EntranceSectionFooter: FC = () => {
       </li>
 
       <li className="entrance-apply">
-        <a href="/entrant/apply" className="button-apply block indent">
-          Подати заявку на вступ
-        </a>
+        <ApplyLink />
         <p className="center">
           або зателефонуйте до приймальної комісії за номером
           <br />
