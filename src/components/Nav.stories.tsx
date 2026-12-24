@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect } from 'storybook/test'
+import { expect, userEvent } from 'storybook/test'
 
 import { withHeader } from '../../.storybook/decorators'
 import { forceHover, waitUntilShown } from '../../.storybook/play'
@@ -20,6 +20,22 @@ export const Home: Story = {
 
 export const NestedPage: Story = {
   parameters: { site: { pathname: '/pib/about' } },
+}
+
+/** Submenus open for the item in focus and everything around it */
+export const Keyboard: Story = {
+  parameters: { site: { pathname: '/pib/about' } },
+  play: async ({ canvas }) => {
+    const item = canvas.getByText('Новини')
+
+    await expect(item).not.toBeVisible()
+
+    await userEvent.tab()
+    await waitUntilShown(item)
+
+    await userEvent.tab()
+    await expect(item.parentElement).toHaveFocus()
+  },
 }
 
 /** The third level is open, so the first and the second are too. The current page is next to the hovered item */

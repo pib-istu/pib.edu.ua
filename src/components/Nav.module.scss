@@ -1,15 +1,211 @@
-// The menu itself is styled by `modules/mod_icemegamenu`
-
 .root {
-  // Submenus of the open section react faster than the rest
-  :global(.iceMenuLiLevel_2.active .sub_level_2 .iceMenuTitle),
-  :global(.icesubMenu li.active .icemega_title) {
-    // @todo Remove `!important` together with the legacy stylesheet, which has IDs in its selectors
-    // stylelint-disable-next-line declaration-no-important
-    transition: 120ms ease-in-out !important;
+  position: relative;
+}
+
+.list {
+  position: absolute;
+  top: 120px;
+  right: 23px;
+  z-index: 5;
+  height: 46px;
+}
+
+// Menu bar
+// ========
+
+.section {
+  position: relative;
+  display: block;
+  float: left;
+}
+
+.sectionLink {
+  display: block;
+  height: 48px;
+  padding-top: 4px;
+  margin: 0 3px 0 4px;
+  font-size: 17px;
+  color: #cedcef;
+  text-decoration: none;
+  transition: all 300ms linear;
+
+  .section:hover & {
+    color: #fff;
+  }
+
+  // Glow under the title
+  &::before {
+    position: absolute;
+    right: 17px;
+    bottom: 14px;
+    z-index: -999;
+    width: 60%;
+    height: 1px;
+    content: '';
+    border-radius: 16px;
+    transition: 320ms ease-in-out;
+
+    .section:hover &,
+    .section.isActive & {
+      box-shadow:
+        0 0 15px 3px rgb(40 105 216 / 20%),
+        0 0 3px 1px rgb(58 97 168 / 20%);
+    }
+  }
+
+  &:hover::before {
+    .section.isActive & {
+      box-shadow:
+        0 0 15px 5px rgb(40 105 216 / 30%),
+        0 0 3px 1px rgb(58 97 168 / 30%);
+    }
   }
 }
 
-.hiddenSubmenu {
-  display: none;
+.sectionTitle {
+  position: relative;
+  display: block;
+  padding: 5px 16px 6px;
+  border-radius: 3px;
+  transition: 320ms ease-in-out;
+
+  .section:hover &,
+  .section.isActive & {
+    background-color: #091019;
+  }
+
+  // Triangle that points at the page
+  &::before {
+    .section.isActive & {
+      position: absolute;
+      right: 13px;
+      bottom: -8px;
+      content: '';
+      border: 8px solid transparent;
+      border-top-color: #091019;
+      border-bottom: 0;
+    }
+  }
+
+  &.hasArrow::after {
+    display: inline-block;
+    margin-left: 8px;
+    font-size: 15px;
+    content: '»';
+    transform: rotate(90deg);
+  }
+}
+
+// Submenus
+// ========
+
+.submenu {
+  position: absolute;
+  z-index: 9999;
+  width: 280px;
+  padding-bottom: 10px;
+  visibility: hidden;
+  border-radius: 3px;
+  opacity: 0;
+  transition: all 200ms ease-in-out;
+
+  .section > & {
+    top: 49px;
+    left: 0;
+    padding-top: 14px;
+    margin-top: 20px;
+    background-color: #000;
+  }
+
+  .item > & {
+    top: -16px;
+    left: 259px;
+    margin-left: 20px;
+    background-color: #140000;
+  }
+
+  .section:hover > &,
+  .section:has(:focus-visible) > & {
+    padding-top: 18px;
+    margin-top: 0;
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .item:hover > &,
+  .item:has(:focus-visible) > & {
+    padding-top: 4px;
+    visibility: visible;
+    opacity: 1;
+  }
+
+  // Triangle that points at the menu bar
+  &::before {
+    .section > & {
+      position: absolute;
+      top: -6px;
+      left: 40px;
+      content: '';
+      border: 6px solid transparent;
+      border-top: 0;
+      border-bottom-color: #000;
+    }
+  }
+}
+
+.item {
+  position: relative;
+  display: block;
+
+  &.hasGap {
+    padding-top: 17px;
+  }
+
+  &.hasArrow {
+    background: url('./assets/Nav/arrow.png') no-repeat 93% 45%;
+  }
+}
+
+.itemLink {
+  display: block;
+  padding: 0 8px 8px 16px;
+  margin: 0 15px;
+  font-size: 14px;
+  color: #cedcef;
+  text-decoration: none;
+  background: url('./assets/Nav/point.png') no-repeat 0 7px;
+  transition: all 300ms linear;
+
+  &:hover {
+    background-image: url('../assets/icons/arrow-white.png');
+  }
+
+  .item:hover > & {
+    color: #fff;
+  }
+
+  .item .item > & {
+    color: #c5ba8d;
+  }
+
+  // Submenus of the open section react faster than the rest
+  .item.isActive .item > & {
+    transition: 120ms ease-in-out;
+  }
+}
+
+.itemTitle {
+  position: relative;
+  display: block;
+  border-radius: 3px;
+  transition: 320ms ease-in-out;
+
+  .itemLink:hover &,
+  .isActive > .itemLink > & {
+    color: #fff;
+  }
+
+  .item.isActive & {
+    transition: 120ms ease-in-out;
+  }
 }
