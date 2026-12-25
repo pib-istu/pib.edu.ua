@@ -2,6 +2,8 @@ import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
 import { playwright } from '@vitest/browser-playwright'
 import { defineConfig } from 'vitest/config'
 
+import { photoPreviews } from './vite/photoPreviews.ts'
+
 export default defineConfig({
   test: {
     projects: [
@@ -9,14 +11,17 @@ export default defineConfig({
         resolve: { tsconfigPaths: true },
         test: {
           name: 'unit',
-          include: ['src/**/*.test.{ts,tsx}'],
+          // It would read every photo of the gallery as text, because a test imports all views
+          fsModuleCache: false,
+          include: ['{src,vite}/**/*.test.{ts,tsx}'],
           unstubGlobals: true,
           restoreMocks: true,
         },
       },
       {
         resolve: { tsconfigPaths: true },
-        plugins: [storybookTest({ configDir: '.storybook' })],
+        // Storybook's plugin doesn't load `.storybook/vite.config.ts`
+        plugins: [photoPreviews(), storybookTest({ configDir: '.storybook' })],
         test: {
           name: 'storybook',
           // Several steps of a `play` function can each wait for up to 10 seconds

@@ -23,7 +23,7 @@ export const Album: FC<Props> = ({ title, photoTitle = title, photos }) => (
     </div>
     <div className={styles.photos}>
       {photos.map((photo) => (
-        <Photo key={photo.large} photo={photo} title={photoTitle} />
+        <Photo key={photo.original} photo={photo} title={photoTitle} />
       ))}
     </div>
   </WithSidebar>

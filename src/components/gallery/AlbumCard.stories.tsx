@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, waitFor } from 'storybook/test'
 
 import { withWideContent } from '../../../.storybook/decorators'
-import cover from '../../assets/gallery/30-news-2013-09-02/small/img_3524.jpg?url'
+import cover from '../../assets/gallery/30-news-2013-09-02/img_3524.jpg?square-preview'
 import { AlbumCard } from './AlbumCard'
 
 const meta = {
@@ -19,4 +20,11 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {}
+export const Default: Story = {
+  play: async ({ canvas }) => {
+    const image = canvas.getByRole<HTMLImageElement>('img')
+
+    // Without the plugin from `vite/photoPreviews.ts`, the original is there instead
+    await waitFor(() => expect(image.naturalWidth).toBe(121))
+  },
+}

@@ -56,7 +56,8 @@ export default defineConfig(
       'import-x/no-cycle': 'error',
       'import-x/no-useless-path-segments': 'error',
       'import-x/no-extraneous-dependencies': 'error',
-      'import-x/no-duplicates': 'error',
+      // `photo.jpg?url` and `photo.jpg?preview` are different URLs
+      'import-x/no-duplicates': ['error', { considerQueryString: true }],
       'import-x/order': [
         'error',
         {
@@ -89,9 +90,9 @@ export default defineConfig(
         },
         {
           selector:
-            "CallExpression[callee.property.name='glob']:has(Literal[value=/\\/assets\\//]):not(:has(Property[key.name='query'] > Literal[value='?url']))",
+            "CallExpression[callee.property.name='glob']:has(Literal[value=/\\/assets\\//]):not(:has(Property[key.name='query'] > Literal[value=/^\\?(?:url|preview|square-preview)$/]))",
           message:
-            "Add `query: '?url'` to the glob of images. Without it Astro gives objects instead of URLs.",
+            "Add `query: '?url'` or `query: '?preview'` to the glob of images. Without it Astro gives objects instead of URLs.",
         },
       ],
       '@typescript-eslint/consistent-type-exports': [

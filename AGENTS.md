@@ -40,13 +40,13 @@ Two TypeScript versions are installed on purpose: `@typescript/native` is TypeSc
 | `tsconfig.browser.json` | `src/client.ts`, `*.client.ts` and files they share with views | The DOM                     |
 | `tsconfig.astro.json`   | `src/pages/`, `src/middleware.ts`                              | Node.js, Astro's modules    |
 | `tsconfig.test.json`    | Unit tests, stories, `.storybook/`                             | The DOM, Node.js            |
-| `tsconfig.tooling.json` | `*.config.ts`, Node.js files of `.storybook/`                  | Node.js                     |
+| `tsconfig.tooling.json` | `*.config.ts`, `vite/`, Node.js files of `.storybook/`         | Node.js                     |
 
 - Components can use neither the DOM nor Node.js, because they render in Node.js during the build and in a browser in Storybook
 - `site` and `browser` can't import files of other projects. If both need a file, add it to `include` of `tsconfig.browser.json`, so it's checked in both environments
 - ESLint fails on a TypeScript file that belongs to no project. Tool configs are written in TypeScript where the tool can load it
 
-`public/` is large and every build copies it to `dist/`. Don't keep extra copies of `dist/`. Linters skip `public/`.
+Photos of the gallery and `public/` are large, and every build copies both to `dist/`. Don't keep extra copies of `dist/`. Linters skip `public/`.
 
 ## Architecture
 
@@ -60,6 +60,7 @@ Two TypeScript versions are installed on purpose: `@typescript/native` is TypeSc
 | `src/pages/[...path].astro` | HTML document of every page                                             |
 | `src/global.scss`           | Fonts, defaults of elements and classes for plain text                  |
 | `src/assets/`               | Images that both components and views use, gallery photos and fonts     |
+| `vite/`                     | Vite plugin that makes previews of photos                               |
 | `public/`                   | Files copied to the site as they are                                    |
 
 - **Write TSX, not `.astro`.** `src/pages/[...path].astro` is the only `.astro` file. It exists because Astro can't route to `.tsx` and adds bundled scripts and styles only to a document written in `.astro`.
@@ -79,7 +80,12 @@ Two TypeScript versions are installed on purpose: `@typescript/native` is TypeSc
 
 - Images live in an `assets` folder next to the components that use them, or in the closest folder that holds all of these components. Name them in Latin letters without spaces.
 - **Import images with `?url`**: `import logo from './assets/Header/logo.png?url'`. It gives a URL string everywhere, while Astro turns an import without `?url` into an object, so ESLint rejects it. A wrong path fails the build. Use the same import for links to full-size images.
-- **Gallery albums** are in `src/assets/gallery/`, named like their view and split by size: `large` for links, `medium` for album pages, `small` for covers. The view lists file names in the order of the album. The build fails if a file is missing, listed twice or isn't in the list.
+- **Gallery albums** are in `src/assets/gallery/`, named like their view. They hold only originals, which open when a visitor clicks a photo. `<album>.photos.ts` next to the view lists file names in the order of the album. The build fails if a file is missing, listed twice or isn't in the list. The list has its own file because `src/views/other/gallery.tsx` counts photos with it. If it imported the view instead, its story would load every photo.
+- **Previews of photos aren't in the repository.** `vite/photoPreviews.ts` makes them from originals: `photo.jpg?preview` is 162×140 pixels for album pages and news, `photo.jpg?square-preview` is 121×121 for album covers and the home page. Both are cropped around the centre. A build takes a few seconds to make them all, so there's no cache. Tools that load images need this plugin in their Vite config, otherwise they show originals instead of previews.
+- **`sharp` must stay on the version that Astro installs** (`npm ls sharp`). Update it only together with Astro, otherwise two versions are installed.
+- **To add a photo**, put the original into the folder of its album and add its name to `<album>.photos.ts`.
+- **To add an album**, create its folder, and a view and a list in `src/views/other/gallery/category/` with the same name, using another album as an example. Then add an `AlbumCard` with a `?square-preview` cover to `src/views/other/gallery.tsx`.
+- Visitors can download originals with everything stored in them. Remove the location from new photos before adding them.
 - `public/` keeps documents and images that nothing uses.
 
 ### URLs
