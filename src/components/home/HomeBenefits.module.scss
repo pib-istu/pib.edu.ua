@@ -75,8 +75,7 @@ $icon-shadow: drop-shadow(0 0 3px rgb(0 0 0 / 16%));
   }
 
   &.professionalism::before {
-    background-image: url('../../assets/benefits/professionalism@2x.webp');
-    background-size: 39px 44px;
+    background-image: url('../../assets/benefits/professionalism.svg?no-inline');
     background-position: 25px 26px;
     filter: drop-shadow(0 5px rgb(0 0 0 / 17%)) $icon-shadow;
   }
