@@ -58,7 +58,9 @@ const loadSchedule = async (lists: NodeListOf<Element>) => {
   const files = ScheduleFiles.parse(await response.json())
 
   if (!files) {
-    console.error('Failed to fetch schedule files: null returned', files)
+    console.error(
+      'Failed to load the schedule: the server has no folder for it',
+    )
     return
   }
 
@@ -66,5 +68,5 @@ const loadSchedule = async (lists: NodeListOf<Element>) => {
 }
 
 loadSchedule(document.querySelectorAll('[data-schedule] ul')).catch((error) =>
-  console.error('Failed to fetch schedule files', error),
+  console.error('Failed to load the schedule', error),
 )

@@ -4,8 +4,7 @@ import { beforeEach, expect, it, vi } from 'vitest'
 
 import { Files } from './Files'
 import Schedule from './Schedule'
-
-const SCHEDULE_URL = 'https://pib.edu.ua/api/schedule-files/'
+import { createScheduleServer, SCHEDULE_URL } from './Schedule.fixtures'
 
 const PDF = { name: 'Розклад занять', ext: 'pdf', url: '/media/schedule/1.pdf' }
 const XLSX = {
@@ -14,20 +13,8 @@ const XLSX = {
   url: '/media/schedule/2.xlsx',
 }
 
-/** Answers only the request that the server supports */
 const stubServer = (createResponse: () => Response) => {
-  const fetchMock = vi.fn<typeof fetch>(
-    (input, init) =>
-      // Errors thrown here become rejections, as in the real `fetch`
-      new Promise((resolve) => {
-        const { method, url } = new Request(input, init)
-
-        if (method !== 'GET' || url !== SCHEDULE_URL)
-          throw new TypeError(`Unexpected request: ${method} ${url}`)
-
-        resolve(createResponse())
-      }),
-  )
+  const fetchMock = vi.fn(createScheduleServer(createResponse))
 
   vi.stubGlobal('fetch', fetchMock)
   return fetchMock

@@ -19,6 +19,8 @@ export default defineConfig({
         plugins: [storybookTest({ configDir: '.storybook' })],
         test: {
           name: 'storybook',
+          // Several steps of a `play` function can each wait for up to 10 seconds
+          testTimeout: 60_000,
           browser: {
             enabled: true,
             headless: true,

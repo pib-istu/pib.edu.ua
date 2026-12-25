@@ -10,7 +10,7 @@ const waitForLoad = (element: HTMLLinkElement | HTMLScriptElement) =>
   new Promise<void>((resolve, reject) => {
     element.addEventListener('load', () => resolve())
     element.addEventListener('error', () =>
-      reject(new Error(`Failed to load ${element.outerHTML}`)),
+      reject(new Error(`Broken file ${element.outerHTML}`)),
     )
   })
 
@@ -32,6 +32,14 @@ const createScript = (src: string) => {
   script.dataset.legacy = ''
   return script
 }
+
+/** Stylesheets that some pages and stories add next to their content */
+export const waitForStylesheets = (root: HTMLElement) =>
+  Promise.all(
+    Array.from(root.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]'))
+      .filter((link) => !link.sheet)
+      .map(waitForLoad),
+  )
 
 export const loadLegacyStylesheets = async () => {
   if (document.querySelector('link[data-legacy]')) return
@@ -67,7 +75,15 @@ export const loadLegacyScripts = async () => {
   document.head.append(...scripts)
   await loading
 
-  window.jQuery?.noConflict()
+  if (window.jQuery) {
+    window.jQuery.noConflict()
+    // jQuery tests the browser when it loads. On the site there's no `<body>` yet, and these two results differ.
+    // Without them, accordions keep `overflow: hidden` after they open
+    Object.assign(window.jQuery.support, {
+      boxModel: true,
+      shrinkWrapBlocks: false,
+    })
+  }
 
   // Must match the inline script in `src/pages/[...path].astro`
   Object.assign(window, {

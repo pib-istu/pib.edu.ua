@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect, userEvent, waitFor } from 'storybook/test'
+import { expect, userEvent } from 'storybook/test'
 
+import { changeAutoplay, NEVER, waitUntilShown } from '../../.storybook/play'
 import FrontTeaser from './FrontTeaser'
 
 const meta = {
@@ -22,7 +23,7 @@ const meta = {
     ),
   ],
   parameters: {
-    site: { clientScript: () => import('./FrontTeaser.client') },
+    site: { hasClientScript: true },
     docs: { story: { height: '700px' } },
   },
 } satisfies Meta<typeof FrontTeaser>
@@ -32,42 +33,78 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
-  play: async ({ canvas, canvasElement }) => {
-    const frame = canvasElement.querySelector('.ice-main-wapper')
-    const slides = Array.from(canvasElement.querySelectorAll('.ice-main-item'))
-    const [first, second] = canvas
-      .getAllByRole('listitem')
-      .map((navItem, index) => ({ navItem, slide: slides[index] }))
+  beforeEach: () => {
+    changeAutoplay(2_000)
+  },
+  play: async ({ canvas }) => {
+    /** Every teaser has a slide and an item in the list next to it */
+    const findTeaser = (name: string) => ({
+      navItem: canvas.getByRole('heading', { name, level: 4 }),
+      slide: canvas.getByRole('heading', { name, level: 3, hidden: true }),
+    })
 
-    if (!first || !second) throw new Error('The slider needs two slides')
+    /** The picture of a slide and the text on it link to the same place */
+    const checkLinks = async (name: string, href: string) => {
+      const links = canvas.getAllByRole('link', {
+        name: new RegExp(`^${name}`),
+      })
 
-    /** Slides move in and out of the frame, so only the shown one fills it */
-    const findShownSlides = () => {
-      const area = JSON.stringify(frame?.getBoundingClientRect())
+      await expect(links).toHaveLength(2)
 
-      return slides.filter(
-        (slide) => JSON.stringify(slide.getBoundingClientRect()) === area,
-      )
+      for (const link of links) await expect(link).toHaveAttribute('href', href)
     }
 
-    const waitForSlide = ({ navItem, slide }: typeof first) =>
-      waitFor(
-        async () => {
-          await expect(navItem).toHaveClass('active')
-          await expect(findShownSlides()).toEqual([slide])
-          await expect(slide).toBeVisible()
-        },
-        // The slider starts 2 seconds after its script loads, and slides change on their own every 8 seconds
-        { timeout: 5_000 },
-      )
+    const findPictureUrl = (name: string) =>
+      canvas.getByTitle(name).querySelector('img')?.getAttribute('src') ?? ''
 
-    await waitForSlide(first)
+    /** Waits for the slide, and checks that only its item in the list is highlighted */
+    const waitForTeaser = async (name: string) => {
+      const { navItem, slide } = findTeaser(name)
 
-    await userEvent.click(second.navItem)
-    await waitForSlide(second)
+      await waitUntilShown(slide)
 
-    // Back to the first slide, so the story ends as it starts
-    await userEvent.click(first.navItem)
-    await waitForSlide(first)
+      const { color } = getComputedStyle(navItem)
+      const sameItems = canvas
+        .getAllByRole('heading', { level: 4 })
+        .filter((item) => getComputedStyle(item).color === color)
+
+      await expect(sameItems).toEqual([navItem])
+    }
+
+    const choose = async (name: string) => {
+      await userEvent.click(findTeaser(name).navItem)
+      await waitForTeaser(name)
+    }
+
+    // The slider moves on before any click
+    await waitForTeaser('6 кроків для вступу')
+
+    // Otherwise autoplay could show a slide instead of the click. This click still can't tell, so the last item comes again below
+    changeAutoplay(NEVER)
+    await choose('Військова кафедра')
+
+    await choose('Полтавський бізнес-коледж')
+    await choose('Вступ без ЗНО')
+    await choose('6 кроків для вступу')
+    await choose('Вступ 2025')
+
+    // These open their picture in full size
+    for (const name of [
+      'Вступ 2025',
+      '6 кроків для вступу',
+      'Військова кафедра',
+    ])
+      await checkLinks(name, findPictureUrl(name))
+
+    await checkLinks(
+      'Вступ без ЗНО',
+      '/images/hero/ФПБК%20ВСТУП%20БЕЗ%20%20ЗНО.doc',
+    )
+    await checkLinks('Полтавський бізнес-коледж', '/business-college/about')
+
+    // Moves on after a click too, from the last slide to the first
+    changeAutoplay(2_000)
+    await choose('Військова кафедра')
+    await waitForTeaser('Вступ 2025')
   },
 }

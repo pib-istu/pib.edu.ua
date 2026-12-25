@@ -138,7 +138,7 @@ export default () => {
                   <img
                     src="/assets/pib/img/privat-pay2.png"
                     style={{ marginTop: '60px' }}
-                    alt=""
+                    alt="Оплатити через Приват24"
                   />
                 </a>
               </div>

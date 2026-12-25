@@ -41,12 +41,14 @@ React runs only during the build, so hooks such as `useEffect` and event handler
 
 Stories live next to their components in `<Component>.stories.tsx`. They get the site's stylesheets, fonts and images, so components look as they do on the site. Two story parameters recreate the page around a component, both inside `parameters.site`:
 
-| Parameter      | Purpose                                                                                        |
-| -------------- | ---------------------------------------------------------------------------------------------- |
-| `pathname`     | Current path, for menus: `'/pib/about'`                                                        |
-| `clientScript` | Browser behaviour: `() => import('./FrontTeaser.client')`. Legacy scripts are loaded before it |
+| Parameter         | Purpose                                                                                       |
+| ----------------- | --------------------------------------------------------------------------------------------- |
+| `pathname`        | Current path, for menus: `'/pib/about'`                                                       |
+| `hasClientScript` | Runs browser scripts as on the site: legacy ones and then `src/client.ts`. Requests are faked |
 
-Storybook is only for development and isn't published. `npm run build:storybook` skips photos and documents from `public/`; if a component needs another folder there, add it to `.storybook/main.ts`.
+Helpers for stories are in `.storybook/`: `decorators.tsx` recreates the frame of a page around a component, and `play.ts` has steps for `play` functions, such as waiting until a visitor can see an element.
+
+Storybook is only for development and isn't published. `npm run build:storybook` skips photos and documents from `public/`; if a component needs another file or folder there, add it to `.storybook/main.ts`.
 
 ## Tests
 

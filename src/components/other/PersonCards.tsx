@@ -25,7 +25,7 @@ export const PersonCards: FC<PersonCardsProps> = ({ persons }) => {
   return (
     <ul className="list-dots">
       {persons.map((person) => (
-        <PersonCard {...person} />
+        <PersonCard key={person.title} {...person} />
       ))}
     </ul>
   )

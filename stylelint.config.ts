@@ -50,7 +50,8 @@ export default {
     'selector-max-id': 0,
     'selector-max-universal': 0,
     'selector-max-attribute': 1,
-    'selector-max-pseudo-class': 2,
+    // `:hover:not(:disabled)` counts as three
+    'selector-max-pseudo-class': 3,
     // Keeps selectors flat
     'selector-max-compound-selectors': 3,
     'selector-no-qualifying-type': true,
