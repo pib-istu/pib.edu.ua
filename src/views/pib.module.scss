@@ -72,8 +72,12 @@ $fade: 120ms ease-in-out;
   // Keep the illustration and links below the title even when it wraps
   grid-template-rows: max-content 1fr;
 
+  // Enlarged words beside the illustration can be wider than the space left
+  overflow-wrap: anywhere;
+
   @include sizes.desktop {
     grid-template-rows: auto;
+    overflow-wrap: inherit;
   }
 
   &::before {

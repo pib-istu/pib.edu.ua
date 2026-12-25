@@ -19,14 +19,7 @@
 .content {
   padding-top: 14px;
 
-  // With enlarged text a single word can be wider than a phone
-  overflow-wrap: anywhere;
-
   @include sizes.tablet {
     padding-top: 22px;
-  }
-
-  @include sizes.desktop {
-    overflow-wrap: normal;
   }
 }
