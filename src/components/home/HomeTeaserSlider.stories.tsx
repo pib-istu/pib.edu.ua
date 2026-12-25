@@ -27,6 +27,12 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
+/** Without the script. `Slider` has a story that scrolls */
+export const Phone: Story = {
+  parameters: { site: { hasClientScript: false } },
+  globals: { viewport: { value: 'mobile1' } },
+}
+
 export const Default: Story = {
   beforeEach: () => {
     changeAutoplay(2_000)
@@ -109,7 +115,7 @@ export const Default: Story = {
 
     // Visitors who use a keyboard have time to read
     changeAutoplay(2_000)
-    await userEvent.tab()
+    findTeaser('Вступ 2025').button.focus()
     await userEvent.tab()
     await userEvent.keyboard('{Enter}')
     await waitForTeaser('6 кроків для вступу')
