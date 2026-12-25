@@ -1,3 +1,18 @@
+@use '../../sizes';
+
 .root {
-  padding-left: 29px;
+  // Without the script it stands under its own choice on phones. Must match `.choice` in `AdmissionChoices`
+  :root:not([data-has-client-script]) & {
+    &:nth-last-child(2) {
+      order: 1;
+    }
+
+    &:last-child {
+      order: 2;
+    }
+  }
+
+  @include sizes.desktop {
+    padding-left: 29px;
+  }
 }

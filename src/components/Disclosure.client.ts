@@ -42,6 +42,14 @@ export class Disclosure {
     return this.button.getAttribute('aria-expanded') === 'true'
   }
 
+  /** Opens or closes it at once, without the animation */
+  setOpen(isOpen: boolean) {
+    this.#animation?.cancel()
+    this.button.setAttribute('aria-expanded', String(isOpen))
+    this.content.hidden = !isOpen
+    this.content.inert = !isOpen
+  }
+
   toggle(isOpen = !this.isOpen) {
     if (isOpen === this.isOpen) return
 
@@ -53,7 +61,7 @@ export class Disclosure {
 
     // Browsers from 2022 can't keep focus out of content that is still closing
     if (!isOpen && !('inert' in HTMLElement.prototype)) {
-      this.content.hidden = true
+      this.setOpen(false)
       return
     }
 

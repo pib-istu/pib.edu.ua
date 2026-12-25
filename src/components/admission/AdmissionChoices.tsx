@@ -2,6 +2,13 @@ import type { FC, PropsWithChildren } from 'react'
 
 import styles from './AdmissionChoices.module.scss'
 
+/** The question, its choices and the sections that they open, in the same order as the choices */
+export const AdmissionChoiceGroup: FC<PropsWithChildren> = ({ children }) => (
+  <div className={styles.group} data-admission-choice-group>
+    {children}
+  </div>
+)
+
 export const AdmissionChoices: FC<PropsWithChildren> = ({ children }) => (
   <ul className={styles.root}>{children}</ul>
 )
@@ -17,7 +24,7 @@ export const AdmissionChoice: FC<PropsWithChildren<AdmissionChoiceProps>> = ({
   note,
   children,
 }) => (
-  <li>
+  <li className={styles.choice}>
     <button
       type="button"
       className={styles.button}
@@ -28,6 +35,9 @@ export const AdmissionChoice: FC<PropsWithChildren<AdmissionChoiceProps>> = ({
       <span className={styles.label}>
         {children}
         {note && <span className={styles.note}>{note}</span>}
+      </span>
+      <span className={styles.change} data-admission-change>
+        Змінити
       </span>
     </button>
   </li>

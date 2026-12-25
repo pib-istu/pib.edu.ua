@@ -1,16 +1,24 @@
 import { Disclosure } from '../Disclosure.client'
 
-const sections = Array.from(
+export const choices = Array.from(
   document.querySelectorAll<HTMLElement>('[data-admission-choice]'),
   (button) => new Disclosure(button, 500),
 )
 
-sections.forEach((section) =>
-  section.button.addEventListener('click', () => {
+choices.forEach((choice) =>
+  choice.button.addEventListener('click', () => {
     // Only one section is open at a time
-    sections
-      .filter((other) => other !== section)
+    choices
+      .filter((other) => other !== choice)
       .forEach((other) => other.toggle(false))
-    section.toggle()
+    choice.toggle()
+
+    // Displayed only when the other choices have folded away. Without them the chosen one could be outside of the window
+    const change = choice.button.querySelector<HTMLElement>(
+      '[data-admission-change]',
+    )
+
+    if (change && change.offsetWidth > 0)
+      choice.button.closest('[data-admission-choice-group]')?.scrollIntoView()
   }),
 )

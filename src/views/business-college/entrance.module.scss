@@ -1,5 +1,13 @@
 @use '../../sizes';
 
+.education {
+  font-size: 0.875rem;
+
+  @include sizes.desktop {
+    font-size: smaller;
+  }
+}
+
 .documents li {
   padding-bottom: 12px;
 }
