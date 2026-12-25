@@ -24,7 +24,7 @@ export const HomeBenefits: FC = () => (
           міжнародного зразка
         </span>
         <span className={styles.text}>
-          Відкрийте для себе шлях за кордон з дипломом МНТУ
+          Відкрийте для себе шлях за&nbsp;кордон з дипломом МНТУ
         </span>
       </a>
     </li>
