@@ -30,6 +30,12 @@
 }
 
 .root {
+  display: none;
+
+  @include sizes.desktop {
+    display: block;
+  }
+
   height: 18px;
   background-image: url('./assets/stitched-strip.jpg');
 }
@@ -127,10 +133,16 @@
     background: url('./assets/TopBar/calendar.svg') no-repeat;
     filter: drop-shadow(0 1px 2px #190204);
 
-    .schedule:hover:not(:disabled) &,
-    .schedule:focus & {
+    .schedule:focus-visible & {
       top: 6px;
       filter: brightness(1.06) drop-shadow(0 1px 2px #190204);
+    }
+
+    @media (hover: hover) {
+      .schedule:hover:not(:disabled) & {
+        top: 6px;
+        filter: brightness(1.06) drop-shadow(0 1px 2px #190204);
+      }
     }
   }
 
@@ -156,16 +168,27 @@
       )
     );
 
-    .schedule:hover:not(:disabled) &,
-    .schedule:focus & {
+    .schedule:focus-visible & {
       opacity: 1;
+    }
+
+    @media (hover: hover) {
+      .schedule:hover:not(:disabled) & {
+        opacity: 1;
+      }
     }
   }
 
-  .schedule:hover:not(:disabled) &,
-  .schedule:focus & {
+  .schedule:focus-visible & {
     color: #f8f8f8;
     padding-top: 4px;
+  }
+
+  @media (hover: hover) {
+    .schedule:hover:not(:disabled) & {
+      color: #f8f8f8;
+      padding-top: 4px;
+    }
   }
 }
 

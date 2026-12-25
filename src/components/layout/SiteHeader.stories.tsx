@@ -17,6 +17,20 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {}
 
+export const WithoutScriptOnPhone: Story = {
+  parameters: {
+    viewport: {
+      options: {
+        phone: { name: 'Phone', styles: { width: '390px', height: '844px' } },
+      },
+    },
+  },
+  globals: { viewport: { value: 'phone' } },
+  play: ({ canvas }) => {
+    canvas.getByRole('navigation', { hidden: true }).hidden = false
+  },
+}
+
 /** The current page is next to the hovered item */
 export const OpenMenu: Story = {
   parameters: { site: { pathname: '/entrant/military' } },

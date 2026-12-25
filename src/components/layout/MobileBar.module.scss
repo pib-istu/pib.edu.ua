@@ -1,0 +1,109 @@
+@use '../../sizes';
+@use 'header';
+
+html {
+  // stylelint-disable-next-line property-disallowed-list -- Shared by the fixed bar, menu, sticky headings and scroll padding
+  --bar-height: calc(4rem + env(safe-area-inset-top));
+
+  @include sizes.desktop {
+    // stylelint-disable-next-line property-disallowed-list -- The same elements need no space for a bar here
+    --bar-height: 0px;
+  }
+}
+
+.root {
+  @include header.surface;
+
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 30;
+  display: flex;
+  box-sizing: border-box;
+
+  // On phones, wide page content can stretch a fixed element past the screen.
+  max-width: 100vw;
+  height: var(--bar-height);
+  padding: env(safe-area-inset-top) max(6px, env(safe-area-inset-right)) 3px
+    sizes.$page-gutter;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  box-shadow:
+    inset 0 -12px 30px rgb(4 18 38 / 40%),
+    0 1px 0 #08182d,
+    0 3px 6px rgb(5 11 22 / 27%);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 4px;
+    pointer-events: none;
+    border-bottom: 1px dashed rgb(156 183 211 / 33%);
+    filter: drop-shadow(0 1px 0 rgb(0 0 0 / 60%));
+  }
+
+  @include sizes.desktop {
+    display: none;
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-weight: 700;
+
+  // Leave room for the logo and button even at twice the usual text size
+  font-size: min(1.1875rem, 9vw);
+  line-height: 1.04;
+  color: #f9fbff;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 47%);
+  text-decoration: none;
+}
+
+.logo {
+  width: clamp(70px, 21vw, 84px);
+}
+
+.button {
+  display: none;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  color: #fff;
+  background: none;
+  border: 0;
+  cursor: pointer;
+
+  [data-has-client-script] & {
+    display: grid;
+  }
+
+  &::before,
+  &::after {
+    content: '';
+    grid-area: 1 / 1;
+    width: 26px;
+    height: 2px;
+    border-radius: 2px;
+    background-color: currentcolor;
+  }
+
+  &[aria-expanded='false']::before {
+    box-shadow:
+      0 -7.5px,
+      0 7.5px;
+  }
+
+  &[aria-expanded='true']::before {
+    transform: rotate(45deg);
+  }
+
+  &[aria-expanded='true']::after {
+    transform: rotate(-45deg);
+  }
+}

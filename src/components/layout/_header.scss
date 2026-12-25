@@ -1,0 +1,9 @@
+@use '../../surface';
+
+@mixin surface($color: #122947) {
+  background-color: $color;
+  background-image:
+    url('./assets/SiteHeader/diamonds.svg'), surface.$facets,
+    linear-gradient(rgb(35 67 112 / 40%), rgb(35 67 112 / 40%)), surface.$noise;
+  background-blend-mode: overlay, overlay, normal, normal;
+}

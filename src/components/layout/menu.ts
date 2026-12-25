@@ -10,7 +10,7 @@ export interface MenuSection {
 /** Item of a submenu */
 export interface MenuItem extends MenuSection {
   readonly target?: '_blank'
-  /** Only `NavSide` shows its `items` */
+  /** On desktop only `NavSide` shows its `items` */
   readonly hasItemsOnlyInSide?: boolean
 }
 
