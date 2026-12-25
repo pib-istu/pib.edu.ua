@@ -32,18 +32,25 @@ export const HomePhotos: FC = () => {
           фотоархів
         </a>
       </div>
-      {PHOTOS.map(({ original, preview }, index) => {
-        const name = `${ARTICLE.title}, фото ${index + 1}`
+      <div className={styles.photos}>
+        {PHOTOS.map(({ original, preview }, index) => {
+          const name = `${ARTICLE.title}, фото ${index + 1}`
 
-        return (
-          <div className={styles.photo} key={original}>
-            <a href={original} aria-label={name}>
-              <img src={preview} alt={name} width={121} height={121} />
-            </a>
-          </div>
-        )
-      })}
-      <div style={{ clear: 'both' }} />
+          return (
+            <div className={styles.photo} key={original}>
+              <a href={original} aria-label={name}>
+                <img
+                  className={styles.image}
+                  src={preview}
+                  alt={name}
+                  width={121}
+                  height={121}
+                />
+              </a>
+            </div>
+          )
+        })}
+      </div>
     </div>
   )
 }

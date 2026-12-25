@@ -2,23 +2,21 @@
 @use '../../sizes';
 
 .root {
-  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 655fr) minmax(0, 209fr);
+  gap: 30px;
   width: sizes.$page-width;
-  height: 233px;
-  margin: 0 auto;
-}
 
-.slider {
-  position: absolute;
-  top: 0;
-  left: 81px;
-  width: 655px;
-  height: 207px;
+  // Space below the photo when all signatures are short
+  min-height: 235px;
+  padding-left: 81px;
+  margin: 0 auto;
 }
 
 .controls {
   position: absolute;
-  bottom: 2px;
+  bottom: 30px;
   left: 40px;
   display: flex;
   justify-content: space-between;
@@ -89,13 +87,6 @@
   &:focus-visible {
     outline: 1px solid currentcolor;
   }
-}
-
-.aside {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 209px;
 }
 
 .action {

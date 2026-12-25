@@ -34,7 +34,7 @@ const ArticleItem: FC<Article> = ({ date, title, href }) => (
 export const HomeNews: FC = () => {
   return (
     <div className={styles.root}>
-      <div className={styles.column}>
+      <div>
         <div className={styles.header}>
           <span className={styles.title}>Останні новини</span>
           <span className={styles.all}>
@@ -54,7 +54,7 @@ export const HomeNews: FC = () => {
 
       <div className={styles.divider} />
 
-      <div className={`${styles.column} ${styles.events}`}>
+      <div>
         <div className={styles.header}>
           <span className={styles.title}>Найближчі події</span>
           <span className={styles.all}>

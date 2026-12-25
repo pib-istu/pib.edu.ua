@@ -1,27 +1,19 @@
 @use '../chevron';
+@use '../../sizes';
 
 .root {
-  position: relative;
-  width: 952px;
-  padding-top: 28px;
-  padding-left: 8px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5px minmax(0, 1fr);
+  gap: 22px;
+  width: sizes.$page-width;
+
+  // Like in the footer, both columns start at a whole pixel
+  padding: 28px 28.5px 0 37.5px;
   margin: 0 auto;
-  overflow: auto;
-}
-
-.column {
-  float: left;
-  width: 430px;
-  padding: 0 22px;
-
-  &.events {
-    width: 429px;
-  }
 }
 
 .divider {
-  float: left;
-  width: 5px;
   height: 213px;
 
   // The plain stitch remains visible when two masks cannot be combined.
@@ -45,7 +37,7 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  height: 25px;
+  min-height: 25px;
   font-size: 18px;
   font-weight: 700;
   color: #fff;

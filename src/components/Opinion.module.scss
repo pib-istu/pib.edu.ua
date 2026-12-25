@@ -1,15 +1,15 @@
 .root {
-  // Keeps margins inside
-  display: flow-root;
+  display: grid;
+  grid-template: auto 1fr / minmax(0, 1fr) auto;
+  column-gap: 16px;
 }
 
 .photo {
   position: relative;
-  float: right;
+  grid-area: 1 / 2 / span 2;
   width: 149px;
   height: 199px;
   padding: 4px;
-  margin-left: 16px;
 
   // Cast from the image edge, inside the portrait's four-pixel gutter.
   &::before {
@@ -22,14 +22,9 @@
 }
 
 .bubble {
-  padding-right: 13px;
-  margin-top: 4px;
-  overflow: auto;
-}
-
-.wrapper {
   position: relative;
   padding-block: 10px;
+  margin: 4px 13px 0 0;
   border-radius: 10px;
   background: url('./assets/backgrounds/bubble.jpg') 10px 0;
 
@@ -92,12 +87,8 @@
 }
 
 .author {
-  float: right;
+  justify-self: end;
   padding-top: 12px;
   margin-right: 21px;
   line-height: 15px;
-}
-
-.end {
-  clear: both;
 }

@@ -3,7 +3,6 @@
 
 .root {
   position: relative;
-  height: 307px;
   isolation: isolate;
 
   // Keep the shadow inside the band even when the page is narrower than its artwork.
@@ -14,7 +13,7 @@
     z-index: -2;
     content: '';
     position: absolute;
-    inset: 8px 0;
+    inset: 6px 0 8px;
     width: sizes.$page-width;
     margin-inline: auto;
     pointer-events: none;
@@ -50,7 +49,7 @@
           rgb(33 89 153 / 18%) 15%,
           transparent
         )
-        center / 316px 100%,
+        center / 32.4% 100%,
       linear-gradient(
           #10254a,
           #0d2036 20% 43%,
@@ -68,41 +67,24 @@
   }
 }
 
-.actionsWrapper {
-  position: relative;
-  width: 950px;
-  height: 275px;
-  padding-top: 32px;
-  padding-left: 10px;
+.wrapper {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  width: sizes.$page-width;
+
+  // Like in the footer, the first column starts at a whole pixel
+  padding: 30px 12.5px 32px 17.5px;
   margin: 0 auto;
-
-  // Opposite edges of the middle column, with the blue reflection one pixel above the dots.
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: 39px;
-    bottom: 28px;
-    width: 2px;
-    background:
-      linear-gradient(#000 2px, transparent 2px) left top / 1px 4px repeat-y,
-      linear-gradient(#142e4b 2px, transparent 2px) right 3px / 1px 4px repeat-y;
-    mask-image: linear-gradient(transparent, #000 14% 62%, transparent);
-  }
-
-  &::before {
-    left: 322px;
-  }
-
-  &::after {
-    left: 638px;
-  }
 }
 
 .action {
   position: relative;
-  float: left;
-  width: 312px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
 
   &::before {
     content: '';
@@ -117,6 +99,7 @@
   }
 
   &.juridicalHelp::before {
+    left: -5px;
     background:
       url('./assets/HomeActions/scales.png') 25px 2px no-repeat,
       radial-gradient(ellipse 61px 36px at 61px 69px, #0005, transparent);
@@ -128,9 +111,16 @@
       radial-gradient(ellipse 56px 43px at 51px 85px, #0007, transparent);
   }
 
-  &.juridicalHelp {
-    width: 311px;
-    padding: 0 5px;
+  // Opposite edges of the middle column, with the blue reflection one pixel above the dots.
+  &:not(:first-child)::after {
+    content: '';
+    position: absolute;
+    inset: 7px auto -4px -5px;
+    width: 2px;
+    background:
+      linear-gradient(#000 2px, transparent 2px) left top / 1px 4px repeat-y,
+      linear-gradient(#142e4b 2px, transparent 2px) right 3px / 1px 4px repeat-y;
+    mask-image: linear-gradient(transparent, #000 14% 62%, transparent);
   }
 }
 
@@ -138,6 +128,7 @@
   padding-bottom: 1px;
   margin-left: 18px;
   font-size: 23px;
+  line-height: 30px;
   color: #f69a0b;
   text-decoration: none;
   border-bottom: 1px dashed #5e502d;
@@ -149,10 +140,6 @@
   }
 }
 
-.actionTitleEnd {
-  clear: both;
-}
-
 .actionText {
   padding: 0 20px 0 131px;
   margin: 13px 0 10px;
@@ -161,7 +148,7 @@
   color: #91abc1;
 
   .juridicalHelp & {
-    padding-left: 105px;
+    padding-inline: 105px 21px;
   }
 
   .apply & {
@@ -169,9 +156,12 @@
   }
 }
 
+// Clear the portrait beside the link.
+.actionMore {
+  padding-left: 118px;
+}
+
 .actionLink {
-  // Clear the portrait beside the link.
-  margin-left: 118px;
   font-size: 16px;
   text-decoration: none;
   border-bottom: 1px dashed #939daa;
@@ -187,17 +177,10 @@
 }
 
 .actionButton {
-  position: absolute;
-  top: 198px;
-  left: 61px;
-
-  .juridicalHelp & {
-    left: 66px;
-  }
+  margin: 5px 0 3px 61px;
 }
 
 .applyButton {
-  position: absolute;
-  top: 195px;
-  left: 34px;
+  align-self: center;
+  margin: 18px 5px 0 0;
 }

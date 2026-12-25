@@ -2,9 +2,7 @@
 @use '../sizes';
 
 .main {
-  position: relative;
   width: sizes.$page-width;
-  height: 520px;
   margin: 0 auto;
 }
 
@@ -12,11 +10,7 @@
 // ============
 
 .intro {
-  position: absolute;
-  top: 90px;
-  right: 58px;
-  width: 862px;
-  height: 297px;
+  padding: 33px 58px 52px 55px;
 }
 
 .introTitle {
@@ -37,14 +31,20 @@
 
   &.motto {
     padding: 15px 0;
+    margin-block: 0;
     font-size: 17px;
     font-style: italic;
     font-weight: 700;
   }
 }
 
+.invitation {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+}
+
 .aboutButton {
-  float: right;
   margin-top: 37px;
 }
 

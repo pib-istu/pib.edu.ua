@@ -38,18 +38,16 @@ export const Opinion: FC<Props> = ({
         <img src={photoSrc} alt={fullName} />
       </div>
       <div className={styles.bubble}>
-        <div className={styles.wrapper}>
-          <div className={styles.content}>
-            <QuoteMark />
-            {paragraphs.map((paragraph) => (
-              <p
-                key={paragraph}
-                className={`${styles.paragraph} ${styles[textSize]}`}
-              >
-                {paragraph}
-              </p>
-            ))}
-          </div>
+        <div className={styles.content}>
+          <QuoteMark />
+          {paragraphs.map((paragraph) => (
+            <p
+              key={paragraph}
+              className={`${styles.paragraph} ${styles[textSize]}`}
+            >
+              {paragraph}
+            </p>
+          ))}
         </div>
       </div>
       <div className={styles.author}>
@@ -62,7 +60,6 @@ export const Opinion: FC<Props> = ({
           </Fragment>
         ))}
       </div>
-      <div className={styles.end} />
     </div>
   )
 }
