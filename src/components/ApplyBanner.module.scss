@@ -2,6 +2,9 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+
+  // The arrow leads from the text to the button, so extra space goes around all three
+  justify-content: center;
   gap: 12px;
   padding: 31px 54px 31px 42px;
   margin: 51px 0 41px;
@@ -15,11 +18,16 @@
 }
 
 .title {
-  // Room for the text and the arrow. Without it, the button goes below
-  flex: 1 0 303px;
+  // Room for the text and the arrow
+  flex: none;
+  width: 303px;
   font-size: 24px;
   font-weight: 700;
   line-height: 32px;
   color: #d0dce8;
   background: url('./assets/ApplyBanner/arrow.svg') top right no-repeat;
+
+  .root.isFullSize & {
+    width: 493px;
+  }
 }

@@ -1,7 +1,3 @@
-@use 'stepText';
-
 .list {
-  @include stepText.limit;
-
   margin-top: 20px;
 }

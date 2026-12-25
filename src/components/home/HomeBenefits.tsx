@@ -7,9 +7,9 @@ export const HomeBenefits: FC = () => (
     <li className={`${styles.item} ${styles.quality}`}>
       <a className={styles.link} href="/pib/benefits/#anchor1">
         <span className={styles.title}>
-          Якість та
+          Якість
           <br />
-          досвід
+          та досвід
         </span>
         <span className={styles.text}>
           Успішно надаємо якісну освіту вже понад 20-ть років

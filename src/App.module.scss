@@ -9,7 +9,7 @@
 
   // Takes the space that short pages leave above the footer
   flex-grow: 1;
-  font-size: 15px;
+  font-size: sizes.growing-text(15px);
   color: #bed5e9;
 
   &::before,

@@ -236,12 +236,12 @@
   text-indent: -9999px;
 
   &.facebook {
-    background-image: url('./assets/Footer/facebook.png');
+    background-image: url('./assets/Footer/facebook.svg?no-inline');
 
     &:hover:not(:disabled),
     &:focus {
       margin-top: 1px;
-      background-image: url('./assets/Footer/facebook-hover.png');
+      background-image: url('./assets/Footer/facebook-hover.svg?no-inline');
     }
   }
 

@@ -1,7 +1,0 @@
-@use '../../sizes';
-
-/// Texts of steps end at the same line as those above the steps.
-/// `AdmissionSection` and `AdmissionStep` have these paddings on the left
-@mixin limit {
-  @include sizes.text(29px + 14px);
-}

@@ -1,9 +1,7 @@
 // Table of courses that entrants with a diploma can continue
-@use 'stepText';
+@use '../../sizes';
 
 .intro {
-  @include stepText.limit;
-
   padding: 20px 0;
 }
 
@@ -50,7 +48,7 @@
 
   // With more on the right, the longest words make the table wider than its place on the narrowest page
   padding: 5px 7px 5px 12px;
-  font-size: 14px;
+  font-size: sizes.growing-text(14px);
   color: #f69a0b;
   vertical-align: top;
   background-image: url('../../assets/backgrounds/overlay-24.jpg');
@@ -91,15 +89,11 @@
 }
 
 .footnote {
-  @include stepText.limit;
-
   padding: 15px 20px 0;
-  font-size: 14px;
+  font-size: sizes.growing-text(14px);
   font-style: italic;
 }
 
 .after {
-  @include stepText.limit;
-
   padding: 20px 0;
 }

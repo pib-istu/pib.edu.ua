@@ -8,19 +8,16 @@
   // As high as the icon
   min-height: 137px;
   padding-left: 145px;
-  background: url('./assets/about/college.png') 0 4px no-repeat;
+  background: url('./assets/about/college@2x.webp') 0 4px / 124px 133px
+    no-repeat;
 }
 
 .start {
-  // One line in the middle of the page
-  max-width: none;
   padding-top: 5px;
   text-align: center;
 }
 
 .invitation {
-  // Under the line above
-  max-width: none;
   padding-top: 3px;
   font-size: 18px;
   font-weight: 700;

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 11 11">
+  <style>
+    .box, .arrow { fill: none }
+    .box { stroke: #06c }
+    .arrow { stroke: #000 }
+  </style>
+  <path class="box" d="M6 3.5H1.5v6h6V5"/>
+  <path class="arrow" d="M6 1.5h3.5V5m0-3.5L5.25 5.75"/>
+</svg>

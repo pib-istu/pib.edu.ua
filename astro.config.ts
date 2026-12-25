@@ -12,7 +12,7 @@ export default defineConfig({
     build: {
       // Inlined images would be repeated in every page, and file icons would grow the bundle that all pages load
       assetsInlineLimit: (file) =>
-        /\.(?:gif|jpe?g|png)$/i.test(file) ? false : undefined,
+        /\.(?:gif|jpe?g|png|webp)$/i.test(file) ? false : undefined,
     },
   },
 })
