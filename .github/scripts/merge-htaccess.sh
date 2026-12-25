@@ -16,7 +16,7 @@ fail() {
 }
 
 [ -s "$build_file" ] || fail "$build_file is missing or empty"
-! grep -qE '(BEGIN|END) (cPanel-generated|pib\.edu\.ua)' "$build_file" || fail "$build_file has markers that belong only to the server's .htaccess"
+! grep -qE '(BEGIN|END) +cPanel-generated|# (BEGIN|END) pib\.edu\.ua rules$' "$build_file" || fail "$build_file has markers that belong only to the server's .htaccess"
 [ ! -L "$server_file" ] || fail "The server's .htaccess is a symlink, and deploy would replace it with a file"
 
 kept=
@@ -24,16 +24,20 @@ kept=
 if [ -e "$server_file" ]; then
   # Without the site's markers, everything outside cPanel's blocks is an old copy of the site's rules
   kept=$(awk '
-    function get_name(line) {
-      sub(/.*(BEGIN|END) /, "", line)
-      sub(/[ \t\r]*(,.*)?$/, "", line)
-      return line
+    {
+      line = $0
+      gsub(/[ \t\r]+/, " ", line)
+      gsub(/^ | $/, "", line)
+      is_marker = line ~ /^#.*(BEGIN|END) cPanel-generated/ || line ~ /^# (BEGIN|END) pib\.edu\.ua rules$/
+      name = line
+      sub(/.*(BEGIN|END) /, "", name)
+      sub(/ ?,.*/, "", name)
     }
-    /^[ \t]*#.*BEGIN (cPanel-generated|pib\.edu\.ua)/ { if (block) broken = 1; block = get_name($0) }
+    is_marker && line ~ /BEGIN / { if (block) broken = 1; block = name }
     block ~ /^pib/ { has_rules = 1 }
     block !~ /^pib/ { outside = outside $0 "\n" }
     block ~ /^cPanel/ { generated = generated $0 "\n" }
-    /^[ \t]*#.*END (cPanel-generated|pib\.edu\.ua)/ { if (block != get_name($0)) broken = 1; block = "" }
+    is_marker && line ~ /END / { if (block != name) broken = 1; block = "" }
     END {
       if (broken || block) exit 1
       printf "%s", has_rules ? outside : generated
@@ -44,7 +48,8 @@ fi
 rules=$(cat "$build_file")
 {
   [ -z "$kept" ] || printf '%s\n\n' "$kept"
-  echo '# BEGIN pib.edu.ua rules, replaced by every deploy. Edit public/.htaccess in the repository instead'
+  echo '# BEGIN pib.edu.ua rules'
+  echo '# Every deploy replaces them. Edit public/.htaccess in the repository instead'
   printf '%s\n' "$rules"
   echo '# END pib.edu.ua rules'
 } > "$build_file"
