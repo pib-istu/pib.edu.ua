@@ -275,11 +275,18 @@
 
 .phone {
   padding-bottom: 1px;
-  font-size: 1.875rem;
+
+  // Big text gets only as big as a whole number fits into the column
+  font-size: min(1.875rem, 10vw);
   font-weight: 700;
   line-height: 2.75rem;
 
+  @include sizes.wide {
+    font-size: min(1.875rem, 5.3vw);
+  }
+
   @include sizes.desktop {
+    font-size: 1.875rem;
     line-height: 2.0625rem;
   }
 }
@@ -287,6 +294,7 @@
 .phoneLink {
   display: inline-block;
   color: inherit;
+  white-space: nowrap;
   text-decoration: none;
 
   @include sizes.desktop {
