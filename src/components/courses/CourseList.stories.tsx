@@ -37,7 +37,11 @@ export const Phone: Story = {
   play: async ({ canvas }) => {
     await document.fonts.ready
 
-    const name = canvas.getByText('Інженерія програмного забезпечення')
+    const title = 'Інженерія програмного забезпечення'
+    const link = canvas.getByRole('link', { name: /121/ })
+    await expect(link.innerText).toContain(`121 ${title}`)
+
+    const name = canvas.getByText(title)
     const starts = Array.from(name.getClientRects(), (line) => line.left)
 
     await expect(starts.length).toBeGreaterThan(1)

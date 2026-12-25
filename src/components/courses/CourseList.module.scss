@@ -21,9 +21,7 @@
   text-decoration: none;
   background-image: url('../../assets/backgrounds/noise.jpg');
   border-bottom: 1px dashed #2f4566;
-
-  // The narrowest page ends at the edge of the window
-  outline-offset: -2px;
+  outline-offset: 4px;
 
   @include sizes.desktop {
     // The golden ratio
@@ -32,6 +30,9 @@
     padding: 15px;
     margin-top: 15px;
     border-bottom: 0;
+
+    // The narrowest desktop page ends at the edge of the window
+    outline-offset: -2px;
   }
 
   &:focus-visible {
@@ -46,26 +47,35 @@
 }
 
 .title {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
   font-size: 1.1875rem;
   line-height: 1.25;
-  text-wrap: balance;
+  white-space: nowrap;
 
   @include sizes.desktop {
     // Desktop balances the whole title, including the three digits and the space
-    display: block;
     padding-left: 1.9em;
     font-size: 1.125rem;
     line-height: normal;
     text-indent: -1.9em;
+    white-space: normal;
+    text-wrap: balance;
+  }
+}
+
+// Grid columns insert a line break after the code when visitors copy a title
+.code,
+.nameWrapper {
+  display: inline-block;
+  vertical-align: top;
+
+  @include sizes.desktop {
+    display: inline;
+    vertical-align: baseline;
   }
 }
 
 .code {
   color: #b8935a;
-
-  // Keep the space after the code in its grid column
   white-space: pre;
 
   @include sizes.desktop {
@@ -73,7 +83,13 @@
   }
 }
 
-// The border follows each line of the name inside its column
+.nameWrapper {
+  // Leave room for the three digits and a space
+  max-width: calc(100% - 2em);
+  white-space: normal;
+  text-wrap: balance;
+}
+
 .name {
   color: #f69a0b;
   border-bottom: 1px dashed #5d4e2d;
