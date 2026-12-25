@@ -25,11 +25,11 @@ export const App: FC<Props> = ({ pathname, view: View }) => {
           <View />
         </main>
       ) : (
-        <main id="content" className={styles.root}>
+        <div className={styles.root}>
           <div className={styles.wrapper}>
             <View />
           </div>
-        </main>
+        </div>
       )}
       <Footer />
     </PathnameContext>

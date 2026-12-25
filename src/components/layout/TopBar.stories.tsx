@@ -40,11 +40,12 @@ export const Open: Story = {
   play: async ({ canvas, canvasElement }) => {
     const trigger = canvas.getByRole('button', { name: 'Розклад занять' })
     const hint = canvas.getByText(/Тут Ви можете завжди знайти/)
-    const file = await canvas.findByText('Розклад занять 1 курс')
 
-    await waitUntilHidden(file)
+    await expect(canvas.queryByText('Розклад занять 1 курс')).toBeNull()
 
     await userEvent.click(trigger)
+    const file = await canvas.findByText('Розклад занять 1 курс')
+
     await waitUntilShown(file)
 
     await userEvent.click(hint)
