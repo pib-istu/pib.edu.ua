@@ -73,7 +73,7 @@ Before committing, run `npm run lint:fix` to format the files and `npm run build
    - the album name, both `base` folders and the file names in `findPhotos`. The names set the order of photos
    - the text
 
-   Without photos, remove `PHOTOS`, `<NewsPhotos>` and their two imports.
+   Without photos, remove `PHOTOS`, `<AlbumPhotos>` and their two imports.
 
 An event is the same, but with `EVENTS` and `src/views/home/events/`.
 
