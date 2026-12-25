@@ -44,7 +44,7 @@ To work on several branches at the same time, give each its own folder: `git wor
 | `src/App.tsx`                   | Header, footer and page frame                                           |
 | `src/**/*.module.scss`          | Styles, next to the components and pages that use them                  |
 | `src/global.scss`               | Fonts, defaults of elements and classes for plain text                  |
-| `src/pages/`                    | Astro routes: the HTML document for all views and `sitemap.xml`         |
+| `src/pages/`                    | Astro routes: HTML of all views, the 404 page and `sitemap.xml`         |
 | `src/**/assets/`                | Images and fonts, next to the code that uses them                       |
 | `public/`                       | Files copied to the site as they are                                    |
 

@@ -1,0 +1,61 @@
+@use '../../surface';
+
+$strip-height: 18px;
+
+.root {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  // The smallest height of the window on phones, where the address bar takes a part of it
+  min-height: 100svh;
+  padding: ($strip-height + 8px) 16px 8px;
+  text-align: center;
+
+  // Size of the button's label. Everything below is measured in it, so the proportions are the same
+  // in any window. The first size fits narrow windows, the second one low windows.
+  // From 19px, bold text counts as large, and the dark end of the button has enough contrast only for that.
+  font-size: clamp(19px, min(6.25vw, 8px + 3svh), 48px);
+
+  // The strip and the light continue the look of the header on other pages.
+  // The window's centre is in the middle of a diamond, so its seams frame the content.
+  background:
+    url('./assets/stitched-strip.jpg') center top repeat-x,
+    surface.diamonds(101, 101, rgb(0 0 0 / 20%), center),
+    surface.$facets 50% calc(50% + 101px),
+    linear-gradient(
+      rgb(60 94 153 / 35%) $strip-height,
+      rgb(50 56 93 / 20%) 60%,
+      rgb(18 14 29 / 45%)
+    ),
+    surface.$noise;
+  background-blend-mode: normal, normal, normal, overlay, normal, normal;
+}
+
+// As wide as the number. The message has nearly the same width, and the button fills it
+.content {
+  width: max-content;
+}
+
+.heading {
+  margin-bottom: 1.4em;
+  font-size: inherit;
+}
+
+.code {
+  display: block;
+  font-size: 8em;
+
+  // Height of the digits. Without the empty space around them, the content is centred by what is visible
+  line-height: 0.7;
+  color: #f69a0b;
+}
+
+.message {
+  display: block;
+  margin-top: 0.4em;
+  font-size: 1.4em;
+  line-height: 1.2;
+}

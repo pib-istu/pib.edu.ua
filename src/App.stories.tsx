@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { changeAutoplay, NEVER } from '../.storybook/play'
 import { App } from './App'
-import NotFoundView from './views/404'
 import HomeView from './views/index'
+import ActivityView from './views/pib/activity'
 
 const meta = {
   component: App,
@@ -15,7 +15,7 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const InnerPage: Story = {
-  args: { pathname: '/404', view: NotFoundView },
+  args: { pathname: '/pib/activity', view: ActivityView },
 }
 
 export const Home: Story = {
