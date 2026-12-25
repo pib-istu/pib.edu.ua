@@ -1,0 +1,69 @@
+@use '../../surface';
+
+$strip-height: 18px;
+
+// Lower windows are phones on their side. Everything has to fit there without scrolling
+$upright: '(min-height: 400px)';
+
+.root {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  // The smallest height of the window on phones, where the address bar takes a part of it
+  min-height: 100svh;
+  padding: ($strip-height + 8px) 16px;
+  text-align: center;
+
+  // The strip and the light continue the look of the header on other pages.
+  // The window's centre is in the middle of a diamond, so its seams frame the content.
+  background:
+    url('./assets/stitched-strip.jpg') center top repeat-x,
+    surface.diamonds(101, 101, rgb(0 0 0 / 20%), center),
+    surface.$facets 50% calc(50% + 101px),
+    linear-gradient(
+      rgb(60 94 153 / 35%) $strip-height,
+      rgb(50 56 93 / 20%) 60%,
+      rgb(18 14 29 / 45%)
+    ),
+    surface.$noise;
+  background-blend-mode: normal, normal, normal, overlay, normal, normal;
+}
+
+.logo {
+  display: block;
+}
+
+.heading {
+  margin: 12px 0 20px;
+
+  @media #{$upright} {
+    margin: 20px 0 28px;
+  }
+}
+
+.code {
+  display: block;
+  font-size: 72px;
+
+  // Digits have no descenders, so the usual line would leave an empty space under them
+  line-height: 0.9;
+  color: #f69a0b;
+
+  @media #{$upright} {
+    font-size: 120px;
+  }
+
+  @media (min-width: 768px) and (min-height: 500px) {
+    font-size: 200px;
+  }
+}
+
+.message {
+  display: block;
+  margin-top: 8px;
+  font-size: 24px;
+  line-height: 1.25;
+}
