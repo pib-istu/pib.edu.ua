@@ -49,6 +49,8 @@
 }
 
 .paragraph {
+  // Smaller text needs a smaller limit than `sizes.$text-width`
+  max-width: 40em;
   padding: 0 0 5px;
   font-size: 14px;
   font-style: italic;

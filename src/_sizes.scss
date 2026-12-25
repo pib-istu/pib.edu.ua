@@ -1,3 +1,14 @@
 /// Content of every page. The only width to change: everything inside takes its share of it,
 /// and backgrounds go on to the edges of the window
 $page-width: 975px;
+
+/// The longest lines of text, about 100 characters of the usual 15px. It's all the space
+/// next to the side menu on the narrowest page, so there texts stay as they are when the page grows
+$text-width: 650px;
+
+/// For text that has more space than it needs. Paragraphs and lists have it from `global.scss`
+/// @param $inset - Paddings of parents on both sides, so all texts of a page end at the same line
+@mixin text($inset: 0px) {
+  box-sizing: border-box;
+  max-width: $text-width - $inset;
+}

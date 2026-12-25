@@ -16,6 +16,8 @@
 }
 
 .benefits {
+  // In the middle of the tiles, not of the texts
+  max-width: none;
   padding-bottom: 20px;
   font-size: 14px;
   text-align: center;
@@ -30,6 +32,8 @@
 }
 
 .phone {
+  // Under the button
+  max-width: none;
   font-size: 14px;
   color: #6b85a1;
   text-align: center;

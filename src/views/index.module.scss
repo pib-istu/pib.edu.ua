@@ -23,6 +23,8 @@
 }
 
 .introText {
+  // `.intro` limits it
+  max-width: none;
   padding: 0;
   margin: 8px;
   font-size: 15px;

@@ -1,4 +1,8 @@
+@use '../sizes';
+
 .root {
+  @include sizes.text;
+
   display: flex;
   gap: 12px;
   align-items: flex-start;

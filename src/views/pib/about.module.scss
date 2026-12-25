@@ -1,4 +1,8 @@
+@use '../../sizes';
+
 .historyTitle {
+  @include sizes.text;
+
   // Links to it also show its top margin
   scroll-margin-top: 0.83em;
   color: #fbd291;

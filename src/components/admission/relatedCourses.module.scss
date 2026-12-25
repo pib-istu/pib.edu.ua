@@ -1,6 +1,9 @@
 // Table of courses that entrants with a diploma can continue
+@use 'stepText';
 
 .intro {
+  @include stepText.limit;
+
   padding: 20px 0;
 }
 
@@ -90,11 +93,15 @@
 }
 
 .footnote {
+  @include stepText.limit;
+
   padding: 15px 20px 0;
   font-size: 14px;
   font-style: italic;
 }
 
 .after {
+  @include stepText.limit;
+
   padding: 20px 0;
 }

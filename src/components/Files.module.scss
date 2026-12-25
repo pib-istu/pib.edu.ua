@@ -1,3 +1,9 @@
+@use '../sizes';
+
+.list {
+  @include sizes.text;
+}
+
 .file {
   display: flex;
   gap: 5px;

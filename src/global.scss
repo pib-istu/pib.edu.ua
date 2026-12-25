@@ -1,5 +1,6 @@
 // The only global styles: fonts, defaults of elements, and classes for text that pages write as plain content.
 // Styles of components belong in their SCSS modules.
+@use 'sizes';
 
 // Fonts
 // =====
@@ -114,6 +115,8 @@
   }
 
   p {
+    @include sizes.text;
+
     padding-bottom: 15px;
     line-height: 23px;
   }
@@ -162,6 +165,8 @@
 
   .list-dots,
   .list-ordered {
+    @include sizes.text;
+
     padding-left: 40px;
     line-height: 20px;
 
