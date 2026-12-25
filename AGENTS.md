@@ -55,7 +55,7 @@ Photos of the gallery and `public/` are large, and every build copies both to `d
 | `src/App.tsx`               | Page frame: header, footer and content wrappers                         |
 | `src/routes.ts`             | List of views, used for pages and the sitemap                           |
 | `src/client.ts`             | Entry of the browser bundle                                             |
-| `src/pages/[...path].astro` | HTML document of every page                                             |
+| `src/pages/[...path].astro` | HTML document of every page except 404, which has `404.astro`           |
 | `src/global.scss`           | Fonts, defaults of elements and classes for plain text                  |
 | `src/assets/`               | Images that both components and views use, gallery photos and fonts     |
 | `vite/`                     | Vite plugin that makes previews of photos                               |
@@ -64,7 +64,7 @@ Photos of the gallery and `public/` are large, and every build copies both to `d
 - **Dependencies point one way.** Views use components, never the reverse. Stories may show content of views.
 - **Write TSX, not `.astro`.** The documents `src/pages/[...path].astro` and `src/pages/404.astro` are the only exceptions, because Astro can't route to `.tsx` and adds bundled scripts and styles only to a document written in `.astro`.
 - **A view** exports a component by default and its own `title`. The build fails without a title, and a test fails when two pages have the same one.
-- **Hooks with effects or state and event handlers do nothing**, because components never run in the browser. Put behaviour into `<Component>.client.ts` next to the component and import it in `src/client.ts`. Every page loads all modules, so check that the elements exist, and an error in one stops those after it.
+- **Hooks with effects or state and event handlers do nothing**, because components never run in the browser. Put behaviour into `<Component>.client.ts` next to the component and import it in `src/client.ts`. Every page except 404 loads all modules, so check that the elements exist, and an error in one stops those after it.
 - **Scripts find elements by `data-` attributes**, such as `data-teaser`, never by classes or by IDs written in the script. Styles don't use these attributes. Name them after what the element is, not after what the script does. State lives in attributes that assistive technology knows, such as `aria-expanded`, `aria-current`, `hidden` and `inert`, and both scripts and styles may use them. For any other state, a script sets an attribute that starts with `data-is-`.
 - **Content stays reachable without scripts.** Mark content that a script opens with `data-shown-without-script`, and the document shows it when `src/client.ts` can't run or breaks.
 - **Stories and tests** (`*.stories.tsx`, `*.test.tsx`) are excluded from pages in `src/routes.ts`.
