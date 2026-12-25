@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect, userEvent } from 'storybook/test'
+import { expect, userEvent, waitFor } from 'storybook/test'
 
 import { changeAutoplay, NEVER, waitUntilShown } from '../.storybook/play'
 import { App } from './App'
@@ -22,11 +22,26 @@ export const InnerPage: Story = {
 export const SkipLink: Story = {
   ...InnerPage,
   play: async ({ canvas }) => {
-    const link = canvas.getByRole('link', { name: 'Перейти до вмісту' })
+    const link = canvas.getByRole<HTMLAnchorElement>('link', {
+      name: 'Перейти до вмісту',
+    })
+    const content = canvas.getByRole('main')
 
     await userEvent.tab()
     await expect(link).toHaveFocus()
     await waitUntilShown(link)
+
+    // Vitest loses its page when a link is clicked, so go to the address of the link instead
+    location.hash = link.hash
+    await waitFor(() => expect(content.matches(':target')).toBe(true))
+
+    // The browser goes on from the target, but simulated keys go on from the focused element
+    content.tabIndex = -1
+    content.focus()
+    await userEvent.tab()
+    await expect(
+      canvas.getByRole('link', { name: /АКТУАЛЬНІ ПРОБЛЕМИ/ }),
+    ).toHaveFocus()
   },
 }
 

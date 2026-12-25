@@ -1,11 +1,27 @@
-import type { FC, PropsWithChildren } from 'react'
+import type { FC, PropsWithChildren, ReactNode } from 'react'
 
 import styles from './Slider.module.scss'
 
-/** As wide as its parent and as high as its highest `Slide`. Shows one at a time. `Slider.client.ts` moves them, and without it visitors can scroll */
-export const Slider: FC<PropsWithChildren> = ({ children }) => (
+interface Props {
+  /** Stay in place while slides move. They need the script */
+  readonly controls?: ReactNode
+}
+
+/**
+ * As wide as its parent. Shows one `Slide` at a time and is as high as the highest one.
+ * `Slider.client.ts` moves them, and without it visitors can scroll.
+ *
+ * On phones visitors always scroll, and the script makes it as high as the current slide
+ */
+export const Slider: FC<PropsWithChildren<Props>> = ({
+  controls,
+  children,
+}) => (
   <div className={styles.root} data-slider>
-    {children}
+    <div className={styles.frame} data-slider-frame>
+      {children}
+    </div>
+    {controls}
   </div>
 )
 

@@ -2,8 +2,15 @@
 
 .root {
   display: flex;
-  gap: 12px;
+  flex-direction: column;
+  gap: 7px;
   align-items: flex-start;
+  text-decoration: none;
+
+  @include sizes.wide {
+    flex-direction: row;
+    gap: 12px;
+  }
 }
 
 .date {
@@ -11,38 +18,63 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 5.125rem;
+  width: 5.5rem;
   height: 1.9375rem;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: #c6d0d9;
-
   border-radius: 3px;
   background: #070e15 url('./assets/backgrounds/bubble.jpg');
   background-blend-mode: screen;
+
+  @include sizes.desktop {
+    width: 5.125rem;
+    font-size: 0.75rem;
+  }
 }
 
 .title {
-  // The first line is in the middle of the date
-  padding: 3px 0 22px;
+  padding-bottom: 20px;
   margin: 0;
-
-  // The same for every heading level
   font-size: 1.25rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+
+  @include sizes.wide {
+    // Centre the first line beside the date
+    padding-top: 3px;
+  }
+
+  @include sizes.desktop {
+    padding-bottom: 22px;
+    line-height: normal;
+  }
 
   @include sizes.when-growing {
     text-wrap: balance;
   }
 }
 
-.link {
-  font-size: 1rem;
+.text {
+  font-size: 1.0625rem;
   color: #fbd291;
-  text-decoration: none;
   border-bottom: 1px dotted #897c63;
+  transition:
+    color 120ms ease-in-out,
+    border-color 120ms ease-in-out;
 
-  &:hover:not(:disabled),
-  &:focus {
+  @include sizes.desktop {
+    font-size: 1rem;
+  }
+
+  .root:focus-visible & {
     color: #fff;
     border-bottom-color: #838c96;
+  }
+
+  @media (hover: hover) {
+    .root:hover & {
+      color: #fff;
+      border-bottom-color: #838c96;
+    }
   }
 }

@@ -2,45 +2,77 @@
 
 .intro {
   // To the right of the icon
-  padding-left: 80px;
+  padding-left: 76px;
   background: url('../../assets/icons/question.svg?no-inline') 3px -2.5px / 60px
     auto no-repeat;
+
+  @include sizes.desktop {
+    padding-left: 80px;
+  }
 }
 
 .introText {
   padding-bottom: 10px;
-  font-size: 0.875rem;
+
+  @include sizes.desktop {
+    font-size: 0.875rem;
+  }
 }
 
 .question {
   display: grid;
-  grid-template-rows: auto 1fr;
-  grid-template-columns: 3.5rem minmax(0, 1fr);
-  column-gap: 25px;
-
-  // Keeps short answers apart
-  min-height: 140px;
-  padding: 27px 14px 0 0;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: center;
+  padding-top: 22px;
 
   &:last-child {
-    padding-bottom: 57px;
+    padding-bottom: 32px;
+  }
+
+  @include sizes.desktop {
+    grid-template-rows: auto 1fr;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    column-gap: 25px;
+    align-items: stretch;
+
+    // Keeps short answers apart
+    min-height: 140px;
+    padding: 27px 14px 0 0;
+
+    &:last-child {
+      padding-bottom: 57px;
+    }
   }
 }
 
 .number {
-  grid-row: span 2;
-  font-size: 3.125rem;
+  min-width: 2ch;
+  font-size: 2.25rem;
   font-weight: 700;
+  line-height: 1;
   color: #fbd291;
-  text-align: right;
+
+  @include sizes.desktop {
+    grid-row: span 2;
+    min-width: 1em;
+    font-size: 3.125rem;
+    line-height: normal;
+    text-align: right;
+  }
 }
 
 .title {
-  padding: 7px 0 10px;
   margin: 0;
-  font-size: 1.0625rem;
-  line-height: 1.625rem;
+  font-size: 1.125rem;
+  line-height: 1.3;
   color: #f69a0b;
+
+  @include sizes.desktop {
+    padding: 7px 0 10px;
+    font-size: 1.0625rem;
+    line-height: 1.625rem;
+  }
 
   @include sizes.when-growing {
     text-wrap: balance;
@@ -48,5 +80,12 @@
 }
 
 .answer {
+  grid-column: 1 / -1;
+  padding-top: 10px;
   font-style: italic;
+
+  @include sizes.desktop {
+    grid-column: auto;
+    padding-top: 0;
+  }
 }

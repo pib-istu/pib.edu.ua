@@ -1,28 +1,51 @@
+@use '../../sizes';
+
 .content {
-  padding: 0 37px;
+  @include sizes.desktop {
+    padding: 0 37px;
+  }
 }
 
 .intro {
-  box-sizing: border-box;
-
-  // As high as the icon
-  min-height: 137px;
-  padding-left: 145px;
-  background: url('./assets/about/college@2x.webp') 0 4px / 124px 133px
+  // Room for the icon above the text
+  padding-top: 132px;
+  background: url('./assets/about/college@2x.webp') center top / auto 120px
     no-repeat;
+
+  @include sizes.desktop {
+    box-sizing: border-box;
+    min-height: 137px;
+    padding: 0 0 0 145px;
+    background-position: 0 4px;
+    background-size: 124px 133px;
+  }
+}
+
+.start,
+.invitation {
+  text-align: center;
+  text-wrap: balance;
+
+  @include sizes.desktop {
+    text-wrap: wrap;
+  }
 }
 
 .start {
   padding-top: 5px;
-  text-align: center;
 }
 
 .invitation {
   padding-top: 3px;
-  font-size: 1.125rem;
+  font-size: 1.1875rem;
   font-weight: 700;
+  line-height: 1.3;
   color: #8dc4ff;
-  text-align: center;
+
+  @include sizes.desktop {
+    font-size: 1.125rem;
+    line-height: sizes.growing-text(1.4375rem);
+  }
 }
 
 .level {
@@ -30,14 +53,22 @@
 }
 
 .label {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: #8dc4ff;
   text-transform: uppercase;
+
+  @include sizes.desktop {
+    font-size: 0.75rem;
+  }
 }
 
 .benefits {
-  margin: 0 30px;
+  margin-top: 8px;
+
+  @include sizes.desktop {
+    margin: 0 30px;
+  }
 }
 
 .benefitsTitle {
@@ -46,10 +77,18 @@
 
 .columns {
   display: grid;
-  grid-template-columns: minmax(0, 390fr) minmax(0, 383fr);
-  gap: 50px;
+  gap: 16px;
   align-items: start;
-  padding-right: 18px;
+
+  @include sizes.tablet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include sizes.desktop {
+    grid-template-columns: minmax(0, 390fr) minmax(0, 383fr);
+    gap: 50px;
+    padding-right: 18px;
+  }
 }
 
 .note {
@@ -62,13 +101,23 @@
 
 .noteText {
   padding: 0;
-  line-height: 1.125rem;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+
+  @include sizes.desktop {
+    font-size: inherit;
+    line-height: 1.125rem;
+  }
 
   &.isMain {
     padding: 17px 0 14px;
-    font-size: 0.9375rem;
+    font-size: 1rem;
     font-weight: 700;
     color: #8dc4ff;
     text-transform: uppercase;
+
+    @include sizes.desktop {
+      font-size: 0.9375rem;
+    }
   }
 }
