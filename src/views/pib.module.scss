@@ -185,9 +185,8 @@ $fade: 120ms ease-in-out;
   grid-area: 1 / 1;
   align-self: end;
 
-  // Below the title of the card
-  padding-top: 62px;
-  margin: 0 32px 42px 170px;
+  // Below the title of the card. A padding would cover its link
+  margin: 62px 32px 42px 170px;
 }
 
 .link {
