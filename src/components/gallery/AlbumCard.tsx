@@ -11,15 +11,13 @@ interface Props {
 
 /** Link to an album */
 export const AlbumCard: FC<Props> = ({ href, title, coverSrc, photoCount }) => (
-  <div className={styles.root}>
-    <a href={href} className={styles.cover} aria-label={title}>
-      <img src={coverSrc} alt={title} />
-    </a>
-    <div className={styles.text}>
-      <a href={href} className={styles.title}>
-        {title}
-      </a>{' '}
+  <a className={styles.root} href={href}>
+    <span className={styles.cover}>
+      <img src={coverSrc} alt="" />
+    </span>
+    <span className={styles.text}>
+      <span className={styles.title}>{title}</span>{' '}
       <span className={styles.count}>{`(${photoCount})`}</span>
-    </div>
-  </div>
+    </span>
+  </a>
 )

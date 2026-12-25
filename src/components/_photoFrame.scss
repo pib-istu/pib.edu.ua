@@ -13,17 +13,20 @@ $glow:
     z-index: -1;
     inset: $inset;
     margin: auto;
-    width: 125px;
-    height: 125px;
+
+    // Leave 5px on each side for the glow, with a 2px rim around the image
+    width: min(125px, 100% - 10px);
+    aspect-ratio: 1;
     background-color: #fff;
     border-radius: 2px;
     transition: box-shadow 120ms ease-in-out;
     box-shadow: 0 0 6px rgb(0 0 0 / 60%);
   }
 
-  &:hover:not(:disabled)::before,
-  &:focus-visible::before {
-    box-shadow: $glow;
+  @media (hover: hover) {
+    &:hover::before {
+      box-shadow: $glow;
+    }
   }
 
   // Keep this separate so browsers without :has() still apply the hover rule.
