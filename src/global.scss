@@ -242,15 +242,22 @@
     list-style: decimal;
   }
 
-  // Standalone links in paragraphs and lists need a full tap target
+  // Keep the icon at the end of the last line of a wrapping link
   .link-row {
-    display: flex;
-    align-items: center;
-    width: fit-content;
-    min-height: 2.75rem;
+    padding-block: 0.8125rem;
 
     @include sizes.desktop {
-      display: inline;
+      padding-block: 0;
+    }
+  }
+
+  // Inline padding enlarges the target without moving adjacent rows apart
+  p:has(> .link-row),
+  li:has(> .link-row) {
+    padding-top: 1.25rem;
+
+    @include sizes.desktop {
+      padding-top: 0;
     }
   }
 
