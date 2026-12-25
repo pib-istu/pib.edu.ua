@@ -1,5 +1,3 @@
-import React from 'react'
-
 const CURRENT_YEAR = new Date().getFullYear()
 
 export default () => {
@@ -77,7 +75,7 @@ export default () => {
         <div className="wrapper">
           <div className="copyright">
             <a className="pib" href="/">Полтавський інститут Бізнесу</a><br />
-            © 2000-{CURRENT_YEAR}
+            © 2000-<span data-current-year>{CURRENT_YEAR}</span>
           </div>
           <ul className="menu" id="footer_menu">
             <li className="item-164"><a href="/">Головна</a></li>

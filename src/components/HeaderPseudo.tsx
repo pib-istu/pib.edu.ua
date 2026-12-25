@@ -1,17 +1,6 @@
-import React, { useEffect } from 'react'
 import Schedule from './Schedule'
 
-declare var jQuery: any
-
 export default () => {
-  useEffect(() => {
-    jQuery('.divslide').showHide({
-      speed: 300,  // speed you want the toggle to happen
-      easing: '',  // the animation effect you want. Remove this line if you dont want an effect and if you haven't included jQuery UI
-      changeText: 0, // if you dont want the button text to change, set this to 0
-    });
-  }, [])
-
   return (
     <div id="header_pseudo">
       <div className="wrapper">

@@ -1,40 +1,46 @@
-import React, { CSSProperties, FC } from 'react'
-import { Link, LinkProps, useLocation } from '@reach/router'
+import { useContext } from 'react'
+import type { AnchorHTMLAttributes, CSSProperties, FC, HTMLAttributes } from 'react'
+import { PathnameContext } from '../PathnameContext'
 
-type NavLinkProps = LinkProps<{}> & React.RefAttributes<HTMLAnchorElement>
+type NavLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & { readonly to: string }
 
 const COL_STYLE: CSSProperties = { width: '280px' }
 // @todo Workarounds https://github.com/stylelint/stylelint/issues/4490
 COL_STYLE.float = 'left'
 
-const NavLink: FC<NavLinkProps> = ({ children, ...props }) => {
-  const isExternal = props.to.includes('//')
+const NavLink: FC<NavLinkProps> = ({ children, to, ...props }) => {
+  const pathname = useContext(PathnameContext)
+  const isExternal = to.includes('//')
 
   if (isExternal) return (
-    <a {...props} href={props.to}>{children}</a>
+    <a {...props} href={to}>{children}</a>
   )
 
+  const encodedTo = encodeURI(to)
+  const isCurrent = pathname === encodedTo
+  const isPartiallyCurrent = pathname.startsWith(encodedTo)
+
   return (
-    <Link
-      getProps={({ isCurrent, isPartiallyCurrent }) => ({
-        className: `${isPartiallyCurrent ? 'icemega_active active' : ''} ${isCurrent ? 'current' : ''} ${props.className ?? ''}`
-      })}
+    <a
+      aria-current={isCurrent ? 'page' : undefined}
       {...props}
+      className={`${isPartiallyCurrent ? 'icemega_active active' : ''} ${isCurrent ? 'current' : ''} ${props.className ?? ''}`}
+      href={to}
     >
       {children}
-    </Link>
+    </a>
   )
 }
 
-type NavItemProps = React.HTMLAttributes<HTMLLIElement> & {
+type NavItemProps = HTMLAttributes<HTMLLIElement> & {
   readonly match: string
   readonly shouldBeExact?: boolean
 }
 
 const NavItem: FC<NavItemProps> = ({ children, ...props }) => {
   const { match, shouldBeExact = false, className = '', ...rest } = props
-  const location = useLocation()
-  const hasMatch = shouldBeExact ? location.pathname === match : location.pathname.startsWith(match);
+  const pathname = useContext(PathnameContext)
+  const hasMatch = shouldBeExact ? pathname === match : pathname.startsWith(match);
 
   return (
     <li
@@ -46,7 +52,7 @@ const NavItem: FC<NavItemProps> = ({ children, ...props }) => {
   )
 }
 
-type NavItemLinkProps = React.HTMLAttributes<HTMLAnchorElement> & {
+type NavItemLinkProps = HTMLAttributes<HTMLAnchorElement> & {
   readonly id: string
   readonly className: string
   readonly to: string

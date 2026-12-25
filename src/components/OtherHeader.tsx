@@ -1,13 +1,9 @@
-import React, { FC } from 'react'
+import type { FC } from 'react'
 import HeaderPseudo from './HeaderPseudo'
 import Header from './Header'
 import Nav from './Nav'
 
-interface Props {
-  readonly path?: string
-}
-
-const OtherHeader: FC<Props> = () => {
+const OtherHeader: FC = () => {
   return (
     <div id="other_header">
       <HeaderPseudo />

@@ -1,0 +1,8 @@
+// Behaviour of components in the browser. Every page loads all modules, so each checks that its elements exist.
+// An error in one module stops the modules after it.
+import 'components/Schedule.client'
+import 'components/HeaderPseudo.client'
+import 'components/FrontTeaser.client'
+import 'components/FrontOpinions.client'
+import 'components/entrant/entrance/accordions.client'
+import 'components/Footer.client'

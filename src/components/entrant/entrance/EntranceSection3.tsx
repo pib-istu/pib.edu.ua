@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import type { FC } from 'react';
 import { EntranceSectionFooter } from './EntranceSectionFooter';
 
 export const EntranceSection3: FC = () => {

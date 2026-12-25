@@ -1,14 +1,10 @@
-import React, { FC } from 'react'
+import type { FC } from 'react'
 import HeaderPseudo from './HeaderPseudo'
 import Header from './Header'
 import Nav from './Nav'
 import FrontTeaser from './FrontTeaser'
 
-interface Props {
-  readonly path?: string
-}
-
-const FrontHeader: FC<Props> = () => {
+const FrontHeader: FC = () => {
   return (
     <div id="front_header">
       <HeaderPseudo />

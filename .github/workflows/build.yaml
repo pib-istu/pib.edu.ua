@@ -5,9 +5,8 @@ on:
     branches:
       - master
 
+  # Any base branch, so stacked pull requests are checked too
   pull_request:
-    branches:
-      - master
 
   workflow_dispatch:
     inputs:
@@ -39,10 +38,11 @@ jobs:
       - run: npm ci
         timeout-minutes: 5
 
+      - run: npm run check:types
+        timeout-minutes: 5
+
       - run: npm run build
         timeout-minutes: 15
-        env:
-          NODE_OPTIONS: --max_old_space_size=4096
 
       - name: Check deploy settings
         if: github.ref == 'refs/heads/master' || inputs.dry_run

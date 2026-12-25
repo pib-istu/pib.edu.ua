@@ -1,5 +1,3 @@
-import React from 'react'
-
 export default () => {
   return (
     <div id="front_news_wrapper">
