@@ -207,16 +207,6 @@ export const Footer: FC = () => {
 
       <div className={styles.bottom}>
         <div className={styles.bottomWrapper}>
-          <div className={styles.copyright}>
-            <a className={styles.homeLink} href="/">
-              Полтавський інститут бізнесу
-            </a>
-            <span className={styles.university}>
-              Міжнародний науково-технічний університет імені академіка Юрія
-              Бугая
-            </span>
-            <br />© 2000-<span data-current-year>{CURRENT_YEAR}</span>
-          </div>
           <ul className={styles.menu}>
             <li>
               <a className={styles.menuLink} href="/">
@@ -264,6 +254,16 @@ export const Footer: FC = () => {
               </a>
             </li>
           </ul>
+          <div className={styles.copyright}>
+            <a className={styles.homeLink} href="/">
+              Полтавський інститут бізнесу
+            </a>
+            <span className={styles.university}>
+              Міжнародний науково-технічний університет імені академіка Юрія
+              Бугая
+            </span>
+            <br />© 2000-<span data-current-year>{CURRENT_YEAR}</span>
+          </div>
         </div>
       </div>
     </footer>

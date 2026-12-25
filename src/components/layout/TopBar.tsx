@@ -28,7 +28,7 @@ export const TopBar: FC = () => {
               </p>
               <br />
             </div>
-            <Schedule className={styles.files} />
+            <Schedule placement="popup" className={styles.files} />
           </div>
         </div>
       </div>
