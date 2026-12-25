@@ -4,13 +4,21 @@
 .root {
   box-sizing: border-box;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 5px minmax(0, 1fr);
-  gap: 22px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
   width: sizes.$page-width;
-
-  // Like in the footer, both columns start at a whole pixel
-  padding: 28px 28.5px 0 37.5px;
+  padding-top: 22px;
   margin: 0 auto;
+
+  @include sizes.tablet {
+    grid-template-columns: minmax(0, 1fr) 5px minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  @include sizes.desktop {
+    // Like in the footer, both columns start at a whole pixel
+    padding: 28px 28.5px 0 37.5px;
+  }
 
   @include sizes.when-growing {
     padding-inline: 38px 28px;
@@ -18,7 +26,12 @@
 }
 
 .divider {
+  display: none;
   height: 213px;
+
+  @include sizes.tablet {
+    display: block;
+  }
 
   // The plain stitch remains visible when two masks cannot be combined.
   background: repeating-linear-gradient(#020202 0 2px, transparent 2px 4px)
@@ -57,40 +70,93 @@
 }
 
 .allLink {
-  font-size: 0.875rem;
+  display: inline-block;
+  font-size: 0.9375rem;
+  line-height: 2.75rem;
   color: #fbd291;
   text-decoration: none;
 
   @include chevron.link;
 
-  &:hover:not(:disabled),
-  &:focus {
+  @include sizes.desktop {
+    display: inline;
+    font-size: 0.875rem;
+    line-height: inherit;
+  }
+
+  &:focus-visible {
     color: #fff;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      color: #fff;
+    }
   }
 }
 
 .content {
-  padding-top: 10px;
+  padding-top: 6px;
+
+  @include sizes.desktop {
+    padding-top: 10px;
+  }
 }
 
 .news {
-  padding: 0 7px;
+  @include sizes.desktop {
+    padding: 0 7px;
+  }
 }
 
+// The date above the title. On desktop, beside it
 .item {
-  display: grid;
-  grid-template-columns: auto auto 1fr;
-  align-items: baseline;
-  padding: 1px 12px 21px;
-  line-height: calc(15 / 14);
+  position: relative;
+  padding: 8px 0 11px 14px;
+  font-size: 1rem;
+  line-height: 1.3;
+
+  @include sizes.desktop {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    align-items: baseline;
+    padding: 1px 12px 21px;
+    font-size: inherit;
+    line-height: calc(15 / 14);
+  }
+}
+
+.link {
+  display: block;
+  padding-top: 3px;
+
+  @include sizes.desktop {
+    display: inline;
+    padding-top: 0;
+  }
+
+  // The whole row opens the article
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+
+    @include sizes.desktop {
+      content: none;
+    }
+  }
 }
 
 .date {
   // Kerning makes some dates narrower, and then their titles don't start at the same place as the others
   font-kerning: none;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: #fbd291;
+
+  @include sizes.desktop {
+    font-size: 0.75rem;
+  }
 
   .news & {
     @include chevron.bullet(0.75rem, $color: #fbd291);
@@ -98,5 +164,10 @@
 }
 
 .separator {
+  display: none;
   color: #393939;
+
+  @include sizes.desktop {
+    display: inline;
+  }
 }

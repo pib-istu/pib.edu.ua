@@ -8,7 +8,14 @@ const meta = {
   component: HomeBenefits,
   decorators: [
     (Story) => (
-      <div style={{ position: 'relative', width: 975, top: 65, height: 244 }}>
+      <div
+        style={{
+          position: 'relative',
+          width: 'min(975px, 100%)',
+          top: 65,
+          height: 244,
+        }}
+      >
         <Story />
       </div>
     ),
@@ -50,4 +57,8 @@ export const Focus: Story = {
     await expect(arrow.opacity).toBe(artwork.opacity)
     for (const transition of transitions) transition.finish()
   },
+}
+
+export const Phone: Story = {
+  globals: { viewport: { value: 'mobile1' } },
 }
