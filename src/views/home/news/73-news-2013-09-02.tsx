@@ -1,6 +1,6 @@
 import { ArticleHeader } from 'components/ArticleHeader'
 import { findArticle } from 'components/articles'
-import { NewsPhotos } from 'components/gallery/NewsPhotos'
+import { AlbumPhotos } from 'components/gallery/AlbumPhotos'
 import { PageContent } from 'components/layout/PageContent'
 import { PHOTOS } from '../../other/gallery/category/30-news-2013-09-02'
 
@@ -45,8 +45,7 @@ export default () => {
             і надійних друзів!
           </b>
         </p>
-        <NewsPhotos title={ARTICLE.title} photos={PHOTOS} />
-        <div style={{ clear: 'both' }}> </div>
+        <AlbumPhotos title={ARTICLE.title} photos={PHOTOS} />
       </div>
     </PageContent>
   )

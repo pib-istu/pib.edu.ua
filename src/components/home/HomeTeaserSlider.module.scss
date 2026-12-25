@@ -5,23 +5,20 @@
 $frame-texture:
   surface.$grain, linear-gradient(rgb(54 132 210 / 18%) 0 0),
   url('../../assets/backgrounds/noise.jpg');
-
-// The list begins one frame width inside the picture surround.
 $frame-width: 8px;
-$list-width: 322px;
 
 .root {
-  position: absolute;
-  top: 178px;
-  left: 13px;
-  width: 945px;
-  height: 370px;
+  display: grid;
+  grid-template-columns: 615fr 322fr;
+  padding-left: $frame-width;
+  margin: 6px 17px 19px 13px;
   color: #ccc9c7;
 
+  // The picture surround. The list begins inside of its right side
   &::before {
     content: '';
-    position: absolute;
-    inset: 0 ($list-width - $frame-width) 0 0;
+    grid-area: 1 / 1;
+    margin-inline: -$frame-width;
     border-radius: 4px;
     background-image:
       linear-gradient(to right, transparent 80%, rgb(33 60 97 / 56%) 99%),
@@ -32,11 +29,9 @@ $list-width: 322px;
 }
 
 .list {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: $list-width;
-  height: 100%;
+  display: grid;
+  grid-area: 1 / 2;
+  grid-auto-rows: 1fr;
 }
 
 .button {
@@ -46,7 +41,8 @@ $list-width: 322px;
   gap: 11px;
   align-items: center;
   width: 100%;
-  height: 74px;
+  height: 100%;
+  min-height: 58px;
   padding: 0 10px 0 25px;
   font: inherit;
   color: #bed5e9;
@@ -95,26 +91,21 @@ $list-width: 322px;
 }
 
 .slides {
-  position: absolute;
-  top: $frame-width;
-  left: $frame-width;
-  width: 615px;
-  height: 354px;
+  grid-area: 1 / 1;
+  margin-block: $frame-width ($frame-width + 1px);
 }
 
 .picture {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 615px;
-  height: 353px;
+  display: block;
+  width: 100%;
+  aspect-ratio: 615 / 353;
   object-fit: cover;
 }
 
 .description {
   position: absolute;
-  bottom: 20px;
-  left: 250px;
+  right: 25px;
+  bottom: 19px;
   width: 320px;
   padding: 10px;
   color: #ccc9c7;

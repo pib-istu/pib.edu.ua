@@ -11,7 +11,6 @@ export const HomeBenefits: FC = () => (
           <br />
           досвід
         </span>
-        <br />
         <span className={styles.text}>
           Успішно надаємо якісну освіту вже понад 20-ть років
         </span>
@@ -24,7 +23,6 @@ export const HomeBenefits: FC = () => (
           <br />
           міжнародного зразка
         </span>
-        <br />
         <span className={styles.text}>
           Відкрийте для себе шлях за кордон з дипломом МНТУ
         </span>
@@ -33,7 +31,6 @@ export const HomeBenefits: FC = () => (
     <li className={`${styles.item} ${styles.professionalism}`}>
       <a className={styles.link} href="/pib/benefits/#anchor3">
         <span className={styles.title}>Професіоналізм</span>
-        <br />
         <span className={styles.text}>
           Ми знаємо як зробити так, щоб наші випускники стали найкращими
         </span>

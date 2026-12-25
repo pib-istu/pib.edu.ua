@@ -21,12 +21,9 @@ export const Course: FC<PropsWithChildren<Props>> = ({
       <li className={styles.label}>{label}</li>
       <li className={styles.name}>{name}</li>
     </ul>
-    <ul className={styles.picture}>
-      <li className={styles.pictureWrapper}>
-        <img className={styles.image} src={imageSrc} alt="" />
-      </li>
-    </ul>
-    <div className={styles.headerEnd} />
+    <div className={styles.picture}>
+      <img className={styles.image} src={imageSrc} alt="" />
+    </div>
     {children}
   </div>
 )

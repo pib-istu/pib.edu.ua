@@ -2,7 +2,7 @@ import type { FC, PropsWithChildren } from 'react'
 
 import styles from './Slider.module.scss'
 
-/** Fills its parent and shows one `Slide` at a time. `Slider.client.ts` moves them, and without it visitors can scroll */
+/** As wide as its parent and as high as its highest `Slide`. Shows one at a time. `Slider.client.ts` moves them, and without it visitors can scroll */
 export const Slider: FC<PropsWithChildren> = ({ children }) => (
   <div className={styles.root} data-slider>
     {children}

@@ -1,25 +1,26 @@
 .root {
+  display: flex;
+  gap: 11px;
+  align-items: center;
   padding: 27px 0 20px;
-  clear: both;
-  overflow: auto;
 }
 
 .number {
-  float: left;
-  width: 21px;
-  height: 29px;
-  padding: 4px 0 0 12px;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 33px;
+  height: 33px;
   font-size: 20px;
   font-weight: 700;
-
   border-radius: 50%;
   background: #07101f url('../assets/backgrounds/bubble.jpg');
   background-blend-mode: screen;
 }
 
 .title {
-  float: left;
-  margin: 5px 0 0 11px;
+  margin: 0;
   font-size: 18px;
   color: #f69a0b;
 }

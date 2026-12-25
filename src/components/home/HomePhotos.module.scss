@@ -3,19 +3,18 @@
 @use '../../sizes';
 
 .root {
-  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  gap: 10px;
   width: sizes.$page-width;
-  height: 135px;
-  padding: 28px 0 29px;
+  padding: 28px 22px 21px 33px;
   margin: 0 auto;
 }
 
 .header {
-  float: left;
+  flex: none;
   width: 135px;
-  height: 105px;
   padding-top: 30px;
-  margin: 0 10px 0 33px;
   font-size: 18px;
   font-weight: 700;
   line-height: 37px;
@@ -36,10 +35,19 @@
   }
 }
 
+.photos {
+  flex-grow: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+}
+
 .photo {
-  float: left;
-  width: 121px;
-  padding: 11px 17px 7px;
+  padding-block: 11px;
+  text-align: center;
 
   @include photoFrame.thumbnail;
+}
+
+.image {
+  vertical-align: top;
 }

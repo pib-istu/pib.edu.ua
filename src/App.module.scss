@@ -9,7 +9,6 @@
 
   // Takes the space that short pages leave above the footer
   flex-grow: 1;
-  overflow: auto;
   font-size: 15px;
   color: #bed5e9;
 
@@ -38,9 +37,9 @@
 }
 
 .wrapper {
-  position: relative;
+  display: flex;
+  flex-direction: column;
   flex-grow: 1;
   width: sizes.$page-width;
   margin: 0 auto;
-  overflow: auto;
 }

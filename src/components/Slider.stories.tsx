@@ -7,13 +7,6 @@ import { Slide, Slider } from './Slider'
 
 const meta = {
   component: Slider,
-  decorators: [
-    (Story) => (
-      <div style={{ height: '100px' }}>
-        <Story />
-      </div>
-    ),
-  ],
   args: {
     children: ['Перший', 'Другий', 'Третій'].map((text) => (
       <Slide key={text}>

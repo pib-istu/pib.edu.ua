@@ -1,14 +1,8 @@
 .benefit {
-  padding: 10px 0 10px 30px;
-  overflow: auto;
-}
-
-.icon {
-  float: left;
-  width: 60px;
-  height: 56px;
-  margin-top: 4px;
+  // To the right of the icon
+  padding: 10px 0 10px 90px;
   background-repeat: no-repeat;
+  background-position: 30px 14px;
 
   &.quality {
     background-image: url('../../assets/benefits/quality.png');
@@ -23,20 +17,11 @@
   }
 }
 
-.description {
-  float: left;
-  width: 560px;
-}
-
 .title {
   margin: 0 0 10px;
   font-size: 22px;
   font-weight: 400;
   color: #f69a0b;
-}
-
-.end {
-  clear: both;
 }
 
 .opinionsTitle {

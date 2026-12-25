@@ -1,7 +1,7 @@
 import { ArticleHeader } from 'components/ArticleHeader'
 import { findArticle } from 'components/articles'
 import { findPhotos } from 'components/gallery/Album.helpers'
-import { NewsPhotos } from 'components/gallery/NewsPhotos'
+import { AlbumPhotos } from 'components/gallery/AlbumPhotos'
 import { PageContent } from 'components/layout/PageContent'
 
 const ARTICLE = findArticle('/home/news/102-news-2020-07-20')
@@ -46,15 +46,13 @@ const PHOTOS = findPhotos(
 export default () => {
   return (
     <PageContent hasSidebar={true}>
-      <div>
+      <div style={{ paddingBottom: '25px' }}>
         <ArticleHeader {...ARTICLE} level={1} />
         <p>
           17 лютого 2020 року студенти Полтавського інституту бізнесу та
           Полтавського бізнес-коледжу відвідали Музей військових конфліктів.
         </p>
-        <NewsPhotos title={ARTICLE.title} photos={PHOTOS} />
-        <div style={{ clear: 'both' }}> </div>
-        <div style={{ height: '25px' }} />
+        <AlbumPhotos title={ARTICLE.title} photos={PHOTOS} />
       </div>
     </PageContent>
   )

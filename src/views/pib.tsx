@@ -38,13 +38,12 @@ export default () => {
             </li>
           </ul>
         </li>
-        <li className={styles.buttons}>
-          <ul>
+        <li>
+          <ul className={styles.buttonList}>
             <ActionTile
               href="/pib/benefits"
               title="Чому ПІБ МНТУ"
               description="Дізнайтеся про наші ключові переваги"
-              className={styles.benefits}
               icon="reasons"
               size="large"
             />
@@ -57,14 +56,12 @@ export default () => {
           </ul>
         </li>
       </ul>
-      <div className={styles.end} />
       <CoursesSection title="Спеціальності">
         <div className={styles.faculty}>
           <h3 className={styles.facultyName}>
             Факультет соціально-технічних наук та управління
           </h3>
         </div>
-        <div className={styles.end} />
         <InstituteCourseList />
       </CoursesSection>
       <ul className={styles.bottom}>
@@ -89,7 +86,6 @@ export default () => {
           </a>
         </li>
       </ul>
-      <div className={styles.end} />
 
       <ApplyBanner isFullSize />
     </PageContent>

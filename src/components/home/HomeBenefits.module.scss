@@ -1,27 +1,37 @@
 @use '../../surface';
 
-$panel-width: 315px;
-$panel-height: 122px;
 $icon-space: 75px;
 $icon-shadow: drop-shadow(0 0 3px rgb(0 0 0 / 16%));
 
 .root {
   isolation: isolate;
-  position: absolute;
-  top: -65px;
-  left: 15px;
-  width: 3 * $panel-width;
-  height: 244px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  // Over the light below the teaser
+  margin: -65px 15px 0;
 
   // Two pools of light sit over the continuous header shimmer and page grain.
   background:
     radial-gradient(ellipse 220px 44px at 43% top, #091c212b, transparent),
     radial-gradient(ellipse 240px 55px at center 45px, #1d498d10, transparent)
       left top / 50% 100% repeat-x;
+}
+
+.item {
+  position: relative;
+  display: grid;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: $icon-space;
+    background-repeat: no-repeat;
+  }
 
   // Each dark stitch has a reflection one pixel higher on its right.
-  &::before,
-  &::after {
+  &:not(:first-child)::after {
     $stitch: linear-gradient(
       transparent -0.5px,
       #010102 0.5px 1.5px,
@@ -36,9 +46,8 @@ $icon-shadow: drop-shadow(0 0 3px rgb(0 0 0 / 16%));
     content: '';
     position: absolute;
     z-index: -1;
-    top: 0;
+    inset: 0 auto 0 0;
     width: 2px;
-    height: $panel-height;
     background:
       $stitch left top / 1px 4px repeat-y,
       $reflection right top -1px / 1px 4px repeat-y;
@@ -46,27 +55,8 @@ $icon-shadow: drop-shadow(0 0 3px rgb(0 0 0 / 16%));
     pointer-events: none;
   }
 
-  &::before {
-    left: $panel-width - 1px;
-  }
-
-  &::after {
-    left: 2 * $panel-width;
-  }
-}
-
-.item {
-  position: relative;
-  float: left;
-  width: $panel-width;
-  height: $panel-height;
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: $icon-space;
-    background-repeat: no-repeat;
+  &.diploma::after {
+    left: -1px;
   }
 
   &.quality::before {
@@ -93,11 +83,7 @@ $icon-shadow: drop-shadow(0 0 3px rgb(0 0 0 / 16%));
 .link {
   position: relative;
   isolation: isolate;
-
-  display: block;
-  width: $panel-width - $icon-space;
-  height: $panel-height;
-  padding-left: $icon-space;
+  padding: 25px 14px 22px $icon-space;
   font-size: 17px;
   color: #cedcef;
   text-decoration: none;
@@ -188,14 +174,15 @@ $icon-shadow: drop-shadow(0 0 3px rgb(0 0 0 / 16%));
 .text {
   transition: transform 150ms ease-in-out;
 
-  .link:hover:not(:disabled) & {
+  .link:hover:not(:disabled) &,
+  .link:focus & {
     transform: translateX(-50px);
   }
 }
 
 .title {
   display: block;
-  padding: 25px 0 3px;
+  padding-bottom: 5px;
   font-size: 19px;
   line-height: 18px;
   color: #f69a0b;
@@ -204,8 +191,7 @@ $icon-shadow: drop-shadow(0 0 3px rgb(0 0 0 / 16%));
 
 .text {
   display: block;
-  width: 226px;
-  margin-top: -20px;
   font-size: 13px;
+  line-height: 1.308;
   color: #7fa1be;
 }

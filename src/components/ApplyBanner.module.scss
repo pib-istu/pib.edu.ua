@@ -1,30 +1,25 @@
 .root {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  padding: 31px 0 31px 42px;
+  gap: 12px;
+  padding: 31px 54px 31px 42px;
   margin: 51px 0 41px;
   background-image: url('../assets/backgrounds/overlay-37.jpg');
   border-radius: 3px;
 
   &.isFullSize {
-    padding-left: 77px;
+    padding-inline: 77px 80px;
     margin: 51px 37px 41px;
   }
 }
 
 .title {
-  width: 303px;
+  // Room for the text and the arrow. Without it, the button goes below
+  flex: 1 0 303px;
   font-size: 24px;
   font-weight: 700;
   line-height: 32px;
   color: #d0dce8;
   background: url('./assets/ApplyBanner/arrow.svg') top right no-repeat;
-
-  .isFullSize & {
-    width: 493px;
-  }
-}
-
-.button {
-  margin-left: 12px;
 }

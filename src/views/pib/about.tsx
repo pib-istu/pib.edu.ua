@@ -145,7 +145,7 @@ export default () => {
         формації за звітний період були створені наступні структурні
         науково-навчальні підрозділи «МНТУ» в інших містах України:
       </p>
-      <ul className="list-dots">
+      <ul className={`list-dots ${styles.branches}`}>
         <li>
           Ялтинський інститут менеджменту Міжнародного науково-технічного
           університету
@@ -184,7 +184,6 @@ export default () => {
           <span className="italic"> (1999 рік)</span>.
         </li>
       </ul>
-      <div className={styles.end} />
 
       <ApplyBanner />
     </PageContent>

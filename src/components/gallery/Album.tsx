@@ -4,7 +4,7 @@ import { PageHeading } from '../PageHeading'
 import { PageContent } from '../layout/PageContent'
 import type { PhotoUrls } from './Album.helpers'
 import styles from './Album.module.scss'
-import { Photo } from './Photo'
+import { AlbumPhotos } from './AlbumPhotos'
 
 interface Props {
   readonly title: string
@@ -22,13 +22,7 @@ export const Album: FC<Props> = ({ title, photoTitle = title, photos }) => (
       </a>
     </div>
     <div className={styles.photos}>
-      {photos.map((photo, index) => (
-        <Photo
-          key={photo.original}
-          photo={photo}
-          alt={`${photoTitle}, фото ${index + 1}`}
-        />
-      ))}
+      <AlbumPhotos title={photoTitle} photos={photos} />
     </div>
   </PageContent>
 )

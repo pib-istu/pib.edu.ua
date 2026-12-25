@@ -1,4 +1,3 @@
-import { Fragment } from 'react'
 import type { FC } from 'react'
 
 import { ApplyButton } from '../ApplyButton'
@@ -30,33 +29,26 @@ interface Props {
 export const AdmissionSectionFooter: FC<Props> = ({ rules = RULES }) => (
   <>
     <AdmissionStep number={4} title="Додаткова інформація:">
-      <ul>
+      <ul className={styles.list}>
         <li className={styles.rules}>
-          {rules.map(({ href, title }, index) => (
-            <Fragment key={href}>
-              {index > 0 && <br />}
-              <a
-                href={href}
-                className={`gold external ${styles.rulesLink}`}
-                target="_blank"
-              >
+          {rules.map(({ href, title }) => (
+            <div key={href} className={styles.rule}>
+              <a href={href} className="gold external" target="_blank">
                 {title}
               </a>
-            </Fragment>
+            </div>
           ))}
         </li>
         <ActionTile
           href="/entrant/faq"
           title="Часто запитують"
           description="Відповіді на часті запитання"
-          className={styles.item}
           icon="faq"
           size="medium"
         />
         <ActionTile
           href="/pib/public-info"
           title="Публічна інформація"
-          className={styles.item}
           icon="certificates"
           size="medium"
         />
@@ -64,7 +56,6 @@ export const AdmissionSectionFooter: FC<Props> = ({ rules = RULES }) => (
           href="/contact"
           title="Є запитання?"
           description="Зв’яжіться з нами"
-          className={styles.item}
           icon="call"
           size="medium"
         />

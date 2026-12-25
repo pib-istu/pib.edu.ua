@@ -1,7 +1,7 @@
 import { ArticleHeader } from 'components/ArticleHeader'
 import { findArticle } from 'components/articles'
 import { findPhotos } from 'components/gallery/Album.helpers'
-import { NewsPhotos } from 'components/gallery/NewsPhotos'
+import { AlbumPhotos } from 'components/gallery/AlbumPhotos'
 import { PageContent } from 'components/layout/PageContent'
 
 const ARTICLE = findArticle('/home/news/104-news-2020-07-22')
@@ -37,7 +37,7 @@ const PHOTOS = findPhotos(
 export default () => {
   return (
     <PageContent hasSidebar={true}>
-      <div>
+      <div style={{ paddingBottom: '25px' }}>
         <ArticleHeader {...ARTICLE} level={1} />
         <p>
           4 грудня 2019 року 15 студентів з нашого навчального закладу були
@@ -46,9 +46,7 @@ export default () => {
           найвідповідальніший і зможе гідно представляти їх інтереси на
           зазначеній посаді.
         </p>
-        <NewsPhotos title={ARTICLE.title} photos={PHOTOS} />
-        <div style={{ clear: 'both' }}> </div>
-        <div style={{ height: '25px' }} />
+        <AlbumPhotos title={ARTICLE.title} photos={PHOTOS} />
       </div>
     </PageContent>
   )

@@ -74,3 +74,34 @@ export const Open: Story = {
     await waitUntilShown(course)
   },
 }
+
+/** The window has no room to the right of the second level, so it opens to the left */
+export const NarrowWindow: Story = {
+  parameters: {
+    site: { pathname: '/pib/about' },
+    viewport: {
+      options: {
+        narrow: {
+          name: 'Narrow',
+          styles: { width: '1000px', height: '700px' },
+        },
+      },
+    },
+  },
+  globals: { viewport: { value: 'narrow' } },
+  play: async ({ canvas }) => {
+    const course = canvas.getByText('Нафтогазова інженерія та технології')
+    const { clientWidth, scrollWidth } = document.documentElement
+
+    // Closed submenus don't widen the page
+    await expect(scrollWidth).toBe(clientWidth)
+
+    forceHover(course)
+    await waitUntilShown(course)
+
+    const { left, right } = course.getBoundingClientRect()
+
+    await expect(left).toBeGreaterThanOrEqual(0)
+    await expect(right).toBeLessThanOrEqual(clientWidth)
+  },
+}

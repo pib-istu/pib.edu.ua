@@ -5,13 +5,13 @@ $title-space: 40px;
   padding: 0 37px;
 }
 
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 468fr) minmax(0, 433fr);
+}
+
 // Address, phones and email
 // =========================
-
-.main {
-  float: left;
-  width: 468px;
-}
 
 .mainTitle {
   color: #fbd291;
@@ -61,7 +61,7 @@ $title-space: 40px;
 }
 
 .faxNumber {
-  height: 68px;
+  min-height: 68px;
   font-size: 18px;
   font-weight: 700;
   color: #fff;
@@ -96,10 +96,6 @@ $title-space: 40px;
 // Map
 // ===
 
-.mapWrapper {
-  float: right;
-}
-
 .map {
   @include highlight;
 
@@ -107,6 +103,7 @@ $title-space: 40px;
 }
 
 .mapFrame {
+  width: 100%;
   border: 0;
 }
 
@@ -118,26 +115,14 @@ $title-space: 40px;
   text-align: right;
 }
 
-.clear {
-  clear: both;
-}
-
 // Other contacts
 // ==============
 
 .other {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 41px;
   padding-bottom: 30px;
-  overflow: auto;
-}
-
-.item {
-  float: left;
-  width: 430px;
-
-  &.departments,
-  &.requisites {
-    padding-right: 41px;
-  }
 }
 
 .title {
@@ -154,16 +139,19 @@ $title-space: 40px;
 }
 
 .table {
+  width: 100%;
   border: 0;
   border-spacing: 0;
 
   .departments &,
   .requisites & {
+    width: calc(100% - 42px);
     margin-left: 28px;
   }
 
   .hours & {
-    margin: 65px 0 0 55px;
+    width: calc(100% - 110px);
+    margin: 65px 55px 0;
   }
 }
 

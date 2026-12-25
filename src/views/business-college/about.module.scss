@@ -2,34 +2,30 @@
   padding: 0 37px;
 }
 
-.icon {
-  float: left;
-  width: 124px;
-  height: 133px;
-  margin-top: 4px;
-  background: url('./assets/about/college.png') no-repeat;
+.intro {
+  box-sizing: border-box;
+
+  // As high as the icon
+  min-height: 137px;
+  padding-left: 145px;
+  background: url('./assets/about/college.png') 0 4px no-repeat;
 }
 
-.intro {
-  // To the right of the icon
-  padding-left: 145px;
+.start {
+  padding-top: 5px;
+  text-align: center;
+}
 
-  &.start {
-    padding-top: 5px;
-    text-align: center;
-  }
+.invitation {
+  padding-top: 3px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #8dc4ff;
+  text-align: center;
+}
 
-  &.invitation {
-    padding-top: 3px;
-    font-size: 18px;
-    font-weight: 700;
-    color: #8dc4ff;
-    text-align: center;
-  }
-
-  &.level {
-    padding-bottom: 0;
-  }
+.level {
+  padding-bottom: 0;
 }
 
 .label {
@@ -47,16 +43,16 @@
   color: #f69a0b;
 }
 
-.benefitList {
-  float: left;
-  width: 350px;
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 390fr) minmax(0, 383fr);
+  gap: 50px;
+  align-items: start;
+  padding-right: 18px;
 }
 
 .note {
-  float: left;
-  width: 350px;
   padding: 15px;
-  margin-left: 50px;
   text-align: center;
   background-image: url('../../assets/backgrounds/overlay-37.jpg');
   border-left: 3px solid #03aa96;
@@ -74,8 +70,4 @@
     color: #8dc4ff;
     text-transform: uppercase;
   }
-}
-
-.end {
-  clear: both;
 }

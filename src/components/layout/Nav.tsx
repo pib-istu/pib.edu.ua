@@ -28,11 +28,13 @@ const NavLink: FC<NavLinkProps> = ({
 )
 
 const Submenu: FC<{ readonly items: readonly MenuItem[] }> = ({ items }) => (
-  <ul className={styles.submenu}>
-    {items.map((item) => (
-      <NavItem key={item.title} item={item} />
-    ))}
-  </ul>
+  <div className={styles.submenu}>
+    <ul className={styles.items}>
+      {items.map((item) => (
+        <NavItem key={item.title} item={item} />
+      ))}
+    </ul>
+  </div>
 )
 
 /** Item of a submenu */

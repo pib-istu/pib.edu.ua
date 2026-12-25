@@ -15,14 +15,13 @@
 
 .root {
   position: relative;
-  height: 198px;
 
   @include lighting(
     (rgb(65 99 155 / 26%) 52%, rgb(50 56 93 / 20%) 75%, rgb(18 14 29 / 27%))
   );
 
   &.hasTeaser {
-    height: 674px;
+    padding-bottom: pageLighting.$spill-height;
 
     @include lighting(
       (
@@ -46,12 +45,7 @@
 }
 
 .wrapper {
-  position: relative;
   width: sizes.$page-width;
-  height: 180px;
+  padding-bottom: 8px;
   margin: 0 auto;
-
-  .root.hasTeaser & {
-    height: 575px;
-  }
 }

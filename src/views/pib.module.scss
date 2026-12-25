@@ -1,12 +1,17 @@
 @use '../surface';
 
-.top,
-.bottom {
-  padding: 0 37px 0 30px;
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 443fr) minmax(0, 378fr);
+  gap: 40px;
+  padding: 0 84px 0 30px;
 }
 
 .bottom {
-  width: 930px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 29px;
+  padding: 0 30px;
   margin-top: 35px;
 }
 
@@ -46,8 +51,8 @@ $fade: 120ms ease-in-out;
 }
 
 .card {
-  float: left;
   position: relative;
+  display: grid;
   isolation: isolate;
 
   &::before {
@@ -102,21 +107,17 @@ $fade: 120ms ease-in-out;
     background-image: url('./assets/pib/military.png');
     background-position: 45px 80px;
   }
-
-  .bottom &:first-child {
-    margin-right: 29px;
-  }
 }
 
 .cardLink {
-  display: block;
-  width: 443px;
-  padding-top: 28px;
+  box-sizing: border-box;
+  min-height: 201px;
+  padding-block: 28px 11px;
   text-decoration: none;
-  height: 173px;
 
   .about & {
-    height: 189px;
+    grid-area: 1 / 1;
+    min-height: 217px;
   }
 
   // The lit face fades between the base and the illustration, even when
@@ -181,9 +182,11 @@ $fade: 120ms ease-in-out;
 // ------------------------
 
 .cardLinks {
-  position: absolute;
-  bottom: 42px;
-  left: 170px;
+  grid-area: 1 / 1;
+  align-self: end;
+
+  // Below the title of the card. A padding would cover its link
+  margin: 62px 32px 42px 170px;
 }
 
 .link {
@@ -217,30 +220,22 @@ $fade: 120ms ease-in-out;
 // Buttons next to the card
 // ========================
 
-.buttons {
-  float: left;
-  padding: 22px 0 0 40px;
-}
-
-.benefits {
-  margin-bottom: 11px;
-}
-
-.end {
-  clear: both;
+.buttonList {
+  display: grid;
+  gap: 11px;
+  padding-top: 22px;
 }
 
 // Courses
 // =======
 
 .faculty {
-  overflow: auto;
+  display: flex;
   background: linear-gradient(to right, #5d4e2d 50%, transparent 50%) center /
     4px 1px repeat-x;
 }
 
 .facultyName {
-  float: left;
   padding-right: 14px;
   margin: 0;
   font-size: 23px;

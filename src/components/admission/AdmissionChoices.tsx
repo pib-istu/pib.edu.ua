@@ -3,7 +3,7 @@ import type { FC, PropsWithChildren } from 'react'
 import styles from './AdmissionChoices.module.scss'
 
 export const AdmissionChoices: FC<PropsWithChildren> = ({ children }) => (
-  <ul>{children}</ul>
+  <ul className={styles.root}>{children}</ul>
 )
 
 interface AdmissionChoiceProps {
@@ -17,7 +17,7 @@ export const AdmissionChoice: FC<PropsWithChildren<AdmissionChoiceProps>> = ({
   note,
   children,
 }) => (
-  <li className={styles.root}>
+  <li>
     <button
       type="button"
       className={styles.button}
@@ -27,11 +27,7 @@ export const AdmissionChoice: FC<PropsWithChildren<AdmissionChoiceProps>> = ({
     >
       <span className={styles.label}>
         {children}
-        {note && (
-          <>
-            <br /> <span className={styles.note}>{note}</span>
-          </>
-        )}
+        {note && <span className={styles.note}>{note}</span>}
       </span>
     </button>
   </li>

@@ -43,23 +43,25 @@ export default () => {
             Ви зараз знаходитесь на надзвичайно важливому етапі вашого
             самостійного життя - виборі майбутньої професії.
           </p>
-          <ActionLink
-            variant="compact"
-            className={styles.aboutButton}
-            href="/pib/about"
-            title="Дізнатися більше про ПІБ МНТУ"
-          >
-            Дізнатися більше
-          </ActionLink>
-          <p className={`${styles.introText} ${styles.motto}`}>
-            Тож зробіть правильний вибір!
-            <br />
-            Обирайте навчання в Полтавському інституті бізнесу
-            <br />
-            Міжнародного науково-технічного університету імені академіка Юрія
-            Бугая!
-            <br />
-          </p>
+          <div className={styles.invitation}>
+            <ActionLink
+              variant="compact"
+              className={styles.aboutButton}
+              href="/pib/about"
+              title="Дізнатися більше про ПІБ МНТУ"
+            >
+              Дізнатися більше
+            </ActionLink>
+            <p className={`${styles.introText} ${styles.motto}`}>
+              Тож зробіть правильний вибір!
+              <br />
+              Обирайте навчання в Полтавському інституті бізнесу
+              <br />
+              Міжнародного науково-технічного університету імені академіка Юрія
+              Бугая!
+              <br />
+            </p>
+          </div>
         </div>
       </div>
 

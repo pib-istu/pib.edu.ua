@@ -1,12 +1,9 @@
-.icon {
-  float: left;
-  width: 66px;
-  height: 98px;
-  margin-top: 4px;
-  background: url('./assets/AdmissionIntro/student.jpg') no-repeat;
-}
+.root {
+  box-sizing: border-box;
 
-.text {
+  // As high as the picture
+  min-height: 102px;
   padding: 17px 0 0 80px;
   font-size: 14px;
+  background: url('./assets/AdmissionIntro/student.jpg') 0 4px no-repeat;
 }

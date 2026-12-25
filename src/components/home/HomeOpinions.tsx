@@ -32,7 +32,7 @@ export const HomeOpinions: FC = () => {
           </div>
         </Slider>
       </div>
-      <div className={styles.aside}>
+      <div>
         <p className={styles.action}>
           <a className={styles.link} href="/home/reviews">
             Всі відгуки

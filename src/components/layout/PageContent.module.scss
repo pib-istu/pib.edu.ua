@@ -1,15 +1,14 @@
-@use '../../sizes';
-
-$gap: 11px;
-
-.content {
-  min-height: 800px;
-  padding-top: 22px;
-  overflow: hidden;
+.root {
+  display: grid;
+  flex-grow: 1;
+  grid-template-columns: minmax(0, 1fr);
 
   &.hasSidebar {
-    float: right;
-    width: sizes.$page-width - sizes.$side-menu-width - $gap;
-    padding-left: $gap;
+    grid-template-columns: minmax(0, 314fr) minmax(0, 650fr);
+    gap: 11px;
   }
+}
+
+.content {
+  padding-top: 22px;
 }

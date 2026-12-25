@@ -1,12 +1,11 @@
 @mixin box {
-  overflow: auto;
+  overflow: hidden;
   background-image: url('../../assets/backgrounds/overlay-24.jpg');
   border-radius: 5px;
 }
 
 .root {
   padding-bottom: 30px;
-  overflow: auto;
 }
 
 .field {
@@ -14,11 +13,11 @@
 
   display: flex;
   align-items: center;
-
   margin-bottom: 15px;
 }
 
 .label {
+  flex: none;
   width: 114px;
   padding: 12px 0;
   font-size: 14px;
@@ -28,7 +27,7 @@
 }
 
 .name {
-  width: 516px;
+  flex-grow: 1;
   padding: 12px 10px;
   font-size: 17px;
   color: #8dc4ff;
@@ -39,22 +38,14 @@
 .picture {
   @include box;
 
-  margin: 10px 40px 15px;
-}
-
-.pictureWrapper {
   display: flex;
   align-items: center;
   justify-content: center;
-  max-height: 200px;
   padding: 30px;
+  margin: 0 40px 26px;
 }
 
 .image {
+  max-width: 100%;
   max-height: 200px;
-}
-
-.headerEnd {
-  height: 11px;
-  clear: both;
 }
