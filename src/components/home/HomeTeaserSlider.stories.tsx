@@ -50,7 +50,7 @@ export const Default: Story = {
     }
 
     const findPictureUrl = (name: string) =>
-      canvas.getByAltText(name).getAttribute('src') ?? ''
+      canvas.getByTitle(name).querySelector('img')?.getAttribute('src') ?? ''
 
     /** Waits for the slide, and checks that only its button is highlighted */
     const waitForTeaser = async (name: string) => {
