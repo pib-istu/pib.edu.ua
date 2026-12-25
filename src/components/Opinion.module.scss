@@ -87,6 +87,8 @@
 }
 
 .author {
+  display: grid;
+  grid-template-columns: auto 1fr;
   justify-self: end;
   padding-top: 12px;
   margin-right: 21px;

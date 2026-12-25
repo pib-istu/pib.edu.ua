@@ -78,18 +78,23 @@
 }
 
 .item {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: baseline;
   padding: 1px 12px 21px;
   line-height: calc(15 / 14);
+}
+
+.date {
+  // Kerning makes some dates narrower, and then their titles don't start at the same place as the others
+  font-kerning: none;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fbd291;
 
   .news & {
     @include chevron.bullet(12px, $color: #fbd291);
   }
-}
-
-.date {
-  font-size: 12px;
-  font-weight: 700;
-  color: #fbd291;
 }
 
 .separator {

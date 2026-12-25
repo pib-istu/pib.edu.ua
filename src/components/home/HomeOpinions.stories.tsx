@@ -21,7 +21,7 @@ export const Default: Story = {
   play: async ({ canvas }) => {
     const findAuthor = (position: number) =>
       canvas.getByText((text) =>
-        text.startsWith(`- ${OPINIONS.at(position)?.name}`),
+        text.startsWith(`${OPINIONS.at(position)?.name},`),
       )
     const first = findAuthor(0)
     const second = findAuthor(1)

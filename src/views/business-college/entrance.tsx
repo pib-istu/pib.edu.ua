@@ -14,6 +14,7 @@ import { AdmissionSectionFooter } from 'components/admission/AdmissionSectionFoo
 import { AdmissionStepHeader } from 'components/admission/AdmissionStep'
 import { AdmissionTerms } from 'components/admission/AdmissionTerms'
 import { AdmissionText } from 'components/admission/AdmissionText'
+import { CourseWithCode } from 'components/admission/CourseWithCode'
 import relatedCourses from 'components/admission/relatedCourses.module.scss'
 import { PageHeading } from 'components/PageHeading'
 import { PageContent } from 'components/layout/PageContent'
@@ -229,15 +230,17 @@ export default () => {
                   <td
                     className={`${relatedCourses.course} ${relatedCourses.isFirst}`}
                   >
-                    <span className={relatedCourses.code}>4121</span> Обліковець
-                    з реєстрації бухгалтерських даних
+                    <CourseWithCode code="4121">
+                      Обліковець з реєстрації бухгалтерських даних
+                    </CourseWithCode>
                   </td>
                   <td rowSpan={27} className={relatedCourses.arrow}>
                     &nbsp;&nbsp;&nbsp;&nbsp;
                   </td>
                   <td rowSpan={27} className={relatedCourses.nextCourse}>
-                    <span className={relatedCourses.code}>5.03050901</span>
-                    {' Бухгалтерський облік'}
+                    <CourseWithCode code="5.03050901">
+                      Бухгалтерський облік
+                    </CourseWithCode>
                   </td>
                   <td rowSpan={27} className="center">
                     2
@@ -250,158 +253,168 @@ export default () => {
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4121</span>
-                    {' Конторський службовець'}
+                    <CourseWithCode code="4121">
+                      Конторський службовець
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4211</span> Касир (на
-                    підприємстві, в установі, організації)
+                    <CourseWithCode code="4211">
+                      Касир (на підприємстві, в установі, організації)
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4211</span>
-                    {' Конторський службовець (бухгалтерія)'}
+                    <CourseWithCode code="4211">
+                      Конторський службовець (бухгалтерія)
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4121</span> Нарядник
+                    <CourseWithCode code="4121">Нарядник</CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4121</span> Рахівник
+                    <CourseWithCode code="4121">Рахівник</CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4190</span> Табельник
+                    <CourseWithCode code="4190">Табельник</CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4121</span>
-                    {' Таксувальник'}
+                    <CourseWithCode code="4121">Таксувальник</CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4211</span>
-                    {' Контролер-касир'}
+                    <CourseWithCode code="4211">Контролер-касир</CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4211</span> Касир
-                    торговельного залу
+                    <CourseWithCode code="4211">
+                      Касир торговельного залу
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>9411</span> Комірник
+                    <CourseWithCode code="9411">Комірник</CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4211</span> Касир
-                    багажний
+                    <CourseWithCode code="4211">Касир багажний</CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4211</span> Касир
-                    товарний
+                    <CourseWithCode code="4211">Касир товарний</CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4121</span> Обліковець
-                    бухгалтерських даних
+                    <CourseWithCode code="4121">
+                      Обліковець бухгалтерських даних
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4211</span> Касир
-                    квитковий
+                    <CourseWithCode code="4211">Касир квитковий</CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4121</span>
-                    {' Конторський (офісний) службовець (бухгалтерія)'}
+                    <CourseWithCode code="4121">
+                      Конторський (офісний) службовець (бухгалтерія)
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4112</span> Оператор
-                    комп’ютерного набору
+                    <CourseWithCode code="4112">
+                      Оператор комп’ютерного набору
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>3432</span>
-                    {' Конторський (офісний) службовець (страхування)'}
+                    <CourseWithCode code="3432">
+                      Конторський (офісний) службовець (страхування)
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4121</span>
-                    {' Конторський (офісний) службовець (аудит)'}
+                    <CourseWithCode code="4121">
+                      Конторський (офісний) службовець (аудит)
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4121</span>
-                    {' Конторський (офісний) службовець (каса)'}
+                    <CourseWithCode code="4121">
+                      Конторський (офісний) службовець (каса)
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4121</span>
-                    {
-                      ' Конторський (офісний) службовець (розрахунок собівартості)'
-                    }
+                    <CourseWithCode code="4121">
+                      Конторський (офісний) службовець (розрахунок собівартості)
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4122</span>
-                    {' Конторський (офісний) службовець (боргові зобов’язання)'}
+                    <CourseWithCode code="4122">
+                      Конторський (офісний) службовець (боргові зобов’язання)
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4122</span>
-                    {' Конторський (офісний) службовець (застава та іпотека)'}
+                    <CourseWithCode code="4122">
+                      Конторський (офісний) службовець (застава та іпотека)
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4122</span>
-                    {' Конторський (офісний) службовець (інвестиції)'}
+                    <CourseWithCode code="4122">
+                      Конторський (офісний) службовець (інвестиції)
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4122</span>
-                    {' Конторський (офісний) службовець (кредит)'}
+                    <CourseWithCode code="4122">
+                      Конторський (офісний) службовець (кредит)
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4122</span>
-                    {' Конторський (офісний) службовець (оцінка вартості)'}
+                    <CourseWithCode code="4122">
+                      Конторський (офісний) службовець (оцінка вартості)
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td
                     className={`${relatedCourses.course} ${relatedCourses.isLast}`}
                   >
-                    <span className={relatedCourses.code}>4122</span>
-                    {' Конторський (офісний) службовець (статистика)'}
+                    <CourseWithCode code="4122">
+                      Конторський (офісний) службовець (статистика)
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
@@ -411,15 +424,17 @@ export default () => {
                   <td
                     className={`${relatedCourses.course} ${relatedCourses.isFirst}`}
                   >
-                    <span className={relatedCourses.code}>6131</span> Робітник
-                    фермерського господарства
+                    <CourseWithCode code="6131">
+                      Робітник фермерського господарства
+                    </CourseWithCode>
                   </td>
                   <td rowSpan={23} className={relatedCourses.arrow}>
                     &nbsp;&nbsp;&nbsp;&nbsp;
                   </td>
                   <td rowSpan={23} className={relatedCourses.nextCourse}>
-                    <span className={relatedCourses.code}>5.03060101</span>
-                    {' Організація виробництва'}
+                    <CourseWithCode code="5.03060101">
+                      Організація виробництва
+                    </CourseWithCode>
                   </td>
                   <td rowSpan={23} className="center">
                     2
@@ -432,130 +447,140 @@ export default () => {
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>6131</span> Фермер
+                    <CourseWithCode code="6131">Фермер</CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4112</span> Оператор
-                    комп’ютерного набору
+                    <CourseWithCode code="4112">
+                      Оператор комп’ютерного набору
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4131</span>
-                    {' Приймальник сільськогосподарської продукції та сировини'}
+                    <CourseWithCode code="4131">
+                      Приймальник сільськогосподарської продукції та сировини
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4144</span> Діловод
+                    <CourseWithCode code="4144">Діловод</CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4115</span> Секретар
+                    <CourseWithCode code="4115">Секретар</CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4115</span> Секретар
-                    керівника
+                    <CourseWithCode code="4115">
+                      Секретар керівника
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4222</span> Продавець
+                    <CourseWithCode code="4222">Продавець</CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4222</span>
-                    {' Адміністратор'}
+                    <CourseWithCode code="4222">Адміністратор</CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4222</span>
-                    {' Адміністратор залу'}
+                    <CourseWithCode code="4222">
+                      Адміністратор залу
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>5230</span> Продавець
+                    <CourseWithCode code="5230">Продавець</CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>5220</span> Продавець
-                    не продуктових товарів
+                    <CourseWithCode code="5220">
+                      Продавець не продуктових товарів
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4222</span>
-                    {' Адміністратор черговий'}
+                    <CourseWithCode code="4222">
+                      Адміністратор черговий
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>9141</span> Консьєрж
-                    референта
+                    <CourseWithCode code="9141">
+                      Консьєрж референта
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4111</span>
-                    {' Стенографіст'}
+                    <CourseWithCode code="4111">Стенографіст</CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4115</span>
-                    {' Секретар-стенографіст'}
+                    <CourseWithCode code="4115">
+                      Секретар-стенографіст
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4115</span>
-                    {' Секретар-друкарка'}
+                    <CourseWithCode code="4115">
+                      Секретар-друкарка
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4115</span> Секретар
-                    незрячого фахівця
+                    <CourseWithCode code="4115">
+                      Секретар незрячого фахівця
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4141</span> Оброблювач
-                    інформаційного матеріалу
+                    <CourseWithCode code="4141">
+                      Оброблювач інформаційного матеріалу
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4143</span> Коректор
-                    (коригування текстів)
+                    <CourseWithCode code="4143">
+                      Коректор (коригування текстів)
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4143</span>
-                    {' Кодифікатор'}
+                    <CourseWithCode code="4143">Кодифікатор</CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4111</span> Друкарка
+                    <CourseWithCode code="4111">Друкарка</CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td
                     className={`${relatedCourses.course} ${relatedCourses.isLast}`}
                   >
-                    <span className={relatedCourses.code}>4115</span> Асистент
-                    референта
+                    <CourseWithCode code="4115">
+                      Асистент референта
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
@@ -565,15 +590,17 @@ export default () => {
                   <td
                     className={`${relatedCourses.course} ${relatedCourses.isFirst}`}
                   >
-                    <span className={relatedCourses.code}>5132</span> Молодша
-                    медична ссестра з догляду за хворими
+                    <CourseWithCode code="5132">
+                      Молодша медична ссестра з догляду за хворими
+                    </CourseWithCode>
                   </td>
                   <td rowSpan={5} className={relatedCourses.arrow}>
                     &nbsp;&nbsp;&nbsp;&nbsp;
                   </td>
                   <td rowSpan={5} className={relatedCourses.nextCourse}>
-                    <span className={relatedCourses.code}>5.01020101</span>
-                    {' Фізичне виховання'}
+                    <CourseWithCode code="5.01020101">
+                      Фізичне виховання
+                    </CourseWithCode>
                   </td>
                   <td rowSpan={5} className="center">
                     2
@@ -586,28 +613,32 @@ export default () => {
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>5133</span> Соціальний
-                    робітник
+                    <CourseWithCode code="5133">
+                      Соціальний робітник
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>6152</span> Інструктор
-                    із спортивного рибальства
+                    <CourseWithCode code="6152">
+                      Інструктор із спортивного рибальства
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>5149</span> Інструктор
-                    тиру (малокаліберного, пневматичного)
+                    <CourseWithCode code="5149">
+                      Інструктор тиру (малокаліберного, пневматичного)
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td
                     className={`${relatedCourses.course} ${relatedCourses.isLast}`}
                   >
-                    <span className={relatedCourses.code}>7129.2</span>
-                    {' Ремонтувальник площинних спортивних споруд'}
+                    <CourseWithCode code="7129.2">
+                      Ремонтувальник площинних спортивних споруд
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
@@ -617,15 +648,17 @@ export default () => {
                   <td
                     className={`${relatedCourses.course} ${relatedCourses.isFirst}`}
                   >
-                    <span className={relatedCourses.code}>8290.2</span> Оператор
-                    електронно-обчислювальних та обчислювальних машин
+                    <CourseWithCode code="8290.2">
+                      Оператор електронно-обчислювальних та обчислювальних машин
+                    </CourseWithCode>
                   </td>
                   <td rowSpan={13} className={relatedCourses.arrow}>
                     &nbsp;&nbsp;&nbsp;&nbsp;
                   </td>
                   <td rowSpan={13} className={relatedCourses.nextCourse}>
-                    <span className={relatedCourses.code}>5.05010301</span>
-                    {' Розробка програмного забезпечення'}
+                    <CourseWithCode code="5.05010301">
+                      Розробка програмного забезпечення
+                    </CourseWithCode>
                   </td>
                   <td rowSpan={13} className="center">
                     2
@@ -638,54 +671,60 @@ export default () => {
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4113</span> Оператор з
-                    обробки інформації та програмного забезпечення
+                    <CourseWithCode code="4113">
+                      Оператор з обробки інформації та програмного забезпечення
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4114</span> Оператор з
-                    уведення даних в ЕОМ (ОМ)
+                    <CourseWithCode code="4114">
+                      Оператор з уведення даних в ЕОМ (ОМ)
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4112</span> Оператор
-                    комп’ютерного набору
+                    <CourseWithCode code="4112">
+                      Оператор комп’ютерного набору
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4112</span> Оператор
-                    комп’ютерної верстки
+                    <CourseWithCode code="4112">
+                      Оператор комп’ютерної верстки
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4112</span> Оператор
-                    інформаційно-комунікаційних мереж
+                    <CourseWithCode code="4112">
+                      Оператор інформаційно-комунікаційних мереж
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4112</span> Оператор
-                    копіювальних та розмножувальних машин
+                    <CourseWithCode code="4112">
+                      Оператор копіювальних та розмножувальних машин
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>7241,2</span>
-                    {
-                      ' Електромеханік з ремонту та обслуговування устаткування інформаційних систем'
-                    }
+                    <CourseWithCode code="7241,2">
+                      Електромеханік з ремонту та обслуговування устаткування
+                      інформаційних систем
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>7241</span>
-                    {
-                      ' Електромеханік з ремонту та обслуговування лічильно-обчислювальних машин'
-                    }
+                    <CourseWithCode code="7241">
+                      Електромеханік з ремонту та обслуговування
+                      лічильно-обчислювальних машин
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
@@ -696,22 +735,23 @@ export default () => {
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4141</span> Оброблювач
-                    інформаційного матеріалу
+                    <CourseWithCode code="4141">
+                      Оброблювач інформаційного матеріалу
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td className={relatedCourses.course}>
-                    <span className={relatedCourses.code}>4112</span>
-                    {' Укладальник тексту'}
+                    <CourseWithCode code="4112">
+                      Укладальник тексту
+                    </CourseWithCode>
                   </td>
                 </tr>
                 <tr>
                   <td
                     className={`${relatedCourses.course} ${relatedCourses.isLast}`}
                   >
-                    <span className={relatedCourses.code}>4112</span>
-                    {' Шифрувальник'}
+                    <CourseWithCode code="4112">Шифрувальник</CourseWithCode>
                   </td>
                 </tr>
                 <tr>

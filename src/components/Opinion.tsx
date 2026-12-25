@@ -51,14 +51,17 @@ export const Opinion: FC<Props> = ({
         </div>
       </div>
       <div className={styles.author}>
-        {`-\u00A0${name}`}
-        {position.map((line) => (
-          <Fragment key={line}>
-            ,
-            <br />
-            {`\u00A0 ${line}`}
-          </Fragment>
-        ))}
+        <span>-&nbsp;</span>
+        <span>
+          {name}
+          {position.map((line) => (
+            <Fragment key={line}>
+              ,
+              <br />
+              {line}
+            </Fragment>
+          ))}
+        </span>
       </div>
     </div>
   )
