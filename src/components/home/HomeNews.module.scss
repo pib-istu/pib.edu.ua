@@ -11,6 +11,10 @@
   // Like in the footer, both columns start at a whole pixel
   padding: 28px 28.5px 0 37.5px;
   margin: 0 auto;
+
+  @include sizes.when-growing {
+    padding-inline: 38px 28px;
+  }
 }
 
 .divider {

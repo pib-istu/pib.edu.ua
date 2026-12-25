@@ -1,4 +1,11 @@
+@use '../../sizes';
+
 .root {
   display: grid;
   grid-template-columns: repeat(auto-fill, 182px);
+
+  // Shares the space that isn't enough for one more photo
+  @include sizes.when-growing {
+    grid-template-columns: repeat(auto-fill, minmax(182px, 1fr));
+  }
 }

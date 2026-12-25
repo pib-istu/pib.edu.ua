@@ -191,7 +191,12 @@ $icon-shadow: drop-shadow(0 0 3px rgb(0 0 0 / 16%));
 
 .text {
   display: block;
+
+  // Balancing splits only text that wraps, so keep this narrower than the
+  // shortest text.
+  max-width: 240px;
   font-size: 13px;
   line-height: 1.308;
+  text-wrap: balance;
   color: #7fa1be;
 }

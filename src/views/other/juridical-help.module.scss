@@ -1,3 +1,5 @@
+@use '../../sizes';
+
 .content {
   padding-bottom: 30px;
 }
@@ -30,7 +32,7 @@
 }
 
 .noteText {
-  font-size: 14px;
+  font-size: sizes.growing-text(14px);
 
   &.isMain {
     font-size: 18px;
@@ -42,7 +44,7 @@
 
 .info {
   padding: 15px;
-  font-size: 14px;
+  font-size: sizes.growing-text(14px);
 }
 
 .infoTitle {

@@ -1,3 +1,33 @@
-/// Content of every page. The only width to change: everything inside takes its share of it,
+@use 'sass:math';
+
+/// Desktop sizes are designed for this width, and what grows is counted from it.
+/// A lower limit for narrow windows has to be a separate value, used only in `$page-width`
+$page-base-width: 975px;
+$page-max-width: 1216px;
+
+/// Space on both sides of the content while it grows with the window
+$page-margin: 32px;
+
+/// Content of every page. Everything inside takes its share of it,
 /// and backgrounds go on to the edges of the window
-$page-width: 975px;
+$page-width: clamp($page-base-width, 100vw - 2 * $page-margin, $page-max-width);
+
+/// How much wider than `$page-base-width` the page is now, from 0 to 241px.
+/// Never less than 0, so sizes that take a part of it don't shrink on narrower pages
+$page-growth: max(0px, $page-width - $page-base-width);
+
+/// Font size or line height of a text that gets up to 1px bigger with the page:
+/// the usual 15px become 16px on the widest one.
+/// Texts fill the column next to the side menu, and without this their lines would get too long
+@function growing-text($size) {
+  $range: math.div($page-max-width - $page-base-width, 1px);
+
+  @return calc($size + $page-growth / $range);
+}
+
+/// When the page is wider than `$page-base-width`
+@mixin when-growing {
+  @media (width > ($page-base-width + 2 * $page-margin)) {
+    @content;
+  }
+}

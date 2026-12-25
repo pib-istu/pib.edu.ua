@@ -77,6 +77,10 @@
   // Like in the footer, the first column starts at a whole pixel
   padding: 30px 12.5px 32px 17.5px;
   margin: 0 auto;
+
+  @include sizes.when-growing {
+    padding-inline: 18px 12px;
+  }
 }
 
 .action {

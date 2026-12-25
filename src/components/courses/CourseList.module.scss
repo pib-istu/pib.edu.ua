@@ -7,8 +7,8 @@
 .link {
   display: grid;
 
-  // Lines of the description don't get longer on pages with more space
-  grid-template-columns: 227px minmax(0, 545px);
+  // The golden ratio
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr);
   gap: 15px;
   padding: 15px;
   margin-top: 15px;
@@ -23,7 +23,11 @@
 }
 
 .title {
+  // Wrapped lines start under the name, not under its code of three digits
+  padding-left: 1.9em;
   font-size: 18px;
+  text-indent: -1.9em;
+  text-wrap: balance;
 }
 
 .name {
@@ -36,6 +40,8 @@
 }
 
 .description {
+  // Leaves no single word on the last line. Browsers without it only ignore this
+  text-wrap: pretty;
   color: #bed5e9;
 }
 

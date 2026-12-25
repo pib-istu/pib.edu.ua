@@ -1,4 +1,5 @@
 // Table of courses that entrants with a diploma can continue
+@use '../../sizes';
 
 .intro {
   padding: 20px 0;
@@ -45,7 +46,7 @@
 .course {
   width: 50%;
   padding: 5px 10px 5px 12px;
-  font-size: 14px;
+  font-size: sizes.growing-text(14px);
   color: #f69a0b;
   vertical-align: top;
   background-image: url('../../assets/backgrounds/overlay-24.jpg');
@@ -91,7 +92,7 @@
 
 .footnote {
   padding: 15px 20px 0;
-  font-size: 14px;
+  font-size: sizes.growing-text(14px);
   font-style: italic;
 }
 

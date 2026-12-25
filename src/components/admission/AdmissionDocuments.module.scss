@@ -1,3 +1,5 @@
+@use '../../sizes';
+
 .list {
   padding: 10px 0 0 30px;
 }
@@ -5,13 +7,18 @@
 .personal {
   padding: 25px 0 30px;
   text-align: center;
+
+  // Otherwise one word is left on the second line
+  @include sizes.when-growing {
+    text-wrap: balance;
+  }
 }
 
 .exemptionTitle {
   display: inline-block;
   padding: 5px;
   margin: 5px 0;
-  font-size: 15px;
+  font-size: sizes.growing-text(15px);
   color: #f69a0b;
   background-image: url('../../assets/backgrounds/overlay-37.jpg');
   border-radius: 3px;
