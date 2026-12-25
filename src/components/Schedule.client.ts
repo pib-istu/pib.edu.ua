@@ -92,10 +92,14 @@ const startLoading = () => {
 if (lists.length) {
   // Either trigger fills both lists, including the one in the closed popup.
   if (document.querySelector('[data-schedule="page"]')) startLoading()
-  else
+  else {
+    // Let the top bar reveal the live region before announcing the loading state.
     document
       .querySelector('[data-schedule-button]')
-      ?.addEventListener('click', startLoading, { once: true })
+      ?.addEventListener('click', () => requestAnimationFrame(startLoading), {
+        once: true,
+      })
+  }
 
   for (const retry of document.querySelectorAll('[data-schedule-retry]')) {
     retry.addEventListener('click', () => {

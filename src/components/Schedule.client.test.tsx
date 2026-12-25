@@ -78,6 +78,8 @@ it('waits for the first opening when only the popup has a schedule', async () =>
   const button = document.querySelector('button')
 
   button?.click()
+  // The top bar's click handler still has to reveal the live region.
+  expect(findStatuses()[0]?.querySelector(':scope > :not([hidden])')).toBeNull()
   button?.click()
   button?.click()
   await vi.waitFor(() => expect(findLists()[0]?.childElementCount).toBe(1))
