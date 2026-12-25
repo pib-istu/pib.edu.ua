@@ -62,7 +62,7 @@ Photos of the gallery and `public/` are large, and every build copies both to `d
 | `public/`                   | Files copied to the site as they are                                    |
 
 - **Dependencies point one way.** Views use components, never the reverse. Stories may show content of views.
-- **Write TSX, not `.astro`.** `src/pages/[...path].astro` is the only exception, because Astro can't route to `.tsx` and adds bundled scripts and styles only to a document written in `.astro`.
+- **Write TSX, not `.astro`.** The documents `src/pages/[...path].astro` and `src/pages/404.astro` are the only exceptions, because Astro can't route to `.tsx` and adds bundled scripts and styles only to a document written in `.astro`.
 - **A view** exports a component by default and its own `title`. The build fails without a title, and a test fails when two pages have the same one.
 - **Hooks with effects or state and event handlers do nothing**, because components never run in the browser. Put behaviour into `<Component>.client.ts` next to the component and import it in `src/client.ts`. Every page loads all modules, so check that the elements exist, and an error in one stops those after it.
 - **Scripts find elements by `data-` attributes**, such as `data-teaser`, never by classes or by IDs written in the script. Styles don't use these attributes. Name them after what the element is, not after what the script does. State lives in attributes that assistive technology knows, such as `aria-expanded`, `aria-current`, `hidden` and `inert`, and both scripts and styles may use them. For any other state, a script sets an attribute that starts with `data-is-`.
