@@ -32,14 +32,11 @@ export const AdmissionSectionFooter: FC<Props> = ({ rules = RULES }) => (
       <ul className={styles.list}>
         <li className={styles.rules}>
           {rules.map(({ href, title }) => (
-            <a
-              key={href}
-              href={href}
-              className={`gold external ${styles.rulesLink}`}
-              target="_blank"
-            >
-              {title}
-            </a>
+            <div key={href} className={styles.rule}>
+              <a href={href} className="gold external" target="_blank">
+                {title}
+              </a>
+            </div>
           ))}
         </li>
         <ActionTile

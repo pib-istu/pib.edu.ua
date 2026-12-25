@@ -7,13 +7,10 @@
 }
 
 .rules {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
   padding: 16px 0 0 30px;
 }
 
-.rulesLink {
+.rule {
   font-size: 14px;
   line-height: 23px;
 }
