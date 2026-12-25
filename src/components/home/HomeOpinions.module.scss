@@ -108,13 +108,12 @@
 }
 
 .link {
-  padding-right: 12px;
   font-size: 16px;
   font-weight: 700;
   color: #fbd291;
   text-decoration: none;
 
-  @include chevron.link(18px, $right: -1px);
+  @include chevron.link(18px);
 
   &:hover:not(:disabled),
   &:focus {

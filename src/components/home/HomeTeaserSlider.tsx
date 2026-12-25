@@ -12,14 +12,12 @@ interface TeaserButtonProps {
   imageSrc: string
   heading: string
   isCurrent: boolean
-  shouldUseSingleLine?: boolean
 }
 
 const TeaserButton: FC<TeaserButtonProps> = ({
   imageSrc,
   heading,
   isCurrent,
-  shouldUseSingleLine = true,
 }) => {
   return (
     <button
@@ -29,11 +27,7 @@ const TeaserButton: FC<TeaserButtonProps> = ({
       data-teaser-button
     >
       <img className={styles.preview} src={imageSrc} alt="" />
-      <span
-        className={`${styles.buttonTitle} ${shouldUseSingleLine ? styles.isSingleLine : ''}`}
-      >
-        {heading}
-      </span>
+      <span>{heading}</span>
     </button>
   )
 }
@@ -81,7 +75,6 @@ const TEASERS = [
     url: admission2025StepsImage,
     target: '_blank',
     imageSrc: admission2025StepsImage,
-    shouldUseSingleLine: false,
   },
   // Вступ без ЗНО
   // <img src="./assets/HomeTeaserSlider/without-oir.jpg" border="0" alt="" />
@@ -115,7 +108,6 @@ const TEASERS = [
   //   url: "/9-home/teaser/32-spec-management",
   //   imageSrc: securityManagementImage,
   //   children: <p>Унікальна спеціалізація для тих, кто дбає про безпеку</p>,
-  //   shouldUseSingleLine: false,
   // },
 
   // Унікальна спеціалізація: юрист релігійної сфери
@@ -134,12 +126,11 @@ export const HomeTeaserSlider: FC = () => {
   return (
     <div className={styles.root} data-teaser>
       <ul className={styles.list}>
-        {TEASERS.map(({ heading, imageSrc, shouldUseSingleLine }, index) => (
+        {TEASERS.map(({ heading, imageSrc }, index) => (
           <li key={heading}>
             <TeaserButton
               heading={heading}
               imageSrc={imageSrc}
-              shouldUseSingleLine={shouldUseSingleLine}
               isCurrent={index === 0}
             />
           </li>
@@ -147,7 +138,7 @@ export const HomeTeaserSlider: FC = () => {
       </ul>
       <div className={styles.slides}>
         <Slider>
-          {TEASERS.map(({ shouldUseSingleLine: _, ...teaser }) => (
+          {TEASERS.map((teaser) => (
             <Teaser key={teaser.heading} {...teaser} />
           ))}
         </Slider>
