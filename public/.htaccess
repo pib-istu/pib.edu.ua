@@ -2,7 +2,13 @@
 # An error here breaks every page, so directives of optional modules are inside <IfModule>.
 
 Options -Indexes -MultiViews
-ErrorDocument 404 /404.html
+
+# The server's own configuration overrides a plain ErrorDocument. Apache applies <If> last, so this one wins
+<IfModule mod_authz_core.c>
+  <If "true">
+    ErrorDocument 404 /404.html
+  </If>
+</IfModule>
 
 <IfModule mod_rewrite.c>
   Options +FollowSymLinks
