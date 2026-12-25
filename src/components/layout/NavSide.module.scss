@@ -104,6 +104,9 @@ $light: radial-gradient(
   color: #92b9e2;
   text-decoration: none;
 
+  // The narrowest page starts at the edge of the window
+  outline-offset: -2px;
+
   &:hover:not(:disabled),
   &:focus {
     color: #fff;

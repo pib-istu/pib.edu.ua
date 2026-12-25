@@ -31,3 +31,8 @@
     }
   }
 }
+
+.content {
+  // Courses in a table look different when it has little room for its text
+  container-type: inline-size;
+}

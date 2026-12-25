@@ -50,6 +50,9 @@ $frame-width: 8px;
   cursor: pointer;
   background-color: transparent;
   border: 0;
+
+  // The picture covers what is outside of it
+  outline-offset: -2px;
   transition: 120ms ease-in-out;
 
   &[aria-current='true'] {
@@ -93,6 +96,13 @@ $frame-width: 8px;
 .slides {
   grid-area: 1 / 1;
   margin-block: $frame-width ($frame-width + 1px);
+}
+
+.link {
+  display: block;
+
+  // The slide cuts what is outside of it
+  outline-offset: -2px;
 }
 
 .picture {

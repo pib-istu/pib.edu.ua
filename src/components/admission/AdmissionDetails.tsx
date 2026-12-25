@@ -23,7 +23,7 @@ export const AdmissionDetails: FC<PropsWithChildren<Props>> = ({
     >
       <span className={styles.label}>{title}</span>
     </button>
-    <div id={id} hidden data-shown-without-script>
+    <div id={id} className={styles.content} hidden data-shown-without-script>
       {children}
     </div>
   </>
