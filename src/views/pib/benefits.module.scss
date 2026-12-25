@@ -1,8 +1,4 @@
-@use '../../sizes';
-
 .benefit {
-  @include sizes.text;
-
   // To the right of the icon
   padding: 10px 0 10px 90px;
   background-repeat: no-repeat;
@@ -31,8 +27,6 @@
 }
 
 .opinionsTitle {
-  @include sizes.text;
-
   margin: 35px 0;
   color: #f69a0b;
   text-align: center;

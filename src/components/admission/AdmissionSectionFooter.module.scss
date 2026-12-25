@@ -1,3 +1,5 @@
+@use '../../sizes';
+
 .list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -11,15 +13,13 @@
 }
 
 .rule {
-  font-size: 14px;
-  line-height: 23px;
+  font-size: sizes.growing-text(14px);
+  line-height: sizes.growing-text(23px);
 }
 
 .benefits {
-  // In the middle of the tiles, not of the texts
-  max-width: none;
   padding-bottom: 20px;
-  font-size: 14px;
+  font-size: sizes.growing-text(14px);
   text-align: center;
 }
 
@@ -32,9 +32,7 @@
 }
 
 .phone {
-  // Under the button
-  max-width: none;
-  font-size: 14px;
+  font-size: sizes.growing-text(14px);
   color: #6b85a1;
   text-align: center;
 }

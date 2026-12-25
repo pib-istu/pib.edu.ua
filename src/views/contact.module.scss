@@ -1,3 +1,5 @@
+@use '../sizes';
+
 // Links to a section also show the space above its title
 $title-space: 40px;
 
@@ -128,7 +130,7 @@ $title-space: 40px;
 .title {
   margin: $title-space 0 22px;
   scroll-margin-top: $title-space;
-  font-size: 15px;
+  font-size: sizes.growing-text(15px);
   font-weight: 400;
   color: #fbd291;
   border-bottom: 1px dashed #737873;
@@ -215,14 +217,14 @@ $radius: 5px;
 .lunchBreak {
   padding-top: 14px;
   padding-bottom: 0;
-  font-size: 14px;
+  font-size: sizes.growing-text(14px);
   color: #b2d2f3;
   text-align: center;
 }
 
 .requisitesNote {
   padding: 10px 25px 0 45px;
-  font-size: 14px;
+  font-size: sizes.growing-text(14px);
   text-align: center;
 }
 

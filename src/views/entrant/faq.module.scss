@@ -1,8 +1,4 @@
-@use '../../sizes';
-
 .intro {
-  @include sizes.text;
-
   // To the right of the icon
   padding-left: 80px;
   background: url('../../assets/icons/question.svg?no-inline') 3px -2.5px / 60px
@@ -15,15 +11,13 @@
 }
 
 .question {
-  @include sizes.text;
-
   display: grid;
   grid-template-rows: auto 1fr;
   grid-template-columns: 56px minmax(0, 1fr);
   column-gap: 25px;
 
   // Keeps short answers apart
-  min-height: 167px;
+  min-height: 140px;
   padding: 27px 14px 0 0;
 
   &:last-child {

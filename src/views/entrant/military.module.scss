@@ -1,5 +1,3 @@
-@use '../../sizes';
-
 @mixin frame {
   background-image: url('../../assets/backgrounds/overlay-37.jpg');
   border-radius: 3px;
@@ -35,9 +33,6 @@
 }
 
 .requirementList {
-  // The panel has paddings of 15px
-  @include sizes.text(2 * 15px);
-
   padding: 10px 0 10px 20px;
 }
 

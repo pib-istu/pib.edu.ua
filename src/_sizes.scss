@@ -1,3 +1,5 @@
+@use 'sass:math';
+
 /// Desktop sizes are designed for this width, and what grows is counted from it.
 /// A lower limit for narrow windows has to be a separate value, used only in `$page-width`
 $page-base-width: 975px;
@@ -14,15 +16,13 @@ $page-width: clamp($page-base-width, 100vw - 2 * $page-margin, $page-max-width);
 /// Never less than 0, so sizes that take a part of it don't shrink on narrower pages
 $page-growth: max(0px, $page-width - $page-base-width);
 
-/// The longest lines of text, about 100 characters of the usual 15px. It's all the space
-/// next to the side menu at `$page-base-width`, so there texts stay as they are when the page grows
-$text-width: 650px;
+/// Font size or line height of a text that gets up to 1px bigger with the page:
+/// the usual 15px become 16px on the widest one.
+/// Texts fill the column next to the side menu, and this keeps most of their lines within 110 characters
+@function growing-text($size) {
+  $range: math.div($page-max-width - $page-base-width, 1px);
 
-/// For text that has more space than it needs. Paragraphs and lists have it from `global.scss`
-/// @param $inset - Paddings of parents on both sides, so all texts of a page end at the same line
-@mixin text($inset: 0px) {
-  box-sizing: border-box;
-  max-width: $text-width - $inset;
+  @return calc($size + $page-growth / $range);
 }
 
 /// When the page is wider than `$page-base-width`

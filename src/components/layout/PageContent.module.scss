@@ -6,8 +6,10 @@
   grid-template-columns: minmax(0, 1fr);
 
   &.hasSidebar {
-    grid-template-columns: minmax(0, 314fr) minmax(0, 650fr);
-    gap: calc(11px + sizes.$page-growth / 8);
+    // Items of the menu are short, so the content takes almost all the space when the page grows.
+    // The larger gap keeps the lines of texts from getting too long
+    grid-template-columns: calc(314px + sizes.$page-growth / 16) minmax(0, 1fr);
+    gap: calc(11px + sizes.$page-growth * 5 / 16);
   }
 }
 

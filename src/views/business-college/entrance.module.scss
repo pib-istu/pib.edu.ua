@@ -1,3 +1,5 @@
+@use '../../sizes';
+
 .documents li {
   padding-bottom: 12px;
 }
@@ -43,7 +45,7 @@
 .exam {
   width: 40%;
   padding: 10px 15px;
-  font-size: 14px;
+  font-size: sizes.growing-text(14px);
   color: #bed5e9;
   border-top-left-radius: 3px;
   border-bottom-left-radius: 3px;

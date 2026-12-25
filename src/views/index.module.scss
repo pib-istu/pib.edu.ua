@@ -25,12 +25,10 @@
 }
 
 .introText {
-  // `.intro` limits it
-  max-width: none;
   padding: 0;
   margin: 8px;
-  font-size: 15px;
-  line-height: 20px;
+  font-size: sizes.growing-text(15px);
+  line-height: sizes.growing-text(20px);
   color: #bed5e9;
 
   &.motto {

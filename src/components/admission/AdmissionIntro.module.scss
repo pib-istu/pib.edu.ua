@@ -1,10 +1,12 @@
+@use '../../sizes';
+
 .root {
   box-sizing: border-box;
 
   // As high as the picture
   min-height: 102px;
   padding: 17px 0 0 80px;
-  font-size: 14px;
+  font-size: sizes.growing-text(14px);
   background: url('./assets/AdmissionIntro/student@2x.webp') 0 4px / 66px 98px
     no-repeat;
 }

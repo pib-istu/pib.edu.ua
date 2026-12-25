@@ -34,7 +34,7 @@ interface Props extends HTMLAttributes<HTMLDivElement> {
 export const Files: FC<Props> = ({ files, ...props }) => {
   return (
     <div {...props}>
-      <ul className={styles.list}>
+      <ul>
         {files.map((f) => (
           <File key={f.url} {...f} />
         ))}
