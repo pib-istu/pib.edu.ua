@@ -1,15 +1,15 @@
 import { ArticleHeader } from 'components/ArticleHeader'
-import { PageHeader } from 'components/PageHeader'
-import { WithSidebar } from 'components/WithSidebar'
+import { PageHeading } from 'components/PageHeading'
+import { PageContent } from 'components/layout/PageContent'
 
 export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Тиждень іноземної мови'
 
 export default () => {
   return (
-    <WithSidebar shouldShowSidebar={true}>
+    <PageContent hasSidebar={true}>
       <div>
-        <PageHeader>Розклад подій </PageHeader>
+        <PageHeading>Розклад подій </PageHeading>
         <ArticleHeader
           date="28.10.2013"
           title="Тиждень іноземної мови"
@@ -53,6 +53,6 @@ export default () => {
           </li>
         </ul>
       </div>
-    </WithSidebar>
+    </PageContent>
   )
 }

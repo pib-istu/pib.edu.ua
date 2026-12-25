@@ -1,14 +1,14 @@
-import { Course } from 'components/Course'
-import { PageHeader } from 'components/PageHeader'
-import { WithSidebar } from 'components/WithSidebar'
+import { Course } from 'components/courses/Course'
+import { PageHeading } from 'components/PageHeading'
+import { PageContent } from 'components/layout/PageContent'
 import illustration from '../../assets/courses/petroleum-engineering-and-technology.jpg?url'
 
 export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Бізнес-коледж - Нафтогазова інженерія та технології'
 
 export default () => (
-  <WithSidebar shouldShowSidebar={true}>
-    <PageHeader>Нафтогазова інженерія та технології </PageHeader>
+  <PageContent hasSidebar={true}>
+    <PageHeading>Нафтогазова інженерія та технології </PageHeading>
     <Course name="Нафтогазова інженерія та технології" imageSrc={illustration}>
       <p>
         Жодна сировина не викликає стільки хвилювань та не приносить стільки
@@ -44,5 +44,5 @@ export default () => (
         надійності та безпечності.
       </p>
     </Course>
-  </WithSidebar>
+  </PageContent>
 )

@@ -1,0 +1,56 @@
+@use '../../pageLighting';
+@use '../../surface';
+
+// The 202px diamond pattern starts behind the textured 18px top bar.
+// Lighten the page noise at the top, then let the shade deepen towards the rim.
+@mixin lighting($shade) {
+  background:
+    url('./assets/SiteHeader/diamonds.svg') center top,
+    surface.$facets center top,
+    linear-gradient(#315898 19px, rgb(60 94 153 / 35%) 19px, $shade) no-repeat,
+    url('../../assets/backgrounds/noise.jpg');
+  background-blend-mode: overlay, overlay, normal, normal;
+}
+
+.root {
+  position: relative;
+  height: 198px;
+
+  @include lighting(
+    (rgb(65 99 155 / 26%) 52%, rgb(50 56 93 / 20%) 75%, rgb(18 14 29 / 27%))
+  );
+
+  &.hasTeaser {
+    height: 674px;
+
+    @include lighting(
+      (
+        rgb(63 94 155 / 29%) 145px,
+        rgb(52 68 104 / 24%) 270px,
+        rgb(37 34 44 / 22%) 440px,
+        rgb(5 4 5 / 50%) 593px
+      )
+    );
+
+    // This header extends below the teaser, behind the links of `HomeBenefits`.
+    &::before {
+      @include pageLighting.spill;
+
+      content: '';
+      position: absolute;
+      inset: auto 0 0;
+      pointer-events: none;
+    }
+  }
+}
+
+.wrapper {
+  position: relative;
+  width: 975px;
+  height: 180px;
+  margin: 0 auto;
+
+  .root.hasTeaser & {
+    height: 575px;
+  }
+}

@@ -1,12 +1,12 @@
 // Behaviour of components in the browser. Every page loads all modules, so each checks that its elements exist.
 // An error in one module stops the modules after it.
 import 'components/Schedule.client'
-import 'components/HeaderPseudo.client'
-import 'components/FrontTeaser.client'
-import 'components/FrontOpinions.client'
-import 'components/entrant/entrance/EntranceChoices.client'
-import 'components/entrant/entrance/EntranceDetails.client'
-import 'components/Footer.client'
+import 'components/layout/TopBar.client'
+import 'components/home/HomeTeaserSlider.client'
+import 'components/home/HomeOpinions.client'
+import 'components/admission/AdmissionChoices.client'
+import 'components/admission/AdmissionDetails.client'
+import 'components/layout/Footer.client'
 
 // Has to stay last: without it, `pages/[...path].astro` decides that the script is broken and shows closed content
 document.documentElement.dataset.hasClientScript = ''

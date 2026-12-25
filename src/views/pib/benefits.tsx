@@ -1,9 +1,9 @@
 import type { FC, PropsWithChildren } from 'react'
 
-import { PageHeader } from 'components/PageHeader'
-import { WithSidebar } from 'components/WithSidebar'
+import { PageHeading } from 'components/PageHeading'
+import { PageContent } from 'components/layout/PageContent'
 import { QuoteMark } from 'components/QuoteMark'
-import ReadyBanner from 'components/ReadyBanner'
+import { ApplyBanner } from 'components/ApplyBanner'
 import styles from './benefits.module.scss'
 
 export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Чому ПІБ МНТУ'
@@ -37,8 +37,8 @@ const Benefit: FC<PropsWithChildren<BenefitProps>> = ({
 
 export default () => {
   return (
-    <WithSidebar shouldShowSidebar={true}>
-      <PageHeader>Чому ПІБ МНТУ </PageHeader>
+    <PageContent hasSidebar={true}>
+      <PageHeading>Чому ПІБ МНТУ </PageHeading>
       <div>
         <p>Три основні причини, чому Ви маєте обрати саме ПІБ МНТУ:</p>
         <Benefit
@@ -212,7 +212,7 @@ export default () => {
         </div>
       </div>
 
-      <ReadyBanner />
-    </WithSidebar>
+      <ApplyBanner />
+    </PageContent>
   )
 }

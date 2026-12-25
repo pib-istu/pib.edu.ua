@@ -1,14 +1,14 @@
 import { HighlightLink } from 'components/HighlightLink'
-import { PageHeader } from 'components/PageHeader'
-import { WithSidebar } from 'components/WithSidebar'
+import { PageHeading } from 'components/PageHeading'
+import { PageContent } from 'components/layout/PageContent'
 
 export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Подати заявку на вступ'
 
 export default () => {
   return (
-    <WithSidebar shouldShowSidebar={true}>
-      <PageHeader>Подати заявку на вступ</PageHeader>
+    <PageContent hasSidebar={true}>
+      <PageHeading>Подати заявку на вступ</PageHeading>
 
       <p>Дякуємо за вибір ПІБ МНТУ!</p>
       <p>
@@ -31,6 +31,6 @@ export default () => {
           <span className="orange bold">(0532) 50-81-78</span>
         </p>
       </div>
-    </WithSidebar>
+    </PageContent>
   )
 }

@@ -1,17 +1,17 @@
-import { Course } from 'components/Course'
-import { PageHeader } from 'components/PageHeader'
-import { WithSidebar } from 'components/WithSidebar'
-import ReadyBanner from 'components/ReadyBanner'
-import ReadyBanner2 from 'components/ReadyBanner2'
-import illustration from '../../assets/courses/public-management-and-administration.jpg?url'
+import { Course } from 'components/courses/Course'
+import { PageHeading } from 'components/PageHeading'
+import { PageContent } from 'components/layout/PageContent'
+import { ApplyBanner } from 'components/ApplyBanner'
+import { CourseActions } from 'components/courses/CourseActions'
+import illustration from './assets/public-management-and-administration.jpg?url'
 
 export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Публічне управління та адміністрування'
 
 export default () => {
   return (
-    <WithSidebar shouldShowSidebar={true}>
-      <PageHeader>Публічне управління та адміністрування </PageHeader>
+    <PageContent hasSidebar={true}>
+      <PageHeading>Публічне управління та адміністрування </PageHeading>
       <Course
         name="Публічне управління та адміністрування"
         imageSrc={illustration}
@@ -59,8 +59,8 @@ export default () => {
         </p>
       </Course>
 
-      <ReadyBanner2 />
-      <ReadyBanner />
-    </WithSidebar>
+      <CourseActions />
+      <ApplyBanner />
+    </PageContent>
   )
 }

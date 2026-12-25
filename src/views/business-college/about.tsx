@@ -1,16 +1,16 @@
-import { CourseLink, CourseList } from 'components/CourseList'
-import { CoursesSection } from 'components/CoursesSection'
-import { PageHeader } from 'components/PageHeader'
-import ReadyBanner from 'components/ReadyBanner'
-import { WithSidebar } from 'components/WithSidebar'
+import { CourseLink, CourseList } from 'components/courses/CourseList'
+import { CoursesSection } from 'components/courses/CoursesSection'
+import { PageHeading } from 'components/PageHeading'
+import { ApplyBanner } from 'components/ApplyBanner'
+import { PageContent } from 'components/layout/PageContent'
 import styles from './about.module.scss'
 
 export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Бізнес-коледж'
 
 export default () => {
   return (
-    <WithSidebar shouldShowSidebar={false}>
-      <PageHeader>Полтавський бізнес-коледж </PageHeader>
+    <PageContent hasSidebar={false}>
+      <PageHeading>Полтавський бізнес-коледж </PageHeading>
       <div className={styles.content}>
         <div id="intro">
           <div className={styles.icon} />
@@ -141,7 +141,7 @@ export default () => {
         </CourseList>
       </CoursesSection>
       <div className={styles.end} />
-      <ReadyBanner isFullSize />
-    </WithSidebar>
+      <ApplyBanner isFullSize />
+    </PageContent>
   )
 }

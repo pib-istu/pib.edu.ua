@@ -1,0 +1,122 @@
+@use '../chevron';
+
+.root {
+  position: relative;
+  width: 975px;
+  height: 233px;
+  margin: 0 auto;
+}
+
+.slider {
+  position: absolute;
+  top: 0;
+  left: 81px;
+  width: 655px;
+  height: 207px;
+}
+
+.controls {
+  position: absolute;
+  bottom: 2px;
+  left: 40px;
+  display: flex;
+  justify-content: space-between;
+  width: 79px;
+  height: 19px;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.control {
+  width: 35px;
+  height: 12px;
+  padding: 0;
+  overflow: hidden;
+
+  cursor: pointer;
+  border: 0;
+  opacity: 0;
+  transition: opacity 500ms ease-out;
+
+  .slider:hover:not(:disabled) &,
+  &:focus-visible {
+    opacity: 1;
+  }
+
+  // On long reviews the controls cover the end of the author's line.
+  background-image: url('../../assets/backgrounds/noise.jpg');
+  color: #95b3d2;
+
+  @media (forced-colors: active) {
+    background-image: none;
+    background-color: buttonface;
+  }
+
+  &::before {
+    content: '';
+    display: block;
+    height: 100%;
+    background-color: currentcolor;
+
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+      background-color: buttontext;
+    }
+
+    clip-path: polygon(
+      3% 50%,
+      43% 4%,
+      35% 42%,
+      100% 42%,
+      100% 58%,
+      35% 58%,
+      43% 96%
+    );
+  }
+
+  &.next::before {
+    transform: scaleX(-1);
+  }
+
+  &:hover:not(:disabled),
+  &:focus-visible {
+    color: #ffa000;
+  }
+
+  &:focus-visible {
+    outline: 1px solid currentcolor;
+  }
+}
+
+.aside {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 209px;
+}
+
+.action {
+  padding: 0;
+  line-height: normal;
+
+  &:first-of-type {
+    padding: 9px 0 10px;
+  }
+}
+
+.link {
+  padding-right: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fbd291;
+  text-decoration: none;
+
+  @include chevron.link(18px, $right: -1px);
+
+  &:hover:not(:disabled),
+  &:focus {
+    color: #fff;
+  }
+}

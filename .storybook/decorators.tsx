@@ -1,10 +1,10 @@
 // Parents that components have on the site, because they set the width, the background and defaults of text.
-// Must match `App.tsx` and `OtherHeader.tsx`
+// Must match `App.tsx` and `SiteHeader.tsx`
 import type { Decorator } from '@storybook/react-vite'
 
 import pageStyles from '../src/App.module.scss'
-import headerStyles from '../src/components/OtherHeader.module.scss'
-import { WithSidebar } from '../src/components/WithSidebar'
+import headerStyles from '../src/components/layout/SiteHeader.module.scss'
+import { PageContent } from '../src/components/layout/PageContent'
 
 /** Header of every page except the home page */
 export const withHeader: Decorator = (Story) => (
@@ -28,9 +28,9 @@ export const withPage: Decorator = (Story) => (
 export const withContent: Decorator = (Story, context) =>
   withPage(
     () => (
-      <WithSidebar>
+      <PageContent>
         <Story />
-      </WithSidebar>
+      </PageContent>
     ),
     context,
   )
@@ -39,9 +39,9 @@ export const withContent: Decorator = (Story, context) =>
 export const withWideContent: Decorator = (Story, context) =>
   withPage(
     () => (
-      <WithSidebar shouldShowSidebar={false}>
+      <PageContent hasSidebar={false}>
         <Story />
-      </WithSidebar>
+      </PageContent>
     ),
     context,
   )

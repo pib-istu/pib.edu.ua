@@ -1,4 +1,4 @@
-export interface Photo {
+export interface PhotoUrls {
   readonly original: string
   readonly preview: string
 }
@@ -19,7 +19,7 @@ export const findPhotos = (
   album: string,
   { originals, previews }: AlbumUrls,
   names: readonly string[],
-): Photo[] => {
+): PhotoUrls[] => {
   const unlisted = new Set(Object.keys(originals))
 
   const photos = names.map((name) => {

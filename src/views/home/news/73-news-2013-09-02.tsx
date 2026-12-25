@@ -1,13 +1,13 @@
 import { ArticleHeader } from 'components/ArticleHeader'
 import { NewsPhotos } from 'components/gallery/NewsPhotos'
-import { WithSidebar } from 'components/WithSidebar'
+import { PageContent } from 'components/layout/PageContent'
 import { PHOTOS } from '../../other/gallery/category/30-news-2013-09-02'
 
 export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - День знань 2013'
 
 export default () => {
   return (
-    <WithSidebar shouldShowSidebar={true}>
+    <PageContent hasSidebar={true}>
       <div>
         <ArticleHeader
           date="02.09.2013"
@@ -50,6 +50,6 @@ export default () => {
         <NewsPhotos title="День знань 2013" photos={PHOTOS} />
         <div style={{ clear: 'both' }}> </div>
       </div>
-    </WithSidebar>
+    </PageContent>
   )
 }

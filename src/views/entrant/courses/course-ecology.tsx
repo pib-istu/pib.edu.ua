@@ -1,21 +1,21 @@
 import { ColumnList } from 'components/ColumnList'
-import { Course } from 'components/Course'
-import { PageHeader } from 'components/PageHeader'
+import { Course } from 'components/courses/Course'
+import { PageHeading } from 'components/PageHeading'
 import { SectionHeading } from 'components/SectionHeading'
-import { WithSidebar } from 'components/WithSidebar'
-import ReadyBanner from 'components/ReadyBanner'
-import ReadyBanner2 from 'components/ReadyBanner2'
-import illustration from '../../assets/courses/ecology.jpg?url'
+import { PageContent } from 'components/layout/PageContent'
+import { ApplyBanner } from 'components/ApplyBanner'
+import { CourseActions } from 'components/courses/CourseActions'
+import illustration from './assets/ecology.jpg?url'
 
 export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Екологія'
 
 export default () => {
   return (
-    <WithSidebar shouldShowSidebar={true}>
-      <PageHeader>
+    <PageContent hasSidebar={true}>
+      <PageHeading>
         Екологія, охорона навколишнього середовища та збалансоване
         природо...{' '}
-      </PageHeader>
+      </PageHeading>
       <Course name="Екологія" imageSrc={illustration}>
         <p>
           Екологічні проблеми, серед яких охорона природи і здоров'я людей,
@@ -91,8 +91,8 @@ export default () => {
         </ColumnList>
       </Course>
 
-      <ReadyBanner2 />
-      <ReadyBanner />
-    </WithSidebar>
+      <CourseActions />
+      <ApplyBanner />
+    </PageContent>
   )
 }

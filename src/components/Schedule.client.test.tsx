@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { beforeEach, expect, it, vi } from 'vitest'
 
 import { Files } from './Files'
-import Schedule from './Schedule'
+import { Schedule } from './Schedule'
 import { createScheduleServer, SCHEDULE_URL } from './Schedule.fixtures'
 
 const PDF = { name: 'Розклад занять', ext: 'pdf', url: '/media/schedule/1.pdf' }
@@ -60,6 +60,15 @@ it('fills only the schedule lists, with one request', async () => {
   expect(findLists()).toHaveLength(2)
   expect(document.querySelectorAll('#unrelated li')).toHaveLength(0)
   expect(fetchMock).toHaveBeenCalledOnce()
+})
+
+it('requests nothing on a page without a schedule', async () => {
+  const fetchMock = stubServer(() => Response.json([PDF]))
+
+  document.body.innerHTML = renderToStaticMarkup(<Files files={[]} />)
+  await runClientScript()
+
+  expect(fetchMock).not.toHaveBeenCalled()
 })
 
 it('asks the server for changes instead of trusting a cached list', async () => {

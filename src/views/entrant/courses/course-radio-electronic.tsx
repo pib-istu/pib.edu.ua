@@ -1,19 +1,19 @@
 import { ColumnList } from 'components/ColumnList'
-import { Course } from 'components/Course'
-import { PageHeader } from 'components/PageHeader'
+import { Course } from 'components/courses/Course'
+import { PageHeading } from 'components/PageHeading'
 import { SectionHeading } from 'components/SectionHeading'
-import { WithSidebar } from 'components/WithSidebar'
-import ReadyBanner from 'components/ReadyBanner'
-import ReadyBanner2 from 'components/ReadyBanner2'
-import illustration from '../../assets/courses/radio-electronic.jpg?url'
+import { PageContent } from 'components/layout/PageContent'
+import { ApplyBanner } from 'components/ApplyBanner'
+import { CourseActions } from 'components/courses/CourseActions'
+import illustration from './assets/radio-electronic.jpg?url'
 
 export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Телекомунікації та радіотехніка'
 
 export default () => {
   return (
-    <WithSidebar shouldShowSidebar={true}>
-      <PageHeader>Телекомунікації та радіотехніка </PageHeader>
+    <PageContent hasSidebar={true}>
+      <PageHeading>Телекомунікації та радіотехніка </PageHeading>
       <Course name="Телекомунікації та радіотехніка" imageSrc={illustration}>
         <p>
           Розвиток телекомунікаційних і радіотехнічних технологій призводить до
@@ -92,8 +92,8 @@ export default () => {
         </ColumnList>
       </Course>
 
-      <ReadyBanner2 />
-      <ReadyBanner />
-    </WithSidebar>
+      <CourseActions />
+      <ApplyBanner />
+    </PageContent>
   )
 }

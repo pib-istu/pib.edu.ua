@@ -1,14 +1,14 @@
-import { Course } from 'components/Course'
-import { PageHeader } from 'components/PageHeader'
-import { WithSidebar } from 'components/WithSidebar'
+import { Course } from 'components/courses/Course'
+import { PageHeading } from 'components/PageHeading'
+import { PageContent } from 'components/layout/PageContent'
 import illustration from '../../assets/courses/law.jpg?url'
 
 export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Бізнес-коледж - Право'
 
 export default () => (
-  <WithSidebar shouldShowSidebar={true}>
-    <PageHeader>Право </PageHeader>
+  <PageContent hasSidebar={true}>
+    <PageHeading>Право </PageHeading>
     <Course name="Право" imageSrc={illustration}>
       <p>
         <span className="bold">Юри́ст</span> - це одна з найбільш поширених,
@@ -35,5 +35,5 @@ export default () => (
         Поглиблено вивчаються іноземні мови (англійська, німецька, французька).
       </p>
     </Course>
-  </WithSidebar>
+  </PageContent>
 )

@@ -1,17 +1,17 @@
-import { Course } from 'components/Course'
-import { PageHeader } from 'components/PageHeader'
+import { Course } from 'components/courses/Course'
+import { PageHeading } from 'components/PageHeading'
 import { SectionHeading } from 'components/SectionHeading'
-import { WithSidebar } from 'components/WithSidebar'
-import ReadyBanner from 'components/ReadyBanner'
-import ReadyBanner2 from 'components/ReadyBanner2'
-import illustration from '../../assets/courses/psychology.jpg?url'
+import { PageContent } from 'components/layout/PageContent'
+import { ApplyBanner } from 'components/ApplyBanner'
+import { CourseActions } from 'components/courses/CourseActions'
+import illustration from './assets/psychology.jpg?url'
 
 export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Психологія'
 
 export default () => {
   return (
-    <WithSidebar shouldShowSidebar={true}>
-      <PageHeader>Психологія </PageHeader>
+    <PageContent hasSidebar={true}>
+      <PageHeading>Психологія </PageHeading>
       <Course name="Психологія" imageSrc={illustration}>
         <p>
           <span className="bold">Психологія </span> - одна з тих наук, які з
@@ -188,8 +188,8 @@ export default () => {
         </ul>
       </Course>
 
-      <ReadyBanner2 />
-      <ReadyBanner />
-    </WithSidebar>
+      <CourseActions />
+      <ApplyBanner />
+    </PageContent>
   )
 }

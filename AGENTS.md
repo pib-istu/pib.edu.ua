@@ -51,7 +51,7 @@ Photos of the gallery and `public/` are large, and every build copies both to `d
 | Path                        | Purpose                                                                 |
 | --------------------------- | ----------------------------------------------------------------------- |
 | `src/views/`                | Pages. The file path is the URL: `views/pib/about.tsx` is `/pib/about/` |
-| `src/components/`           | Components that views and the page frame use                            |
+| `src/components/`           | Components that views and the page frame use, see below                 |
 | `src/App.tsx`               | Page frame: header, footer and content wrappers                         |
 | `src/routes.ts`             | List of views, used for pages and the sitemap                           |
 | `src/client.ts`             | Entry of the browser bundle                                             |
@@ -70,6 +70,23 @@ Photos of the gallery and `public/` are large, and every build copies both to `d
 - **Stories and tests** (`*.stories.tsx`, `*.test.tsx`) are excluded from pages in `src/routes.ts`.
 - **The current path** comes from `PathnameContext` and has no trailing slash, like links in the menus. Pages are built with the active links already marked.
 
+### Components
+
+Folders in `src/components/` are named after what their components are for, not after URLs:
+
+| Folder       | Components                                                                                                                                  |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `layout/`    | Frame of every page: header, menus, footer, and `PageContent` with the optional sidebar                                                     |
+| `home/`      | Sections of the home page, named `Home*`                                                                                                    |
+| `courses/`   | Courses of the institute and the college: their lists and the content of a course page                                                      |
+| `admission/` | Steps of admission, named `Admission*`, for both the institute and the college. `institute/` has the texts for each group of its applicants |
+| `gallery/`   | Albums, and photos in news                                                                                                                  |
+| None         | Everything that several of these folders or unrelated pages use, such as `ActionLink`                                                       |
+
+- Styles, stories, tests, scripts, data and `assets/<Component>/` stay next to their component. Storybook takes the titles of stories from these paths
+- A component of one feature moves out of its folder only when something unrelated needs it
+- Components have named exports. Default exports are only for views, stories and configs, where the routing or a tool reads them
+
 ### Files in `public/`
 
 Pages use it only for documents and a few photos, never for scripts, styles or images of components. Files that nothing uses may still have links from other sites, so don't delete or rename anything in `public/media` or `public/images` unless asked to.
@@ -77,7 +94,7 @@ Pages use it only for documents and a few photos, never for scripts, styles or i
 ### Images
 
 - Images live in an `assets` folder next to the components that use them, or in the closest folder that holds all of these components. Name them in Latin letters without spaces.
-- **Import images with `?url`**: `import logo from './assets/Header/logo.png?url'`. It gives a URL string everywhere, while Astro turns an import without it into an object. A wrong path fails the build. Use the same import for links to full-size images.
+- **Import images with `?url`**: `import logo from './assets/SiteBrand/logo.png?url'`. It gives a URL string everywhere, while Astro turns an import without it into an object. A wrong path fails the build. Use the same import for links to full-size images.
 - **Gallery albums** are in `src/assets/gallery/`, named like their view. They hold only originals, which open when a visitor clicks a photo. `<album>.photos.ts` next to the view lists them in order, and the build fails if the list and the folder differ. It's a separate file so that `src/views/other/gallery.tsx` can count photos without loading them all.
 - **Previews aren't in the repository.** `vite/photoPreviews.ts` makes them from originals, in pixels: `photo.jpg?preview` is 162×140 for album pages and news, `photo.jpg?square-preview` is 121×121 for album covers and the home page. Both are cropped around the centre. `photo.jpg?whole-preview` fits into 162×213 and isn't cropped, for scans and photos that lose their meaning otherwise. Tools that load images need this plugin in their Vite config, otherwise they show originals.
 - **`sharp` must stay on the version that Astro installs** (`npm ls sharp`). Update them together, otherwise two versions are installed.
@@ -185,8 +202,8 @@ Keep one term per concept everywhere: component, prop, CSS class, element ID, fi
 
 ### Naming
 
-- **Booleans** - Prefix boolean values with `is`, `has`, `can`, `should` or similar: `shouldShowSidebar`, not `showSidebar`.
-- **Functions** - Start function names with a verb, so they don't read as values: `findFileInfo`, not `fileInfo`. Components and callback props keep their conventions (`FrontNews`, `onClick`).
+- **Booleans** - Prefix boolean values with `is`, `has`, `can`, `should` or similar: `shouldUseSingleLine`, not `useSingleLine`.
+- **Functions** - Start function names with a verb, so they don't read as values: `findFileInfo`, not `fileInfo`. Components and callback props keep their conventions (`HomeNews`, `onClick`).
 - **Constants** - Fixed module-level values such as limits, settings and lookup tables are `SCREAMING_SNAKE_CASE`. Functions and computed values stay camelCase.
 - **Time values** - End the name with the unit: `durationMs`, `TIMEOUT_MS`. Options of browser APIs and libraries keep their names.
 - **Validation schemas** - PascalCase with `Schema` at the end, although declared with `const`: `ScheduleFilesSchema`.
@@ -284,7 +301,7 @@ ESLint and Stylelint check many of the rules above.
 ## Storybook
 
 - Put stories next to the component in `<Component>.stories.tsx`. `.storybook/preview.tsx` adds the site's stylesheets
-- Parents set the width, the background and defaults of text. Recreate them with a decorator from `.storybook/decorators.tsx`. They must match the markup of `App.tsx` and `OtherHeader.tsx`
+- Parents set the width, the background and defaults of text. Recreate them with a decorator from `.storybook/decorators.tsx`. They must match the markup of `App.tsx` and `SiteHeader.tsx`
 - `parameters.site.pathname` sets the current path, and `parameters.site.hasClientScript` runs `src/client.ts` after the component renders
 - Put at most one story with `hasClientScript` in a file, and put it last, because the client script runs once per page and Vitest uses one page per file
 - Steps for `play` functions are in `.storybook/play.ts`. `waitUntilShown` also waits until an animation is over and checks that nothing covers the element, so prefer it to `toBeVisible`. Use `forceHover` and `forceActive` for `:hover` and `:active` styles. Simulated pointer events alone don't activate these states

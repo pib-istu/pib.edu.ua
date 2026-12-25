@@ -2,7 +2,7 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 
-import App from './App'
+import { App } from './App'
 import { ROUTES } from './routes'
 
 const PAGES = ROUTES.map(({ pathname, view }) => {

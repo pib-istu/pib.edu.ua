@@ -1,6 +1,6 @@
-import { PageHeader } from 'components/PageHeader'
+import { PageHeading } from 'components/PageHeading'
 import { Opinion } from 'components/Opinion'
-import { WithSidebar } from 'components/WithSidebar'
+import { PageContent } from 'components/layout/PageContent'
 import strukPhoto from '../../assets/opinions/V-Struk.jpg?url'
 import shenkoPhoto from '../../assets/opinions/R-S-Shenko.jpg?url'
 import lavkaPhoto from '../../assets/opinions/I-Lavka.jpg?url'
@@ -12,8 +12,8 @@ export const title = 'ПІБ МНТУ - Полтавський інститут 
 
 export default () => {
   return (
-    <WithSidebar shouldShowSidebar={true}>
-      <PageHeader>Відгуки </PageHeader>
+    <PageContent hasSidebar={true}>
+      <PageHeading>Відгуки </PageHeading>
       <p>Дізнайтеся, що говорять про ПІБ МНТУ наші студенти:</p>
 
       <div className={styles.opinions}>
@@ -207,6 +207,6 @@ export default () => {
           з приміткою "Відгук для сайта".
         </p>
       </div>
-    </WithSidebar>
+    </PageContent>
   )
 }

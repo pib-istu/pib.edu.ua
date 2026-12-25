@@ -1,7 +1,7 @@
 import { ArticleHeader } from 'components/ArticleHeader'
 import { findPhotos } from 'components/gallery/Album.helpers'
 import { NewsPhotos } from 'components/gallery/NewsPhotos'
-import { WithSidebar } from 'components/WithSidebar'
+import { PageContent } from 'components/layout/PageContent'
 
 export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Похід в Музей військових конфліктів'
@@ -43,7 +43,7 @@ const PHOTOS = findPhotos(
 
 export default () => {
   return (
-    <WithSidebar shouldShowSidebar={true}>
+    <PageContent hasSidebar={true}>
       <div>
         <ArticleHeader
           date="19.07.2020"
@@ -62,6 +62,6 @@ export default () => {
         <div style={{ clear: 'both' }}> </div>
         <div style={{ height: '25px' }} />
       </div>
-    </WithSidebar>
+    </PageContent>
   )
 }

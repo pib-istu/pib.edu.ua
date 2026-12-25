@@ -1,15 +1,15 @@
-import { Course } from 'components/Course'
-import { PageHeader } from 'components/PageHeader'
+import { Course } from 'components/courses/Course'
+import { PageHeading } from 'components/PageHeading'
 import { SectionHeading } from 'components/SectionHeading'
-import { WithSidebar } from 'components/WithSidebar'
+import { PageContent } from 'components/layout/PageContent'
 import illustration from '../../assets/courses/finance.jpg?url'
 
 export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Бізнес-коледж - Фінанси, банківська справа та страхування'
 
 export default () => (
-  <WithSidebar shouldShowSidebar={true}>
-    <PageHeader>Фінанси, банківська справа та страхування </PageHeader>
+  <PageContent hasSidebar={true}>
+    <PageHeading>Фінанси, банківська справа та страхування </PageHeading>
     <Course
       name="Фінанси, банківська справа та страхування"
       imageSrc={illustration}
@@ -51,5 +51,5 @@ export default () => (
         форм власності, на посадах, що вимагають вищої економічної освіти.
       </p>
     </Course>
-  </WithSidebar>
+  </PageContent>
 )

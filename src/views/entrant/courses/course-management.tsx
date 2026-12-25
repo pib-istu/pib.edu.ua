@@ -1,17 +1,17 @@
-import { Course } from 'components/Course'
-import { PageHeader } from 'components/PageHeader'
+import { Course } from 'components/courses/Course'
+import { PageHeading } from 'components/PageHeading'
 import { SectionHeading } from 'components/SectionHeading'
-import { WithSidebar } from 'components/WithSidebar'
-import ReadyBanner from 'components/ReadyBanner'
-import ReadyBanner2 from 'components/ReadyBanner2'
+import { PageContent } from 'components/layout/PageContent'
+import { ApplyBanner } from 'components/ApplyBanner'
+import { CourseActions } from 'components/courses/CourseActions'
 import illustration from '../../assets/courses/management.jpg?url'
 
 export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Менеджмент'
 
 export default () => {
   return (
-    <WithSidebar shouldShowSidebar={true}>
-      <PageHeader>Менеджмент </PageHeader>
+    <PageContent hasSidebar={true}>
+      <PageHeading>Менеджмент </PageHeading>
       <Course name="Менеджмент" imageSrc={illustration}>
         <p>
           <span className="bold">
@@ -63,8 +63,8 @@ export default () => {
         </ul>
       </Course>
 
-      <ReadyBanner2 />
-      <ReadyBanner />
-    </WithSidebar>
+      <CourseActions />
+      <ApplyBanner />
+    </PageContent>
   )
 }

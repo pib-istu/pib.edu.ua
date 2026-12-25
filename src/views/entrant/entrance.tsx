@@ -1,49 +1,49 @@
-import { PageHeader } from 'components/PageHeader'
+import { PageHeading } from 'components/PageHeading'
 import {
-  EntranceChoice,
-  EntranceChoices,
-} from 'components/entrant/entrance/EntranceChoices'
-import { EntranceIntro } from 'components/entrant/entrance/EntranceIntro'
-import { EntranceStepHeader } from 'components/entrant/entrance/EntranceStep'
-import { EntranceSection1 } from 'components/entrant/entrance/EntranceSection1'
-import { EntranceSection2 } from 'components/entrant/entrance/EntranceSection2'
-import { EntranceSection3 } from 'components/entrant/entrance/EntranceSection3'
-import { WithSidebar } from 'components/WithSidebar'
+  AdmissionChoice,
+  AdmissionChoices,
+} from 'components/admission/AdmissionChoices'
+import { AdmissionIntro } from 'components/admission/AdmissionIntro'
+import { AdmissionStepHeader } from 'components/admission/AdmissionStep'
+import { SchoolGraduatesSection } from 'components/admission/institute/SchoolGraduatesSection'
+import { CollegeGraduatesSection } from 'components/admission/institute/CollegeGraduatesSection'
+import { UniversityGraduatesSection } from 'components/admission/institute/UniversityGraduatesSection'
+import { PageContent } from 'components/layout/PageContent'
 
 export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Вступ до ПІБ МНТУ'
 
 export default () => {
   return (
-    <WithSidebar shouldShowSidebar={true}>
-      <PageHeader>Вступ до ПІБ МНТУ </PageHeader>
-      <EntranceIntro>
+    <PageContent hasSidebar={true}>
+      <PageHeading>Вступ до ПІБ МНТУ </PageHeading>
+      <AdmissionIntro>
         На даній сторінці ви зможете знайти детальну інформацію щодо вступу до
         ПІБ МНТУ, а саме: умови вступу, перелік документів, перелік предметів, з
         яких подаються сертифікати та іншу важливу для вас інформацію.
-      </EntranceIntro>
-      <EntranceStepHeader
+      </AdmissionIntro>
+      <AdmissionStepHeader
         number={1}
         title="Будь-ласка, вкажіть випускником якого навчального закладу Ви є:"
       />
-      <EntranceChoices>
-        <EntranceChoice sectionId="entrance-item1">
+      <AdmissionChoices>
+        <AdmissionChoice sectionId="entrance-item1">
           <b>Середніх загальноосвітніх навчальних закладів</b>
-        </EntranceChoice>
-        <EntranceChoice
+        </AdmissionChoice>
+        <AdmissionChoice
           sectionId="entrance-item3"
           note="для продовження навчання за спорідненими спеціальностями"
         >
           Вищих навчальних закладів <b>І-ІІ рівня акредитації</b>
-        </EntranceChoice>
-        <EntranceChoice sectionId="entrance-item2">
+        </AdmissionChoice>
+        <AdmissionChoice sectionId="entrance-item2">
           Вищих навчальних закладів <b>ІІІ-ІУ рівня акредитації</b>
-        </EntranceChoice>
-      </EntranceChoices>
+        </AdmissionChoice>
+      </AdmissionChoices>
 
-      <EntranceSection1 />
-      <EntranceSection2 />
-      <EntranceSection3 />
-    </WithSidebar>
+      <SchoolGraduatesSection />
+      <CollegeGraduatesSection />
+      <UniversityGraduatesSection />
+    </PageContent>
   )
 }

@@ -1,6 +1,6 @@
-import { PageHeader } from 'components/PageHeader'
+import { PageHeading } from 'components/PageHeading'
 import { SectionHeading } from 'components/SectionHeading'
-import { WithSidebar } from 'components/WithSidebar'
+import { PageContent } from 'components/layout/PageContent'
 import styles from './juridical-help.module.scss'
 
 export const title =
@@ -8,8 +8,8 @@ export const title =
 
 export default () => {
   return (
-    <WithSidebar shouldShowSidebar={true}>
-      <PageHeader>Юридична клініка </PageHeader>
+    <PageContent hasSidebar={true}>
+      <PageHeading>Юридична клініка </PageHeading>
       <div>
         <div id="intro">
           <div className={styles.icon} />
@@ -89,6 +89,6 @@ export default () => {
         </ul>
         <div className={styles.end} />
       </div>
-    </WithSidebar>
+    </PageContent>
   )
 }

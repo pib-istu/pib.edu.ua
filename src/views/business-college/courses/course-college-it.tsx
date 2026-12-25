@@ -1,15 +1,15 @@
-import { Course } from 'components/Course'
-import { PageHeader } from 'components/PageHeader'
+import { Course } from 'components/courses/Course'
+import { PageHeading } from 'components/PageHeading'
 import { SectionHeading } from 'components/SectionHeading'
-import { WithSidebar } from 'components/WithSidebar'
+import { PageContent } from 'components/layout/PageContent'
 import illustration from '../../assets/courses/it.jpg?url'
 
 export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Бізнес-коледж - Інженерія програмного забезпечення'
 
 export default () => (
-  <WithSidebar shouldShowSidebar={true}>
-    <PageHeader>Інженерія програмного забезпечення </PageHeader>
+  <PageContent hasSidebar={true}>
+    <PageHeading>Інженерія програмного забезпечення </PageHeading>
     <Course name="Інженерія програмного забезпечення" imageSrc={illustration}>
       <p>
         <span className="bold">Інженерія програмного забезпечення</span> –
@@ -77,5 +77,5 @@ export default () => (
         отримати кваліфікацію «Магістр з комп'ютерних наук».
       </p>
     </Course>
-  </WithSidebar>
+  </PageContent>
 )

@@ -1,16 +1,16 @@
-import { Course } from 'components/Course'
-import { PageHeader } from 'components/PageHeader'
-import { WithSidebar } from 'components/WithSidebar'
-import ReadyBanner from 'components/ReadyBanner'
-import ReadyBanner2 from 'components/ReadyBanner2'
+import { Course } from 'components/courses/Course'
+import { PageHeading } from 'components/PageHeading'
+import { PageContent } from 'components/layout/PageContent'
+import { ApplyBanner } from 'components/ApplyBanner'
+import { CourseActions } from 'components/courses/CourseActions'
 import illustration from '../../assets/courses/law.jpg?url'
 
 export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Право'
 
 export default () => {
   return (
-    <WithSidebar shouldShowSidebar={true}>
-      <PageHeader>Право </PageHeader>
+    <PageContent hasSidebar={true}>
+      <PageHeading>Право </PageHeading>
       <Course name="Право" imageSrc={illustration}>
         <p>
           <span className="bold">Юри́ст</span> - це одна з найбільш поширених,
@@ -39,8 +39,8 @@ export default () => {
         </p>
       </Course>
 
-      <ReadyBanner2 />
-      <ReadyBanner />
-    </WithSidebar>
+      <CourseActions />
+      <ApplyBanner />
+    </PageContent>
   )
 }

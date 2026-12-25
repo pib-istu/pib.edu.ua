@@ -1,20 +1,20 @@
-import { PageHeader } from 'components/PageHeader'
-import { WithSidebar } from 'components/WithSidebar'
-import ReadyBanner2 from 'components/ReadyBanner2'
-import Courses from 'components/Courses'
-import ReadyBanner from 'components/ReadyBanner'
+import { PageHeading } from 'components/PageHeading'
+import { PageContent } from 'components/layout/PageContent'
+import { CourseActions } from 'components/courses/CourseActions'
+import { InstituteCourseList } from 'components/courses/InstituteCourseList'
+import { ApplyBanner } from 'components/ApplyBanner'
 
 export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Спеціальності'
 
 export default () => {
   return (
-    <WithSidebar shouldShowSidebar={false}>
-      <PageHeader>Спеціальності</PageHeader>
+    <PageContent hasSidebar={false}>
+      <PageHeading>Спеціальності</PageHeading>
 
-      <Courses />
+      <InstituteCourseList />
 
-      <ReadyBanner2 />
-      <ReadyBanner isFullSize />
-    </WithSidebar>
+      <CourseActions />
+      <ApplyBanner isFullSize />
+    </PageContent>
   )
 }

@@ -59,6 +59,7 @@ export default defineConfig(
       'import-x/export': 'error',
       'import-x/no-mutable-exports': 'error',
       'import-x/no-cycle': 'error',
+      'import-x/no-default-export': 'error',
       'import-x/no-useless-path-segments': 'error',
       'import-x/no-extraneous-dependencies': 'error',
       // `photo.jpg?url` and `photo.jpg?preview` are different URLs
@@ -143,6 +144,18 @@ export default defineConfig(
     },
   },
 
+  {
+    // The routing and tools read default exports of these files
+    files: [
+      'src/views/**/*.tsx',
+      '**/*.stories.tsx',
+      '**/*.config.ts',
+      '.storybook/{main,preview}.{ts,tsx}',
+      '**/*.d.ts',
+    ],
+    rules: { 'import-x/no-default-export': 'off' },
+  },
+
   // Types allow these mistakes, because each TypeScript project covers files of both environments
   {
     files: STORYBOOK_BROWSER_FILES,
@@ -198,7 +211,7 @@ export default defineConfig(
   {
     // Links to `#` and links without `href`
     // @todo Remove files from the list once their legacy markup is replaced
-    files: ['src/components/{Nav,NavSide}.tsx'],
+    files: ['src/components/layout/{Nav,NavSide}.tsx'],
     rules: {
       'jsx-a11y-x/anchor-is-valid': 'off',
     },

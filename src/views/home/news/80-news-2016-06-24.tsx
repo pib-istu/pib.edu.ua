@@ -1,6 +1,6 @@
 import { ArticleHeader } from 'components/ArticleHeader'
 import { findPhotos } from 'components/gallery/Album.helpers'
-import { WithSidebar } from 'components/WithSidebar'
+import { PageContent } from 'components/layout/PageContent'
 
 export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Акредитація спеціальності «Розробка програмного забезпечення»'
@@ -26,7 +26,7 @@ const SCANS = findPhotos(
 
 export default () => {
   return (
-    <WithSidebar shouldShowSidebar={true}>
+    <PageContent hasSidebar={true}>
       <div>
         <ArticleHeader
           date="24.06.2016"
@@ -60,6 +60,6 @@ export default () => {
           </a>
         ))}
       </div>
-    </WithSidebar>
+    </PageContent>
   )
 }

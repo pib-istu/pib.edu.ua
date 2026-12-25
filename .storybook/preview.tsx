@@ -44,7 +44,7 @@ export default {
     // Otherwise the site's styles would also change docs pages
     if (!hasClientScript) return removeStylesheet
 
-    // The client script requests the schedule on every page
+    // The client script requests the schedule for components that show it
     spyOn(window, 'fetch').mockImplementation(
       createScheduleServer(() => Response.json(SCHEDULE_FILES)),
     )

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { changeAutoplay, NEVER } from '../.storybook/play'
-import App from './App'
+import { App } from './App'
 import NotFoundView from './views/404'
 import HomeView from './views/index'
 

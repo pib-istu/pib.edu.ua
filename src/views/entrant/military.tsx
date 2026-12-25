@@ -1,6 +1,6 @@
-import { PageHeader } from 'components/PageHeader'
-import { WithSidebar } from 'components/WithSidebar'
-import ReadyBanner from 'components/ReadyBanner'
+import { PageHeading } from 'components/PageHeading'
+import { PageContent } from 'components/layout/PageContent'
+import { ApplyBanner } from 'components/ApplyBanner'
 import studentsPhoto from './assets/military/students.jpg?url'
 import lozaPhoto from './assets/military/loza.jpg?url'
 import styles from './military.module.scss'
@@ -10,8 +10,8 @@ export const title =
 
 export default () => {
   return (
-    <WithSidebar shouldShowSidebar={true}>
-      <PageHeader>Військова кафедра </PageHeader>
+    <PageContent hasSidebar={true}>
+      <PageHeading>Військова кафедра </PageHeading>
       <a
         href={studentsPhoto}
         title="Студенти військової кафедри"
@@ -120,7 +120,7 @@ export default () => {
         </a>
       </p>
 
-      <ReadyBanner />
-    </WithSidebar>
+      <ApplyBanner />
+    </PageContent>
   )
 }

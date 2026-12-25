@@ -1,6 +1,6 @@
-import { PageHeader } from 'components/PageHeader'
-import { WithSidebar } from 'components/WithSidebar'
-import { PersonCards } from 'components/other/PersonCards'
+import { PageHeading } from 'components/PageHeading'
+import { PageContent } from 'components/layout/PageContent'
+import { PersonCards } from 'components/PersonCards'
 
 export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Студентське самоврядування інституту'
@@ -45,8 +45,8 @@ const PERSONS = [
 
 export default () => {
   return (
-    <WithSidebar shouldShowSidebar={true}>
-      <PageHeader>Студентське самоврядування інституту</PageHeader>
+    <PageContent hasSidebar={true}>
+      <PageHeading>Студентське самоврядування інституту</PageHeading>
 
       <h2>Поточный склад</h2>
 
@@ -67,6 +67,6 @@ export default () => {
 
       <br />
       <br />
-    </WithSidebar>
+    </PageContent>
   )
 }

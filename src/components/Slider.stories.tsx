@@ -27,7 +27,7 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-/** Without the script, so slides scroll. `FrontTeaser` and `FrontOpinions` have stories with working sliders */
+/** Without the script, so slides scroll. `HomeTeaserSlider` and `HomeOpinions` have stories with working sliders */
 export const Default: Story = {}
 
 export const Started: Story = {
