@@ -7,7 +7,7 @@ export const SiteBrand: FC = () => {
   return (
     <>
       <div className={styles.logo}>
-        <a className={styles.link} href="/" title="На головну">
+        <a className={styles.link} href="/" aria-label="На головну">
           <img className={styles.image} src={logo} alt="ПІБ МНТУ" />
         </a>{' '}
         <br />

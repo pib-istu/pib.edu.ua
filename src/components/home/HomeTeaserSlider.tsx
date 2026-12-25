@@ -49,7 +49,7 @@ const Teaser: FC<TeaserProps> = ({
 }) => {
   return (
     <Slide>
-      <a target={target} href={url} title={heading}>
+      <a target={target} href={url} title={heading} aria-label={heading}>
         <img className={styles.picture} src={imageSrc} alt={heading} />
       </a>
       <a className={styles.description} target={target} href={url}>

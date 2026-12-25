@@ -9,7 +9,7 @@ import { Photo } from './Photo'
 const meta = {
   component: Photo,
   decorators: [withContent],
-  args: { photo: { original, preview }, title: 'День знань 2013' },
+  args: { photo: { original, preview }, alt: 'День знань 2013' },
 } satisfies Meta<typeof Photo>
 
 export default meta

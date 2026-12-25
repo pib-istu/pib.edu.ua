@@ -37,7 +37,7 @@ export const HomePhotos: FC = () => {
 
         return (
           <div className={styles.photo} key={original}>
-            <a title={name} href={original}>
+            <a href={original} aria-label={name}>
               <img src={preview} alt={name} width={121} height={121} />
             </a>
           </div>
