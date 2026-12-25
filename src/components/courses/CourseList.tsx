@@ -21,7 +21,10 @@ export const CourseLink: FC<PropsWithChildren<CourseLinkProps>> = ({
   <li>
     <a href={href} className={styles.link}>
       <span className={styles.title}>
-        {code}&nbsp;<span className={styles.name}>{title}</span>
+        <span className={styles.code}>{`${code} `}</span>
+        <span>
+          <span className={styles.name}>{title}</span>
+        </span>
       </span>
       <span className={styles.description}>
         <p>{children}</p>

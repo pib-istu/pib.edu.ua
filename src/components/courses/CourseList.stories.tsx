@@ -38,13 +38,9 @@ export const Phone: Story = {
     await document.fonts.ready
 
     const name = canvas.getByText('Інженерія програмного забезпечення')
-    const lines = Array.from(name.getClientRects())
+    const starts = Array.from(name.getClientRects(), (line) => line.left)
 
-    await expect(lines.length).toBeGreaterThan(1)
-    for (const line of lines) {
-      await expect(
-        Math.abs(line.left - name.getBoundingClientRect().left),
-      ).toBeLessThan(1)
-    }
+    await expect(starts.length).toBeGreaterThan(1)
+    await expect(new Set(starts).size).toBe(1)
   },
 }

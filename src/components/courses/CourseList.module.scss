@@ -46,20 +46,34 @@
 }
 
 .title {
-  // Wrapped lines start under the name, after three digits and a space
-  padding-left: 1.9em;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
   font-size: 1.1875rem;
   line-height: 1.25;
-  text-indent: -1.9em;
   text-wrap: balance;
-  color: #b8935a;
 
   @include sizes.desktop {
+    // Desktop balances the whole title, including the three digits and the space
+    display: block;
+    padding-left: 1.9em;
     font-size: 1.125rem;
     line-height: normal;
+    text-indent: -1.9em;
   }
 }
 
+.code {
+  color: #b8935a;
+
+  // Keep the space after the code in its grid column
+  white-space: pre;
+
+  @include sizes.desktop {
+    white-space: normal;
+  }
+}
+
+// The border follows each line of the name inside its column
 .name {
   color: #f69a0b;
   border-bottom: 1px dashed #5d4e2d;
