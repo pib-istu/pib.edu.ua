@@ -35,9 +35,10 @@ export const Opinion: FC<Props> = ({
   return (
     <div
       className={`${styles.root} ${className} ${isCompact ? styles.isCompact : ''}`}
+      data-opinion
     >
       <div className={styles.bubble}>
-        <div className={styles.content} id={textId}>
+        <div className={styles.content} id={textId} data-opinion-text>
           <QuoteMark />
           {paragraphs.map((paragraph) => (
             <p

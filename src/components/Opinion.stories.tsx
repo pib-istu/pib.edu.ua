@@ -46,7 +46,8 @@ export const Folded: Story = {
 
     const getHiddenHeight = () => text.scrollHeight - text.clientHeight
 
-    const open = canvas.getByRole('button', { name: 'Читати повністю' })
+    // The script measures the text only when the browser draws it
+    const open = await canvas.findByRole('button', { name: 'Читати повністю' })
 
     await waitUntilShown(open)
     await expect(getHiddenHeight()).toBeGreaterThan(0)
