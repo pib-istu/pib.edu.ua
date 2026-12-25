@@ -219,7 +219,7 @@ $line-height: 1.45;
 
 .author {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   align-self: center;
   font-size: 0.9375rem;
   line-height: 1.35;

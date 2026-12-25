@@ -162,6 +162,11 @@ $picture-space: 88px;
   }
 }
 
+.actionContent {
+  // Lets long words wrap when text is enlarged
+  max-width: 100%;
+}
+
 .actionTitle {
   display: inline-block;
   padding-block: 0.75rem 6px;
@@ -301,7 +306,8 @@ $picture-space: 88px;
 }
 
 .actionButton {
-  margin: 4px 0 0 $picture-space;
+  // Under the text. An enlarged label also takes the space under the picture
+  margin: 4px 0 0 clamp(0px, 100% - 12em, #{$picture-space});
 
   @include sizes.desktop {
     margin: 5px 0 3px 61px;
