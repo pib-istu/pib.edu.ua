@@ -29,19 +29,21 @@ export const Institute: Story = {}
 export const InstitutePhone: Story = {
   globals: { viewport: { value: 'mobile1' } },
   play: async ({ canvas }) => {
+    const barHeight = 64
     const targets = canvas.getByRole('rowheader', {
       name: /Міжнародна економіка/,
     })
     const source = canvas.getByRole('cell', { name: /Прикладна статистика/ })
 
+    canvas
+      .getByRole('table')
+      .style.setProperty('--bar-height', `${barHeight}px`)
     await document.fonts.ready
     source.scrollIntoView({ block: 'start' })
-
-    const top = targets.getBoundingClientRect().top
+    await expect(targets.getBoundingClientRect().top).toBe(barHeight)
 
     window.scrollBy(0, 50)
-    await expect(top).toBeGreaterThanOrEqual(0)
-    await expect(targets.getBoundingClientRect().top).toBe(top)
+    await expect(targets.getBoundingClientRect().top).toBe(barHeight)
     window.scrollTo(0, 0)
   },
 }
