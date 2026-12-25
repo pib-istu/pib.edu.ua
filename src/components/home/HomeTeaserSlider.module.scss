@@ -44,10 +44,10 @@ $list-width: 322px;
   isolation: isolate;
   display: flex;
   gap: 11px;
-  align-items: flex-start;
+  align-items: center;
   width: 100%;
   height: 74px;
-  padding: 12px 10px 0 25px;
+  padding: 0 10px 0 25px;
   font: inherit;
   color: #bed5e9;
   text-align: left;
@@ -92,14 +92,6 @@ $list-width: 322px;
   width: 88px;
   height: 50px;
   object-fit: cover;
-}
-
-.buttonTitle {
-  padding-top: 6px;
-
-  &.isSingleLine {
-    padding-top: 15px;
-  }
 }
 
 .slides {

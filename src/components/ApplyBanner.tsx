@@ -20,8 +20,6 @@ export const ApplyBanner: FC<Props> = ({ isFullSize = false }) => (
         ? 'Подай заявку на вступ в режимі онлайн!'
         : 'Подай заявку на вступ!'}
     </div>
-    <div className={styles.action}>
-      <ApplyButton className={styles.button} />
-    </div>
+    <ApplyButton className={styles.button} />
   </div>
 )
