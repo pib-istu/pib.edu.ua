@@ -9,4 +9,8 @@
   font-size: sizes.growing-text(14px);
   background: url('./assets/AdmissionIntro/student@2x.webp') 0 4px / 66px 98px
     no-repeat;
+
+  @include sizes.when-growing {
+    text-wrap: balance;
+  }
 }

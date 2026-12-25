@@ -8,4 +8,8 @@
   background-image: url('../assets/backgrounds/overlay-24.jpg');
   border-bottom: 1px dashed #737873;
   border-radius: 7px;
+
+  @include sizes.when-growing {
+    text-wrap: balance;
+  }
 }

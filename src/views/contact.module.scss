@@ -226,6 +226,10 @@ $radius: 5px;
   padding: 10px 25px 0 45px;
   font-size: sizes.growing-text(14px);
   text-align: center;
+
+  @include sizes.when-growing {
+    text-wrap: balance;
+  }
 }
 
 .bank {
