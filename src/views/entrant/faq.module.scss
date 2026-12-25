@@ -47,7 +47,7 @@
 }
 
 .number {
-  min-width: 1em;
+  min-width: 2ch;
   font-size: 2.25rem;
   font-weight: 700;
   line-height: 1;
@@ -55,6 +55,7 @@
 
   @include sizes.desktop {
     grid-row: span 2;
+    min-width: 1em;
     font-size: 3.125rem;
     line-height: normal;
     text-align: right;
