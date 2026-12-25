@@ -47,6 +47,7 @@ export const Footer: FC = () => {
             </div>
             <div className={styles.content}>
               <a
+                className={styles.partnerLink}
                 href="http://www.cbs.poltava.ua"
                 rel="nofollow"
                 target="_blank"
@@ -62,6 +63,7 @@ export const Footer: FC = () => {
                 />
               </a>
               <a
+                className={styles.partnerLink}
                 href="http://libgonchar.org"
                 rel="nofollow"
                 target="_blank"
@@ -75,6 +77,7 @@ export const Footer: FC = () => {
                 />
               </a>
               <a
+                className={styles.partnerLink}
                 href="http://www.mon.gov.ua/ua/"
                 rel="nofollow"
                 target="_blank"
@@ -90,6 +93,7 @@ export const Footer: FC = () => {
                 />
               </a>
               <a
+                className={styles.partnerLink}
                 href="http://iosvita.com.ua"
                 rel="nofollow"
                 target="_blank"
@@ -105,6 +109,7 @@ export const Footer: FC = () => {
                 />
               </a>
               <a
+                className={styles.partnerLink}
                 href="http://rabota.ua/полтава"
                 rel="nofollow"
                 target="_blank"
@@ -126,9 +131,13 @@ export const Footer: FC = () => {
             </div>
             <div className={styles.content}>
               <p className={styles.phone}>
-                050 15-57-774
+                <a className={styles.phoneLink} href="tel:+380501557774">
+                  050 15-57-774
+                </a>
                 <br />
-                (0532) 50-81-78
+                <a className={styles.phoneLink} href="tel:+380532508178">
+                  (0532) 50-81-78
+                </a>
               </p>
               <p className={styles.contact}>
                 36039 м. Полтава, вул. Сінна, 7&nbsp;

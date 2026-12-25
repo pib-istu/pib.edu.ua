@@ -2,6 +2,19 @@
 @use '../../surface';
 @use '../../sizes';
 
+// Enlarges the link and leaves the texts around it in their places
+@mixin easy-to-tap {
+  display: inline-block;
+  padding-block: 0.75rem;
+  margin-block: -0.75rem;
+
+  @include sizes.desktop {
+    display: inline;
+    padding-block: 0;
+    margin-block: 0;
+  }
+}
+
 .root {
   position: relative;
   isolation: isolate;
@@ -124,14 +137,25 @@
 .upperWrapper {
   box-sizing: border-box;
   display: grid;
-  grid-template: auto 1fr / repeat(3, minmax(0, 1fr));
-  gap: 36px 49px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
   width: sizes.$page-width;
-
-  // The narrowest page has an odd width, so it starts at a half of a pixel in most windows,
-  // and pictures have to be sharp. A growing page starts at a whole one
-  padding: 28px 35.5px 19px 37.5px;
+  padding: 18px 16px 16px;
   margin: 0 auto;
+
+  @include sizes.wide {
+    grid-template: auto 1fr / repeat(2, minmax(0, 1fr));
+    column-gap: 28px;
+  }
+
+  @include sizes.desktop {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 36px 49px;
+
+    // The narrowest page has an odd width, so it starts at a half of a pixel in most windows,
+    // and pictures have to be sharp. A growing page starts at a whole one
+    padding: 28px 35.5px 19px 37.5px;
+  }
 
   @include sizes.when-growing {
     padding-inline: 38px 35px;
@@ -139,9 +163,26 @@
 }
 
 .column {
-  &.about,
+  @include sizes.wide {
+    &.about,
+    &.contacts {
+      grid-row: span 2;
+    }
+  }
+
+  // Phone numbers come first on phones
   &.contacts {
-    grid-row: span 2;
+    order: -1;
+
+    @include sizes.wide {
+      grid-area: 1 / 2 / span 2;
+      order: 0;
+    }
+
+    @include sizes.desktop {
+      grid-area: auto;
+      grid-row: span 2;
+    }
   }
 }
 
@@ -163,27 +204,47 @@
   .partners & {
     display: flex;
     flex-wrap: wrap;
+    row-gap: 4px;
+
+    @include sizes.desktop {
+      row-gap: 0;
+    }
   }
 
   .contacts & {
-    padding: 30px 0 31px;
+    padding: 18px 8px 8px;
     margin-top: 11px;
     color: #f69a0b;
     text-align: center;
     background-color: rgb(0 0 0 / 21%);
+
+    @include sizes.desktop {
+      padding: 30px 0 31px;
+    }
   }
 
   .social & {
     display: flex;
-    gap: 5px;
-    padding: 11px 0 0 22px;
+    gap: 8px;
+    padding-top: 11px;
+
+    @include sizes.desktop {
+      gap: 5px;
+      padding-left: 22px;
+    }
   }
 }
 
 .text {
   padding-bottom: 10px;
-  line-height: 1.125rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
   color: #f69a0b;
+
+  @include sizes.desktop {
+    font-size: inherit;
+    line-height: 1.125rem;
+  }
 
   &:last-child {
     padding-bottom: 0;
@@ -192,6 +253,20 @@
 
 .moreLink {
   @include chevron.link($color: #fff);
+  @include easy-to-tap;
+}
+
+.partnerLink {
+  min-height: 2.75rem;
+
+  @include sizes.desktop {
+    min-height: 0;
+  }
+
+  // The next pictures would cover its outline
+  &:focus-visible {
+    z-index: 1;
+  }
 }
 
 .partner {
@@ -202,12 +277,33 @@
   padding-bottom: 1px;
   font-size: 1.875rem;
   font-weight: 700;
-  line-height: 2.0625rem;
+  line-height: 2.75rem;
+
+  @include sizes.desktop {
+    line-height: 2.0625rem;
+  }
+}
+
+.phoneLink {
+  display: inline-block;
+  color: inherit;
+  text-decoration: none;
+
+  @include sizes.desktop {
+    display: inline;
+  }
 }
 
 .contact {
-  padding: 5px 0 0;
-  line-height: 1.125rem;
+  padding: 2px 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+
+  @include sizes.desktop {
+    padding-top: 5px;
+    font-size: inherit;
+    line-height: 1.125rem;
+  }
 
   & + & {
     padding-top: 0;
@@ -215,7 +311,16 @@
 }
 
 .contactLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 4px;
   color: #f7dbae;
+
+  @include sizes.desktop {
+    display: inline;
+    padding-inline: 0;
+  }
 
   &:focus-visible {
     color: #fff;
@@ -240,9 +345,17 @@
 }
 
 .network {
-  width: 33px;
-  height: 33px;
+  width: 44px;
+  height: 44px;
   text-indent: -9999px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 33px;
+
+  @include sizes.desktop {
+    width: 33px;
+    height: 33px;
+  }
 
   &.facebook {
     background-image: url('./assets/Footer/facebook.svg?no-inline');
@@ -304,17 +417,27 @@
 .bottomWrapper {
   box-sizing: border-box;
   display: grid;
-  grid-template-columns: 301fr 535fr;
-  gap: 39px;
+  grid-template-columns: minmax(0, 1fr);
   width: sizes.$page-width;
-  padding: 0 61px 0 39px;
+  padding: 0 16px env(safe-area-inset-bottom);
   margin: 0 auto;
+
+  @include sizes.desktop {
+    grid-template-columns: 301fr 535fr;
+    gap: 39px;
+    padding: 0 61px 0 39px;
+  }
 }
 
 .copyright {
-  padding-top: 30px;
-  font-size: 0.8125rem;
+  padding: 14px 0 18px;
+  font-size: 0.875rem;
   text-align: center;
+
+  @include sizes.desktop {
+    padding: 30px 0 0;
+    font-size: 0.8125rem;
+  }
 }
 
 .university {
@@ -341,6 +464,8 @@
 }
 
 .homeLink {
+  @include easy-to-tap;
+
   font-size: 1.0625rem;
   font-weight: 700;
   line-height: 1.5rem;
@@ -364,16 +489,35 @@
   $line-size: 1px calc(100% - 34px);
 
   display: grid;
-  grid-template-columns: 192fr 240fr 102fr;
-  grid-auto-rows: minmax(24px, auto);
-  padding: 19px 0 14px;
-  background:
-    linear-gradient(#3e413b, #302f2a) 26.6% 16px / $line-size no-repeat,
-    linear-gradient(#413f38, #302f2a) 71.2% 16px / $line-size no-repeat;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  order: -1;
+  padding-top: 10px;
+
+  @include sizes.wide {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @include sizes.desktop {
+    grid-template-columns: 192fr 240fr 102fr;
+    grid-auto-rows: minmax(24px, auto);
+    order: 0;
+    padding: 19px 0 14px;
+    background:
+      linear-gradient(#3e413b, #302f2a) 26.6% 16px / $line-size no-repeat,
+      linear-gradient(#413f38, #302f2a) 71.2% 16px / $line-size no-repeat;
+  }
 }
 
 .menuLink {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
   font-family: Arial, Helvetica, sans-serif;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   text-decoration: none;
+
+  @include sizes.desktop {
+    display: inline;
+    font-size: 0.75rem;
+  }
 }
