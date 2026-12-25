@@ -1,56 +1,99 @@
+@use '../../sizes';
 @use '../chevron';
 
 .root {
-  padding-left: 14px;
+  @include sizes.desktop {
+    padding-left: 14px;
+  }
+}
+
+@mixin highlight {
+  background-image: url('../../assets/backgrounds/overlay-37.jpg');
+  border-radius: 3px;
 }
 
 .link {
   display: grid;
-
-  // The golden ratio
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr);
-  gap: 15px;
-  padding: 15px;
-  margin-top: 15px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  padding: 14px 0;
+  margin-top: 6px;
   text-decoration: none;
   background-image: url('../../assets/backgrounds/noise.jpg');
+  border-bottom: 1px dashed #2f4566;
 
   // The narrowest page ends at the edge of the window
   outline-offset: -2px;
 
-  &:hover:not(:disabled),
-  &:focus {
-    background-image: url('../../assets/backgrounds/overlay-37.jpg');
-    border-radius: 3px;
+  @include sizes.desktop {
+    // The golden ratio
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr);
+    gap: 15px;
+    padding: 15px;
+    margin-top: 15px;
+    border-bottom: 0;
+  }
+
+  &:focus-visible {
+    @include highlight;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      @include highlight;
+    }
   }
 }
 
 .title {
-  // Wrapped lines start under the name, not under its code of three digits
+  // Wrapped lines start under the name, after three digits and a space
   padding-left: 1.9em;
-  font-size: 1.125rem;
+  font-size: 1.1875rem;
+  line-height: 1.25;
   text-indent: -1.9em;
   text-wrap: balance;
+  color: #b8935a;
+
+  @include sizes.desktop {
+    font-size: 1.125rem;
+    line-height: normal;
+  }
 }
 
 .name {
   color: #f69a0b;
   border-bottom: 1px dashed #5d4e2d;
 
-  .link:hover:not(:disabled) & {
-    color: #fbd291;
+  @media (hover: hover) {
+    .link:hover & {
+      color: #fbd291;
+    }
   }
 }
 
 .description {
-  // Leaves no single word on the last line. Browsers without it only ignore this
   text-wrap: pretty;
   color: #bed5e9;
+
+  p {
+    padding-bottom: 8px;
+
+    @include sizes.desktop {
+      padding-bottom: 15px;
+    }
+  }
 }
 
 .more {
+  display: inline-block;
+  padding-block: 6px;
   color: #fbd291;
   text-decoration: underline;
 
   @include chevron.link(1.125rem, #fbd291);
+
+  @include sizes.desktop {
+    display: inline;
+    padding: 0;
+  }
 }

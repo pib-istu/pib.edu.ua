@@ -8,18 +8,20 @@ export const CourseList: FC<PropsWithChildren> = ({ children }) => (
 
 interface CourseLinkProps {
   readonly href: string
+  readonly code: string
   readonly title: string
 }
 
 export const CourseLink: FC<PropsWithChildren<CourseLinkProps>> = ({
   href,
+  code,
   title,
   children,
 }) => (
   <li>
     <a href={href} className={styles.link}>
       <span className={styles.title}>
-        <span className={styles.name}>{title}</span>
+        {code}&nbsp;<span className={styles.name}>{title}</span>
       </span>
       <span className={styles.description}>
         <p>{children}</p>

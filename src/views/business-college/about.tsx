@@ -65,7 +65,8 @@ export default () => {
         <CourseList>
           <CourseLink
             href="/business-college/courses/course-college-law"
-            title="081 Право"
+            code="081"
+            title="Право"
           >
             Юрист — це одна з найбільш поширених, необхідних і високооплачуваних
             професій у цивілізованому суспільстві. Кожному потрібен свій юрист,
@@ -73,7 +74,8 @@ export default () => {
           </CourseLink>
           <CourseLink
             href="/business-college/courses/course-college-physical-education-and-sport"
-            title="017 Фізична культура і спорт"
+            code="017"
+            title="Фізична культура і спорт"
           >
             «Фізичне виховання» - складова частина системи загального виховання;
             спеціально організований процес, спрямований на зміцнення здоров'я і
@@ -83,7 +85,8 @@ export default () => {
           </CourseLink>
           <CourseLink
             href="/business-college/courses/course-college-it"
-            title="121 Інженерія програмного забезпечення"
+            code="121"
+            title="Інженерія програмного забезпечення"
           >
             Інженерія програмного забезпечення – спеціальність, спрямована на
             розробку програмних систем, які працюють надійно та ефективно,
@@ -97,7 +100,8 @@ export default () => {
           </CourseLink>
           <CourseLink
             href="/business-college/courses/course-college-petroleum-engineering-and-technology"
-            title="185 Нафтогазова інженерія та технології"
+            code="185"
+            title="Нафтогазова інженерія та технології"
           >
             Жодна сировина не викликає стільки хвилювань та не приносить стільки
             прибутків, як нафта та газ, які є головними енергоносіями. Уміння
@@ -107,7 +111,8 @@ export default () => {
           </CourseLink>
           <CourseLink
             href="/business-college/courses/course-college-finance"
-            title="072 Фінанси, банківська справа та страхування"
+            code="072"
+            title="Фінанси, банківська справа та страхування"
           >
             Галузь діяльності фінансиста - планування та управління фінансовими
             потоками. Головне завдання фінансиста - планувати, куди вкласти
@@ -121,7 +126,8 @@ export default () => {
           </CourseLink>
           <CourseLink
             href="/business-college/courses/course-college-accountancy"
-            title="071 Облік і оподаткування"
+            code="071"
+            title="Облік і оподаткування"
           >
             У сучасних умовах облік і аудит — інструменти управління, підвищення
             ефективності господарювання, оскільки забезпечують власників і
@@ -130,7 +136,8 @@ export default () => {
           </CourseLink>
           <CourseLink
             href="/business-college/courses/course-college-management"
-            title="073 Менеджмент"
+            code="073"
+            title="Менеджмент"
           >
             Підготовка студентів за спеціальністю «Менеджмент» здійснюється для
             виконання ними в майбутньому організаційно-управлінської,
