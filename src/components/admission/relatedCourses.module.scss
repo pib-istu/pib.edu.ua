@@ -7,14 +7,6 @@
 
 .table {
   border-spacing: 0;
-
-  // Otherwise long words make the page wider when the text is bigger
-  overflow-wrap: anywhere;
-
-  // The narrowest desktop page with the usual text size is wider than this, and words fit there
-  @media (min-width: 60em) {
-    overflow-wrap: normal;
-  }
 }
 
 .header {
