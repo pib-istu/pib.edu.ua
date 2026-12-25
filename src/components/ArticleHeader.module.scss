@@ -1,11 +1,12 @@
 .date {
   float: left;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 82px;
-  height: 24px;
-  padding-top: 7px;
+  height: 31px;
   font-size: 12px;
   color: #c6d0d9;
-  text-align: center;
 
   border-radius: 3px;
   background: #070e15 url('./assets/backgrounds/bubble.jpg');
@@ -13,7 +14,8 @@
 }
 
 .title {
-  padding: 1px 0 24px 94px;
+  // The first line is in the middle of the date
+  padding: 3px 0 22px 94px;
   margin: 0;
 
   // The same for every heading level

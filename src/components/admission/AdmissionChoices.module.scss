@@ -12,12 +12,12 @@ $lit-tint: #fcfbfc;
   position: relative;
   isolation: isolate;
 
-  // Browsers center the label of a button vertically, unless the button is a flex container
   display: flex;
   flex-direction: column;
+  justify-content: center;
   width: 200px;
   height: 171px;
-  padding: 51px 14px 0;
+  padding: 0 14px 15px;
   font: inherit;
   color: #aac9ed;
   text-align: center;
@@ -26,11 +26,7 @@ $lit-tint: #fcfbfc;
   border: 0;
   transition: 120ms ease-in-out;
 
-  &.hasNote {
-    padding-top: 19px;
-  }
-
-  // Reserve the bottom 15px of the existing hit area for the open panel pointer.
+  // Reserve the bottom 15px of the hit area for the open panel pointer.
   &::before {
     content: '';
     position: absolute;

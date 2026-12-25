@@ -7,32 +7,38 @@
   }
 }
 
-// The empty text alternative keeps these decorative glyphs out of link names.
+// The glyph is centred on lowercase letters when it shares their baseline. So it stands in the line of the text,
+// because offsets from the top can't suit both the installed and the web version of PT Sans.
 @mixin mark($size: 14px, $color: #cedcef) {
   @include glyph;
 
-  position: absolute;
-  pointer-events: none;
+  // Also keeps the underline of a link away from it
+  display: inline-block;
   color: $color;
   font:
     400 $size 'PT Sans',
     sans-serif;
-  line-height: 1;
+
+  // Doesn't make the line of the text higher
+  line-height: 0;
   -webkit-font-smoothing: antialiased;
-  text-decoration: none;
 }
 
-@mixin link($size: 14px, $color: #cedcef, $top: 3px, $right: 0) {
-  position: relative;
-
+/// After the text of a link
+@mixin link($size: 14px, $color: #cedcef) {
   &::after {
     @include mark($size, $color);
 
-    top: $top;
-    right: $right;
+    margin-left: 0.24em;
+  }
+}
 
-    // Keep the glyph's line box inside the link's focus outline.
-    bottom: 1px;
-    overflow: clip;
+/// Before the first line of a text, in the space on its left
+@mixin bullet($space, $size: 14px, $color: #cedcef) {
+  &::before {
+    @include mark($size, $color);
+
+    width: $space;
+    margin-left: -$space;
   }
 }
