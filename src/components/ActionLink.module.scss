@@ -99,6 +99,12 @@ $light:
     height: 48px;
     font-size: 16px;
   }
+
+  &.large {
+    width: auto;
+    height: 2.75em;
+    font-size: inherit;
+  }
 }
 
 .face {
@@ -190,7 +196,8 @@ $light:
 // and web versions of PT Sans. The compact label shares a line with its arrow.
 .label {
   .split &,
-  .wide & {
+  .wide &,
+  .large & {
     text-box: trim-both cap alphabetic;
   }
 }

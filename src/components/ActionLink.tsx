@@ -3,7 +3,8 @@ import type { FC } from 'react'
 import styles from './ActionLink.module.scss'
 
 interface Props {
-  readonly variant: 'compact' | 'split' | 'wide'
+  /** `large` fills the width of its parent and grows with the parent's font size */
+  readonly variant: 'compact' | 'split' | 'wide' | 'large'
   readonly href: string
   readonly children: string
   readonly title?: string
