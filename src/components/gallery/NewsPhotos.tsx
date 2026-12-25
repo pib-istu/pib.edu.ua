@@ -16,7 +16,7 @@ export const NewsPhotos: FC<Props> = ({ title, photos }) => (
       <Photo
         key={photo.original}
         photo={photo}
-        title={`${title}, фото ${index + 1}`}
+        alt={`${title}, фото ${index + 1}`}
       />
     ))}
   </div>

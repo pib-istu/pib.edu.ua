@@ -49,7 +49,7 @@ const Teaser: FC<TeaserProps> = ({
 }) => {
   return (
     <Slide>
-      <a target={target} href={url} title={heading}>
+      <a target={target} href={url} title={heading} aria-label={heading}>
         <img className={styles.picture} src={imageSrc} alt={heading} />
       </a>
       <a className={styles.description} target={target} href={url}>
@@ -97,7 +97,7 @@ const TEASERS = [
     children: (
       <p className={styles.text}>
         Запрошуємо на навчання випускників 9-х, 11-х класів до бізнес-коледжу із
-        зарахування на III курс ПІБ МНТУ після закінчення
+        зарахуванням на III курс ПІБ МНТУ після закінчення
       </p>
     ),
   },

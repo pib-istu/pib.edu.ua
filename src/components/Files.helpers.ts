@@ -9,7 +9,6 @@ import musicIcon from './assets/Files/music.png?url'
 import pageWhiteCodeIcon from './assets/Files/page_white_code.png?url'
 import pageWhiteAcrobatIcon from './assets/Files/page_white_acrobat.png?url'
 import pageWhiteCompressedIcon from './assets/Files/page_white_compressed.png?url'
-import pageWhiteFlashIcon from './assets/Files/page_white_flash.png?url'
 import pageWhiteExcelIcon from './assets/Files/page_white_excel.png?url'
 import pageWhitePhpIcon from './assets/Files/page_white_php.png?url'
 import pageWhitePowerpointIcon from './assets/Files/page_white_powerpoint.png?url'
@@ -68,10 +67,6 @@ const EXT_MAP: Record<string, FileTypeInfo> = {
   zip: {
     iconSrc: pageWhiteCompressedIcon,
     alt: 'Архів ZIP',
-  },
-  swf: {
-    iconSrc: pageWhiteFlashIcon,
-    alt: 'Файл Flash',
   },
   'xls,xlsx': {
     iconSrc: pageWhiteExcelIcon,

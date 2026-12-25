@@ -11,7 +11,7 @@ export default () => {
     <PageContent hasSidebar={true}>
       <PageHeading>Юридична клініка </PageHeading>
       <div>
-        <div id="intro">
+        <div>
           <div className={styles.icon} />
           <p className={styles.intro}>
             У 2009 році на базі Полтавського інституту бізнесу відкрилась

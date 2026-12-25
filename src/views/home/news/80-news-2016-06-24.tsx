@@ -45,7 +45,7 @@ export default () => {
           <a
             key={original}
             href={original}
-            title={`Висновки експертної комісії, сторінка ${index + 1}`}
+            aria-label={`Висновки експертної комісії, сторінка ${index + 1}`}
             target="_blank"
           >
             <img

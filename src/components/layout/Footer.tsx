@@ -52,6 +52,7 @@ export const Footer: FC = () => {
                 rel="nofollow"
                 target="_blank"
                 title="Полтавська міська ЦБС"
+                aria-label="Полтавська міська ЦБС"
               >
                 <img
                   className={styles.partner}
@@ -64,6 +65,7 @@ export const Footer: FC = () => {
                 rel="nofollow"
                 target="_blank"
                 title="Полтавська обласна бібліотека для юнацтва імені Олеся Гончара"
+                aria-label="Полтавська обласна бібліотека для юнацтва імені Олеся Гончара"
               >
                 <img
                   className={styles.partner}
@@ -76,6 +78,7 @@ export const Footer: FC = () => {
                 rel="nofollow"
                 target="_blank"
                 title="Сайт Міністерства освіти і науки, молоді та спорту України"
+                aria-label="Сайт Міністерства освіти і науки, молоді та спорту України"
               >
                 <img
                   className={styles.partner}
@@ -88,6 +91,7 @@ export const Footer: FC = () => {
                 rel="nofollow"
                 target="_blank"
                 title="Сайт системи Електронний вступ"
+                aria-label="Сайт системи Електронний вступ"
               >
                 <img
                   className={styles.partner}
@@ -100,6 +104,7 @@ export const Footer: FC = () => {
                 rel="nofollow"
                 target="_blank"
                 title="Rabota.ua — робота в Полтаві"
+                aria-label="Rabota.ua — робота в Полтаві"
               >
                 <img
                   className={styles.partner}
@@ -127,6 +132,7 @@ export const Footer: FC = () => {
                   className={styles.contactLink}
                   href="https://maps.google.com/maps?q=%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D0%B0+%D1%81%D0%B5%D0%BD%D0%BD%D0%BD%D0%B0%D1%8F+7&hl=en&ie=UTF8&sll=49.588267,34.551417&sspn=0.183173,0.308647&t=m&view=map&cid=16253679154153765982&hq=%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D0%B0+%D1%81%D0%B5%D0%BD%D0%BD%D0%BD%D0%B0%D1%8F+7&z=15&iwloc=A"
                   title="Показати ПІБ МНТУ на мапі"
+                  aria-label="Показати ПІБ МНТУ на мапі"
                   target="_blank"
                 >
                   <img
@@ -150,6 +156,7 @@ export const Footer: FC = () => {
               className={styles.contactLink}
               target="_blank"
               href='https://next.privat24.ua/payments/form/{"token":"b1141b64-69ca-413c-8d76-1c5f9593f8d2"}'
+              aria-label="Оплатити через Приват24"
             >
               <img
                 className={`${styles.contactImage} ${styles.payment}`}
