@@ -27,7 +27,7 @@ export default () => {
   return (
     <PageContent hasSidebar={true}>
       <PageHeading>Часто запитують </PageHeading>
-      <div id="intro">
+      <div>
         <div className={styles.icon} />
         <p className={styles.intro}>
           На даній сторінці Ви знайдете відповіді на часто запитувані питання.

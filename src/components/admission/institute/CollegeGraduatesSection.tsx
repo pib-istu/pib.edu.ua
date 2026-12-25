@@ -35,7 +35,7 @@ export const CollegeGraduatesSection: FC = () => {
             спеціаліста, для здобуття освітньо-кваліфікаційного рівня бакалавра
             за умови вступу на споріднений напрям підготовки:
           </p>
-          <table style={{ border: 0 }} cellSpacing={0} cellPadding={0}>
+          <table className={styles.table}>
             <tbody>
               <tr className={styles.header}>
                 <td className={styles.headerCell} colSpan={2}>

@@ -5,7 +5,7 @@ import styles from './CourseActions.module.scss'
 
 export const CourseActions: FC = () => {
   return (
-    <ul id="pib-course-actions" className={styles.root}>
+    <ul className={styles.root}>
       <ActionTile
         href="/pib/benefits"
         title="Чому ПІБ МНТУ"
