@@ -55,6 +55,9 @@
   cursor: pointer;
   background-color: transparent;
   border: 0;
+
+  // Starts at the edge of the window
+  outline-offset: -2px;
   display: flex;
   align-items: flex-start;
 
@@ -67,6 +70,9 @@
 
 .tab {
   position: relative;
+
+  // Below the focus outline of the button
+  z-index: -1;
   isolation: isolate;
   display: flex;
   transition:
