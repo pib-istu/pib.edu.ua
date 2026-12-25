@@ -40,6 +40,8 @@
 }
 
 .description {
+  // Leaves no single word on the last line. Browsers without it only ignore this
+  text-wrap: pretty;
   color: #bed5e9;
 }
 
