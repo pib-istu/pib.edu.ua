@@ -20,7 +20,7 @@ export const AdmissionChoice: FC<PropsWithChildren<AdmissionChoiceProps>> = ({
   <li className={styles.root}>
     <button
       type="button"
-      className={`${styles.button} ${note ? styles.hasNote : ''}`}
+      className={styles.button}
       aria-expanded={false}
       aria-controls={sectionId}
       data-admission-choice

@@ -13,7 +13,7 @@ export default () => {
       <PageHeading>Право </PageHeading>
       <Course name="Право" imageSrc={illustration}>
         <p>
-          <span className="bold">Юри́ст</span> — це одна з найбільш поширених,
+          <span className="bold">Юрист</span> — це одна з найбільш поширених,
           необхідних і високооплачуваних професій у цивілізованому суспільстві.
           Кожному потрібен свій юрист, як і свій лікар.
         </p>

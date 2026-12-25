@@ -184,7 +184,7 @@
       background-color: rgb(0 0 0 / 21%);
     }
 
-    padding-top: 37px;
+    padding-top: 41px;
     color: #f69a0b;
     text-align: center;
   }
@@ -206,8 +206,6 @@
 }
 
 .moreLink {
-  padding-right: 10px;
-
   @include chevron.link($color: #fff);
 }
 
@@ -240,7 +238,12 @@
   vertical-align: middle;
 
   &.payment {
-    margin-top: 60px;
+    margin-top: 56px;
+  }
+
+  // The lower 6px of the image are empty
+  &.mapPin {
+    vertical-align: -12px;
   }
 }
 
@@ -314,7 +317,6 @@
 .copyright {
   float: left;
   width: 301px;
-  height: 80px;
   padding-top: 30px;
   padding-left: 39px;
   font-size: 13px;

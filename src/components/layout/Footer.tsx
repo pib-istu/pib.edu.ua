@@ -136,7 +136,7 @@ export const Footer: FC = () => {
                   target="_blank"
                 >
                   <img
-                    className={styles.contactImage}
+                    className={`${styles.contactImage} ${styles.mapPin}`}
                     src={mapPinIcon}
                     alt="Показати ПІБ МНТУ на мапі"
                   />
@@ -165,7 +165,6 @@ export const Footer: FC = () => {
               />
             </a>
           </div>
-          <div className={`${styles.gap} ${styles.isShort}`} />
           <div className={`${styles.gap} ${styles.isShort}`} />
           <div className={`${styles.column} ${styles.social}`}>
             <div className={styles.title}>

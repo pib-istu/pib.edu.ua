@@ -5,10 +5,11 @@
 }
 
 .title {
-  display: block;
-  float: left;
   padding-left: 1px;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-size: 18px;
   font-weight: 700;
   color: #fff;
+  white-space: nowrap;
 }
