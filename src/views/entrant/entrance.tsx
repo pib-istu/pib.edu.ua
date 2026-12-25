@@ -1,6 +1,7 @@
 import { PageHeading } from 'components/PageHeading'
 import {
   AdmissionChoice,
+  AdmissionChoiceGroup,
   AdmissionChoices,
 } from 'components/admission/AdmissionChoices'
 import { AdmissionIntro } from 'components/admission/AdmissionIntro'
@@ -22,28 +23,30 @@ export default () => {
         ПІБ МНТУ, а саме: умови вступу, перелік документів, перелік предметів, з
         яких подаються сертифікати та іншу важливу для вас інформацію.
       </AdmissionIntro>
-      <AdmissionStepHeader
-        number={1}
-        title="Будь ласка, вкажіть, випускником якого навчального закладу Ви є:"
-      />
-      <AdmissionChoices>
-        <AdmissionChoice sectionId="entrance-item1">
-          <b>Середніх загальноосвітніх навчальних закладів</b>
-        </AdmissionChoice>
-        <AdmissionChoice
-          sectionId="entrance-item3"
-          note="для продовження навчання за спорідненими спеціальностями"
-        >
-          Вищих навчальних закладів <b>І-ІІ рівня акредитації</b>
-        </AdmissionChoice>
-        <AdmissionChoice sectionId="entrance-item2">
-          Вищих навчальних закладів <b>III-IV рівня акредитації</b>
-        </AdmissionChoice>
-      </AdmissionChoices>
+      <AdmissionChoiceGroup>
+        <AdmissionStepHeader
+          number={1}
+          title="Будь ласка, вкажіть, випускником якого навчального закладу Ви є:"
+        />
+        <AdmissionChoices>
+          <AdmissionChoice sectionId="entrance-item1">
+            <b>Середніх загальноосвітніх навчальних закладів</b>
+          </AdmissionChoice>
+          <AdmissionChoice
+            sectionId="entrance-item3"
+            note="для продовження навчання за спорідненими спеціальностями"
+          >
+            Вищих навчальних закладів <b>І-ІІ рівня акредитації</b>
+          </AdmissionChoice>
+          <AdmissionChoice sectionId="entrance-item2">
+            Вищих навчальних закладів <b>III-IV рівня акредитації</b>
+          </AdmissionChoice>
+        </AdmissionChoices>
 
-      <SchoolGraduatesSection />
-      <CollegeGraduatesSection />
-      <UniversityGraduatesSection />
+        <SchoolGraduatesSection />
+        <CollegeGraduatesSection />
+        <UniversityGraduatesSection />
+      </AdmissionChoiceGroup>
     </PageContent>
   )
 }

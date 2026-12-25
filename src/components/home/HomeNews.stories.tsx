@@ -34,3 +34,7 @@ export const Default: Story = {
     }
   },
 }
+
+export const Phone: Story = {
+  globals: { viewport: { value: 'mobile1' } },
+}

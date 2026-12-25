@@ -1,0 +1,15 @@
+@use '../../sizes';
+
+.phone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  font-weight: 700;
+  color: #f69a0b;
+
+  @include sizes.desktop {
+    display: inline;
+    text-decoration: none;
+  }
+}

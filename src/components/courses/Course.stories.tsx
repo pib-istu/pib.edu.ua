@@ -29,3 +29,8 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {}
 
 export const OwnLabel: Story = { args: { label: 'спеціальність:' } }
+
+export const Phone: Story = {
+  globals: { viewport: { value: 'mobile1' } },
+  args: { name: 'Фінанси, банківська справа та страхування' },
+}

@@ -1,5 +1,13 @@
 @use '../../sizes';
 
+.education {
+  font-size: 0.875rem;
+
+  @include sizes.desktop {
+    font-size: smaller;
+  }
+}
+
 .documents li {
   padding-bottom: 12px;
 }
@@ -9,6 +17,13 @@
 
 .table {
   border-spacing: 0;
+
+  // Big text would make it wider than a small phone
+  overflow-wrap: anywhere;
+
+  @include sizes.desktop {
+    overflow-wrap: normal;
+  }
 }
 
 .header {
@@ -30,9 +45,13 @@
 
 .course {
   width: 40%;
-  padding: 10px 20px;
+  padding: 10px;
   color: #f69a0b;
   vertical-align: top;
+
+  @include sizes.desktop {
+    padding-inline: 20px;
+  }
 
   .header & {
     padding: 0;
@@ -44,11 +63,15 @@
 
 .exam {
   width: 40%;
-  padding: 10px 15px;
+  padding: 10px;
   font-size: sizes.growing-text(0.875rem);
   color: #bed5e9;
   border-top-left-radius: 3px;
   border-bottom-left-radius: 3px;
+
+  @include sizes.desktop {
+    padding-inline: 15px;
+  }
 
   .header & {
     color: #578ec7;

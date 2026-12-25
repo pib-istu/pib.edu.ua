@@ -1,18 +1,28 @@
+@use '../../sizes';
+
 .root {
-  padding: 0 37px;
+  @include sizes.desktop {
+    padding: 0 37px;
+  }
 }
 
 .title {
   padding: 11px;
-  margin: 35px 0 23px;
+  margin: 28px 0 16px;
   font-size: 1.125rem;
   color: #f69a0b;
   text-align: center;
   text-transform: uppercase;
   background-image: url('../../assets/backgrounds/overlay-37.jpg');
   border-radius: 3px;
+
+  @include sizes.desktop {
+    margin: 35px 0 23px;
+  }
 }
 
 .content {
-  padding: 0 34px;
+  @include sizes.desktop {
+    padding: 0 34px;
+  }
 }

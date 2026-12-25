@@ -102,6 +102,10 @@
     min-height: 100%;
     font-family: 'PT Sans', Arial, Helvetica, sans-serif;
     font-size: 0.875rem;
+
+    // With big text a single word can be wider than a phone. Unlike `anywhere`, it breaks only words
+    // that don't fit on a line of their own, and columns and cells stay as wide as their longest word
+    overflow-wrap: break-word;
     color: #fff;
     background-color: #1d304d;
     background-image: url('./assets/backgrounds/noise.jpg');
@@ -109,6 +113,7 @@
     @include sizes.desktop {
       // At least as wide as the content, so backgrounds don't end before it when a scrollbar takes some space
       min-width: min-content;
+      overflow-wrap: normal;
     }
   }
 
@@ -229,6 +234,25 @@
 
   .list-ordered {
     list-style: decimal;
+  }
+
+  // Keep the icon at the end of the last line of a wrapping link
+  .link-row {
+    padding-block: 0.8125rem;
+
+    @include sizes.desktop {
+      padding-block: 0;
+    }
+  }
+
+  // Inline padding enlarges the target without moving adjacent rows apart
+  p:has(> .link-row),
+  li:has(> .link-row) {
+    padding-top: 1.25rem;
+
+    @include sizes.desktop {
+      padding-top: 0;
+    }
   }
 
   .external {

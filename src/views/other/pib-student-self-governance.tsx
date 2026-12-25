@@ -58,7 +58,7 @@ export default () => {
       <p>
         <a
           href="/media/docs/other/student-self-governance/Положення про Студентський парламент ПІБ МНТУ.pdf"
-          className="gold external"
+          className="gold external link-row"
           target="_blank"
         >
           Положення про Студентський парламент ПІБ МНТУ

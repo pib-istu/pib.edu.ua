@@ -1,9 +1,10 @@
 import { Disclosure } from '../Disclosure.client'
 
-document
-  .querySelectorAll<HTMLElement>('[data-admission-details]')
-  .forEach((button) => {
-    const details = new Disclosure(button, 300)
+export const details = Array.from(
+  document.querySelectorAll<HTMLElement>('[data-admission-details]'),
+  (button) => new Disclosure(button, 300),
+)
 
-    button.addEventListener('click', () => details.toggle())
-  })
+details.forEach((item) =>
+  item.button.addEventListener('click', () => item.toggle()),
+)
