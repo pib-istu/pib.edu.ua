@@ -115,6 +115,14 @@ npm run test:stories     # Only stories
 
 Tests need no internet: the browser can't reach other hosts.
 
+## Dependency updates
+
+Dependabot checks npm packages and GitHub Actions monthly and opens a few pull requests, grouped in [`.github/dependabot.yml`](.github/dependabot.yml). Major versions come separately, and security fixes come at any time.
+
+- **Check:** CI doesn't check how pages look. After updates of Astro, Vite, React or Sass, open a few pages. For major versions, read the release notes first.
+- **Don't merge without a look:** `typescript` above 6.0, and `sharp` or `vite` that differ from Astro's (`npm ls sharp vite` must show one version of each).
+- **Update by hand:** `@typescript/native`, which Dependabot skips, and Node.js in `.nvmrc` and `engines`. For a new major version of Node.js, also update `@types/node`; its minor and patch versions come automatically.
+
 ## Deployment
 
 Every push to `master` is built and deployed to production by [GitHub Actions](.github/workflows/build.yaml). A failed check holds the deploy back. Pull requests are only checked, tested and built.
