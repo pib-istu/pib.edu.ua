@@ -18,7 +18,7 @@ $page-growth: max(0px, $page-width - $page-base-width);
 
 /// Font size or line height of a text that gets up to 1px bigger with the page:
 /// the usual 15px become 16px on the widest one.
-/// Texts fill the column next to the side menu, and this keeps most of their lines within 110 characters
+/// Texts fill the column next to the side menu, and without this their lines would get too long
 @function growing-text($size) {
   $range: math.div($page-max-width - $page-base-width, 1px);
 
