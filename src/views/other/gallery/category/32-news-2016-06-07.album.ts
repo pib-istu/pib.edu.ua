@@ -1,9 +1,9 @@
 import type { AlbumData } from 'components/gallery/Album.helpers'
-import coverSrc from '../../../../assets/gallery/32-news-2016-06-07/DSC_0001.JPG?square-preview'
+import cover from '../../../../assets/gallery/32-news-2016-06-07/DSC_0001.JPG?square-preview'
 
 export const ALBUM: AlbumData = {
   title: 'Чемпіонат з міні-футболу 2016',
-  coverSrc,
+  cover,
   photoNames: [
     'IMG_9930.JPG',
     'IMG_9825.JPG',

@@ -57,7 +57,8 @@ describe('photoPreviews', () => {
       path.join(root, 'entry.js'),
       `export { default as preview } from './photo (1).jpg?preview'
       export { default as square } from './photo (1).jpg?square-preview'
-      export { default as whole } from './photo (1).jpg?whole-preview'`,
+      export { default as whole } from './photo (1).jpg?whole-preview'
+      export { default as poster } from './photo (1).jpg?poster-preview'`,
     )
   })
 
@@ -103,9 +104,16 @@ describe('photoPreviews', () => {
         { size: [162, 140], top: 'red', bottom: 'blue' },
         { size: [121, 121], top: 'red', bottom: 'blue' },
         { size: [142, 213], top: 'red', bottom: 'blue' },
+        // For screens with a double density
+        { size: [324, 280], top: 'red', bottom: 'blue' },
+        { size: [242, 242], top: 'red', bottom: 'blue' },
+        { size: [284, 426], top: 'red', bottom: 'blue' },
+        // Not wider than the original
+        { size: [360, 540], top: 'red', bottom: 'blue' },
+        { size: [400, 600], top: 'red', bottom: 'blue' },
       ]),
     )
-    expect(previews).toHaveLength(3)
+    expect(previews).toHaveLength(8)
 
     for (const { url } of previews) expect(code.join('\n')).toContain(url)
   })
@@ -162,13 +170,16 @@ describe('photoPreviews', () => {
   describe('in development', () => {
     const PHOTO = '100% (1).jpg'
     let server: ViteDevServer
+    let images: Record<string, { src: string }>
     let url: URL
 
     beforeEach(async () => {
       await writeFile(path.join(root, PHOTO), await createRotatedPhoto())
       await writeFile(
         path.join(root, 'entry.js'),
-        `export { default as preview } from './${PHOTO}?preview'`,
+        `export { default as preview } from './${PHOTO}?preview'
+        export { default as whole } from './${PHOTO}?whole-preview'
+        export { default as poster } from './${PHOTO}?poster-preview'`,
       )
       server = await createServer({
         root,
@@ -179,9 +190,8 @@ describe('photoPreviews', () => {
       })
       await server.listen()
 
-      const { preview } = await server.ssrLoadModule('/entry.js')
-
-      url = new URL(String(preview), server.resolvedUrls?.local[0])
+      images = await server.ssrLoadModule('/entry.js')
+      url = new URL(images['preview']?.src ?? '', server.resolvedUrls?.local[0])
     })
 
     afterEach(() => server.close())
@@ -199,6 +209,26 @@ describe('photoPreviews', () => {
         })
       },
     )
+
+    it('describes the files and the size in the page', () => {
+      const findUrl = (kind: string, descriptor: string) =>
+        `/@photo-previews/${kind}/${descriptor}/${encodeURI(PHOTO)}`
+
+      expect(images['preview']).toEqual({
+        src: findUrl('preview', '1x'),
+        srcSet: `${findUrl('preview', '1x')} 1x, ${findUrl('preview', '2x')} 2x`,
+        width: 162,
+        height: 140,
+      })
+      expect(images['whole']).toMatchObject({ width: 142, height: 213 })
+      // Not wider than the original
+      expect(images['poster']).toEqual({
+        src: findUrl('poster-preview', '400w'),
+        srcSet: `${findUrl('poster-preview', '360w')} 360w, ${findUrl('poster-preview', '400w')} 400w`,
+        width: 400,
+        height: 600,
+      })
+    })
 
     it('has no preview of a removed photo', async () => {
       expect((await fetch(url)).status).toBe(200)

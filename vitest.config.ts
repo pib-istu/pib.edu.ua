@@ -9,6 +9,7 @@ export default defineConfig({
     projects: [
       {
         resolve: { tsconfigPaths: true },
+        plugins: [photoPreviews()],
         test: {
           name: 'unit',
           // It would read every photo of the gallery as text, because a test imports all views

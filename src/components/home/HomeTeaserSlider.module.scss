@@ -84,16 +84,16 @@ $frame-width: 8px;
 .picture {
   display: block;
   width: 100%;
+  height: auto;
 
   @include sizes.desktop {
     aspect-ratio: 615 / 353;
     object-fit: cover;
   }
 
-  // Would be blurred over the whole slide
+  // Would be blurred over the whole slide. Its place has to be known before it loads
   &.isSmall {
-    width: auto;
-    max-width: 100%;
+    width: min(615px, 100%);
     margin-inline: auto;
 
     @include sizes.desktop {

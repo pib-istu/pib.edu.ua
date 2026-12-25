@@ -1,9 +1,9 @@
 import type { AlbumData } from 'components/gallery/Album.helpers'
-import coverSrc from '../../../../assets/gallery/12-beauty/photo039.jpg?square-preview'
+import cover from '../../../../assets/gallery/12-beauty/photo039.jpg?square-preview'
 
 export const ALBUM: AlbumData = {
   title: 'Красуні ПІБ МНТУ',
-  coverSrc,
+  cover,
   photoNames: [
     'photo_ar.jpg',
     'photo039.jpg',

@@ -14,7 +14,7 @@ export const PHOTOS = findPhotos(
       import: 'default',
       eager: true,
     }),
-    previews: import.meta.glob<string>('./*', {
+    previews: import.meta.glob<PreviewImage>('./*', {
       base: '../../../../assets/gallery/31-news-2016-05-19',
       query: '?preview',
       import: 'default',

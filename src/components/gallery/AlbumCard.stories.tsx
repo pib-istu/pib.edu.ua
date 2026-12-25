@@ -12,7 +12,7 @@ const meta = {
   args: {
     href: '/other/gallery/category/30-news-2013-09-02',
     title: 'День знань 2013',
-    coverSrc: cover,
+    cover,
     photoCount: 12,
   },
 } satisfies Meta<typeof AlbumCard>
