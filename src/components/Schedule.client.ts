@@ -77,6 +77,11 @@ const loadSchedule = async () => {
 
     for (const list of lists) list.replaceChildren(...files.map(createFileItem))
     show(files.length ? 'files' : 'empty')
+  } catch (error) {
+    if (controller.signal.aborted)
+      throw new Error('Connection timeout', { cause: error })
+
+    throw error
   } finally {
     clearTimeout(timer)
   }

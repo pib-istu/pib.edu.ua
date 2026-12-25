@@ -218,3 +218,33 @@ it('times out at ten seconds and shares one retry across both lists', async () =
   )
   expect(fetchMock).toHaveBeenCalledTimes(2)
 })
+
+it('times out when the headers arrive but the response body stalls', async () => {
+  const consoleError = vi.spyOn(console, 'error').mockReturnValue()
+  const abortError = new DOMException('Aborted', 'AbortError')
+
+  stubServer((request) => {
+    const body = new ReadableStream<Uint8Array>({
+      start(controller) {
+        request.signal.addEventListener('abort', () =>
+          controller.error(abortError),
+        )
+      },
+    })
+
+    return new Response(body)
+  })
+
+  vi.useFakeTimers()
+  await runClientScript()
+  await vi.advanceTimersByTimeAsync(10_000)
+
+  expectMessage('Не вдалося завантажити розклад.')
+  expect(consoleError).toHaveBeenCalledWith(
+    'Failed to load the schedule',
+    expect.objectContaining({
+      message: 'Connection timeout',
+      cause: abortError,
+    }),
+  )
+})
