@@ -94,10 +94,8 @@
   margin-right: 21px;
   line-height: 15px;
 
-  // Room for the controls of the slider. A wider one has enough of it
-  @container not (min-width: 650px) {
-    .isCompact & {
-      margin-left: 130px;
-    }
+  // Room for the controls of the slider
+  .isCompact & {
+    margin-left: 130px;
   }
 }
