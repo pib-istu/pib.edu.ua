@@ -1,9 +1,9 @@
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Про ПІБ МНТУ"
-
 import { PageHeader } from 'components/PageHeader'
 import { WithSidebar } from 'components/WithSidebar'
 import ReadyBanner from 'components/ReadyBanner'
 import styles from './about.module.scss'
+
+export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Про ПІБ МНТУ'
 
 export default () => {
   return (
@@ -100,8 +100,9 @@ export default () => {
         загальнолюдських цінностей, збереження кращого вітчизняного досвіду
         вищої школи, традицій європейського гуманізму.
       </p>
-      <a id="history" />
-      <h2 className={styles.historyTitle}>Історія ПІБ МНТУ</h2>
+      <h2 id="history" className={styles.historyTitle}>
+        Історія ПІБ МНТУ
+      </h2>
       <p>
         <span className="bold italic">8 листопада 1992 року</span> на
         організаційних зборах учасниками, а саме: Київським політехнічним

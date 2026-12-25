@@ -1,7 +1,8 @@
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Ліцензування спеціальності «Фізична терапія»"
-
 import { ArticleHeader } from 'components/ArticleHeader'
 import { WithSidebar } from 'components/WithSidebar'
+
+export const title =
+  'ПІБ МНТУ - Полтавський інститут Бізнесу - Ліцензування спеціальності «Фізична терапія»'
 
 export default () => {
   return (
@@ -11,6 +12,7 @@ export default () => {
           date="26.07.2017"
           title="Ліцензування спеціальності «Фізична терапія»"
           href="/home/news/85-news-2017-07-26"
+          level={1}
         />
         <p>
           В даний час у Полтавському інституті бізнесу проходить ліцензування

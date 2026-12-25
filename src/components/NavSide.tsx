@@ -135,7 +135,7 @@ export default () => {
                 Чому ПІБ МНТУ
               </NavItemLink>
               <NavItemLink id="item-151" to="/pib/activity">
-                Наукоа діяльність
+                Наукова діяльність
               </NavItemLink>
               <NavItemLink id="item-151" to="/pib/public-info">
                 Публічна інформація

@@ -21,12 +21,16 @@ describe('ROUTES', () => {
   afterEach(() => rm(root, { recursive: true }))
 
   /** Vite resolves the glob in `routes.ts` against real files, so each case gets its own folder with views */
-  const findPathnames = async (views: readonly string[]) => {
+  const findPathnames = async (
+    views: readonly string[],
+    code = `export const title = 'Title'
+      export default () => null`,
+  ) => {
     for (const view of views) {
       const file = path.join(root, 'views', view)
 
       await mkdir(path.dirname(file), { recursive: true })
-      await writeFile(file, 'export default () => null')
+      await writeFile(file, code)
     }
 
     const { module } = await runnerImport<{ readonly ROUTES: typeof ROUTES }>(
@@ -58,6 +62,21 @@ describe('ROUTES', () => {
         'pib/about.test.tsx',
       ]),
     ).toEqual(['/pib'])
+  })
+
+  it.each(['', "export const title = ' '"])(
+    'names a view that has no title with "%s"',
+    async (code) => {
+      await expect(
+        findPathnames(['pib/about.tsx'], `${code}\nexport default () => null`),
+      ).rejects.toThrow('View pib/about.tsx has no title')
+    },
+  )
+
+  it('has a different title for every page', () => {
+    const titles = ROUTES.map(({ view }) => view.title)
+
+    expect(titles.filter((title, i) => titles.indexOf(title) !== i)).toEqual([])
   })
 })
 

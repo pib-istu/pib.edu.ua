@@ -1,8 +1,8 @@
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Пробне ЗНО-2020"
-
 import { HighlightLink } from 'components/HighlightLink'
 import { ArticleHeader } from 'components/ArticleHeader'
 import { WithSidebar } from 'components/WithSidebar'
+
+export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Пробне ЗНО-2020'
 
 export default () => {
   return (
@@ -12,6 +12,7 @@ export default () => {
           date="09.12.2019"
           title="Пробне ЗНО-2020"
           href="/home/news/89-news-2019-12-09"
+          level={1}
         />
         <p>Шановні студенти!</p>
         <p>Надаємо загальну інформацію щодо пробного ЗНО-2020:</p>

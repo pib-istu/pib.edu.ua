@@ -124,33 +124,11 @@ export default defineConfig(
   },
 
   {
-    // Links to `#`, links without `href` and empty `<a id>` anchors
-    // @todo Remove files from both lists once their legacy markup is replaced
-    files: [
-      'src/components/{Nav,NavSide}.tsx',
-      'src/views/{contact,index}.tsx',
-      'src/views/home/reviews.tsx',
-      'src/views/pib/{about,benefits}.tsx',
-    ],
+    // Links to `#` and links without `href`
+    // @todo Remove files from the list once their legacy markup is replaced
+    files: ['src/components/{Nav,NavSide}.tsx'],
     rules: {
       'jsx-a11y-x/anchor-is-valid': 'off',
-    },
-  },
-  {
-    files: [
-      'src/views/contact.tsx',
-      'src/views/home/reviews.tsx',
-      'src/views/pib/{about,benefits}.tsx',
-    ],
-    rules: {
-      'jsx-a11y-x/anchor-has-content': 'off',
-    },
-  },
-  {
-    // @todo Describe the photos, then remove. An empty `alt` would leave their links without a name
-    files: ['src/views/home/news/10[1-4]-*.tsx'],
-    rules: {
-      'jsx-a11y-x/alt-text': 'off',
     },
   },
 

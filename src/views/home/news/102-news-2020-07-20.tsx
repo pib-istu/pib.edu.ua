@@ -1,23 +1,57 @@
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Похід в Музей військових конфліктів"
-
-import photoBox from 'components/gallery/photoBox.module.scss'
 import { ArticleHeader } from 'components/ArticleHeader'
+import { NewsPhotos } from 'components/gallery/NewsPhotos'
 import { WithSidebar } from 'components/WithSidebar'
 import photo01 from './assets/102-news-2020-07-20/01.jpg?url'
+import preview01 from './assets/102-news-2020-07-20/01.jpg?whole-preview'
 import photo02 from './assets/102-news-2020-07-20/02.jpg?url'
+import preview02 from './assets/102-news-2020-07-20/02.jpg?whole-preview'
 import photo03 from './assets/102-news-2020-07-20/03.jpg?url'
+import preview03 from './assets/102-news-2020-07-20/03.jpg?whole-preview'
 import photo04 from './assets/102-news-2020-07-20/04.jpg?url'
+import preview04 from './assets/102-news-2020-07-20/04.jpg?whole-preview'
 import photo05 from './assets/102-news-2020-07-20/05.jpg?url'
+import preview05 from './assets/102-news-2020-07-20/05.jpg?whole-preview'
 import photo06 from './assets/102-news-2020-07-20/06.jpg?url'
+import preview06 from './assets/102-news-2020-07-20/06.jpg?whole-preview'
 import photo07 from './assets/102-news-2020-07-20/07.jpg?url'
+import preview07 from './assets/102-news-2020-07-20/07.jpg?whole-preview'
 import photo08 from './assets/102-news-2020-07-20/08.jpg?url'
+import preview08 from './assets/102-news-2020-07-20/08.jpg?whole-preview'
 import photo09 from './assets/102-news-2020-07-20/09.jpg?url'
+import preview09 from './assets/102-news-2020-07-20/09.jpg?whole-preview'
 import photo10 from './assets/102-news-2020-07-20/10.jpg?url'
+import preview10 from './assets/102-news-2020-07-20/10.jpg?whole-preview'
 import photo11 from './assets/102-news-2020-07-20/11.jpg?url'
+import preview11 from './assets/102-news-2020-07-20/11.jpg?whole-preview'
 import photo12 from './assets/102-news-2020-07-20/12.jpg?url'
+import preview12 from './assets/102-news-2020-07-20/12.jpg?whole-preview'
 import photo13 from './assets/102-news-2020-07-20/13.jpg?url'
+import preview13 from './assets/102-news-2020-07-20/13.jpg?whole-preview'
 import photo14 from './assets/102-news-2020-07-20/14.jpg?url'
+import preview14 from './assets/102-news-2020-07-20/14.jpg?whole-preview'
 import photo15 from './assets/102-news-2020-07-20/15.jpg?url'
+import preview15 from './assets/102-news-2020-07-20/15.jpg?whole-preview'
+
+export const title =
+  'ПІБ МНТУ - Полтавський інститут Бізнесу - Похід в Музей військових конфліктів'
+
+const PHOTOS = [
+  { original: photo01, preview: preview01 },
+  { original: photo02, preview: preview02 },
+  { original: photo03, preview: preview03 },
+  { original: photo04, preview: preview04 },
+  { original: photo05, preview: preview05 },
+  { original: photo06, preview: preview06 },
+  { original: photo07, preview: preview07 },
+  { original: photo08, preview: preview08 },
+  { original: photo09, preview: preview09 },
+  { original: photo10, preview: preview10 },
+  { original: photo11, preview: preview11 },
+  { original: photo12, preview: preview12 },
+  { original: photo13, preview: preview13 },
+  { original: photo14, preview: preview14 },
+  { original: photo15, preview: preview15 },
+]
 
 export default () => {
   return (
@@ -27,568 +61,16 @@ export default () => {
           date="19.07.2020"
           title="Похід в Музей військових конфліктів"
           href="/home/news/102-news-2020-07-20"
+          level={1}
         />
         <p>
           17 лютого 2020 року студенти Полтавського інституту бізнесу та
           Полтавського бізнес-коледжу відвідали Музей військових конфліктів.
         </p>
-        <div style={{ display: 'flex', flexWrap: 'wrap' }}>
-          <div
-            className={photoBox.root}
-            style={{
-              height: '158px',
-              width: '182px',
-              margin: '0px',
-            }}
-          >
-            <div
-              style={{
-                background: 'transparent',
-                margin: 'auto',
-                height: '140px',
-                width: '162px',
-              }}
-            >
-              <div style={{ height: '100%' }}>
-                <div style={{ height: '100%' }}>
-                  <div style={{ textAlign: 'center', height: '100%' }}>
-                    <a
-                      style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href={photo01}
-                    >
-                      <img
-                        style={{
-                          height: '100%',
-                          width: '100%',
-                          objectFit: 'contain',
-                        }}
-                        src={photo01}
-                      />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div
-            className={photoBox.root}
-            style={{
-              height: '158px',
-              width: '182px',
-              margin: '0px',
-            }}
-          >
-            <div
-              style={{
-                background: 'transparent',
-                margin: 'auto',
-                height: '140px',
-                width: '162px',
-              }}
-            >
-              <div style={{ height: '100%' }}>
-                <div style={{ height: '100%' }}>
-                  <div style={{ textAlign: 'center', height: '100%' }}>
-                    <a
-                      style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href={photo02}
-                    >
-                      <img
-                        style={{
-                          height: '100%',
-                          width: '100%',
-                          objectFit: 'contain',
-                        }}
-                        src={photo02}
-                      />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div
-            className={photoBox.root}
-            style={{
-              height: '158px',
-              width: '182px',
-              margin: '0px',
-            }}
-          >
-            <div
-              style={{
-                background: 'transparent',
-                margin: 'auto',
-                height: '140px',
-                width: '162px',
-              }}
-            >
-              <div style={{ height: '100%' }}>
-                <div style={{ height: '100%' }}>
-                  <div style={{ textAlign: 'center', height: '100%' }}>
-                    <a
-                      style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href={photo03}
-                    >
-                      <img
-                        style={{
-                          height: '100%',
-                          width: '100%',
-                          objectFit: 'contain',
-                        }}
-                        src={photo03}
-                      />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div
-            className={photoBox.root}
-            style={{
-              height: '158px',
-              width: '182px',
-              margin: '0px',
-            }}
-          >
-            <div
-              style={{
-                background: 'transparent',
-                margin: 'auto',
-                height: '140px',
-                width: '162px',
-              }}
-            >
-              <div style={{ height: '100%' }}>
-                <div style={{ height: '100%' }}>
-                  <div style={{ textAlign: 'center', height: '100%' }}>
-                    <a
-                      style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href={photo04}
-                    >
-                      <img
-                        style={{
-                          height: '100%',
-                          width: '100%',
-                          objectFit: 'contain',
-                        }}
-                        src={photo04}
-                      />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div
-            className={photoBox.root}
-            style={{
-              height: '158px',
-              width: '182px',
-              margin: '0px',
-            }}
-          >
-            <div
-              style={{
-                background: 'transparent',
-                margin: 'auto',
-                height: '140px',
-                width: '162px',
-              }}
-            >
-              <div style={{ height: '100%' }}>
-                <div style={{ height: '100%' }}>
-                  <div style={{ textAlign: 'center', height: '100%' }}>
-                    <a
-                      style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href={photo05}
-                    >
-                      <img
-                        style={{
-                          height: '100%',
-                          width: '100%',
-                          objectFit: 'contain',
-                        }}
-                        src={photo05}
-                      />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div
-            className={photoBox.root}
-            style={{
-              height: '158px',
-              width: '182px',
-              margin: '0px',
-            }}
-          >
-            <div
-              style={{
-                background: 'transparent',
-                margin: 'auto',
-                height: '140px',
-                width: '162px',
-              }}
-            >
-              <div style={{ height: '100%' }}>
-                <div style={{ height: '100%' }}>
-                  <div style={{ textAlign: 'center', height: '100%' }}>
-                    <a
-                      style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href={photo06}
-                    >
-                      <img
-                        style={{
-                          height: '100%',
-                          width: '100%',
-                          objectFit: 'contain',
-                        }}
-                        src={photo06}
-                      />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div
-            className={photoBox.root}
-            style={{
-              height: '158px',
-              width: '182px',
-              margin: '0px',
-            }}
-          >
-            <div
-              style={{
-                background: 'transparent',
-                margin: 'auto',
-                height: '140px',
-                width: '162px',
-              }}
-            >
-              <div style={{ height: '100%' }}>
-                <div style={{ height: '100%' }}>
-                  <div style={{ textAlign: 'center', height: '100%' }}>
-                    <a
-                      style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href={photo07}
-                    >
-                      <img
-                        style={{
-                          height: '100%',
-                          width: '100%',
-                          objectFit: 'contain',
-                        }}
-                        src={photo07}
-                      />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div
-            className={photoBox.root}
-            style={{
-              height: '158px',
-              width: '182px',
-              margin: '0px',
-            }}
-          >
-            <div
-              style={{
-                background: 'transparent',
-                margin: 'auto',
-                height: '140px',
-                width: '162px',
-              }}
-            >
-              <div style={{ height: '100%' }}>
-                <div style={{ height: '100%' }}>
-                  <div style={{ textAlign: 'center', height: '100%' }}>
-                    <a
-                      style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href={photo08}
-                    >
-                      <img
-                        style={{
-                          height: '100%',
-                          width: '100%',
-                          objectFit: 'contain',
-                        }}
-                        src={photo08}
-                      />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div
-            className={photoBox.root}
-            style={{
-              height: '158px',
-              width: '182px',
-              margin: '0px',
-            }}
-          >
-            <div
-              style={{
-                background: 'transparent',
-                margin: 'auto',
-                height: '140px',
-                width: '162px',
-              }}
-            >
-              <div style={{ height: '100%' }}>
-                <div style={{ height: '100%' }}>
-                  <div style={{ textAlign: 'center', height: '100%' }}>
-                    <a
-                      style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href={photo09}
-                    >
-                      <img
-                        style={{
-                          height: '100%',
-                          width: '100%',
-                          objectFit: 'contain',
-                        }}
-                        src={photo09}
-                      />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div
-            className={photoBox.root}
-            style={{
-              height: '158px',
-              width: '182px',
-              margin: '0px',
-            }}
-          >
-            <div
-              style={{
-                background: 'transparent',
-                margin: 'auto',
-                height: '140px',
-                width: '162px',
-              }}
-            >
-              <div style={{ height: '100%' }}>
-                <div style={{ height: '100%' }}>
-                  <div style={{ textAlign: 'center', height: '100%' }}>
-                    <a
-                      style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href={photo10}
-                    >
-                      <img
-                        style={{
-                          height: '100%',
-                          width: '100%',
-                          objectFit: 'contain',
-                        }}
-                        src={photo10}
-                      />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div
-            className={photoBox.root}
-            style={{
-              height: '158px',
-              width: '182px',
-              margin: '0px',
-            }}
-          >
-            <div
-              style={{
-                background: 'transparent',
-                margin: 'auto',
-                height: '140px',
-                width: '162px',
-              }}
-            >
-              <div style={{ height: '100%' }}>
-                <div style={{ height: '100%' }}>
-                  <div style={{ textAlign: 'center', height: '100%' }}>
-                    <a
-                      style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href={photo11}
-                    >
-                      <img
-                        style={{
-                          height: '100%',
-                          width: '100%',
-                          objectFit: 'contain',
-                        }}
-                        src={photo11}
-                      />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div
-            className={photoBox.root}
-            style={{
-              height: '158px',
-              width: '182px',
-              margin: '0px',
-            }}
-          >
-            <div
-              style={{
-                background: 'transparent',
-                margin: 'auto',
-                height: '140px',
-                width: '162px',
-              }}
-            >
-              <div style={{ height: '100%' }}>
-                <div style={{ height: '100%' }}>
-                  <div style={{ textAlign: 'center', height: '100%' }}>
-                    <a
-                      style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href={photo12}
-                    >
-                      <img
-                        style={{
-                          height: '100%',
-                          width: '100%',
-                          objectFit: 'contain',
-                        }}
-                        src={photo12}
-                      />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div
-            className={photoBox.root}
-            style={{
-              height: '158px',
-              width: '182px',
-              margin: '0px',
-            }}
-          >
-            <div
-              style={{
-                background: 'transparent',
-                margin: 'auto',
-                height: '140px',
-                width: '162px',
-              }}
-            >
-              <div style={{ height: '100%' }}>
-                <div style={{ height: '100%' }}>
-                  <div style={{ textAlign: 'center', height: '100%' }}>
-                    <a
-                      style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href={photo13}
-                    >
-                      <img
-                        style={{
-                          height: '100%',
-                          width: '100%',
-                          objectFit: 'contain',
-                        }}
-                        src={photo13}
-                      />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div
-            className={photoBox.root}
-            style={{
-              height: '158px',
-              width: '182px',
-              margin: '0px',
-            }}
-          >
-            <div
-              style={{
-                background: 'transparent',
-                margin: 'auto',
-                height: '140px',
-                width: '162px',
-              }}
-            >
-              <div style={{ height: '100%' }}>
-                <div style={{ height: '100%' }}>
-                  <div style={{ textAlign: 'center', height: '100%' }}>
-                    <a
-                      style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href={photo14}
-                    >
-                      <img
-                        style={{
-                          height: '100%',
-                          width: '100%',
-                          objectFit: 'contain',
-                        }}
-                        src={photo14}
-                      />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div
-            className={photoBox.root}
-            style={{
-              height: '158px',
-              width: '182px',
-              margin: '0px',
-            }}
-          >
-            <div
-              style={{
-                background: 'transparent',
-                margin: 'auto',
-                height: '140px',
-                width: '162px',
-              }}
-            >
-              <div style={{ height: '100%' }}>
-                <div style={{ height: '100%' }}>
-                  <div style={{ textAlign: 'center', height: '100%' }}>
-                    <a
-                      style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href={photo15}
-                    >
-                      <img
-                        style={{
-                          height: '100%',
-                          width: '100%',
-                          objectFit: 'contain',
-                        }}
-                        src={photo15}
-                      />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <NewsPhotos
+          title="Похід в Музей військових конфліктів"
+          photos={PHOTOS}
+        />
         <div style={{ clear: 'both' }}> </div>
         <div style={{ height: '25px' }} />
       </div>

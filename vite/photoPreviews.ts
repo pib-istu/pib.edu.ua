@@ -6,23 +6,29 @@ import type { Plugin } from 'vite'
 /** In pixels, by the query of the import */
 const SIZES = {
   /** Photo of an album */
-  preview: { width: 162, height: 140 },
+  preview: { width: 162, height: 140, fit: 'cover' },
   /** Cover of an album and photo on the home page */
-  'square-preview': { width: 121, height: 121 },
-}
+  'square-preview': { width: 121, height: 121, fit: 'cover' },
+  /** Photo or scan that loses its meaning when cropped. Fits into this size and keeps its proportions */
+  'whole-preview': { width: 162, height: 213, fit: 'inside' },
+} as const
 
-const IMPORT_REGEX = /^(?<file>[^?]+)\?(?<size>preview|square-preview)$/
+const IMPORT_REGEX =
+  /^(?<file>[^?]+)\?(?<size>preview|square-preview|whole-preview)$/
 
 interface Preview {
   readonly file: string
   readonly size: keyof typeof SIZES
 }
 
+const isSize = (size: string | undefined): size is Preview['size'] =>
+  size !== undefined && size in SIZES
+
 const createPreview = ({ file, size }: Preview) =>
   sharp(file)
     // Browsers apply the rotation stored in the original too
     .autoOrient()
-    .resize({ ...SIZES[size], fit: 'cover' })
+    .resize(SIZES[size])
     .jpeg({ quality: 80 })
     .toBuffer()
     .catch((error: unknown) => {
@@ -60,7 +66,7 @@ export const photoPreviews = (): Plugin => {
       async handler(id) {
         const { file, size } = IMPORT_REGEX.exec(id)?.groups ?? {}
 
-        if (!file || (size !== 'preview' && size !== 'square-preview')) return
+        if (!file || !isSize(size)) return
 
         const path = relative(root, file)
 

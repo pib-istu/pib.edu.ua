@@ -1,11 +1,12 @@
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Нафтогазова інженерія та технології"
-
 import { Course } from 'components/Course'
 import { PageHeader } from 'components/PageHeader'
 import { WithSidebar } from 'components/WithSidebar'
 import ReadyBanner from 'components/ReadyBanner'
 import ReadyBanner2 from 'components/ReadyBanner2'
 import illustration from '../../assets/courses/petroleum-engineering-and-technology.jpg?url'
+
+export const title =
+  'ПІБ МНТУ - Полтавський інститут Бізнесу - Нафтогазова інженерія та технології'
 
 export default () => {
   return (

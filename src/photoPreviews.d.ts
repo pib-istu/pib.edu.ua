@@ -5,6 +5,11 @@ declare module '*?preview' {
   export default url
 }
 
+declare module '*?whole-preview' {
+  const url: string
+  export default url
+}
+
 declare module '*?square-preview' {
   const url: string
   export default url

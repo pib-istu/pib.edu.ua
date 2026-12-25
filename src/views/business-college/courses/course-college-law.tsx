@@ -1,9 +1,10 @@
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Право"
-
 import { Course } from 'components/Course'
 import { PageHeader } from 'components/PageHeader'
 import { WithSidebar } from 'components/WithSidebar'
 import illustration from '../../assets/courses/law.jpg?url'
+
+export const title =
+  'ПІБ МНТУ - Полтавський інститут Бізнесу - Бізнес-коледж - Право'
 
 export default () => (
   <WithSidebar shouldShowSidebar={true}>

@@ -27,85 +27,85 @@ interface FileTypeInfo {
 const EXT_MAP: Record<string, FileTypeInfo> = {
   exe: {
     iconSrc: applicationIcon,
-    alt: 'An executable file',
+    alt: 'Програма',
   },
   c: {
     iconSrc: pageWhiteCIcon,
-    alt: 'A C file',
+    alt: 'Файл C',
   },
   cpp: {
     iconSrc: pageWhiteCplusplusIcon,
-    alt: 'A C plus plus file',
+    alt: 'Файл C++',
   },
   cs: {
     iconSrc: pageWhiteCsharpIcon,
-    alt: 'A C sharp file',
+    alt: 'Файл C#',
   },
   'wmv,mp4,mov,divx,avi,flv,mkv': {
     iconSrc: filmIcon,
-    alt: 'A video file',
+    alt: 'Відео',
   },
   'htm,html': {
     iconSrc: htmlIcon,
-    alt: 'An html file',
+    alt: 'Файл HTML',
   },
   'bmp,jpg,jpeg,png,gif,tif': {
     iconSrc: pictureIcon,
-    alt: 'An image file',
+    alt: 'Зображення',
   },
   'mp3,wma': {
     iconSrc: musicIcon,
-    alt: 'A music file',
+    alt: 'Аудіо',
   },
   'java,py': {
     iconSrc: pageWhiteCodeIcon,
-    alt: 'A code file',
+    alt: 'Файл із кодом',
   },
   'pdf,ps': {
     iconSrc: pageWhiteAcrobatIcon,
-    alt: 'An Adobe Acrobat file',
+    alt: 'Документ PDF',
   },
   zip: {
     iconSrc: pageWhiteCompressedIcon,
-    alt: 'A compressed ZIP file',
+    alt: 'Архів ZIP',
   },
   swf: {
     iconSrc: pageWhiteFlashIcon,
-    alt: 'A flash SWF file',
+    alt: 'Файл Flash',
   },
   'xls,xlsx': {
     iconSrc: pageWhiteExcelIcon,
-    alt: 'A Microsoft Excel file',
+    alt: 'Таблиця Excel',
   },
   php: {
     iconSrc: pageWhitePhpIcon,
-    alt: 'A PHP file',
+    alt: 'Файл PHP',
   },
   'ppt,pptx': {
     iconSrc: pageWhitePowerpointIcon,
-    alt: 'A Microsoft Powerpoint file',
+    alt: 'Презентація PowerPoint',
   },
   txt: {
     iconSrc: pageWhiteTextIcon,
-    alt: 'A Text file',
+    alt: 'Текстовий файл',
   },
   sln: {
     iconSrc: pageWhiteVisualstudioIcon,
-    alt: 'A Visual Studio Solution file',
+    alt: 'Проєкт Visual Studio',
   },
   'doc,docx': {
     iconSrc: pageWhiteWordIcon,
-    alt: 'A Microsoft Word file',
+    alt: 'Документ Word',
   },
   'tar.gz,tgz,tbz,tb2,tar.bz2,taz,tar.Z,tlz,tar.lz,txz,tar.xz,7z,rar': {
     iconSrc: pageWhiteZipIcon,
-    alt: 'A Compressed file',
+    alt: 'Архів',
   },
 }
 
 const UNKNOWN: FileTypeInfo = {
   iconSrc: pageWhiteIcon,
-  alt: 'A file of unknown type',
+  alt: 'Файл невідомого типу',
 }
 
 export const findFileInfo = (ext: string): FileTypeInfo => {

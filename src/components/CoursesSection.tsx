@@ -12,7 +12,7 @@ export const CoursesSection: FC<PropsWithChildren<Props>> = ({
   children,
 }) => (
   <div id="courses" className={styles.root}>
-    <h1 className={styles.title}>{title}</h1>
+    <h2 className={styles.title}>{title}</h2>
     <div className={styles.content}>{children}</div>
   </div>
 )

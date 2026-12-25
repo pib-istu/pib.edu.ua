@@ -1,5 +1,8 @@
 import { WithSidebar } from 'components/WithSidebar'
 
+export const title =
+  'ПІБ МНТУ - Полтавський інститут Бізнесу - Нічого не знайдено'
+
 export default () => (
   <WithSidebar shouldShowSidebar={false}>
     <h1 style={{ textAlign: 'center' }}>

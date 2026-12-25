@@ -1,7 +1,9 @@
 import { HighlightLink } from 'components/HighlightLink'
 import { PageHeader } from 'components/PageHeader'
 import { WithSidebar } from 'components/WithSidebar'
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Подати заявку на вступ"
+
+export const title =
+  'ПІБ МНТУ - Полтавський інститут Бізнесу - Подати заявку на вступ'
 
 export default () => {
   return (

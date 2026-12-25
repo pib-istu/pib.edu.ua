@@ -2,7 +2,8 @@ import { PageHeader } from 'components/PageHeader'
 import { WithSidebar } from 'components/WithSidebar'
 import rectorPhoto from './assets/contact/rector.jpg?url'
 import styles from './contact.module.scss'
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Контакти"
+
+export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Контакти'
 
 export default () => {
   return (
@@ -35,7 +36,6 @@ export default () => {
           <div className={styles.faxNumber}>
             <span className={styles.cityCode}>(0532)</span> 50-81-79
           </div>
-          <style>{'.drop-element { display: none; }'}</style>
           <div className={styles.email}>
             <span className={styles.emailBox}>
               <a href="mailto:info@pib.edu.ua" className={styles.emailLink}>
@@ -116,7 +116,7 @@ export default () => {
             >
               <tbody>
                 <tr className={styles.row}>
-                  <td className={styles.label}>Понеділок‑Четверг:</td>
+                  <td className={styles.label}>Понеділок‑Четвер:</td>
                   <td className={`${styles.value} center bold`}>
                     8:30 <span className={styles.dim}>–</span> 17:30
                   </td>
@@ -141,8 +141,9 @@ export default () => {
             </p>
           </li>
           <li className={`${styles.item} ${styles.requisites}`}>
-            <a id="req" />
-            <h2 className={styles.title}>Реквізити</h2>
+            <h2 id="req" className={styles.title}>
+              Реквізити
+            </h2>
             <table
               width={388}
               className={styles.table}
@@ -311,7 +312,7 @@ export default () => {
           </li>
           <li className={`${styles.item} ${styles.payment}`}>
             <h2 className={styles.title}>
-              Прийом платежів (для студентів колледжу)
+              Прийом платежів (для студентів коледжу)
             </h2>
             <p>
               Ви можете здійснити платіж за навчання в будь-якому філіалі банку{' '}

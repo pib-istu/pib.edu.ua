@@ -1,14 +1,33 @@
-// $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Вибори Голови студентської ради міста Полтави"
-
-import photoBox from 'components/gallery/photoBox.module.scss'
 import { ArticleHeader } from 'components/ArticleHeader'
+import { NewsPhotos } from 'components/gallery/NewsPhotos'
 import { WithSidebar } from 'components/WithSidebar'
 import photo201912055538616189244330196 from './assets/104-news-2020-07-22/201912055538616189244330196.jpg?url'
+import preview201912055538616189244330196 from './assets/104-news-2020-07-22/201912055538616189244330196.jpg?whole-preview'
 import photo0150 from './assets/104-news-2020-07-22/DSC_0150.JPG?url'
+import preview0150 from './assets/104-news-2020-07-22/DSC_0150.JPG?whole-preview'
 import photo0161 from './assets/104-news-2020-07-22/DSC_0161.JPG?url'
+import preview0161 from './assets/104-news-2020-07-22/DSC_0161.JPG?whole-preview'
 import photo0164 from './assets/104-news-2020-07-22/DSC_0164.JPG?url'
+import preview0164 from './assets/104-news-2020-07-22/DSC_0164.JPG?whole-preview'
 import photo0636 from './assets/104-news-2020-07-22/DSC_0636.JPG?url'
+import preview0636 from './assets/104-news-2020-07-22/DSC_0636.JPG?whole-preview'
 import photo2725 from './assets/104-news-2020-07-22/IMG_2725.JPG?url'
+import preview2725 from './assets/104-news-2020-07-22/IMG_2725.JPG?whole-preview'
+
+export const title =
+  'ПІБ МНТУ - Полтавський інститут Бізнесу - Вибори Голови студентської ради міста Полтави'
+
+const PHOTOS = [
+  {
+    original: photo201912055538616189244330196,
+    preview: preview201912055538616189244330196,
+  },
+  { original: photo0150, preview: preview0150 },
+  { original: photo0161, preview: preview0161 },
+  { original: photo0164, preview: preview0164 },
+  { original: photo0636, preview: preview0636 },
+  { original: photo2725, preview: preview2725 },
+]
 
 export default () => {
   return (
@@ -18,6 +37,7 @@ export default () => {
           date="19.07.2020"
           title="Вибори Голови студентської ради міста Полтави"
           href="/home/news/104-news-2020-07-22"
+          level={1}
         />
         <p>
           4 грудня 2019 року 15 студентів з нашого навчального закладу були
@@ -25,230 +45,10 @@ export default () => {
           віддати свій голос за кандидата, який на їх думку найвідповідальніший
           і зможе гідно представляти їх інтереси на зазначеній посаді.
         </p>
-        <div style={{ display: 'flex', flexWrap: 'wrap' }}>
-          <div
-            className={photoBox.root}
-            style={{
-              height: '158px',
-              width: '182px',
-              margin: '0px',
-            }}
-          >
-            <div
-              style={{
-                background: 'transparent',
-                margin: 'auto',
-                height: '140px',
-                width: '162px',
-              }}
-            >
-              <div style={{ height: '100%' }}>
-                <div style={{ height: '100%' }}>
-                  <div style={{ textAlign: 'center', height: '100%' }}>
-                    <a
-                      style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href={photo201912055538616189244330196}
-                    >
-                      <img
-                        style={{
-                          height: '100%',
-                          width: '100%',
-                          objectFit: 'contain',
-                        }}
-                        src={photo201912055538616189244330196}
-                      />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div
-            className={photoBox.root}
-            style={{
-              height: '158px',
-              width: '182px',
-              margin: '0px',
-            }}
-          >
-            <div
-              style={{
-                background: 'transparent',
-                margin: 'auto',
-                height: '140px',
-                width: '162px',
-              }}
-            >
-              <div style={{ height: '100%' }}>
-                <div style={{ height: '100%' }}>
-                  <div style={{ textAlign: 'center', height: '100%' }}>
-                    <a
-                      style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href={photo0150}
-                    >
-                      <img
-                        style={{
-                          height: '100%',
-                          width: '100%',
-                          objectFit: 'contain',
-                        }}
-                        src={photo0150}
-                      />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div
-            className={photoBox.root}
-            style={{
-              height: '158px',
-              width: '182px',
-              margin: '0px',
-            }}
-          >
-            <div
-              style={{
-                background: 'transparent',
-                margin: 'auto',
-                height: '140px',
-                width: '162px',
-              }}
-            >
-              <div style={{ height: '100%' }}>
-                <div style={{ height: '100%' }}>
-                  <div style={{ textAlign: 'center', height: '100%' }}>
-                    <a
-                      style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href={photo0161}
-                    >
-                      <img
-                        style={{
-                          height: '100%',
-                          width: '100%',
-                          objectFit: 'contain',
-                        }}
-                        src={photo0161}
-                      />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div
-            className={photoBox.root}
-            style={{
-              height: '158px',
-              width: '182px',
-              margin: '0px',
-            }}
-          >
-            <div
-              style={{
-                background: 'transparent',
-                margin: 'auto',
-                height: '140px',
-                width: '162px',
-              }}
-            >
-              <div style={{ height: '100%' }}>
-                <div style={{ height: '100%' }}>
-                  <div style={{ textAlign: 'center', height: '100%' }}>
-                    <a
-                      style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href={photo0164}
-                    >
-                      <img
-                        style={{
-                          height: '100%',
-                          width: '100%',
-                          objectFit: 'contain',
-                        }}
-                        src={photo0164}
-                      />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div
-            className={photoBox.root}
-            style={{
-              height: '158px',
-              width: '182px',
-              margin: '0px',
-            }}
-          >
-            <div
-              style={{
-                background: 'transparent',
-                margin: 'auto',
-                height: '140px',
-                width: '162px',
-              }}
-            >
-              <div style={{ height: '100%' }}>
-                <div style={{ height: '100%' }}>
-                  <div style={{ textAlign: 'center', height: '100%' }}>
-                    <a
-                      style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href={photo0636}
-                    >
-                      <img
-                        style={{
-                          height: '100%',
-                          width: '100%',
-                          objectFit: 'contain',
-                        }}
-                        src={photo0636}
-                      />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div
-            className={photoBox.root}
-            style={{
-              height: '158px',
-              width: '182px',
-              margin: '0px',
-            }}
-          >
-            <div
-              style={{
-                background: 'transparent',
-                margin: 'auto',
-                height: '140px',
-                width: '162px',
-              }}
-            >
-              <div style={{ height: '100%' }}>
-                <div style={{ height: '100%' }}>
-                  <div style={{ textAlign: 'center', height: '100%' }}>
-                    <a
-                      style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href={photo2725}
-                    >
-                      <img
-                        style={{
-                          height: '100%',
-                          width: '100%',
-                          objectFit: 'contain',
-                        }}
-                        src={photo2725}
-                      />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <NewsPhotos
+          title="Вибори Голови студентської ради міста Полтави"
+          photos={PHOTOS}
+        />
         <div style={{ clear: 'both' }}> </div>
         <div style={{ height: '25px' }} />
       </div>
