@@ -156,6 +156,7 @@ export const Footer: FC = () => {
               className={styles.contactLink}
               target="_blank"
               href='https://next.privat24.ua/payments/form/{"token":"b1141b64-69ca-413c-8d76-1c5f9593f8d2"}'
+              aria-label="Оплатити через Приват24"
             >
               <img
                 className={`${styles.contactImage} ${styles.payment}`}
