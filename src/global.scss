@@ -148,17 +148,6 @@
     }
   }
 
-  // A single word can be wider than a phone at large text sizes
-  h2,
-  p,
-  li {
-    overflow-wrap: break-word;
-
-    @include sizes.desktop {
-      overflow-wrap: normal;
-    }
-  }
-
   h2 {
     margin: 0.83em 0;
     font-size: 1.25rem;
