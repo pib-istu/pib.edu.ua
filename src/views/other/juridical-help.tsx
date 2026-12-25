@@ -10,39 +10,35 @@ export default () => {
   return (
     <PageContent hasSidebar={true}>
       <PageHeading>Юридична клініка </PageHeading>
-      <div>
-        <div>
-          <div className={styles.icon} />
-          <p className={styles.intro}>
-            У 2009 році на базі Полтавського інституту бізнесу відкрилась
-            юридична клініка <span className="bold">«ВАШЕ ПРАВО»</span>, в
-            рамках якої студенти старших курсів під керівництвом викладацького
-            складу надають безкоштовну правову допомогу населенню міста Полтави
-            та області.
-          </p>
+      <div className={styles.content}>
+        <p className={styles.intro}>
+          У 2009 році на базі Полтавського інституту бізнесу відкрилась юридична
+          клініка <span className="bold">«ВАШЕ ПРАВО»</span>, в рамках якої
+          студенти старших курсів під керівництвом викладацького складу надають
+          безкоштовну правову допомогу населенню міста Полтави та області.
+        </p>
+        <div className={styles.columns}>
+          <div className={styles.note}>
+            <p className={styles.noteText}>
+              Надання консультацій для громадян в юридичній клініці «ВАШЕ ПРАВО»
+              здійснюється
+            </p>
+            <p className={`${styles.noteText} ${styles.isMain}`}>безкоштовно</p>
+            <p className={styles.noteText}>студентами старшого курсу</p>
+          </div>
+          <div className={styles.info}>
+            <h2 className={styles.infoTitle}>графік роботи:</h2>
+            <p className="center">
+              понеділок-середа з 13:00 до 15:00
+              <br />
+              (упродовж навчального року)
+            </p>
+            <h2 className={styles.infoTitle}>адреса клініки:</h2>
+            <p className="center">
+              м. Полтава, вул. Сінна, 7<br /> кабінет 102 (І поверх)
+            </p>
+          </div>
         </div>
-        <div className={styles.clear} />
-        <div className={styles.note}>
-          <p className={styles.noteText}>
-            Надання консультацій для громадян в юридичній клініці «ВАШЕ ПРАВО»
-            здійснюється
-          </p>
-          <p className={`${styles.noteText} ${styles.isMain}`}>безкоштовно</p>
-          <p className={styles.noteText}>студентами старшого курсу</p>
-        </div>
-        <div className={styles.info}>
-          <h2 className={styles.infoTitle}>графік роботи:</h2>
-          <p className="center">
-            понеділок-середа з 13:00 до 15:00
-            <br />
-            (упродовж навчального року)
-          </p>
-          <h2 className={styles.infoTitle}>адреса клініки:</h2>
-          <p className="center">
-            м. Полтава, вул. Сінна, 7<br /> кабінет 102 (І поверх)
-          </p>
-        </div>
-        <div className={styles.clear} />
         <SectionHeading>Метою діяльності юридичної клініки є:</SectionHeading>
         <ul className="list-dots">
           <li>
@@ -87,7 +83,6 @@ export default () => {
             виступи на правові теми, участь у круглих столах.
           </li>
         </ul>
-        <div className={styles.end} />
       </div>
     </PageContent>
   )

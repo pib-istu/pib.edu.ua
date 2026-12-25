@@ -40,6 +40,11 @@
   text-decoration: none;
 }
 
+.institute {
+  // Keeps what follows below the portrait
+  display: flow-root;
+}
+
 .portrait {
   @include frame;
 

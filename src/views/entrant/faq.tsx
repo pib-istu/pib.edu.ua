@@ -27,12 +27,11 @@ export default () => {
   return (
     <PageContent hasSidebar={true}>
       <PageHeading>Часто запитують </PageHeading>
-      <div>
-        <div className={styles.icon} />
-        <p className={styles.intro}>
+      <div className={styles.intro}>
+        <p className={styles.introText}>
           На даній сторінці Ви знайдете відповіді на часто запитувані питання.
         </p>
-        <p className={styles.intro}>
+        <p className={styles.introText}>
           Якщо Ви не знайдете відповіді на питання, яке Вас цікавить - просто{' '}
           <a href="/contact" className="gold">
             зв'яжіться з нами
@@ -180,7 +179,6 @@ export default () => {
           </a>
         </p>
       </Question>
-      <div className={styles.end} />
     </PageContent>
   )
 }

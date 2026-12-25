@@ -72,52 +72,54 @@ export default () => {
           </a>
         </p>
       </div>
-      <div className={styles.portrait}>
-        <a
-          href={lozaPhoto}
-          aria-label="Голова Факультету військової підготовки, полковник Лоза Олександр Михайлович"
-          target="_blank"
-        >
-          <img
-            src={lozaPhoto}
-            alt="Голова Факультету військової підготовки, полковник Лоза Олександр Михайлович"
-            width="250px"
-            height={187}
-          />
-        </a>
-        <span className={styles.caption}>
-          Голова Факультету військової підготовки
+      <div className={styles.institute}>
+        <div className={styles.portrait}>
+          <a
+            href={lozaPhoto}
+            aria-label="Голова Факультету військової підготовки, полковник Лоза Олександр Михайлович"
+            target="_blank"
+          >
+            <img
+              src={lozaPhoto}
+              alt="Голова Факультету військової підготовки, полковник Лоза Олександр Михайлович"
+              width="250px"
+              height={187}
+            />
+          </a>
+          <span className={styles.caption}>
+            Голова Факультету військової підготовки
+            <br />
+            полковник <strong>Лоза Олександр Михайлович</strong>
+            <span className={styles.caption} />
+          </span>
+        </div>
+        <p>
+          ВІТІ НТУУ "КПІ" є структурним підрозділом Національного технічного
+          університету України "КПІ" та здійснює набір на підготовку офіцерських
+          кадрів за освітньо-кваліфікаційним рівнем{' '}
+          <span className="bold">"бакалавр"</span>,{' '}
+          <span className="bold">"спеціаліст"</span> та{' '}
+          <span className="bold">"магістр"</span>.
+        </p>
+        <p>
+          <span className="bold">Факультет очолює:</span> полковник Лоза
+          Олександр Михайлович
           <br />
-          полковник <strong>Лоза Олександр Михайлович</strong>
-          <span className={styles.caption} />
-        </span>
+          <span className="bold">Адреса:</span> вул. Московська, 45/1 (кафедри
+          41, 42, 43), вул. Верхньоключова, 4 (кафедра 44, 45, 46,47, 48)
+          <br />
+          <span className="bold">Телефон:</span> 406-83-31 (черговий факультету)
+          <br />
+          <span className="bold">Офіційний сайт:</span>{' '}
+          <a
+            href="http://fvp.kpi.ua/"
+            target="_blank"
+            className={`external gold ${styles.link}`}
+          >
+            www.fvp.kpi.ua
+          </a>
+        </p>
       </div>
-      <p>
-        ВІТІ НТУУ "КПІ" є структурним підрозділом Національного технічного
-        університету України "КПІ" та здійснює набір на підготовку офіцерських
-        кадрів за освітньо-кваліфікаційним рівнем{' '}
-        <span className="bold">"бакалавр"</span>,{' '}
-        <span className="bold">"спеціаліст"</span> та{' '}
-        <span className="bold">"магістр"</span>.
-      </p>
-      <p>
-        <span className="bold">Факультет очолює:</span> полковник Лоза Олександр
-        Михайлович
-        <br />
-        <span className="bold">Адреса:</span> вул. Московська, 45/1 (кафедри 41,
-        42, 43), вул. Верхньоключова, 4 (кафедра 44, 45, 46,47, 48)
-        <br />
-        <span className="bold">Телефон:</span> 406-83-31 (черговий факультету)
-        <br />
-        <span className="bold">Офіційний сайт:</span>{' '}
-        <a
-          href="http://fvp.kpi.ua/"
-          target="_blank"
-          className={`external gold ${styles.link}`}
-        >
-          www.fvp.kpi.ua
-        </a>
-      </p>
 
       <ApplyBanner />
     </PageContent>

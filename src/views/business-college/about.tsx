@@ -12,55 +12,56 @@ export default () => {
     <PageContent hasSidebar={false}>
       <PageHeading>Полтавський бізнес-коледж </PageHeading>
       <div className={styles.content}>
-        <div>
-          <div className={styles.icon} />
-          <p className={`${styles.intro} ${styles.start}`}>
+        <div className={styles.intro}>
+          <p className={styles.start}>
             Полтавський бізнес-коледж Міжнародного науково-технічного
             університету імені академіка Юрія Бугая
           </p>
-          <p className={`${styles.intro} ${styles.invitation}`}>
+          <p className={styles.invitation}>
             запрошує на навчання випускників 9-х, 11-х класів
           </p>
-          <p className={`${styles.intro} ${styles.level}`}>
+          <p className={styles.level}>
             <span className={styles.label}>
               Освітньо-кваліфікаційний рівень:
             </span>{' '}
             молодший спеціаліст.
           </p>
-          <p className={styles.intro}>
+          <p>
             <span className={styles.label}>Форма навчання:</span> денна.
           </p>
         </div>
         <div id="benefits" className={styles.benefits}>
           <h2 className={styles.benefitsTitle}>Наші переваги:</h2>
-          <ul className={`list-dots ${styles.benefitList}`}>
-            <li>
-              <span className="bold">престижний диплом</span>
-              <br />
-              диплом столичного університету на доступних фінансових умовах
-            </li>
-            <li>
-              <span className="bold">зручна форма оплати за навчання</span>
-              <br />
-              плата вноситься щомісячно, договір укладається на весь період
-              навчання
-            </li>
-          </ul>
-          <div className={styles.note}>
-            <p className={styles.noteText}>випускники коледжу зараховуються</p>
-            <p className={`${styles.noteText} ${styles.isMain}`}>
-              без вступних іспитів
-            </p>
-            <p className={styles.noteText}>
-              на ІІ курс Міжнародного науково-технічного університету імені
-              академіка Юрія Бугая
-            </p>
+          <div className={styles.columns}>
+            <ul className="list-dots">
+              <li>
+                <span className="bold">престижний диплом</span>
+                <br />
+                диплом столичного університету на доступних фінансових умовах
+              </li>
+              <li>
+                <span className="bold">зручна форма оплати за навчання</span>
+                <br />
+                плата вноситься щомісячно, договір укладається на весь період
+                навчання
+              </li>
+            </ul>
+            <div className={styles.note}>
+              <p className={styles.noteText}>
+                випускники коледжу зараховуються
+              </p>
+              <p className={`${styles.noteText} ${styles.isMain}`}>
+                без вступних іспитів
+              </p>
+              <p className={styles.noteText}>
+                на ІІ курс Міжнародного науково-технічного університету імені
+                академіка Юрія Бугая
+              </p>
+            </div>
           </div>
         </div>
       </div>
-      <div className={styles.end} />
       <CoursesSection title="Спеціальності коледжу:">
-        <div className={styles.end} />
         <CourseList>
           <CourseLink
             href="/business-college/courses/course-college-law"
@@ -140,7 +141,6 @@ export default () => {
           </CourseLink>
         </CourseList>
       </CoursesSection>
-      <div className={styles.end} />
       <ApplyBanner isFullSize />
     </PageContent>
   )

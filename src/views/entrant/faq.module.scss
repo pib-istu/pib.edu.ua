@@ -1,28 +1,31 @@
-.icon {
-  float: left;
-  width: 66px;
-  height: 65px;
-  margin-top: 4px;
-  background: url('./assets/faq/question.jpg') no-repeat;
-}
-
 .intro {
   // To the right of the icon
-  padding: 0 0 10px 80px;
+  padding-left: 80px;
+  background: url('./assets/faq/question.jpg') 0 4px no-repeat;
+}
+
+.introText {
+  padding-bottom: 10px;
   font-size: 14px;
 }
 
 .question {
-  padding-top: 27px;
-  clear: both;
-  overflow: auto;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  grid-template-columns: 56px minmax(0, 1fr);
+  column-gap: 25px;
+
+  // Keeps short answers apart
+  min-height: 140px;
+  padding: 27px 14px 0 0;
+
+  &:last-child {
+    padding-bottom: 57px;
+  }
 }
 
 .number {
-  float: left;
-  width: 56px;
-  height: 140px;
-  padding-right: 5px;
+  grid-row: span 2;
   font-size: 50px;
   font-weight: 700;
   color: #fbd291;
@@ -30,9 +33,7 @@
 }
 
 .title {
-  float: left;
-  width: 555px;
-  padding: 7px 0 10px 20px;
+  padding: 7px 0 10px;
   margin: 0;
   font-size: 17px;
   line-height: 26px;
@@ -40,12 +41,5 @@
 }
 
 .answer {
-  float: left;
-  width: 555px;
-  padding-left: 20px;
   font-style: italic;
-}
-
-.end {
-  height: 57px;
 }

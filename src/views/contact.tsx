@@ -10,64 +10,68 @@ export default () => {
     <PageContent hasSidebar={false}>
       <PageHeading>Контакти </PageHeading>
       <div className={styles.content}>
-        <div id="contacts-top" className={styles.main}>
-          <div className={`${styles.mainTitle} ${styles.address}`}>Адреса:</div>
-          <div className={styles.addressText}>
-            <a
-              href="https://maps.google.com/maps?f=q&source=embed&hl=en&geocode=&q=%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D0%B0+%D1%81%D0%B5%D0%BD%D0%BD%D0%BD%D0%B0%D1%8F+7&aq=&sll=49.588267,34.551417&sspn=0.183173,0.308647&t=m&ie=UTF8&view=map&cid=16253679154153765982&hq=%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D0%B0+%D1%81%D0%B5%D0%BD%D0%BD%D0%BD%D0%B0%D1%8F+7&hnear=&ll=49.588236,34.539428&spn=0.009487,0.017939&z=15&iwloc=A"
-              target="_blank"
-              title="показати на мапі"
-              className={styles.addressLink}
-            >
-              36039, м. Полтава, вул. Сінна, 7
-            </a>
-          </div>
-          <div className={`${styles.mainTitle} ${styles.phone}`}>Телефон:</div>
-          <div className={styles.phones}>
-            <div>
-              <span className={styles.cityCode}>+38 050</span> 15-57-774
-              <br />
-              <span className={styles.cityCode}>+38 (0532)</span> 50-81-78
-              <br />
-              <span className={styles.cityCode}>+38 (0532)</span> 50-81-05
+        <div className={styles.top}>
+          <div id="contacts-top">
+            <div className={`${styles.mainTitle} ${styles.address}`}>
+              Адреса:
             </div>
-          </div>
-          <div className={`${styles.mainTitle} ${styles.fax}`}>Факс:</div>
-          <div className={styles.faxNumber}>
-            <span className={styles.cityCode}>(0532)</span> 50-81-79
-          </div>
-          <div className={styles.email}>
-            <span className={styles.emailBox}>
-              <a href="mailto:info@pib.edu.ua" className={styles.emailLink}>
-                info@pib.edu.ua
-              </a>
-            </span>
-          </div>
-        </div>
-        <div className={styles.mapWrapper}>
-          <div className={styles.map}>
-            <iframe
-              title="ПІБ МНТУ на мапі"
-              className={styles.mapFrame}
-              width={419}
-              height={341}
-              src="https://maps.google.com/maps?f=q&source=s_q&hl=en&geocode=&q=%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D0%B0+%D1%81%D0%B5%D0%BD%D0%BD%D0%BD%D0%B0%D1%8F+7&aq=&sll=49.588267,34.551417&sspn=0.183173,0.308647&t=m&ie=UTF8&view=map&cid=16253679154153765982&hq=%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D0%B0+%D1%81%D0%B5%D0%BD%D0%BD%D0%BD%D0%B0%D1%8F+7&hnear=&ll=49.588236,34.539428&spn=0.009487,0.017939&z=15&iwloc=A&output=embed"
-            />
-            <span className={styles.mapLink}>
+            <div className={styles.addressText}>
               <a
                 href="https://maps.google.com/maps?f=q&source=embed&hl=en&geocode=&q=%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D0%B0+%D1%81%D0%B5%D0%BD%D0%BD%D0%BD%D0%B0%D1%8F+7&aq=&sll=49.588267,34.551417&sspn=0.183173,0.308647&t=m&ie=UTF8&view=map&cid=16253679154153765982&hq=%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D0%B0+%D1%81%D0%B5%D0%BD%D0%BD%D0%BD%D0%B0%D1%8F+7&hnear=&ll=49.588236,34.539428&spn=0.009487,0.017939&z=15&iwloc=A"
-                className="external gold italic"
+                target="_blank"
+                title="показати на мапі"
+                className={styles.addressLink}
               >
-                показати на мапі
+                36039, м. Полтава, вул. Сінна, 7
               </a>
-            </span>
+            </div>
+            <div className={`${styles.mainTitle} ${styles.phone}`}>
+              Телефон:
+            </div>
+            <div className={styles.phones}>
+              <div>
+                <span className={styles.cityCode}>+38 050</span> 15-57-774
+                <br />
+                <span className={styles.cityCode}>+38 (0532)</span> 50-81-78
+                <br />
+                <span className={styles.cityCode}>+38 (0532)</span> 50-81-05
+              </div>
+            </div>
+            <div className={`${styles.mainTitle} ${styles.fax}`}>Факс:</div>
+            <div className={styles.faxNumber}>
+              <span className={styles.cityCode}>(0532)</span> 50-81-79
+            </div>
+            <div className={styles.email}>
+              <span className={styles.emailBox}>
+                <a href="mailto:info@pib.edu.ua" className={styles.emailLink}>
+                  info@pib.edu.ua
+                </a>
+              </span>
+            </div>
+          </div>
+          <div>
+            <div className={styles.map}>
+              <iframe
+                title="ПІБ МНТУ на мапі"
+                className={styles.mapFrame}
+                height={341}
+                src="https://maps.google.com/maps?f=q&source=s_q&hl=en&geocode=&q=%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D0%B0+%D1%81%D0%B5%D0%BD%D0%BD%D0%BD%D0%B0%D1%8F+7&aq=&sll=49.588267,34.551417&sspn=0.183173,0.308647&t=m&ie=UTF8&view=map&cid=16253679154153765982&hq=%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D0%B0+%D1%81%D0%B5%D0%BD%D0%BD%D0%BD%D0%B0%D1%8F+7&hnear=&ll=49.588236,34.539428&spn=0.009487,0.017939&z=15&iwloc=A&output=embed"
+              />
+              <span className={styles.mapLink}>
+                <a
+                  href="https://maps.google.com/maps?f=q&source=embed&hl=en&geocode=&q=%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D0%B0+%D1%81%D0%B5%D0%BD%D0%BD%D0%BD%D0%B0%D1%8F+7&aq=&sll=49.588267,34.551417&sspn=0.183173,0.308647&t=m&ie=UTF8&view=map&cid=16253679154153765982&hq=%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D0%B0+%D1%81%D0%B5%D0%BD%D0%BD%D0%BD%D0%B0%D1%8F+7&hnear=&ll=49.588236,34.539428&spn=0.009487,0.017939&z=15&iwloc=A"
+                  className="external gold italic"
+                >
+                  показати на мапі
+                </a>
+              </span>
+            </div>
           </div>
         </div>
-        <div className={styles.clear} />
         <ul id="contacts-other" className={styles.other}>
-          <li className={`${styles.item} ${styles.departments}`}>
+          <li className={styles.departments}>
             <h2 className={styles.title}>Відділи ПІБ МНТУ</h2>
-            <table width={388} className={styles.table}>
+            <table className={styles.table}>
               <tbody>
                 <tr className={styles.row}>
                   <td className={styles.label}>Приймальня ректора:</td>
@@ -98,9 +102,9 @@ export default () => {
               </tbody>
             </table>
           </li>
-          <li className={`${styles.item} ${styles.hours}`}>
+          <li className={styles.hours}>
             <h2 className={styles.title}>Години праці</h2>
-            <table width={320} className={styles.table}>
+            <table className={styles.table}>
               <tbody>
                 <tr className={styles.row}>
                   <td className={styles.label}>Понеділок‑Четвер:</td>
@@ -127,11 +131,11 @@ export default () => {
               {' 12:00'} <span className={styles.dim}>–</span> 13:00
             </p>
           </li>
-          <li className={`${styles.item} ${styles.requisites}`}>
+          <li className={styles.requisites}>
             <h2 id="req" className={styles.title}>
               Реквізити
             </h2>
-            <table width={388} className={styles.table}>
+            <table className={styles.table}>
               <tbody>
                 <tr className={styles.row}>
                   <td className={styles.label}>Назва організації:</td>
@@ -159,7 +163,7 @@ export default () => {
               <span className="bold">50-81-04</span>
             </p>
           </li>
-          <li className={`${styles.item} ${styles.payment}`}>
+          <li className={styles.payment}>
             <h2 className={styles.title}>Ректор ПІБ МНТУ</h2>
             <p>
               Лавриненко Сергій Іванович
@@ -172,10 +176,7 @@ export default () => {
               style={{ maxWidth: '100%' }}
             />
           </li>
-          <li
-            className={`${styles.item} ${styles.payment}`}
-            style={{ paddingRight: '40px' }}
-          >
+          <li className={styles.payment}>
             <h2 className={styles.title}>
               Прийом платежів (для студентів інституту)
             </h2>
@@ -198,7 +199,7 @@ export default () => {
               </a>{' '}
               за наступними реквізитами:
             </p>
-            <table width={430} className={styles.table}>
+            <table className={styles.table}>
               <tbody>
                 <tr className={styles.row}>
                   <td className={styles.label}>Назва організації:</td>
@@ -237,7 +238,7 @@ export default () => {
               </a>
               :
             </p>
-            <table width={430} className={styles.table}>
+            <table className={styles.table}>
               <tbody>
                 <tr className={styles.row}>
                   <td className={styles.label}>Р/р:</td>
@@ -262,7 +263,7 @@ export default () => {
               </a>
               :
             </p>
-            <table width={430} className={styles.table}>
+            <table className={styles.table}>
               <tbody>
                 <tr className={styles.row}>
                   <td className={styles.label}>Р/р:</td>
@@ -277,7 +278,7 @@ export default () => {
               </tbody>
             </table>
           </li>
-          <li className={`${styles.item} ${styles.payment}`}>
+          <li className={styles.payment}>
             <h2 className={styles.title}>
               Прийом платежів (для студентів коледжу)
             </h2>
@@ -300,7 +301,7 @@ export default () => {
               </a>{' '}
               за наступними реквізитами:
             </p>
-            <table width={430} className={styles.table}>
+            <table className={styles.table}>
               <tbody>
                 <tr className={styles.row}>
                   <td className={styles.label}>Назва організації:</td>
@@ -339,7 +340,7 @@ export default () => {
               </a>
               :
             </p>
-            <table width={430} className={styles.table}>
+            <table className={styles.table}>
               <tbody>
                 <tr className={styles.row}>
                   <td className={styles.label}>Р/р:</td>
@@ -364,7 +365,7 @@ export default () => {
               </a>
               :
             </p>
-            <table width={430} className={styles.table}>
+            <table className={styles.table}>
               <tbody>
                 <tr className={styles.row}>
                   <td className={styles.label}>Р/р:</td>

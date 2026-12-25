@@ -1,5 +1,6 @@
 .root {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 12px;
   padding: 31px 54px 31px 42px;
@@ -14,7 +15,8 @@
 }
 
 .title {
-  flex-grow: 1;
+  // Room for the text and the arrow. Without it, the button goes below
+  flex: 1 0 303px;
   font-size: 24px;
   font-weight: 700;
   line-height: 32px;
