@@ -35,7 +35,7 @@ export const Opinion: FC<Props> = ({
       className={`${styles.root} ${className} ${isCompact ? styles.isCompact : ''}`}
     >
       <div className={styles.photo}>
-        <img src={photoSrc} title={fullName} alt={fullName} />
+        <img src={photoSrc} alt={fullName} />
       </div>
       <div className={styles.bubble}>
         <div className={styles.wrapper}>

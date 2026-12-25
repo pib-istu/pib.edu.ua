@@ -5,7 +5,7 @@ import { ApplyButton } from '../ApplyButton'
 import styles from './HomeActions.module.scss'
 
 export const HomeActions: FC = () => (
-  <div id="front_action" className={styles.root}>
+  <div className={styles.root}>
     <div className={styles.actionsWrapper}>
       <div className={styles.action}>
         <a className={styles.actionTitle} href="/pib#courses">
@@ -48,7 +48,7 @@ export const HomeActions: FC = () => (
         <p className={styles.actionText}>
           Зацікавились ПІБ МНТУ?
           <br />
-          Дякуємо за вибір нашого вузу!
+          Дякуємо за вибір нашого ЗВО!
           <br />
           Розпочніть свій процес вступу до ПІБ МНТУ прямо зараз, в режимі
           онлайн:

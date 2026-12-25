@@ -35,7 +35,7 @@ export const CollegeGraduatesSection: FC = () => {
             спеціаліста, для здобуття освітньо-кваліфікаційного рівня бакалавра
             за умови вступу на споріднений напрям підготовки:
           </p>
-          <table style={{ border: 0 }} cellSpacing={0} cellPadding={0}>
+          <table className={styles.table}>
             <tbody>
               <tr className={styles.header}>
                 <td className={styles.headerCell} colSpan={2}>
@@ -507,14 +507,14 @@ export const CollegeGraduatesSection: FC = () => {
               <tr>
                 <td className={styles.course}>
                   <span className={styles.code}>5.05090302</span> Технічне
-                  обслуговуванняі і ремонт апаратури зв'язку та оргтехніки
+                  обслуговування і ремонт апаратури зв'язку та оргтехніки
                 </td>
               </tr>
               <tr>
                 <td className={styles.course}>
                   <span className={styles.code}>5.05090303</span> Монтаж,
                   обслуговування і ремонт обладнання лінійних споруд
-                  електрозв'язку та абоненських проїв
+                  електрозв'язку та абонентських пристроїв
                 </td>
               </tr>
               <tr>
@@ -532,8 +532,8 @@ export const CollegeGraduatesSection: FC = () => {
               <tr>
                 <td className={styles.course}>
                   <span className={styles.code}>5.05090300</span> Монтаж,
-                  технічне обслуговування і ремонт обладнання радіозв’язку
-                  радіомовя та телебачення
+                  технічне обслуговування і ремонт обладнання радіозв’язку,
+                  радіомовлення та телебачення
                 </td>
               </tr>
               <tr>

@@ -68,7 +68,7 @@ export default () => {
             Особи які здобули базову загальну середню освіту і бажають вступити
             до Полтавського бізнес-коледжу{' '}<b>здають вступні випробування</b>:
           </AdmissionText>
-          <table style={{ border: 0 }} cellSpacing={0} cellPadding={0}>
+          <table className={styles.table}>
             <tbody>
               <tr className={styles.header}>
                 <td className={styles.course}>Спеціальність</td>
@@ -208,7 +208,7 @@ export default () => {
               здобуття освітньо-кваліфікаційного рівня молодшого спеціаліста за
               спорідненою спеціальністю:
             </p>
-            <table style={{ border: 0 }} cellSpacing={0} cellPadding={0}>
+            <table className={relatedCourses.table}>
               <tbody>
                 <tr className={relatedCourses.header}>
                   <td className={relatedCourses.headerCell} colSpan={2}>

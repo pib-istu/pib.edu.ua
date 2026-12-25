@@ -49,7 +49,7 @@ const Teaser: FC<TeaserProps> = ({
 }) => {
   return (
     <Slide>
-      <a target={target} href={url} title={heading}>
+      <a target={target} href={url} title={heading} aria-label={heading}>
         <img className={styles.picture} src={imageSrc} alt={heading} />
       </a>
       <a className={styles.description} target={target} href={url}>
@@ -77,7 +77,7 @@ const TEASERS = [
     imageSrc: admission2025StepsImage,
   },
   // Вступ без ЗНО
-  // <img src="images/hero/without-oir.jpg" border="0" alt="" />
+  // <img src="./assets/HomeTeaserSlider/without-oir.jpg" border="0" alt="" />
   // <p>Можливість вступу без ЗНО для випускників середніх загальноосвітніх навчальних закладів</p>
   {
     heading: 'Вступ без ЗНО',
@@ -97,20 +97,21 @@ const TEASERS = [
     children: (
       <p className={styles.text}>
         Запрошуємо на навчання випускників 9-х, 11-х класів до бізнес-коледжу із
-        зарахування на III курс ПІБ МНТУ після закінчення
+        зарахуванням на III курс ПІБ МНТУ після закінчення
       </p>
     ),
   },
 
+  // import securityManagementImage from './assets/HomeTeaserSlider/spec-management-sob.jpg?url'
   // {
   //   heading: "Менеджмент безпеки підприємницької діяльності",
   //   url: "/9-home/teaser/32-spec-management",
-  //   imageSrc: "/images/hero/spec-management-sob.jpg",
+  //   imageSrc: securityManagementImage,
   //   children: <p>Унікальна спеціалізація для тих, кто дбає про безпеку</p>,
   // },
 
   // Унікальна спеціалізація: юрист релігійної сфери
-  // <img src="images/hero/spec-rel.jpg" border="0" alt="" />
+  // <img src="./assets/HomeTeaserSlider/spec-rel.jpg" border="0" alt="" />
   // <p>Унікальна спеціалізація для випускників духовних навчальних закладів та осіб, які бажають отримати вищу освіту</p>
   {
     heading: 'Військова кафедра',

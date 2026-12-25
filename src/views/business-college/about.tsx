@@ -12,7 +12,7 @@ export default () => {
     <PageContent hasSidebar={false}>
       <PageHeading>Полтавський бізнес-коледж </PageHeading>
       <div className={styles.content}>
-        <div id="intro">
+        <div>
           <div className={styles.icon} />
           <p className={`${styles.intro} ${styles.start}`}>
             Полтавський бізнес-коледж Міжнародного науково-технічного

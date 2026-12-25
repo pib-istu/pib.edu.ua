@@ -5,15 +5,14 @@ import styles from './Photo.module.scss'
 
 interface Props {
   readonly photo: PhotoUrls
-  /** Shown when hovering the photo */
-  readonly title: string
+  readonly alt: string
 }
 
 /** Photo of an album that opens in full size */
-export const Photo: FC<Props> = ({ photo: { original, preview }, title }) => (
+export const Photo: FC<Props> = ({ photo: { original, preview }, alt }) => (
   <div className={styles.root}>
-    <a className={styles.link} title={title} href={original}>
-      <img className={styles.image} src={preview} alt={title} />
+    <a className={styles.link} href={original} aria-label={alt}>
+      <img className={styles.image} src={preview} alt={alt} />
     </a>
   </div>
 )

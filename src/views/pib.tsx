@@ -12,7 +12,7 @@ export default () => {
   return (
     <PageContent hasSidebar={false}>
       <PageHeading>ПІБ МНТУ </PageHeading>
-      <ul id="pib-buttons-top" className={styles.top}>
+      <ul className={styles.top}>
         <li className={`${styles.card} ${styles.about}`}>
           <a href="/pib/about" className={styles.cardLink}>
             <span className={styles.cardTitle}>Про ПІБ МНТУ</span>
@@ -67,13 +67,14 @@ export default () => {
         <div className={styles.end} />
         <InstituteCourseList />
       </CoursesSection>
-      <ul id="pib-buttons-bottom" className={styles.bottom}>
+      <ul className={styles.bottom}>
         <li className={`${styles.card} ${styles.college}`}>
           <a href="/business-college/about" className={styles.cardLink}>
             <span className={styles.cardTitle}>Полтавський бізнес-коледж</span>
             <span className={styles.cardDescription}>
-              ПІБ МНТУ на базі факультету військової підготовки Військового
-              інституту телекомунікацій та інформатизації Національного
+              Полтавський бізнес-коледж Міжнародного науково-технічного
+              університету імені академіка Юрія Бугая запрошує на навчання
+              випускників 9-х, 11-х класів
             </span>
           </a>
         </li>
@@ -82,7 +83,8 @@ export default () => {
             <span className={styles.cardTitle}>Військова Кафедра</span>
             <span className={styles.cardDescription}>
               Для студентів денної форми навчання ПІБ МНТУ на базі факультету
-              військової підготовки Військового інституту йськової йськової{' '}
+              військової підготовки Військового інституту телекомунікацій та
+              інформатизації{' '}
             </span>
           </a>
         </li>
