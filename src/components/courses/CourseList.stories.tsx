@@ -39,6 +39,7 @@ export const Phone: Story = {
 
     const title = 'Інженерія програмного забезпечення'
     const link = canvas.getByRole('link', { name: /121/ })
+
     await expect(link.innerText).toContain(`121 ${title}`)
 
     const name = canvas.getByText(title)
