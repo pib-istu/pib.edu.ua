@@ -1,17 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
   <!-- Adapted from Silk, https://www.famfamfam.com/lab/icons/silk/ (CC BY 2.5) -->
   <linearGradient id="blue" x2="1" y2="1">
-    <stop stop-color="#89b4e6"/>
-    <stop offset="1" stop-color="#587bad"/>
+    <stop stop-color="#81afe4"/>
+    <stop offset="1" stop-color="#5171a9"/>
   </linearGradient>
-  <linearGradient id="paper" x2="1" y2="1">
-    <stop stop-color="#ecf3fa"/>
+  <linearGradient id="paper" x1="1" x2=".5" y2=".75">
+    <stop stop-color="#dbe5f1"/>
     <stop offset="1" stop-color="#fff"/>
   </linearGradient>
-  <rect x="0" y="1" width="15" height="13" fill="url(#blue)"/>
-  <rect x="1" y="3" width="13" height="10" fill="url(#paper)"/>
   <style>
-    .lines { fill: none; stroke: #a3c6ed; stroke-width: 0.6 }
+    .bar { fill: #92b9e8 }
+    .body { fill: #fff }
   </style>
-  <path class="lines" d="M1 2h13"/>
+  <rect y="1" width="15" height="13" rx="1" fill="url(#blue)"/>
+  <rect class="bar" x="1" y="2" width="13" height="1"/>
+  <rect class="body" x="1" y="4" width="13" height="9"/>
+  <rect x="2" y="5" width="11" height="7" fill="url(#paper)"/>
 </svg>

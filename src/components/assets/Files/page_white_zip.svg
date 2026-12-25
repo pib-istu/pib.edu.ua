@@ -12,8 +12,15 @@
     <path class="edge" fill="url(#paper)" d="M0 0h9l3 3v11H0Z" paint-order="stroke"/>
     <path class="fold" d="M8.5 0v3.5H12"/>
   </g>
+  <linearGradient id="metal" x2="0" y2="1">
+    <stop stop-color="#777"/>
+    <stop offset="1" stop-color="#c7c7c7"/>
+  </linearGradient>
   <style>
-    .lines { fill: none; stroke: #aaa; stroke-width: 1 }
+    .zipper { fill: #b0b0b0 }
+    .teeth { fill: #e8e8e8 }
   </style>
-  <path class="lines" d="M5 1v9h3V1M5 2.5h1.5m0 1H8m-3 1h1.5m0 1H8m-3 1h1.5m0 1H8m-3 1h1.5M4.5 10h4v4h-4zM6.5 10v2"/>
+  <path class="zipper" d="M4 1h3v9H4Z"/>
+  <path class="teeth" d="M4 1h1v1H4zm1 1h1v1H5zM4 3h1v1H4zm1 1h1v1H5zM4 5h1v1H4zm1 1h1v1H5zM4 7h1v1H4zm1 1h1v1H5Z"/>
+  <path fill="url(#metal)" fill-rule="evenodd" d="M4 10h3l1 1v4H3v-4Zm1 2v1h1v-1Z"/>
 </svg>

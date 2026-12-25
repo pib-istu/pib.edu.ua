@@ -12,13 +12,13 @@
     <path class="edge" fill="url(#paper)" d="M0 0h9l3 3v11H0Z" paint-order="stroke"/>
     <path class="fold" d="M8.5 0v3.5H12"/>
   </g>
-  <linearGradient id="blue" x2="1" y2="1">
-    <stop stop-color="#95b7ef"/>
-    <stop offset="1" stop-color="#476eae"/>
+  <linearGradient id="blue" x2="0" y2="1">
+    <stop stop-color="#9ebfec"/>
+    <stop offset="1" stop-color="#6092de"/>
   </linearGradient>
-  <path fill="url(#blue)" d="M7 5.2a4 4 0 1 0 0 5.6l-1.3-1.2a2.3 2.3 0 1 1 0-3.2Z"/>
+  <path fill="url(#blue)" d="M7 5v2Q6 6 4 6a2 2 0 0 0 0 4q1 0 2-1v2q-1 1-2 1a4 4 0 0 1 0-8q2 0 3 1Z"/>
   <style>
-    .lines { fill: none; stroke: #87a7e1; stroke-width: 1.2 }
+    .signs { fill: #79a2e1 }
   </style>
-  <path class="lines" d="M7 8h4m-2-2v4m2-2h4m-2-2v4"/>
+  <path class="signs" d="M7 8h1V6h1v2h2V6h1v2h1v1h-1v2h-1V9H9v2H8V9H7Z"/>
 </svg>

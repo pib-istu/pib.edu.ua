@@ -12,19 +12,26 @@
     <path class="edge" fill="url(#paper)" d="M0 0h9l3 3v11H0Z" paint-order="stroke"/>
     <path class="fold" d="M8.5 0v3.5H12"/>
   </g>
-  <linearGradient id="folder" x2="1" y2="1">
-    <stop stop-color="#fef851"/>
-    <stop offset="1" stop-color="#c2b922"/>
+  <linearGradient id="clamp" x2="1" y2="1">
+    <stop stop-color="#a9a9a9"/>
+    <stop offset="1" stop-color="#858477"/>
+  </linearGradient>
+  <linearGradient id="folder" x2="0" y2="1">
+    <stop stop-color="#f8fa6c"/>
+    <stop offset="1" stop-color="#e8e82f"/>
   </linearGradient>
   <style>
-    .lines { fill: none; stroke: #938e7b; stroke-width: 1.4 }
+    .plate { fill: #e4e5e4 }
+    .stripes { fill: #d0d01b }
+    .rim { fill: #c5b243 }
+    .ends { fill: #73a2e7 }
+    .screw { fill: #777564 }
   </style>
-  <path class="lines" d="M2 5V3.5h7v9H5M6 5H8v6H6"/>
-  <rect x="0.5" y="4" width="6" height="6" fill="url(#folder)"/>
-  <style>
-    .stripes { stroke: #b6a914 }
-    .ends { stroke: #699de4; stroke-width: 2 }
-  </style>
-  <path class="stripes" d="M1.5 6h4m-4 2h4"/>
-  <path class="ends" d="M4 13h2m4 0h2"/>
+  <rect x="1" y="3" width="9" height="9" rx="1" fill="url(#clamp)"/>
+  <rect class="plate" x="2" y="5" width="6" height="6"/>
+  <path class="rim" d="M0 5l2-2v2h5v6H1l-1-1Z"/>
+  <rect x="1" y="5" width="5" height="5" fill="url(#folder)"/>
+  <path class="stripes" d="M2 6h3v1H2zm0 2h3v1H2Z"/>
+  <path class="screw" d="M7 12h3v1H7Z"/>
+  <path class="ends" d="M4 12h2v2H4zm6 0h2v2h-2Z"/>
 </svg>

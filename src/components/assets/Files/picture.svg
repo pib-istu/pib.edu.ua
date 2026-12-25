@@ -1,24 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
   <!-- Adapted from Silk, https://www.famfamfam.com/lab/icons/silk/ (CC BY 2.5) -->
-  <linearGradient id="sky" x2="1" y2="1">
-    <stop stop-color="#e0ecfc"/>
-    <stop offset="1" stop-color="#73a3d8"/>
+  <linearGradient id="sky" x2="1" y2="0">
+    <stop stop-color="#a2bde8"/>
+    <stop offset="1" stop-color="#779dd6"/>
   </linearGradient>
   <linearGradient id="tree" x2="1" y2="1">
-    <stop stop-color="#b9d778"/>
-    <stop offset="1" stop-color="#578c38"/>
+    <stop stop-color="#b1d77e"/>
+    <stop offset="1" stop-color="#6ab444"/>
   </linearGradient>
-  <linearGradient id="frame" x2="1" y2="1">
-    <stop stop-color="#cbdcf1"/>
-    <stop offset="1" stop-color="#7e97b5"/>
-  </linearGradient>
-  <rect x="1" y="1" width="14" height="14" fill="url(#frame)"/>
-  <rect x="3" y="3" width="10" height="10" fill="url(#sky)"/>
   <style>
-    .grass { fill: #b5d89d }
-    .trunk { fill: #c7974d }
+    .frame { fill: #eef3f7; stroke: #8ba1c1 }
+    .ground { fill: #c2dcbf }
+    .grass { fill: #72a447 }
+    .trunk { fill: #d29e54; stroke: #99813b }
+    .leaves { stroke: #498657; stroke-opacity: .6 }
   </style>
-  <path class="grass" d="M3 10h10v3H3z"/>
-  <path class="trunk" d="M7 7h2v5H7z"/>
-  <circle cx="8" cy="6.5" r="3.5" fill="url(#tree)"/>
+  <rect class="frame" x="1.5" y="1.5" width="13" height="13" rx="1"/>
+  <rect x="3" y="3" width="10" height="7" fill="url(#sky)"/>
+  <path class="ground" d="M3 11h10v2H3z"/>
+  <path class="grass" d="M3 10h10v1H3z"/>
+  <path class="trunk" d="M6.5 11V8h3v3"/>
+  <ellipse class="leaves" cx="8" cy="6" rx="3.5" ry="3" fill="url(#tree)"/>
 </svg>

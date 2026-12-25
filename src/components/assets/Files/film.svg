@@ -1,22 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
   <!-- Adapted from Silk, https://www.famfamfam.com/lab/icons/silk/ (CC BY 2.5) -->
   <linearGradient id="reel" x2="1" y2="1">
-    <stop stop-color="#666"/>
-    <stop offset="1" stop-color="#080808"/>
+    <stop stop-color="#757575"/>
+    <stop offset="1" stop-color="#050505"/>
   </linearGradient>
-  <linearGradient id="sky" x2="1" y2="1">
-    <stop stop-color="#96d6ff"/>
-    <stop offset="1" stop-color="#3d98c5"/>
+  <linearGradient id="sky" x2="0" y2="1">
+    <stop stop-color="#78c8ff"/>
+    <stop offset="1" stop-color="#42b5ff"/>
   </linearGradient>
-  <rect x="2" y="1" width="12" height="14" fill="url(#reel)"/>
-  <rect x="5" y="3" width="6" height="4" fill="url(#sky)"/>
-  <rect x="5" y="9" width="6" height="4" fill="url(#sky)"/>
+  <linearGradient id="hill" x2="0" y2="1">
+    <stop stop-color="#26bc59"/>
+    <stop offset="1" stop-color="#a0e371"/>
+  </linearGradient>
   <style>
-    .hill { fill: #84cd4c }
-    .sun { fill: #efdb5e }
-    .holes { stroke: #151515; stroke-dasharray: 1 }
+    .divider { fill: #575757 }
+    .sun { fill: #f9df66 }
+    .holes { stroke: #000; stroke-opacity: .4; stroke-dasharray: 1 1 1 2 }
   </style>
-  <path class="hill" d="M5 4l6 3H5zm0 6 6 3H5z"/>
-  <path class="sun" d="M10 3h1v1h-1zm0 6h1v1h-1z"/>
-  <path class="holes" d="M3.5 2v12m9-12v12"/>
+  <path class="divider" d="M5 2h6v13H5Z"/>
+  <path fill="url(#reel)" d="M2 1h3v15H2zm9 0h3v15h-3Z"/>
+  <path class="holes" d="M3.5 2v13m9-13v13"/>
+  <g id="frame">
+    <rect x="5" y="3" width="6" height="5" fill="url(#sky)"/>
+    <path class="sun" d="M9 3h2v2a2 2 0 0 1-2-2Z"/>
+    <path fill="url(#hill)" d="M5 4q3 2.5 6 3v1H5Z"/>
+  </g>
+  <use href="#frame" y="6"/>
 </svg>
