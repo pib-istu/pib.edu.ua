@@ -37,7 +37,6 @@
 }
 
 .upper {
-  height: 373px;
   position: relative;
   isolation: isolate;
 
@@ -123,39 +122,26 @@
 }
 
 .upperWrapper {
-  position: relative;
-  width: 947px;
-  padding: 28px 5px 0 8px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template: auto 1fr / repeat(3, minmax(0, 1fr));
+  gap: 36px 49px;
+  width: sizes.$page-width;
+
+  // The odd page width starts at a half of a pixel in most windows, and pictures have to be sharp
+  padding: 28px 35.5px 19px 37.5px;
   margin: 0 auto;
 }
 
 .column {
-  float: left;
-  width: 268px;
-  padding: 0 22px;
-
-  &.partners {
-    width: 267px;
-    height: 232px;
-  }
-
+  &.about,
   &.contacts {
-    height: 232px;
-  }
-}
-
-.gap {
-  float: left;
-  width: 5px;
-  height: 213px;
-
-  &.isShort {
-    height: 50px;
+    grid-row: span 2;
   }
 }
 
 .title {
-  height: 28px;
+  min-height: 28px;
   padding-top: 10px;
   font-size: 18px;
   color: #fbd291;
@@ -169,33 +155,27 @@
 .content {
   padding-top: 8px;
 
+  .partners & {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
   .contacts & {
-    position: relative;
-    isolation: isolate;
-
-    &::before {
-      content: '';
-      position: absolute;
-      z-index: -1;
-      top: 11px;
-      width: 100%;
-      left: 0;
-      height: 177px;
-      background-color: rgb(0 0 0 / 21%);
-    }
-
-    padding-top: 41px;
+    padding: 30px 0 36px;
+    margin-top: 11px;
     color: #f69a0b;
     text-align: center;
+    background-color: rgb(0 0 0 / 21%);
   }
 
   .social & {
-    padding-top: 11px;
-    padding-left: 22px;
+    display: flex;
+    gap: 5px;
+    padding: 11px 0 0 22px;
   }
 }
 
-.about {
+.text {
   padding-bottom: 10px;
   line-height: 18px;
   color: #f69a0b;
@@ -210,7 +190,7 @@
 }
 
 .partner {
-  float: left;
+  display: block;
 }
 
 .phone {
@@ -234,25 +214,20 @@
   }
 }
 
-.contactImage {
-  vertical-align: middle;
+// The lower 6px of the image are empty
+.mapPin {
+  vertical-align: -12px;
+}
 
-  &.payment {
-    margin-top: 56px;
-  }
-
-  // The lower 6px of the image are empty
-  &.mapPin {
-    vertical-align: -12px;
-  }
+.payment {
+  display: block;
+  max-width: 100%;
+  margin: 20px auto 0;
 }
 
 .network {
-  display: block;
-  float: left;
   width: 33px;
   height: 33px;
-  margin-right: 5px;
   text-indent: -9999px;
 
   &.facebook {
@@ -275,8 +250,6 @@
 // ===========
 
 .bottom {
-  height: 105px;
-
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -309,16 +282,17 @@
 }
 
 .bottomWrapper {
-  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 301fr 535fr;
+  gap: 39px;
   width: sizes.$page-width;
+  padding: 0 61px 0 39px;
   margin: 0 auto;
 }
 
 .copyright {
-  float: left;
-  width: 301px;
   padding-top: 30px;
-  padding-left: 39px;
   font-size: 13px;
   text-align: center;
 }
@@ -338,32 +312,16 @@
 }
 
 .menu {
-  float: left;
-  width: 535px;
-  height: 72px;
-  padding-top: 19px;
-  padding-left: 39px;
+  // The lines between the columns have to keep their place in these shares
+  $line-size: 1px calc(100% - 34px);
 
+  display: grid;
+  grid-template-columns: 192fr 240fr 102fr;
+  grid-auto-rows: minmax(24px, auto);
+  padding: 19px 0 14px;
   background:
-    linear-gradient(#3e413b, #302f2a) 181px 16px / 1px 71px no-repeat,
-    linear-gradient(#413f38, #302f2a) 419px 16px / 1px 71px no-repeat;
-}
-
-.menuItem {
-  float: left;
-  height: 24px;
-
-  &:nth-child(3n + 1) {
-    width: 192px;
-  }
-
-  &:nth-child(3n + 2) {
-    width: 240px;
-  }
-
-  &:nth-child(3n) {
-    width: 102px;
-  }
+    linear-gradient(#3e413b, #302f2a) 26.6% 16px / $line-size no-repeat,
+    linear-gradient(#413f38, #302f2a) 71.2% 16px / $line-size no-repeat;
 }
 
 .menuLink {

@@ -16,16 +16,16 @@ export const Footer: FC = () => {
     <footer className={styles.root}>
       <div className={styles.upper}>
         <div className={styles.upperWrapper}>
-          <div className={styles.column}>
+          <div className={`${styles.column} ${styles.about}`}>
             <div className={styles.title}>
               <span className={styles.titleText}>Про ПІБ МНТУ</span>
             </div>
             <div className={styles.content}>
-              <p className={styles.about}>
+              <p className={styles.text}>
                 Вищий навчальний заклад IV ступеня акредитації, підпорядкований
                 Міністерству освіти і науки, молоді та спорту України.
               </p>
-              <p className={styles.about}>
+              <p className={styles.text}>
                 Місія університету: надання якісної вищої технічної,
                 економічної, гуманітарної освіти, щоб гарантувати випускникам
                 ефективну участь у громадській і професійній діяльності,
@@ -34,14 +34,13 @@ export const Footer: FC = () => {
                 кращого вітчизняного досвіду вищої школи, традицій європейського
                 гуманізму.
               </p>
-              <p className={styles.about}>
+              <p className={styles.text}>
                 <a className={styles.moreLink} href="/pib/about">
                   Детальніше
                 </a>
               </p>
             </div>
           </div>
-          <div className={styles.gap} />
           <div className={`${styles.column} ${styles.partners}`}>
             <div className={styles.title}>
               <span className={styles.titleText}>Партнери</span>
@@ -110,7 +109,6 @@ export const Footer: FC = () => {
               </a>
             </div>
           </div>
-          <div className={styles.gap} />
           <div className={`${styles.column} ${styles.contacts}`}>
             <div className={styles.title}>
               <span className={styles.titleText}>Контакти</span>
@@ -130,7 +128,7 @@ export const Footer: FC = () => {
                   target="_blank"
                 >
                   <img
-                    className={`${styles.contactImage} ${styles.mapPin}`}
+                    className={styles.mapPin}
                     src={mapPinIcon}
                     alt="Показати ПІБ МНТУ на мапі"
                   />
@@ -147,18 +145,16 @@ export const Footer: FC = () => {
               </p>
             </div>
             <a
-              className={styles.contactLink}
               target="_blank"
               href='https://next.privat24.ua/payments/form/{"token":"b1141b64-69ca-413c-8d76-1c5f9593f8d2"}'
             >
               <img
-                className={`${styles.contactImage} ${styles.payment}`}
+                className={styles.payment}
                 src={privat24Banner}
                 alt="Оплатити через Приват24"
               />
             </a>
           </div>
-          <div className={`${styles.gap} ${styles.isShort}`} />
           <div className={`${styles.column} ${styles.social}`}>
             <div className={styles.title}>
               <span className={styles.titleText}>Ми в мережі</span>
@@ -194,47 +190,47 @@ export const Footer: FC = () => {
             <br />© 2000-<span data-current-year>{CURRENT_YEAR}</span>
           </div>
           <ul className={styles.menu}>
-            <li className={styles.menuItem}>
+            <li>
               <a className={styles.menuLink} href="/">
                 Головна
               </a>
             </li>
-            <li className={styles.menuItem}>
+            <li>
               <a className={styles.menuLink} href="/pib/benefits">
                 Чому ПІБ МНТУ
               </a>
             </li>
-            <li className={styles.menuItem}>
+            <li>
               <a className={styles.menuLink} href="/entrant/entrance">
                 Вступ
               </a>
             </li>
-            <li className={styles.menuItem}>
+            <li>
               <a className={styles.menuLink} href="/home/news">
                 Останні новини
               </a>
             </li>
-            <li className={styles.menuItem}>
+            <li>
               <a className={styles.menuLink} href="/entrant/faq">
                 Часто запитують
               </a>
             </li>
-            <li className={styles.menuItem}>
+            <li>
               <a className={styles.menuLink} href="/other/schedule">
                 Розклад занять
               </a>
             </li>
-            <li className={styles.menuItem}>
+            <li>
               <a className={styles.menuLink} href="/contact">
                 Контакти
               </a>
             </li>
-            <li className={styles.menuItem}>
+            <li>
               <a className={styles.menuLink} href="/pib/public-info">
                 Публічна інформація
               </a>
             </li>
-            <li className={styles.menuItem}>
+            <li>
               <a className={styles.menuLink} href="/other/gallery">
                 Фотоархів
               </a>
