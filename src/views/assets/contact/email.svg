@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="20" viewBox="0 0 26 20">
+  <linearGradient id="paper" x2="0" y2="1">
+    <stop stop-color="#fcfcfd"/>
+    <stop offset=".13" stop-color="#eff1f4"/>
+    <stop offset="1" stop-color="#c1c3c6"/>
+  </linearGradient>
+  <linearGradient id="seam">
+    <stop stop-color="#48547c" stop-opacity="0"/>
+    <stop offset=".5" stop-color="#48547c"/>
+    <stop offset="1" stop-color="#48547c" stop-opacity="0"/>
+  </linearGradient>
+  <rect width="26" height="20" rx="1.8" fill="url(#paper)"/>
+  <path d="M1 19 10.5 11M15.5 11 25 19M0 2l10.5 9q2.5 2 5 0L26 2" fill="none" stroke="url(#seam)"/>
+</svg>

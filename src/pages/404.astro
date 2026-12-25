@@ -1,0 +1,24 @@
+---
+// The server sends this page for any missing address. It has no header, menu or footer, so it's
+// a separate document that loads only its own styles and no scripts, unlike `[...path].astro`.
+// Styles of components that both documents use get separate files, which the build puts last,
+// so classes of parents can't override them.
+
+// Comes before styles of components
+import '../global.scss'
+import { NotFound } from 'components/layout/NotFound'
+---
+
+<!doctype html>
+<html lang="uk-ua">
+  <head>
+    <meta charset="UTF-8" />
+    {/* Only this page fits narrow windows */}
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>ПІБ МНТУ - Полтавський інститут бізнесу - Сторінку не знайдено</title>
+  </head>
+  <body>
+    <NotFound />
+  </body>
+</html>

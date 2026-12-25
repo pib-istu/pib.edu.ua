@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="13" height="26" viewBox="0 0 13 26">
+  <linearGradient id="pin" x2="0" y2="1">
+    <stop stop-color="#57b2c1"/>
+    <stop offset=".15" stop-color="#369cb6"/>
+    <stop offset=".44" stop-color="#277184"/>
+    <stop offset="1" stop-color="#133d48"/>
+  </linearGradient>
+  <path fill="url(#pin)" fill-rule="evenodd" d="M6.5 0C3 0 0 2.2 0 5.3c0 3 4.2 10.1 6.5 14.7C8.8 15.4 13 8.3 13 5.3 13 2.2 10 0 6.5 0ZM4 5.6a2.5 2.2 0 1 0 5 0 2.5 2.2 0 1 0-5 0Z"/>
+</svg>

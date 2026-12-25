@@ -92,19 +92,22 @@ $fade: 120ms ease-in-out;
   }
 
   &.about::after {
-    background-image: url('./assets/pib/about.png');
+    background-image: url('./assets/pib/about@2x.webp');
+    background-size: 93px 83px;
     background-position: 49px 89px;
     filter: drop-shadow(0 2px 2px rgb(0 0 0 / 64%));
   }
 
   &.college::after {
     filter: drop-shadow(-8px 8px 5px rgb(0 0 0 / 23%));
-    background-image: url('./assets/pib/college.png');
+    background-image: url('./assets/pib/college@2x.webp');
+    background-size: 63px 84px;
     background-position: 53px 80px;
   }
 
   &.military::after {
-    background-image: url('./assets/pib/military.png');
+    background-image: url('./assets/pib/military@2x.webp');
+    background-size: 72px 84px;
     background-position: 45px 80px;
   }
 }

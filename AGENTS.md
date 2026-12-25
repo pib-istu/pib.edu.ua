@@ -55,16 +55,16 @@ Photos of the gallery and `public/` are large, and every build copies both to `d
 | `src/App.tsx`               | Page frame: header, footer and content wrappers                         |
 | `src/routes.ts`             | List of views, used for pages and the sitemap                           |
 | `src/client.ts`             | Entry of the browser bundle                                             |
-| `src/pages/[...path].astro` | HTML document of every page                                             |
+| `src/pages/[...path].astro` | HTML document of every page except 404, which has `404.astro`           |
 | `src/global.scss`           | Fonts, defaults of elements and classes for plain text                  |
 | `src/assets/`               | Images that both components and views use, gallery photos and fonts     |
 | `vite/`                     | Vite plugin that makes previews of photos                               |
 | `public/`                   | Files copied to the site as they are                                    |
 
 - **Dependencies point one way.** Views use components, never the reverse. Stories may show content of views.
-- **Write TSX, not `.astro`.** `src/pages/[...path].astro` is the only exception, because Astro can't route to `.tsx` and adds bundled scripts and styles only to a document written in `.astro`.
+- **Write TSX, not `.astro`.** The documents `src/pages/[...path].astro` and `src/pages/404.astro` are the only exceptions, because Astro can't route to `.tsx` and adds bundled scripts and styles only to a document written in `.astro`.
 - **A view** exports a component by default and its own `title`. The build fails without a title, and a test fails when two pages have the same one.
-- **Hooks with effects or state and event handlers do nothing**, because components never run in the browser. Put behaviour into `<Component>.client.ts` next to the component and import it in `src/client.ts`. Every page loads all modules, so check that the elements exist, and an error in one stops those after it.
+- **Hooks with effects or state and event handlers do nothing**, because components never run in the browser. Put behaviour into `<Component>.client.ts` next to the component and import it in `src/client.ts`. Every page except 404 loads all modules, so check that the elements exist, and an error in one stops those after it.
 - **Scripts find elements by `data-` attributes**, such as `data-teaser`, never by classes or by IDs written in the script. Styles don't use these attributes. Name them after what the element is, not after what the script does. State lives in attributes that assistive technology knows, such as `aria-expanded`, `aria-current`, `hidden` and `inert`, and both scripts and styles may use them. For any other state, a script sets an attribute that starts with `data-is-`.
 - **Content stays reachable without scripts.** Mark content that a script opens with `data-shown-without-script`, and the document shows it when `src/client.ts` can't run or breaks.
 - **Stories and tests** (`*.stories.tsx`, `*.test.tsx`) are excluded from pages in `src/routes.ts`.
@@ -96,7 +96,7 @@ Pages use it only for documents, never for photos, scripts, styles or images of 
 
 - Images live in an `assets` folder next to the components that use them, or in the closest folder that holds all of these components. Name them in Latin letters without spaces.
 - **Pictures that no page shows yet or any more are in `unpublished` folders** inside the `assets` folder where they belong. Only imported images get to the site, so don't import them or include these folders in `import.meta.glob`.
-- **Import images with `?url`**: `import logo from './assets/SiteBrand/logo.png?url'`. It gives a URL string everywhere, while Astro turns an import without it into an object. A wrong path fails the build. Use the same import for links to full-size images.
+- **Import images with `?url`**: `import logo from './assets/SiteBrand/logo.svg?url&no-inline'`. It gives a URL string everywhere, while Astro turns an import without it into an object. A wrong path fails the build. Use the same import for links to full-size images.
 - **Gallery albums** are in `src/assets/gallery/`, named like their view. They hold only originals, which open when a visitor clicks a photo. `<album>.album.ts` next to the view has the title, the cover and the list of photos in order, and the build fails if the list and the folder differ. It's a separate file so that `src/views/other/gallery.tsx`, which finds all of them on its own, can count photos without loading them.
 - **Previews aren't in the repository.** `vite/photoPreviews.ts` makes them from originals, in pixels: `photo.jpg?preview` is 162×140 for album pages and news, `photo.jpg?square-preview` is 121×121 for album covers and the home page. Both are cropped around the centre. `photo.jpg?whole-preview` fits into 162×213 and isn't cropped, for scans and photos that lose their meaning otherwise. Tools that load images need this plugin in their Vite config, otherwise they show originals.
 - **`sharp` must stay on the version that Astro installs** (`npm ls sharp`). Update them together, otherwise two versions are installed.

@@ -27,6 +27,17 @@ export const Wide: Story = {
     href: '/entrant/apply',
   },
 }
+/** The parent sets the width and the font size */
+export const Large: Story = {
+  args: { variant: 'large', children: 'На головну', href: '/' },
+  decorators: [
+    (Story) => (
+      <div style={{ width: 460, fontSize: 34 }}>
+        <Story />
+      </div>
+    ),
+  ],
+}
 
 export const Hover: Story = {
   ...Split,

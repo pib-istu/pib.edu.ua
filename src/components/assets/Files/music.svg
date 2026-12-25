@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <!-- Adapted from Silk, https://www.famfamfam.com/lab/icons/silk/ (CC BY 2.5) -->
+  <linearGradient id="metal" x2="1" y2="1">
+    <stop stop-color="#a4a4a4"/>
+    <stop offset="1" stop-color="#303030"/>
+  </linearGradient>
+  <linearGradient id="shine" x2="1" y2="1">
+    <stop stop-color="#d5d5d5"/>
+    <stop offset="1" stop-color="#888"/>
+  </linearGradient>
+  <radialGradient id="note" cy=".35" r=".65">
+    <stop offset=".25" stop-color="#afafaf"/>
+    <stop offset="1" stop-color="#404040"/>
+  </radialGradient>
+  <path fill="url(#metal)" d="M5 1h11v9h-3V4H8v7H5Z"/>
+  <path fill="url(#shine)" d="M6 2h9v8h-1V3H7v8H6Z"/>
+  <path fill="url(#note)" d="M8 11c0 3-8 5-8 2 0-2 4-3 5-3q3 0 3 1Z"/>
+  <path fill="url(#note)" d="M16 10c0 3-8 5-8 2 0-2 4-3 5-3q3 0 3 1Z"/>
+</svg>

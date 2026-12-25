@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <!-- Adapted from Silk, https://www.famfamfam.com/lab/icons/silk/ (CC BY 2.5) -->
+  <linearGradient id="paper" x2="1" y2="0">
+    <stop stop-color="#fff"/>
+    <stop offset="1" stop-color="#ececec"/>
+  </linearGradient>
+  <style>
+    .edge { stroke: #000; stroke-opacity: .21; stroke-width: 2; stroke-linejoin: round }
+    .fold { fill: #fff; stroke: #e6e6e6; stroke-linejoin: round }
+  </style>
+  <g transform="translate(3 1)">
+    <path class="edge" fill="url(#paper)" d="M0 0h9l3 3v11H0Z" paint-order="stroke"/>
+    <path class="fold" d="M8.5 0v3.5H12"/>
+  </g>
+  <style>
+    .blue { fill: #4a8cc7 }
+    .green { fill: #59ad30 }
+    .yellow { fill: #ffde00 }
+    .red { fill: #e82517 }
+  </style>
+  <path class="blue" d="M0 8 3 4v8Zm13 0-3 4V4Z"/>
+  <path class="green" d="M0 8h2l1-4Zm13 0h-2l-1 4Z"/>
+  <path class="yellow" d="M3 4h2l5 5v3H8L3 7Z"/>
+  <path class="red" d="M3 12V9l5-5h2v3l-5 5Z"/>
+</svg>
