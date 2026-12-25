@@ -2,14 +2,14 @@
 
 .root {
   position: relative;
+  z-index: 5;
+  margin: 22px 23px 0 0;
 }
 
 .list {
-  position: absolute;
-  top: 120px;
-  right: 23px;
-  z-index: 5;
-  height: 46px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
 // Menu bar
@@ -17,8 +17,6 @@
 
 .section {
   position: relative;
-  display: block;
-  float: left;
 }
 
 .sectionLink {

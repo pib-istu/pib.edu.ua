@@ -36,8 +36,9 @@
 
 .wrapper {
   position: relative;
+  display: flex;
+  justify-content: flex-end;
   width: sizes.$page-width;
-  height: 18px;
   margin: 0 auto;
 }
 
@@ -46,7 +47,6 @@
 
   // Hangs out of the bar, over the header that follows it
   z-index: 999;
-  float: right;
   min-width: 156px;
   height: 29px;
   padding: 0;

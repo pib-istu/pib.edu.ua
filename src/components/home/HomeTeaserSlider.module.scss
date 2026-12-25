@@ -11,11 +11,9 @@ $frame-width: 8px;
 $list-width: 322px;
 
 .root {
-  position: absolute;
-  top: 178px;
-  left: 13px;
-  width: 945px;
+  position: relative;
   height: 370px;
+  margin: 6px 17px 19px 13px;
   color: #ccc9c7;
 
   &::before {

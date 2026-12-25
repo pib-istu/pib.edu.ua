@@ -1,27 +1,31 @@
+.root {
+  display: flex;
+  justify-content: space-between;
+  padding: 27px 101px 0 36px;
+}
+
 .logo {
-  position: absolute;
-  top: 27px;
-  left: 36px;
-  width: 560px;
-  height: 71px;
-  color: #e9ecf0;
+  display: flex;
+  gap: 14px;
 }
 
 .image {
-  float: left;
+  display: block;
+}
+
+.name {
+  padding-top: 14px;
 }
 
 .title {
   display: block;
-  padding-left: 166px;
-  margin-top: -5px;
   font-size: 23px;
   font-weight: 700;
   text-transform: uppercase;
 }
 
 .subtitle {
-  padding-left: 15px;
+  padding-left: 1px;
   font-size: 10px;
   text-transform: uppercase;
 }
@@ -36,16 +40,11 @@
   }
 }
 
-.contact {
-  position: absolute;
-  top: 42px;
-  right: 101px;
-  height: 71px;
-  font-weight: 700;
-  line-height: 31px;
-  color: #f69a0b;
-}
-
 .phone {
+  padding-top: 16px;
   font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  color: #f69a0b;
 }

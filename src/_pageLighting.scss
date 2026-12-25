@@ -4,9 +4,12 @@
 $top-height: 48px;
 $bottom-height: 228px;
 
+// The header of the home page leaves this space for the light below the teaser
+$spill-height: 81px;
+
 // Keep the page texture visible beneath the light beside the promo artwork.
 @mixin spill {
-  height: 81px;
+  height: $spill-height;
   background:
     surface.$shimmer,
     linear-gradient(to right, #122b4d, #1a3b79 36% 62%, #122b4d) center top /
