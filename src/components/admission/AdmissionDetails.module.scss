@@ -19,14 +19,11 @@
 }
 
 .label {
-  position: relative;
-  padding-right: 13px;
+  @include chevron.link(18px);
 
   &::after {
-    @include chevron.mark(18px);
-
-    right: 0;
-    bottom: 0;
+    // The middle of the glyph, which is a bit lower than the middle of its line
+    transform-origin: 50% 0.08em;
     transform: rotate(90deg);
 
     .root[aria-expanded='true'] & {

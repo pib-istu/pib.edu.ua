@@ -101,9 +101,11 @@ $light: radial-gradient(
 .link {
   position: relative;
   isolation: isolate;
-  display: block;
-  height: 37px;
-  padding: 14px 30px 0 22px;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 51px;
+  padding: 0 30px 0 22px;
   font-size: 14px;
   color: #92b9e2;
   text-decoration: none;

@@ -12,8 +12,6 @@ export interface MenuItem extends MenuSection {
   readonly target?: '_blank'
   /** Only `NavSide` shows its `items` */
   readonly hasItemsOnlyInSide?: boolean
-  /** Space above the item in `Nav` */
-  readonly hasGap?: boolean
 }
 
 /**
@@ -146,7 +144,6 @@ export const MENU: readonly MenuSection[] = [
           {
             title: 'Фізична культура і спорт',
             href: '/business-college/courses/course-college-physical-education-and-sport',
-            hasGap: true,
           },
           {
             title: 'Право',
