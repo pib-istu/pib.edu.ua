@@ -98,9 +98,14 @@ Pages use it only for documents, never for photos, scripts, styles or images of 
 - **Pictures that no page shows yet or any more are in `unpublished` folders** inside the `assets` folder where they belong. Only imported images get to the site, so don't import them or include these folders in `import.meta.glob`.
 - **Import images with `?url`**: `import logo from './assets/SiteBrand/logo.svg?url&no-inline'`. It gives a URL string everywhere, while Astro turns an import without it into an object. A wrong path fails the build. Use the same import for links to full-size images.
 - **Gallery albums** are in `src/assets/gallery/`, named like their view. They hold only originals, which open when a visitor clicks a photo. `<album>.album.ts` next to the view has the title, the cover and the list of photos in order, and the build fails if the list and the folder differ. It's a separate file so that `src/views/other/gallery.tsx`, which finds all of them on its own, can count photos without loading them.
-- **Previews aren't in the repository.** `vite/photoPreviews.ts` makes them from originals, in pixels: `photo.jpg?preview` is 162×140 for album pages and news, `photo.jpg?square-preview` is 121×121 for album covers and the home page. Both are cropped around the centre. `photo.jpg?whole-preview` fits into 162×213 and isn't cropped, for scans and photos that lose their meaning otherwise. Tools that load images need this plugin in their Vite config, otherwise they show originals.
+- **Previews aren't in the repository.** `vite/photoPreviews.ts` makes them from originals, in pixels: `photo.jpg?preview` is 162×140 for album pages and news, `photo.jpg?square-preview` is 121×121 for album covers and the home page. Both are cropped around the centre. `photo.jpg?whole-preview` fits into 162×213 and isn't cropped, for scans and photos that lose their meaning otherwise. All three also have a file for sharp screens. `poster.jpg?poster-preview` is a picture as wide as its place on the page, in several widths, and needs `sizes`. Tools that load images need this plugin in their Vite config, otherwise they get URLs of originals.
+- **An import of a preview gives attributes of an `<img>`**, not a URL: `<img {...preview} alt="" />`. Its `width` and `height` keep the place until the file loads.
 - **`sharp` must stay on the version that Astro installs** (`npm ls sharp`). Update them together, otherwise two versions are installed.
 - Visitors can download originals with everything stored in them, so remove the location from new photos. The steps for adding photos and albums are in `README.md`.
+
+### Fonts
+
+Files in `src/assets/fonts/` are a subset of PT Sans: all of Latin, Ukrainian and Russian, punctuation and symbols, but no letters of other Cyrillic languages. Inside they are named PIB Sans, because the license doesn't allow changed files under the original name. A new subset has to keep the names of glyphs, otherwise macOS draws the same letters differently.
 
 ### URLs
 
