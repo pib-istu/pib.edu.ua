@@ -345,6 +345,11 @@ html:has(.backdrop:not([hidden])) {
       }
     }
 
+    // The submenu overlaps the bottom of the link. Outline the title instead.
+    &:focus-visible {
+      outline: none;
+    }
+
     // Glow under the title
     &::before {
       position: absolute;
@@ -396,6 +401,11 @@ html:has(.backdrop:not([hidden])) {
       .section:hover:not(:disabled) & {
         background-color: #091019;
       }
+    }
+
+    .sectionLink:focus-visible & {
+      outline: 2px solid #fbd291;
+      outline-offset: -2px;
     }
 
     // Triangle that points at the page
