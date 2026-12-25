@@ -412,7 +412,7 @@ export default () => {
               Контакти
             </NavLink>
             <ul>
-              <NavItemLink id="item-207" to="/contact/email">
+              <NavItemLink id="item-207" to="/contact/#contacts-top">
                 Написати email ПІБ МНТУ
               </NavItemLink>
             </ul>

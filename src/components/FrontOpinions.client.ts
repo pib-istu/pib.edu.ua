@@ -4,7 +4,7 @@ const root = document.querySelector<HTMLElement>('[data-opinions]')
 
 if (root) {
   const slider = new Slider(root, {
-    interval: 10_000,
+    intervalMs: 10_000,
     // Sine that ends slowly
     easing: 'cubic-bezier(0.366, 0.579, 0.659, 1)',
     nextFrom: 'left',

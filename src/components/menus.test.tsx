@@ -53,15 +53,12 @@ describe.each([
     const pathnames = ROUTES.map(({ pathname }) => pathname)
     const links = pathnames
       .flatMap((pathname) => findHrefs(renderMenu(Menu, pathname), 'a[href]'))
-      // Other sites, documents and buttons
-      .filter((href) => !/\/\/|^\/media\/|^#$/.test(href ?? ''))
+      // Other sites, documents, buttons and sections of pages
+      .filter((href) => !/\/\/|^\/media\/|#/.test(href ?? ''))
 
     expect(
       [...new Set(links)].filter((href) => !pathnames.some((p) => p === href)),
-    ).toEqual([
-      // @todo Remove once the page exists or the link is gone
-      '/contact/email',
-    ])
+    ).toEqual([])
   })
 })
 

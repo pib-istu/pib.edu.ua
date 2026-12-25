@@ -1,6 +1,6 @@
 type Direction = 'next' | 'previous'
 
-const DURATION = 700
+const DURATION_MS = 700
 
 /** Arguments of `translate()` outside of the frame, by the side that the next slide comes from */
 const SIDES = {
@@ -9,8 +9,8 @@ const SIDES = {
 } as const
 
 interface Options {
-  /** Time between slides, in milliseconds */
-  readonly interval: number
+  /** Time between slides */
+  readonly intervalMs: number
   readonly easing: string
   /** The previous slide comes from the opposite side */
   readonly nextFrom: keyof typeof SIDES
@@ -93,7 +93,7 @@ export class Slider {
     )
       return
 
-    this.#timer = setInterval(() => this.next(), this.#options.interval)
+    this.#timer = setInterval(() => this.next(), this.#options.intervalMs)
   }
 
   next() {
@@ -153,7 +153,7 @@ export class Slider {
         transform: [`translate(${from})`, `translate(${to})`],
         visibility: ['visible', 'visible'],
       },
-      { duration: DURATION, easing: this.#options.easing },
+      { duration: DURATION_MS, easing: this.#options.easing },
     )
   }
 }

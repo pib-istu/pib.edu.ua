@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { Slider } from './Slider.client'
 
-const INTERVAL = 8_000
+const INTERVAL_MS = 8_000
 
 let reducedMotion: EventTarget & { matches: boolean }
 const animate = vi.fn()
@@ -22,7 +22,7 @@ const createSlider = () => {
   if (!root || !frame) throw new Error('No slider')
 
   const slider = new Slider(root, {
-    interval: INTERVAL,
+    intervalMs: INTERVAL_MS,
     easing: 'linear',
     nextFrom: 'left',
   })
@@ -85,9 +85,9 @@ describe('Slider', () => {
     const { slider } = createSlider()
 
     slider.play()
-    vi.advanceTimersByTime(INTERVAL - 1)
+    vi.advanceTimersByTime(INTERVAL_MS - 1)
     slider.next()
-    vi.advanceTimersByTime(INTERVAL - 1)
+    vi.advanceTimersByTime(INTERVAL_MS - 1)
     expect(slider.index).toBe(1)
 
     vi.advanceTimersByTime(1)
@@ -99,11 +99,11 @@ describe('Slider', () => {
 
     slider.play()
     frame.dispatchEvent(new MouseEvent('mouseenter'))
-    vi.advanceTimersByTime(INTERVAL * 2)
+    vi.advanceTimersByTime(INTERVAL_MS * 2)
     expect(slider.index).toBe(0)
 
     frame.dispatchEvent(new MouseEvent('mouseleave'))
-    vi.advanceTimersByTime(INTERVAL)
+    vi.advanceTimersByTime(INTERVAL_MS)
     expect(slider.index).toBe(1)
   })
 
@@ -115,11 +115,11 @@ describe('Slider', () => {
 
     matches.mockRestore()
     slider.play()
-    vi.advanceTimersByTime(INTERVAL * 2)
+    vi.advanceTimersByTime(INTERVAL_MS * 2)
     expect(slider.index).toBe(0)
 
     frame.dispatchEvent(new MouseEvent('mouseleave'))
-    vi.advanceTimersByTime(INTERVAL)
+    vi.advanceTimersByTime(INTERVAL_MS)
     expect(slider.index).toBe(1)
   })
 
@@ -128,11 +128,11 @@ describe('Slider', () => {
 
     frame.dispatchEvent(new MouseEvent('mouseenter'))
     slider.next()
-    vi.advanceTimersByTime(INTERVAL * 2)
+    vi.advanceTimersByTime(INTERVAL_MS * 2)
     expect(slider.index).toBe(1)
 
     frame.dispatchEvent(new MouseEvent('mouseleave'))
-    vi.advanceTimersByTime(INTERVAL)
+    vi.advanceTimersByTime(INTERVAL_MS)
     expect(slider.index).toBe(2)
   })
 
@@ -141,7 +141,7 @@ describe('Slider', () => {
 
     slider.play()
     slider.show(0, 'next')
-    vi.advanceTimersByTime(INTERVAL * 2)
+    vi.advanceTimersByTime(INTERVAL_MS * 2)
 
     expect(slider.index).toBe(0)
   })
@@ -152,7 +152,7 @@ describe('Slider', () => {
     const { slider } = createSlider()
 
     slider.play()
-    vi.advanceTimersByTime(INTERVAL * 2)
+    vi.advanceTimersByTime(INTERVAL_MS * 2)
     expect(slider.index).toBe(0)
 
     slider.next()
@@ -173,11 +173,11 @@ describe('Slider', () => {
     slider.play()
     change(true)
     expect(finish).toHaveBeenCalledOnce()
-    vi.advanceTimersByTime(INTERVAL * 2)
+    vi.advanceTimersByTime(INTERVAL_MS * 2)
     expect(slider.index).toBe(0)
 
     change(false)
-    vi.advanceTimersByTime(INTERVAL)
+    vi.advanceTimersByTime(INTERVAL_MS)
     expect(slider.index).toBe(1)
   })
 })

@@ -1,4 +1,6 @@
 .env
+.env.*
+!.env.example
 
 # IDE
 .vscode
@@ -9,8 +11,12 @@ dist
 storybook-static
 .vitest
 .astro
+.eslintcache
+.stylelintcache
+debug-storybook.log
 
 # Misc
+.context/
 *.orig
 .chg
 .orig

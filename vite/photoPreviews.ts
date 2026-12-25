@@ -13,8 +13,8 @@ const SIZES = {
   'whole-preview': { width: 162, height: 213, fit: 'inside' },
 } as const
 
-const IMPORT_REGEX =
-  /^(?<file>[^?]+)\?(?<size>preview|square-preview|whole-preview)$/
+/** Also matches unknown sizes, for which Vite would silently give the original */
+const IMPORT_REGEX = /^(?<file>[^?]+)\?(?<size>[\w-]*preview[\w-]*)$/
 
 interface Preview {
   readonly file: string
@@ -66,7 +66,12 @@ export const photoPreviews = (): Plugin => {
       async handler(id) {
         const { file, size } = IMPORT_REGEX.exec(id)?.groups ?? {}
 
-        if (!file || !isSize(size)) return
+        if (!file) return
+
+        if (!isSize(size))
+          throw new Error(
+            `Unknown preview ?${size} of ${file}. Known ones: ${Object.keys(SIZES).join(', ')}`,
+          )
 
         const path = relative(root, file)
 

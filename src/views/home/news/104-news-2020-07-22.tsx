@@ -1,33 +1,36 @@
 import { ArticleHeader } from 'components/ArticleHeader'
+import { findPhotos } from 'components/gallery/Album.helpers'
 import { NewsPhotos } from 'components/gallery/NewsPhotos'
 import { WithSidebar } from 'components/WithSidebar'
-import photo201912055538616189244330196 from './assets/104-news-2020-07-22/201912055538616189244330196.jpg?url'
-import preview201912055538616189244330196 from './assets/104-news-2020-07-22/201912055538616189244330196.jpg?whole-preview'
-import photo0150 from './assets/104-news-2020-07-22/DSC_0150.JPG?url'
-import preview0150 from './assets/104-news-2020-07-22/DSC_0150.JPG?whole-preview'
-import photo0161 from './assets/104-news-2020-07-22/DSC_0161.JPG?url'
-import preview0161 from './assets/104-news-2020-07-22/DSC_0161.JPG?whole-preview'
-import photo0164 from './assets/104-news-2020-07-22/DSC_0164.JPG?url'
-import preview0164 from './assets/104-news-2020-07-22/DSC_0164.JPG?whole-preview'
-import photo0636 from './assets/104-news-2020-07-22/DSC_0636.JPG?url'
-import preview0636 from './assets/104-news-2020-07-22/DSC_0636.JPG?whole-preview'
-import photo2725 from './assets/104-news-2020-07-22/IMG_2725.JPG?url'
-import preview2725 from './assets/104-news-2020-07-22/IMG_2725.JPG?whole-preview'
 
 export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Вибори Голови студентської ради міста Полтави'
 
-const PHOTOS = [
+const PHOTOS = findPhotos(
+  '104-news-2020-07-22',
   {
-    original: photo201912055538616189244330196,
-    preview: preview201912055538616189244330196,
+    originals: import.meta.glob<string>('./*', {
+      base: './assets/104-news-2020-07-22',
+      query: '?url',
+      import: 'default',
+      eager: true,
+    }),
+    previews: import.meta.glob<string>('./*', {
+      base: './assets/104-news-2020-07-22',
+      query: '?whole-preview',
+      import: 'default',
+      eager: true,
+    }),
   },
-  { original: photo0150, preview: preview0150 },
-  { original: photo0161, preview: preview0161 },
-  { original: photo0164, preview: preview0164 },
-  { original: photo0636, preview: preview0636 },
-  { original: photo2725, preview: preview2725 },
-]
+  [
+    '201912055538616189244330196.jpg',
+    'DSC_0150.JPG',
+    'DSC_0161.JPG',
+    'DSC_0164.JPG',
+    'DSC_0636.JPG',
+    'IMG_2725.JPG',
+  ],
+)
 
 export default () => {
   return (

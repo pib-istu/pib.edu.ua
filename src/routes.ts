@@ -28,5 +28,17 @@ export const ROUTES = Object.entries(
     const path = file.replace(/(?:^|\/)index$/, '')
 
     // Menus compare `pathname` with their links, which have no trailing slash
-    return { path, pathname: `/${path}`, view }
+    return { file, path, pathname: `/${path}`, view }
   })
+
+for (const { file, pathname } of ROUTES) {
+  const other = ROUTES.find(
+    (route) => route.pathname === pathname && route.file !== file,
+  )
+
+  // Otherwise one of them silently disappears from the site
+  if (other)
+    throw new Error(
+      `Two views have the URL ${pathname}: views/${file}.tsx and views/${other.file}.tsx`,
+    )
+}

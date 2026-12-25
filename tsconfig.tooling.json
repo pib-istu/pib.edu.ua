@@ -1,4 +1,4 @@
-// Configs of tools, which run in Node.js
+// Tools and their configs, which run in Node.js
 {
   "extends": "./tsconfig.base.json",
   "compilerOptions": {

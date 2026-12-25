@@ -138,7 +138,10 @@ export default () => {
                     </a>
                   </p>
                   <p className={styles.contact}>
-                    <a className={styles.contactLink} href="/contact/email">
+                    <a
+                      className={styles.contactLink}
+                      href="/contact/#contacts-top"
+                    >
                       написати нам
                     </a>
                     &nbsp;|&nbsp;

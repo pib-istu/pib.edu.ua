@@ -140,6 +140,17 @@ describe('photoPreviews', () => {
     )
   })
 
+  it('fails on an unknown size', async () => {
+    await writeFile(
+      path.join(root, 'entry.js'),
+      `export { default } from './photo (1).jpg?page-preview'`,
+    )
+
+    await expect(buildFiles()).rejects.toThrow(
+      /Unknown preview \?page-preview of .*photo \(1\)\.jpg/,
+    )
+  })
+
   it('names the photo that is corrupt', async () => {
     await writeFile(path.join(root, 'photo (1).jpg'), 'Not a photo')
 

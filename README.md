@@ -6,10 +6,18 @@ Static website built with [Astro](https://astro.build) and React. Ported from Jo
 
 ## Development
 
-Use the Node version from `.nvmrc`.
+You need the Node.js version from `.nvmrc`, for example with [nvm](https://github.com/nvm-sh/nvm), and Chromium for tests:
 
 ```bash
+nvm install                                  # Installs and selects the version from `.nvmrc`
 npm ci
+npx playwright install --only-shell chromium # Again after Playwright updates
+npm run verify                               # Everything that CI checks
+```
+
+Then:
+
+```bash
 npm start            # Development server on http://localhost:3000
 npm run build        # Production build into `dist/`, large because of photos
 npm run serve        # Serve the production build on http://localhost:3000
@@ -19,6 +27,12 @@ npm run lint:fix     # Fix what can be fixed automatically
 npm test             # Run all tests
 npm run storybook    # Storybook on http://localhost:6006
 ```
+
+### Several copies at once
+
+To work on several branches at the same time, give each its own folder: `git worktree add ../pib-news my-branch`. Each needs its own `npm ci` and has its own `dist/`, so delete builds you don't need.
+
+`npm start` takes the next free port on its own. Choose one for Storybook: `npm run storybook -- --port 6007`.
 
 ## Structure
 
@@ -34,20 +48,46 @@ npm run storybook    # Storybook on http://localhost:6006
 | `src/**/assets/`                | Images and fonts, next to the code that uses them                       |
 | `public/`                       | Files copied to the site as they are                                    |
 
-To add a page, add a file to `src/views/`. It exports a component by default and, optionally, a `title`.
-
-### Photos
-
-Albums of the gallery are in `src/assets/gallery/`, one folder with originals for each. The build makes small previews from them, so don't add resized copies.
-
-- **To add a photo**, put it into the folder of its album and add its name to `src/views/other/gallery/category/<album>.photos.ts`. The list sets the order.
-- **To add an album**, name everything after it: a folder in `src/assets/gallery/`, a view `src/views/other/gallery/category/<album>.tsx` and a list of photos `<album>.photos.ts` next to it. The easiest way is to copy another album. Then add its card to `src/views/other/gallery.tsx`, with a cover imported as `<photo>.jpg?square-preview`.
-
-The build fails when the list of an album and its files differ. Visitors get originals as they are, so remove the location from new photos first.
-
 Type checks know where each file runs: for example, components can't use `document`, and browser scripts can't use Node.js. `AGENTS.md` lists the TypeScript projects.
 
 React runs only during the build, so hooks such as `useEffect` and event handlers do nothing on the site. Put browser behaviour into a `*.client.ts` file next to the component and import it in `src/client.ts`.
+
+## Publishing
+
+Merging to `master` publishes the changes. Nothing reminds you to link a new page, so add it to every list below. The sitemap needs nothing.
+
+Before committing, run `npm run lint:fix` to format the files and `npm run build` to check photos.
+
+### A page
+
+1. Add a view to `src/views/`. It exports a component by default and a `title` that no other page has. Wrap the content in `WithSidebar` and start it with `PageHeader`, as `src/views/pib/about.tsx` does.
+2. Link it in the menus where it belongs: `Nav.tsx` (top), `NavSide.tsx` (side) and `Footer.tsx` in `src/components/`.
+
+### A news item
+
+1. Copy `src/views/home/news/101-news-2020-07-19.tsx` in the same folder and name the copy `<next number>-news-<date>.tsx`.
+2. Put the photos into `src/views/home/news/assets/<name of the view>/`, without their location.
+3. Change everything in the copy that belongs to the old item:
+   - `title` of the page, which no other page may have
+   - the album name, both `base` folders and the file names in `findPhotos`. The names set the order of photos
+   - `date`, `title` and `href` of `ArticleHeader`. `href` is the page's own URL, `/home/news/<name of the view>`
+   - the text and `title` of `NewsPhotos`
+
+   Without photos, remove `PHOTOS`, `<NewsPhotos>` and their two imports.
+
+4. Add an `ArticleHeader` with the same `date`, `title` and `href` to the top of `src/views/home/news.tsx`, the archive.
+5. Add it to the top of the list in `src/components/FrontNews.tsx`, the home page, and remove the oldest one there.
+
+### An album
+
+Albums are in `src/assets/gallery/`, one folder of originals for each. The build makes small previews from them, so don't add resized copies. Visitors get originals as they are, so remove the location from photos first.
+
+1. Put the photos into `src/assets/gallery/<album>/`.
+2. In `src/views/other/gallery/category/`, copy `<album>.tsx` and `<album>.photos.ts` of another album and name both after the folder. In the view, change the import of the list, both titles, the album name and both `base` folders. In the list, change the file names, which set the order of photos.
+3. In `src/views/other/gallery.tsx`, import a cover, `<photo>.jpg?square-preview`, and `PHOTO_NAMES` of the album, and add an `AlbumCard` with them to the top.
+4. To show the album on the home page, replace the photos in `src/components/FrontPhotos.tsx`.
+
+To add a photo to an existing album, put it into the folder and add its name to `<album>.photos.ts`. The build fails when the list and the folder differ.
 
 ## Storybook
 
@@ -67,15 +107,14 @@ Storybook is only for development and isn't published. `npm run build:storybook`
 Tests run with [Vitest](https://vitest.dev). Stories are tests too: each one is rendered in Chromium, runs its `play` function and is checked for accessibility.
 
 ```bash
-npx playwright install --only-shell chromium # Once, and after Playwright updates
-npm test                                     # Everything
-npm run test:unit                            # Only `*.test.ts(x)`, without a browser
-npm run test:unit:watch                      # The same, again after every change
-npm run test:stories                         # Only stories
+npm test                 # Everything
+npm run test:unit        # Only `*.test.ts(x)`, without a browser
+npm run test:unit:watch  # The same, again after every change
+npm run test:stories     # Only stories
 ```
 
 Tests need no internet: the browser can't reach other hosts.
 
 ## Deployment
 
-Every push to `master` is built and deployed to production by [GitHub Actions](.github/workflows/build.yaml). Pull requests are only checked, tested and built.
+Every push to `master` is built and deployed to production by [GitHub Actions](.github/workflows/build.yaml). A failed check holds the deploy back. Pull requests are only checked, tested and built.
