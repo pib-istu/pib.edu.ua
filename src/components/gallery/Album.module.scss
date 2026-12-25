@@ -19,14 +19,7 @@
   color: #fbd291;
   text-decoration: none;
 
-  position: relative;
-
-  &::before {
-    @include chevron.mark(18px);
-
-    left: 21px;
-    top: 14px;
-  }
+  @include chevron.bullet(14px, 18px);
 
   &:hover:not(:disabled),
   &:focus {

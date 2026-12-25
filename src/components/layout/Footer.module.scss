@@ -206,8 +206,6 @@
 }
 
 .moreLink {
-  padding-right: 10px;
-
   @include chevron.link($color: #fff);
 }
 

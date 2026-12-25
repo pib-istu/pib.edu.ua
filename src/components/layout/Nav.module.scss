@@ -174,37 +174,6 @@
 .item {
   position: relative;
   display: block;
-
-  &::before {
-    @include chevron.mark;
-
-    left: 15px;
-    top: 3px;
-    transition: color 120ms ease-in-out;
-  }
-
-  &:hover:not(:disabled)::before {
-    color: #fff;
-  }
-
-  &.hasArrow::after {
-    content: '';
-    position: absolute;
-    pointer-events: none;
-    right: 19px;
-    top: 5px;
-    width: 14px;
-    height: 14px;
-    background-color: rgb(255 255 255 / 20%);
-    clip-path: polygon(0 0, 50% 0, 100% 50%, 50% 100%, 0 100%, 50% 50%);
-    filter: blur(1px);
-
-    @media (forced-colors: active) {
-      forced-color-adjust: none;
-      background-color: linktext;
-      filter: none;
-    }
-  }
 }
 
 .itemLink {
@@ -243,5 +212,37 @@
 
   .item.isActive & {
     transition: 120ms ease-in-out;
+  }
+
+  @include chevron.bullet(16px);
+
+  &::before {
+    transition: color 120ms ease-in-out;
+
+    .item:hover:not(:disabled) > .itemLink > & {
+      color: #fff;
+    }
+  }
+
+  // Arrow at the edge of the menu
+  &::after {
+    .item.hasArrow > .itemLink > & {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      right: -4px;
+      width: 14px;
+      height: 14px;
+      margin-block: auto;
+      background-color: rgb(255 255 255 / 20%);
+      clip-path: polygon(0 0, 50% 0, 100% 50%, 50% 100%, 0 100%, 50% 50%);
+      filter: blur(1px);
+
+      @media (forced-colors: active) {
+        forced-color-adjust: none;
+        background-color: linktext;
+        filter: none;
+      }
+    }
   }
 }
