@@ -11,6 +11,7 @@ import { AdmissionSection } from '../AdmissionSection'
 import { AdmissionSectionFooter } from '../AdmissionSectionFooter'
 import { AdmissionTerms } from '../AdmissionTerms'
 import { AdmissionText } from '../AdmissionText'
+import { CourseWithCode } from '../CourseWithCode'
 import styles from '../relatedCourses.module.scss'
 
 /** For graduates of colleges, which the page calls institutions of accreditation levels I–II */
@@ -61,14 +62,17 @@ export const CollegeGraduatesSection: FC = () => {
               </tr>
               <tr>
                 <td className={`${styles.course} ${styles.isFirst}`}>
-                  <span className={styles.code}>5.01020101</span> Фізичне
-                  виховання
+                  <CourseWithCode code="5.01020101">
+                    Фізичне виховання
+                  </CourseWithCode>
                 </td>
                 <td rowSpan={3} className={styles.arrow}>
                   &nbsp;&nbsp;&nbsp;&nbsp;
                 </td>
                 <td className={styles.nextCourse} rowSpan={3}>
-                  <span className={styles.code}>6.010203</span> Здоров'я людини
+                  <CourseWithCode code="6.010203">
+                    Здоров'я людини
+                  </CourseWithCode>
                 </td>
                 <td rowSpan={3} className="center">
                   2
@@ -80,20 +84,23 @@ export const CollegeGraduatesSection: FC = () => {
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.12010102</span> Сестринська
-                  справа
+                  <CourseWithCode code="5.12010102">
+                    Сестринська справа
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={`${styles.course} ${styles.isLast}`}>
-                  <span className={styles.code}>5.12010101</span> Лікувальна
-                  справа
+                  <CourseWithCode code="5.12010101">
+                    Лікувальна справа
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={`${styles.course} ${styles.isLast}`}>
-                  <span className={styles.code}>5.1210105</span> Акушерська
-                  справа
+                  <CourseWithCode code="5.1210105">
+                    Акушерська справа
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
@@ -101,19 +108,21 @@ export const CollegeGraduatesSection: FC = () => {
               </tr>
               <tr>
                 <td className={`${styles.course} ${styles.isFirst}`}>
-                  <span className={styles.code}>5.03050401</span> Економіка
-                  підприємства
+                  <CourseWithCode code="5.03050401">
+                    Економіка підприємства
+                  </CourseWithCode>
                 </td>
                 <td rowSpan={10} className={styles.arrow}>
                   &nbsp;&nbsp;&nbsp;&nbsp;
                 </td>
                 <td className={styles.nextCourse} rowSpan={10}>
-                  <span className={styles.code}>6.030503</span> Міжнародна
-                  економіка
-                  <br />
-                  <span className={styles.code}>6.030508</span> Фінанси і кредит
-                  <br />
-                  <span className={styles.code}>6.030509</span> Облік і аудит
+                  <CourseWithCode code="6.030503">
+                    Міжнародна економіка
+                  </CourseWithCode>
+                  <CourseWithCode code="6.030508">
+                    Фінанси і кредит
+                  </CourseWithCode>
+                  <CourseWithCode code="6.030509">Облік і аудит</CourseWithCode>
                 </td>
                 <td rowSpan={10} className="center">
                   2
@@ -125,56 +134,65 @@ export const CollegeGraduatesSection: FC = () => {
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.03050601</span> Прикладна
-                  статистика
+                  <CourseWithCode code="5.03050601">
+                    Прикладна статистика
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.03050201</span> Інформаційна
-                  діяльність підприємства
+                  <CourseWithCode code="5.03050201">
+                    Інформаційна діяльність підприємства
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.03050801</span> Фінанси і
-                  кредит
+                  <CourseWithCode code="5.03050801">
+                    Фінанси і кредит
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.03050701</span> Маркетингова
-                  діяльність
+                  <CourseWithCode code="5.03050701">
+                    Маркетингова діяльність
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.03050802</span> Бухгалтерський
-                  облік
+                  <CourseWithCode code="5.03050802">
+                    Бухгалтерський облік
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.03051001</span> Товарознавство
-                  та комерційна діяльність
+                  <CourseWithCode code="5.03051001">
+                    Товарознавство та комерційна діяльність
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.03050702</span> Комерційна
-                  діяльність
+                  <CourseWithCode code="5.03050702">
+                    Комерційна діяльність
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.03051002</span> Організація
-                  заготівель і товарознавство с/г продукції
+                  <CourseWithCode code="5.03051002">
+                    Організація заготівель і товарознавство с/г продукції
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={`${styles.course} ${styles.isLast}`}>
-                  <span className={styles.code}>5.03050802</span> Оціночна
-                  діяльність
+                  <CourseWithCode code="5.03050802">
+                    Оціночна діяльність
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
@@ -182,13 +200,15 @@ export const CollegeGraduatesSection: FC = () => {
               </tr>
               <tr>
                 <td className={`${styles.course} ${styles.isFirst}`}>
-                  <span className={styles.code}>5.03040101</span> Правознавство
+                  <CourseWithCode code="5.03040101">
+                    Правознавство
+                  </CourseWithCode>
                 </td>
                 <td rowSpan={2} className={styles.arrow}>
                   &nbsp;&nbsp;&nbsp;&nbsp;
                 </td>
                 <td className={styles.nextCourse} rowSpan={2}>
-                  <span className={styles.code}>6.030401</span> Правознавство
+                  <CourseWithCode code="6.030401">Правознавство</CourseWithCode>
                 </td>
                 <td rowSpan={2} className="center">
                   2
@@ -200,8 +220,9 @@ export const CollegeGraduatesSection: FC = () => {
               </tr>
               <tr>
                 <td className={`${styles.course} ${styles.isLast}`}>
-                  <span className={styles.code}>5.03040102</span> Правоохоронна
-                  діяльність
+                  <CourseWithCode code="5.03040102">
+                    Правоохоронна діяльність
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
@@ -209,14 +230,15 @@ export const CollegeGraduatesSection: FC = () => {
               </tr>
               <tr>
                 <td className={`${styles.course} ${styles.isFirst}`}>
-                  <span className={styles.code}>5.03060101</span> Організація
-                  виробництва
+                  <CourseWithCode code="5.03060101">
+                    Організація виробництва
+                  </CourseWithCode>
                 </td>
                 <td rowSpan={2} className={styles.arrow}>
                   &nbsp;&nbsp;&nbsp;&nbsp;
                 </td>
                 <td className={styles.nextCourse} rowSpan={2}>
-                  <span className={styles.code}>6.030601</span> Менеджмент
+                  <CourseWithCode code="6.030601">Менеджмент</CourseWithCode>
                 </td>
                 <td rowSpan={2} className="center">
                   2
@@ -228,8 +250,9 @@ export const CollegeGraduatesSection: FC = () => {
               </tr>
               <tr>
                 <td className={`${styles.course} ${styles.isLast}`}>
-                  <span className={styles.code}>5.03060102</span> Організація
-                  обслуговування на транспорті
+                  <CourseWithCode code="5.03060102">
+                    Організація обслуговування на транспорті
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
@@ -237,16 +260,18 @@ export const CollegeGraduatesSection: FC = () => {
               </tr>
               <tr>
                 <td className={`${styles.course} ${styles.isFirst}`}>
-                  <span className={styles.code}>5.04010101</span> Аналітичний
-                  контроль якості хімічних сполук
+                  <CourseWithCode code="5.04010101">
+                    Аналітичний контроль якості хімічних сполук
+                  </CourseWithCode>
                 </td>
                 <td rowSpan={10} className={styles.arrow}>
                   &nbsp;&nbsp;&nbsp;&nbsp;
                 </td>
                 <td className={styles.nextCourse} rowSpan={10}>
-                  <span className={styles.code}>6.040106</span> Екологія,
-                  охорона навколишнього середовища та збалансоване
-                  природокористування
+                  <CourseWithCode code="6.040106">
+                    Екологія, охорона навколишнього середовища та збалансоване
+                    природокористування
+                  </CourseWithCode>
                 </td>
                 <td rowSpan={10} className="center">
                   2
@@ -258,56 +283,68 @@ export const CollegeGraduatesSection: FC = () => {
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.04010301</span> Пошук та
-                  розвідка геологічними методами
+                  <CourseWithCode code="5.04010301">
+                    Пошук та розвідка геологічними методами
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.04010302</span> Пошук та
-                  розвідка геофізичними методами
+                  <CourseWithCode code="5.04010302">
+                    Пошук та розвідка геофізичними методами
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.04010303</span> Пошук та
-                  розвідка гідрогеологічними та інженерно-геологічними методами
+                  <CourseWithCode code="5.04010303">
+                    Пошук та розвідка гідрогеологічними та
+                    інженерно-геологічними методами
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.04010304</span> Розвідування
-                  нафтових та газових родовищ
+                  <CourseWithCode code="5.04010304">
+                    Розвідування нафтових та газових родовищ
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.04010501</span> Метеорологічні
-                  та гідрологічні спостереження
+                  <CourseWithCode code="5.04010501">
+                    Метеорологічні та гідрологічні спостереження
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.04010502</span> Експлуатація
-                  та обслуговування гідрометеорологічних вимірювальних систем
+                  <CourseWithCode code="5.04010502">
+                    Експлуатація та обслуговування гідрометеорологічних
+                    вимірювальних систем
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.04010503</span> Експлуатація
-                  метеорологічних радіолокаційних станцій
+                  <CourseWithCode code="5.04010503">
+                    Експлуатація метеорологічних радіолокаційних станцій
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.04010602</span> Прикладна
-                  екологія
+                  <CourseWithCode code="5.04010602">
+                    Прикладна екологія
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={`${styles.course} ${styles.isLast}`}>
-                  <span className={styles.code}>5.04010601</span> Експлуатація
-                  апаратури контролю навколишнього природного середовища
+                  <CourseWithCode code="5.04010601">
+                    Експлуатація апаратури контролю навколишнього природного
+                    середовища
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
@@ -315,16 +352,17 @@ export const CollegeGraduatesSection: FC = () => {
               </tr>
               <tr>
                 <td className={`${styles.course} ${styles.isFirst}`}>
-                  <span className={styles.code}>5.05010101</span> Обслуговування
-                  програмних систем і комплексів
+                  <CourseWithCode code="5.05010101">
+                    Обслуговування програмних систем і комплексів
+                  </CourseWithCode>
                 </td>
                 <td rowSpan={4} className={styles.arrow}>
                   &nbsp;&nbsp;&nbsp;&nbsp;
                 </td>
                 <td className={styles.nextCourse} rowSpan={4}>
-                  <span className={styles.code}>6.050101</span> Комп’ютерні
-                  науки
-                  <br />
+                  <CourseWithCode code="6.050101">
+                    Комп’ютерні науки
+                  </CourseWithCode>
                   6.050103 Програмна інженерія
                 </td>
                 <td rowSpan={4} className="center">
@@ -337,20 +375,23 @@ export const CollegeGraduatesSection: FC = () => {
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.05010102</span> Обслуговування
-                  систем баз даних і знань
+                  <CourseWithCode code="5.05010102">
+                    Обслуговування систем баз даних і знань
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.05010201</span> Обслуговування
-                  ком’ютерних систем і мереж
+                  <CourseWithCode code="5.05010201">
+                    Обслуговування ком’ютерних систем і мереж
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={`${styles.course} ${styles.isLast}`}>
-                  <span className={styles.code}>5.05010301</span> Розробка
-                  програмного забезпечення
+                  <CourseWithCode code="5.05010301">
+                    Розробка програмного забезпечення
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
@@ -358,15 +399,17 @@ export const CollegeGraduatesSection: FC = () => {
               </tr>
               <tr>
                 <td className={`${styles.course} ${styles.isFirst}`}>
-                  <span className={styles.code}>5.05030101</span> Відкрита
-                  розробка корисних копалин
+                  <CourseWithCode code="5.05030101">
+                    Відкрита розробка корисних копалин
+                  </CourseWithCode>
                 </td>
                 <td rowSpan={13} className={styles.arrow}>
                   &nbsp;&nbsp;&nbsp;&nbsp;
                 </td>
                 <td className={styles.nextCourse} rowSpan={13}>
-                  <span className={styles.code}>6.050304</span> Нафтогазова
-                  справа
+                  <CourseWithCode code="6.050304">
+                    Нафтогазова справа
+                  </CourseWithCode>
                 </td>
                 <td rowSpan={13} className="center">
                   2
@@ -378,75 +421,88 @@ export const CollegeGraduatesSection: FC = () => {
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.05030102</span> Підземна
-                  розробка корисних копалин
+                  <CourseWithCode code="5.05030102">
+                    Підземна розробка корисних копалин
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.05030103</span> Експлуатація
-                  та ремонт гірничого електромеханічного обладнання та
-                  автоматичних пристроїв
+                  <CourseWithCode code="5.05030103">
+                    Експлуатація та ремонт гірничого електромеханічного
+                    обладнання та автоматичних пристроїв
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.05030104</span> Шахтне і
-                  підземне будівництво
+                  <CourseWithCode code="5.05030104">
+                    Шахтне і підземне будівництво
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.05030105</span> Маркшейдерська
-                  справа
+                  <CourseWithCode code="5.05030105">
+                    Маркшейдерська справа
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.05030201</span> Механізація та
-                  автоматизація торфового виробництва
+                  <CourseWithCode code="5.05030201">
+                    Механізація та автоматизація торфового виробництва
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.05030301</span> Збагачення
-                  корисних копалин
+                  <CourseWithCode code="5.05030301">
+                    Збагачення корисних копалин
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.05030302</span> Обробка
-                  природного каменю
+                  <CourseWithCode code="5.05030302">
+                    Обробка природного каменю
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.05030401</span> Експлуатація
-                  нафтових і газових свердловин
+                  <CourseWithCode code="5.05030401">
+                    Експлуатація нафтових і газових свердловин
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.05030402</span> Випробування
-                  свердловин на нафту і газ
+                  <CourseWithCode code="5.05030402">
+                    Випробування свердловин на нафту і газ
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.05030403</span> Експлуатація
-                  газонафтопроводів і газонафтосховищ
+                  <CourseWithCode code="5.05030403">
+                    Експлуатація газонафтопроводів і газонафтосховищ
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.05030106</span> Буріння
-                  свердловин
+                  <CourseWithCode code="5.05030106">
+                    Буріння свердловин
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={`${styles.course} ${styles.isLast}`}>
-                  <span className={styles.code}>5.05030404</span> Обслуговування
-                  і ремонт обладнання нафтових і газових промислів
+                  <CourseWithCode code="5.05030404">
+                    Обслуговування і ремонт обладнання нафтових і газових
+                    промислів
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
@@ -454,16 +510,18 @@ export const CollegeGraduatesSection: FC = () => {
               </tr>
               <tr>
                 <td className={`${styles.course} ${styles.isFirst}`}>
-                  <span className={styles.code}>5.05090101</span> Конструювання,
-                  виробництво та технічне обслуговування радіотехнічних
-                  пристроїв
+                  <CourseWithCode code="5.05090101">
+                    Конструювання, виробництво та технічне обслуговування
+                    радіотехнічних пристроїв
+                  </CourseWithCode>
                 </td>
                 <td rowSpan={15} className={styles.arrow}>
                   &nbsp;&nbsp;&nbsp;&nbsp;
                 </td>
                 <td className={styles.nextCourse} rowSpan={15}>
-                  <span className={styles.code}>6.050902</span> Радіоелектронні
-                  апарати
+                  <CourseWithCode code="6.050902">
+                    Радіоелектронні апарати
+                  </CourseWithCode>
                 </td>
                 <td rowSpan={15} className="center">
                   2
@@ -475,91 +533,110 @@ export const CollegeGraduatesSection: FC = () => {
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.05090102</span> Технічна
-                  експлуатація радіоелектронного устаткування повітряних суден
+                  <CourseWithCode code="5.05090102">
+                    Технічна експлуатація радіоелектронного устаткування
+                    повітряних суден
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.05090103</span> Технічна
-                  експлуатація наземних засобів радіоелектронного забезпечення
-                  польотів
+                  <CourseWithCode code="5.05090103">
+                    Технічна експлуатація наземних засобів радіоелектронного
+                    забезпечення польотів
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.05090104</span> Експлуатація
-                  радіотехнічних систем та пристроїв
+                  <CourseWithCode code="5.05090104">
+                    Експлуатація радіотехнічних систем та пристроїв
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.05090201</span> Виробництво,
-                  обслуговування та ремонт електронної побутової апаратури
+                  <CourseWithCode code="5.05090201">
+                    Виробництво, обслуговування та ремонт електронної побутової
+                    апаратури
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.05090301</span> Монтаж,
-                  обслуговування і ремонт станційного обладнання електрозв'язку
+                  <CourseWithCode code="5.05090301">
+                    Монтаж, обслуговування і ремонт станційного обладнання
+                    електрозв'язку
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.05090302</span> Технічне
-                  обслуговування і ремонт апаратури зв'язку та оргтехніки
+                  <CourseWithCode code="5.05090302">
+                    Технічне обслуговування і ремонт апаратури зв'язку та
+                    оргтехніки
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.05090303</span> Монтаж,
-                  обслуговування і ремонт обладнання лінійних споруд
-                  електрозв'язку та абонентських пристроїв
+                  <CourseWithCode code="5.05090303">
+                    Монтаж, обслуговування і ремонт обладнання лінійних споруд
+                    електрозв'язку та абонентських пристроїв
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.05090104</span> Виробництво
-                  апаратури автоматичного електрозв’язку
+                  <CourseWithCode code="5.05090104">
+                    Виробництво апаратури автоматичного електрозв’язку
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.05090305</span> Обслуговування
-                  обладнання підприємств зв’язку
+                  <CourseWithCode code="5.05090305">
+                    Обслуговування обладнання підприємств зв’язку
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.05090300</span> Монтаж,
-                  технічне обслуговування і ремонт обладнання радіозв’язку,
-                  радіомовлення та телебачення
+                  <CourseWithCode code="5.05090300">
+                    Монтаж, технічне обслуговування і ремонт обладнання
+                    радіозв’язку, радіомовлення та телебачення
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.05090307</span> Монтаж,
-                  обслуговування і ремонт систем зв’язку рухомої служби
+                  <CourseWithCode code="5.05090307">
+                    Монтаж, обслуговування і ремонт систем зв’язку рухомої
+                    служби
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.05090308</span> Монтаж,
-                  обслуговування та експлуатація апаратних засобів
-                  інформатизації
+                  <CourseWithCode code="5.05090308">
+                    Монтаж, обслуговування та експлуатація апаратних засобів
+                    інформатизації
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <span className={styles.code}>5.05090401</span> Організація та
-                  експлуатація поштового зв’язку
+                  <CourseWithCode code="5.05090401">
+                    Організація та експлуатація поштового зв’язку
+                  </CourseWithCode>
                 </td>
               </tr>
               <tr>
                 <td className={`${styles.course} ${styles.isLast}`}>
-                  <span className={styles.code}>5.05090402</span> Монтаж,
-                  обслуговування і ремонт засобів механізації та автоматизації
-                  підприємств поштового зв’язку
+                  <CourseWithCode code="5.05090402">
+                    Монтаж, обслуговування і ремонт засобів механізації та
+                    автоматизації підприємств поштового зв’язку
+                  </CourseWithCode>
                 </td>
               </tr>
             </tbody>
