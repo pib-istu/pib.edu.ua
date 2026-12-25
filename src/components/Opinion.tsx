@@ -29,16 +29,10 @@ export const Opinion: FC<PropsWithChildren<Props>> = ({
     </div>
     <div className={styles.bubble}>
       <div className={styles.wrapper}>
-        <div className={styles.topLeft} />
-        <div className={styles.edge} />
-        <div className={styles.topRight} />
         <div className={styles.content}>
           <QuoteMark />
           {children}
         </div>
-        <div className={styles.bottomLeft} />
-        <div className={styles.edge} />
-        <div className={styles.bottomRight} />
       </div>
     </div>
     <div className={styles.author}>{author}</div>

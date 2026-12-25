@@ -1,3 +1,5 @@
+@use 'chevron';
+
 .root {
   padding-left: 14px;
 }
@@ -10,7 +12,7 @@
   text-decoration: none;
   background-image: url('../assets/backgrounds/noise.jpg');
 
-  &:hover,
+  &:hover:not(:disabled),
   &:focus {
     background-image: url('../assets/backgrounds/overlay-37.jpg');
     border-radius: 3px;
@@ -29,7 +31,7 @@
   color: #f69a0b;
   border-bottom: 1px dashed #5d4e2d;
 
-  .link:hover & {
+  .link:hover:not(:disabled) & {
     color: #fbd291;
   }
 }
@@ -45,5 +47,6 @@
   padding-right: 10px;
   color: #fbd291;
   text-decoration: underline;
-  background: url('./assets/CourseList/arrow.png') right 6px no-repeat;
+
+  @include chevron.link(18px, #fbd291, 2px, -1px);
 }

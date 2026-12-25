@@ -1,3 +1,15 @@
+@use 'chevron';
+@use '../surface';
+
+// The different tile sizes keep the blue grain from repeating across a row.
+$frame-texture:
+  surface.$grain, linear-gradient(rgb(54 132 210 / 18%) 0 0),
+  url('../assets/backgrounds/noise.jpg');
+
+// The list begins one frame width inside the picture surround.
+$frame-width: 8px;
+$list-width: 322px;
+
 .root {
   position: absolute;
   top: 178px;
@@ -5,19 +17,31 @@
   width: 945px;
   height: 370px;
   color: #ccc9c7;
-  background: url('./assets/FrontTeaser/frame.jpg') left no-repeat;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 ($list-width - $frame-width) 0 0;
+    border-radius: 4px;
+    background-image:
+      linear-gradient(to right, transparent 80%, rgb(33 60 97 / 56%) 99%),
+      linear-gradient(rgb(54 83 150 / 30%), rgb(16 25 51 / 30%) 90%),
+      $frame-texture;
+    background-blend-mode: normal, normal, overlay, normal, normal;
+  }
 }
 
 .list {
   position: absolute;
   top: 0;
   right: 0;
-  width: 322px;
+  width: $list-width;
   height: 100%;
-  background: url('./assets/FrontTeaser/frame-right.jpg') left no-repeat;
 }
 
 .button {
+  position: relative;
+  isolation: isolate;
   display: flex;
   gap: 11px;
   align-items: flex-start;
@@ -32,13 +56,35 @@
   border: 0;
   transition: 120ms ease-in-out;
 
-  &:hover {
-    background-image: url('./assets/FrontTeaser/button-hover.jpg');
-  }
-
   &[aria-current='true'] {
     color: #fff;
-    background-image: url('./assets/FrontTeaser/button-current.jpg');
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: 0 2px 2px 0;
+  }
+
+  &[aria-current='false']:hover:not(:disabled)::before,
+  &[aria-current='false']:focus-visible::before {
+    // Cover the rounded frame corner when the first or last row meets it.
+    background:
+      linear-gradient(
+        to right,
+        rgb(42 64 106 / 40%) $frame-width,
+        rgb(22 33 57 / 53%) $frame-width
+      ),
+      $frame-texture;
+    background-blend-mode: normal, overlay, normal, normal;
+  }
+
+  // The current row covers the rim even while another slide moves.
+  &[aria-current='true']::before {
+    background: linear-gradient(to right, #090710, #07050c), $frame-texture;
+    background-blend-mode: screen, overlay, normal, normal;
   }
 }
 
@@ -58,8 +104,8 @@
 
 .slides {
   position: absolute;
-  top: 8px;
-  left: 8px;
+  top: $frame-width;
+  left: $frame-width;
   width: 615px;
   height: 354px;
 }
@@ -87,7 +133,7 @@
   border-radius: 3px;
   transition-duration: 300ms;
 
-  &:hover,
+  &:hover:not(:disabled),
   &:focus {
     color: #fbd291;
     background-color: rgb(0 0 0 / 85%);
@@ -113,10 +159,12 @@
   padding-right: 10px;
   font-weight: 700;
   color: #fff;
-  background: url('../assets/icons/arrow-white.png') right 7px no-repeat;
+
+  @include chevron.link($color: #fff);
+
   transition: 120ms ease-in-out;
 
-  .description:hover &,
+  .description:hover:not(:disabled) &,
   .description:focus & {
     color: #fbd291;
   }

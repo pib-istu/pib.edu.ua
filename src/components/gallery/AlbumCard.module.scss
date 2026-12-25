@@ -1,3 +1,5 @@
+@use '../photoFrame';
+
 $cover-width: 139px;
 
 .root {
@@ -9,18 +11,17 @@ $cover-width: 139px;
 }
 
 .cover {
+  $padding: 7px;
+
   box-sizing: border-box;
   float: left;
   width: $cover-width;
-  padding: 7px;
+  padding: $padding;
   line-height: 1;
   text-align: center;
-  background: url('../../assets/frames/photo.png') center no-repeat;
 
-  &:hover,
-  &:focus {
-    background-image: url('../../assets/frames/photo-hover.png');
-  }
+  // Keep the 2px rim above the photo independent of the line box below it.
+  @include photoFrame.thumbnail(($padding - 2px) 0 auto);
 }
 
 .text {
@@ -34,7 +35,7 @@ $cover-width: 139px;
   font-size: 20px;
   color: #fbd291;
 
-  &:hover,
+  &:hover:not(:disabled),
   &:focus {
     color: #fff;
     text-decoration: none;

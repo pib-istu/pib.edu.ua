@@ -210,14 +210,16 @@ export default () => {
           <div className={styles.controls} hidden data-opinions-controls>
             <button
               type="button"
-              className={styles.previous}
+              className={styles.control}
               data-opinions-previous
-            >
-              Попередній відгук
-            </button>
-            <button type="button" className={styles.next} data-opinions-next>
-              Наступний відгук
-            </button>
+              aria-label="Попередній відгук"
+            />
+            <button
+              type="button"
+              className={`${styles.control} ${styles.next}`}
+              data-opinions-next
+              aria-label="Наступний відгук"
+            />
           </div>
         </Slider>
       </div>

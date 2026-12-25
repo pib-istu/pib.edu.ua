@@ -4,71 +4,53 @@
 }
 
 .photo {
+  position: relative;
   float: right;
   width: 149px;
   height: 199px;
   padding: 4px;
   margin-left: 16px;
-  background: url('./assets/Opinion/photo-shadow.jpg') no-repeat;
+
+  // Cast from the image edge, inside the portrait's four-pixel gutter.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    pointer-events: none;
+    box-shadow: 0 0 4px rgb(0 0 0 / 47%);
+  }
 }
 
 .bubble {
   padding-right: 13px;
   margin-top: 4px;
   overflow: auto;
-  background: url('./assets/Opinion/bubble-arrow.jpg') right 32px no-repeat;
 }
 
 .wrapper {
   position: relative;
-}
+  padding-block: 10px;
+  border-radius: 10px;
+  background: url('../assets/backgrounds/bubble.jpg') 10px 0;
 
-// Corners and the edges between them
-$corner: 10px;
-
-.topLeft,
-.topRight,
-.bottomLeft,
-.bottomRight {
-  width: $corner;
-  height: $corner;
-  background-repeat: no-repeat;
-}
-
-.topLeft {
-  float: left;
-  background-image: url('./assets/Opinion/bubble-tl.jpg');
-}
-
-.topRight {
-  position: absolute;
-  top: 0;
-  right: 0;
-  background-image: url('./assets/Opinion/bubble-tr.jpg');
-}
-
-.bottomLeft {
-  float: left;
-  background-image: url('./assets/Opinion/bubble-bl.jpg');
-}
-
-.bottomRight {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  background-image: url('./assets/Opinion/bubble-br.jpg');
-}
-
-.edge {
-  height: $corner;
-  margin: 0 $corner;
-  background-image: url('./assets/Opinion/bubble.jpg');
+  &::after {
+    content: '';
+    position: absolute;
+    left: 100%;
+    top: 32px;
+    width: 13px;
+    height: 17px;
+    background: inherit;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
 }
 
 .content {
   padding: 3px 14px 0 8px;
   overflow: hidden;
-  background-image: url('./assets/Opinion/bubble.jpg');
+
+  // Restart the grain at the text edge.
+  background-image: url('../assets/backgrounds/bubble.jpg');
 
   // Paragraphs come from the outside
   p {

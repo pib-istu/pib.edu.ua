@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, waitFor } from 'storybook/test'
 
+import { forceHover } from '../../../.storybook/play'
 import { withWideContent } from '../../../.storybook/decorators'
 import cover from '../../assets/gallery/30-news-2013-09-02/img_3524.jpg?square-preview'
 import { AlbumCard } from './AlbumCard'
@@ -27,4 +28,8 @@ export const Default: Story = {
     // Without the plugin from `vite/photoPreviews.ts`, the original is there instead
     await waitFor(() => expect(image.naturalWidth).toBe(121))
   },
+}
+
+export const Hover: Story = {
+  play: ({ canvas }) => forceHover(canvas.getByRole('img')),
 }

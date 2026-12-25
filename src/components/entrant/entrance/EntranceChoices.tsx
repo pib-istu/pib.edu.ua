@@ -17,7 +17,7 @@ export const EntranceChoice: FC<PropsWithChildren<EntranceChoiceProps>> = ({
   note,
   children,
 }) => (
-  <li className={styles.item}>
+  <li className={styles.root}>
     <button
       type="button"
       className={`${styles.button} ${note ? styles.hasNote : ''}`}

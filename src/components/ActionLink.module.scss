@@ -1,0 +1,217 @@
+@use 'sass:color';
+
+$pressed-edge: #170c01;
+
+// The reflections stay yellow and orange on both faces. Only the underlying
+// amber gradient and its rim change with the variant.
+// The reflected light fades faster across the face than down the sides.
+$light:
+  radial-gradient(
+    ellipse 12px 26px at left 5px,
+    rgb(255 242 0 / 40%),
+    rgb(255 235 0 / 16%) 30%,
+    rgb(255 235 0 / 4%) 65%,
+    transparent
+  ),
+  radial-gradient(
+    ellipse 9px 24px at right 5px,
+    rgb(255 242 0 / 26%),
+    rgb(255 235 0 / 9%) 35%,
+    transparent
+  ),
+  linear-gradient(
+    to right,
+    rgb(255 98 0 / 22%),
+    transparent 5px,
+    transparent calc(100% - 5px),
+    rgb(255 98 0 / 22%)
+  );
+
+// The top-left corner catches the most light. The rim fades into the
+// darker end of the face at the bottom, even when the light is on.
+@mixin face($top, $middle, $bottom, $highlight, $lit: false) {
+  $edge: color.mix($highlight, $top, 44%);
+  $foot: color.mix($bottom, $highlight, 87%);
+  $reflection: ();
+  $fill: linear-gradient(
+    $top,
+    color.mix($top, $middle, 65%) 24%,
+    $middle,
+    color.mix($middle, $bottom, 35%) 77%,
+    $bottom
+  );
+
+  @if $lit {
+    $reflection: $light;
+    $fill: linear-gradient(
+      $top,
+      color.mix($top, $middle, 50%) 15%,
+      $middle 51%,
+      color.mix($bottom, #521900, 92%) 87%,
+      $bottom
+    );
+  }
+
+  background:
+    linear-gradient(
+        to right,
+        $highlight,
+        $edge 58%,
+        color.mix($edge, $highlight, 72%) 90%
+      )
+      top / 100% 1px no-repeat,
+    linear-gradient($highlight, color.mix($highlight, $middle, 40%), $foot)
+      left / 1px 100% no-repeat,
+    linear-gradient($edge, color.mix($edge, $middle, 35%), $foot) right / 1px
+      100% no-repeat,
+    $reflection,
+    $fill;
+}
+
+.root {
+  display: block;
+  width: max-content;
+  white-space: nowrap;
+  overflow: hidden;
+  text-decoration: none;
+  font:
+    700 15px / 1 'PT Sans',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+
+  &:active {
+    box-shadow: inset 0 2px $pressed-edge;
+  }
+
+  &.compact {
+    min-width: 156px;
+    height: 36px;
+    font-weight: 400;
+  }
+
+  &.split {
+    min-width: 185px;
+    height: 42px;
+  }
+
+  &.wide {
+    min-width: 239px;
+    height: 48px;
+    font-size: 16px;
+  }
+}
+
+.face {
+  display: flex;
+  box-sizing: border-box;
+  height: calc(100% - 2px);
+  padding-inline: 14px;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  isolation: isolate;
+  top: 0;
+  transition:
+    top 120ms ease-in-out,
+    color 120ms ease-in-out;
+  color: #140d00;
+  text-shadow:
+    0 0 3px rgb(255 255 255 / 35%),
+    -1px 1px rgb(255 255 255 / 5%);
+
+  @include face(#d57b00, #b85900, #9b3700, #e3a758);
+
+  border: 1px solid #170e00;
+  border-radius: 4px;
+  box-shadow:
+    0 2px $pressed-edge,
+    inset 0 -1px rgb(255 255 255 / 7%);
+
+  // Cross-fade the two gradients without fading the label or the outside edge.
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: 3px;
+    opacity: 0;
+    transition: opacity 120ms ease-in-out;
+
+    @include face(#edb100, #c86000, #bc3d00, #f5dc93, $lit: true);
+
+    box-shadow: inset 0 -1px rgb(255 255 190 / 10%);
+
+    .compact & {
+      @include face(#f3c500, #d17300, #c74a00, #f8e282, $lit: true);
+    }
+
+    .root:hover:not(:disabled) &,
+    .root:focus & {
+      opacity: 1;
+    }
+  }
+
+  .root:hover:not(:disabled) &,
+  .root:focus & {
+    color: #0e0900;
+  }
+
+  .root:active & {
+    top: 2px;
+  }
+
+  .compact & {
+    height: calc(100% - 1px);
+    padding-inline: 14px 8px;
+
+    @include face(#db8c00, #c36600, #ac4200, #e8b34f);
+
+    box-shadow:
+      0 1px $pressed-edge,
+      inset 0 -1px rgb(255 255 255 / 6%);
+  }
+
+  .split & {
+    padding-right: 35px;
+    color: rgb(20 13 0 / 83%);
+
+    @supports not (text-box: trim-both cap alphabetic) {
+      padding-bottom: 2px;
+    }
+  }
+
+  .split:hover:not(:disabled) &,
+  .split:focus & {
+    color: rgb(14 9 0 / 87%);
+  }
+}
+
+// Align the ink independently of the different line metrics in installed
+// and web versions of PT Sans. The compact label shares a line with its arrow.
+.label {
+  .split &,
+  .wide & {
+    text-box: trim-both cap alphabetic;
+  }
+}
+
+.chevron {
+  position: relative;
+  top: -1px;
+  left: -0.5px;
+  font-size: 18px;
+}
+
+.arrow {
+  position: absolute;
+  right: 0;
+  width: 31px;
+  text-align: center;
+  font-size: 22px;
+  inset-block: 0;
+  line-height: 1.73;
+  font-weight: 400;
+  color: rgb(0 0 0 / 48%);
+  border-left: 1px solid rgb(0 0 0 / 28%);
+  box-shadow: inset 1px 0 rgb(255 255 255 / 9%);
+}

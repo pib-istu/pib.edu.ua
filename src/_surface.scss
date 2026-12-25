@@ -1,0 +1,47 @@
+@use 'sass:math';
+
+$noise: url('./assets/backgrounds/noise.jpg');
+
+// The tile is taller than the illustrated panels to avoid rows of matching flecks.
+$grain: url('./assets/backgrounds/grain.png');
+
+// The monochrome tile includes the 28% Color Dodge strength in its grey
+// levels so interpolation at high pixel densities preserves isolated flecks.
+// Its 211px period keeps the highlights out of step with the 144px page tile.
+$shimmer: url('./assets/backgrounds/shimmer.png');
+
+// The diamonds brighten towards their lower tips, then reset at each seam.
+$facets: url('./assets/backgrounds/facets.svg');
+
+// The blend must see an opaque backing even at a fractional device pixel.
+// Paint two extra pixels, then trim it without shifting the grain or the rim.
+@mixin bleed($inline: 0, $radius: 0) {
+  margin-block: -2px;
+
+  @if $inline != 0 {
+    margin-inline: -$inline;
+  }
+
+  padding: 2px $inline;
+  background-origin: content-box;
+  clip-path: inset(2px $inline round $radius);
+}
+
+// Project the seam onto the diagonal. Fade over one pixel on each side so
+// high-density screens show the same soft edge as the grain underneath.
+@function stripe($angle, $x, $ink) {
+  $step: math.div(1px, math.sqrt(2));
+  $center: $x * $step;
+
+  @return repeating-linear-gradient(
+    $angle,
+    transparent 0 ($center - $step),
+    $ink $center,
+    transparent ($center + $step) (202 * $step)
+  );
+}
+
+@function diamonds($down, $up, $ink, $position: left top) {
+  @return stripe(135deg, $down, $ink) $position / 202px 202px,
+    stripe(45deg, $up, $ink) $position / 202px 202px;
+}

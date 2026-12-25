@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { forceHover } from '../../../../.storybook/play'
 import { withContent } from '../../../../.storybook/decorators'
 import { EntranceChoice, EntranceChoices } from './EntranceChoices'
 
@@ -28,3 +29,10 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {}
+
+export const Hover: Story = {
+  play: ({ canvas }) =>
+    forceHover(
+      canvas.getByRole('button', { name: /для продовження навчання/ }),
+    ),
+}

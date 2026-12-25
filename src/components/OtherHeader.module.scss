@@ -1,7 +1,12 @@
+@use 'masthead';
+
 .root {
   position: relative;
   height: 198px;
-  background: url('./assets/OtherHeader/background.jpg') bottom;
+
+  @include masthead.lighting(
+    (rgb(65 99 155 / 26%) 52%, rgb(50 56 93 / 20%) 75%, rgb(18 14 29 / 27%))
+  );
 }
 
 .wrapper {

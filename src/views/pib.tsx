@@ -13,8 +13,8 @@ export default () => {
     <WithSidebar shouldShowSidebar={false}>
       <PageHeader>ПІБ МНТУ </PageHeader>
       <ul id="pib-buttons-top" className={styles.top}>
-        <li className={styles.card}>
-          <a href="/pib/about" className={`${styles.cardLink} ${styles.about}`}>
+        <li className={`${styles.card} ${styles.about}`}>
+          <a href="/pib/about" className={styles.cardLink}>
             <span className={styles.cardTitle}>Про ПІБ МНТУ</span>
           </a>
           <ul className={styles.cardLinks}>
@@ -68,11 +68,8 @@ export default () => {
         <Courses />
       </CoursesSection>
       <ul id="pib-buttons-bottom" className={styles.bottom}>
-        <li className={styles.card}>
-          <a
-            href="/business-college/about"
-            className={`${styles.cardLink} ${styles.college}`}
-          >
+        <li className={`${styles.card} ${styles.college}`}>
+          <a href="/business-college/about" className={styles.cardLink}>
             <span className={styles.cardTitle}>Полтавський бізнес-коледж</span>
             <span className={styles.cardDescription}>
               ПІБ МНТУ на базі факультету військової підготовки Військового
@@ -80,11 +77,8 @@ export default () => {
             </span>
           </a>
         </li>
-        <li className={styles.card}>
-          <a
-            href="/entrant/military"
-            className={`${styles.cardLink} ${styles.military}`}
-          >
+        <li className={`${styles.card} ${styles.military}`}>
+          <a href="/entrant/military" className={styles.cardLink}>
             <span className={styles.cardTitle}>Військова Кафедра</span>
             <span className={styles.cardDescription}>
               Для студентів денної форми навчання ПІБ МНТУ на базі факультету

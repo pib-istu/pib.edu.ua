@@ -16,12 +16,12 @@ export const EntranceDetails: FC<PropsWithChildren<Props>> = ({
   <>
     <button
       type="button"
-      className={styles.toggle}
+      className={styles.root}
       aria-expanded={false}
       aria-controls={id}
       data-entrance-details
     >
-      {title}
+      <span className={styles.label}>{title}</span>
     </button>
     <div id={id} hidden data-shown-without-script>
       {children}

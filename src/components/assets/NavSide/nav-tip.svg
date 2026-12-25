@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="51" viewBox="0 0 32 51">
+  <style>
+    .halo { stroke-width: 4; opacity: .18 }
+    .rim { stroke-width: 1.5; opacity: .48 }
+  </style>
+  <defs>
+    <linearGradient id="light" x2="0" y2="1">
+      <stop stop-color="#164689"/>
+      <stop offset=".5" stop-color="#112f5d"/>
+      <stop offset="1" stop-color="#102849"/>
+    </linearGradient>
+    <path id="edge" d="M4 1 28.5 25.5 4 50" fill="none" stroke="url(#light)"/>
+  </defs>
+  <use href="#edge" class="halo"/>
+  <use href="#edge" class="rim"/>
+</svg>

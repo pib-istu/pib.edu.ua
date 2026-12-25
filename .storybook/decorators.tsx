@@ -18,12 +18,8 @@ export const withHeader: Decorator = (Story) => (
 /** Main part of every page except the home page. Views render directly inside it */
 export const withPage: Decorator = (Story) => (
   <div className={pageStyles.root}>
-    <div className={pageStyles.top}>
-      <div className={pageStyles.bottom}>
-        <div className={pageStyles.wrapper}>
-          <Story />
-        </div>
-      </div>
+    <div className={pageStyles.wrapper}>
+      <Story />
     </div>
   </div>
 )

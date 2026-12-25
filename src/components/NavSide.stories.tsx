@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { forceHover } from '../../.storybook/play'
 import { withPage } from '../../.storybook/decorators'
 import NavSide from './NavSide'
 import styles from './WithSidebar.module.scss'
@@ -10,7 +11,6 @@ const meta = {
     // The menu takes no space, so without content next to it the page would cut it off
     (Story) => (
       <>
-        <div className={styles.sidebar} />
         <Story />
         <div
           className={`${styles.content} ${styles.hasSidebar}`}
@@ -36,4 +36,40 @@ export const NestedSection: Story = {
 
 export const LongLinks: Story = {
   parameters: { site: { pathname: '/entrant/entrance' } },
+}
+
+export const Default: Story = {
+  parameters: { site: { pathname: '/home/news' } },
+}
+
+export const Hover: Story = {
+  ...Default,
+  play: ({ canvas }) => {
+    const link = canvas.getAllByRole('link')[1]
+
+    if (!link) throw new Error('Second link missing')
+
+    forceHover(link)
+  },
+}
+export const Focus: Story = {
+  ...Default,
+  play: ({ canvas }) => {
+    const link = canvas.getAllByRole('link')[1]
+
+    if (!link) throw new Error('Second link missing')
+
+    link.focus()
+  },
+}
+
+export const ActiveHover: Story = {
+  ...Default,
+  play: ({ canvas }) => {
+    forceHover(canvas.getByRole('link', { current: 'page' }))
+  },
+}
+export const ActiveFocus: Story = {
+  ...Default,
+  play: ({ canvas }) => canvas.getByRole('link', { current: 'page' }).focus(),
 }

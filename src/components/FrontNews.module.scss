@@ -1,3 +1,5 @@
+@use 'chevron';
+
 .root {
   position: relative;
   width: 952px;
@@ -21,7 +23,22 @@
   float: left;
   width: 5px;
   height: 213px;
-  background-image: url('./assets/FrontNews/divider.jpg');
+
+  // The plain stitch remains visible when two masks cannot be combined.
+  background: repeating-linear-gradient(#020202 0 2px, transparent 2px 4px)
+    center / 1px 100% no-repeat;
+
+  @supports (mask-composite: intersect) {
+    background:
+      linear-gradient(to right, #020202 1px, #1b4067 1px) 2px 0 / 2px 100%
+        no-repeat,
+      linear-gradient(to right, transparent, #0003 2px, transparent);
+
+    mask-image:
+      repeating-linear-gradient(transparent 0 2px, #000 2px 4px),
+      linear-gradient(transparent 2%, #000 32% 68%, transparent 98%);
+    mask-composite: intersect;
+  }
 }
 
 .header {
@@ -50,9 +67,10 @@
   line-height: 27px;
   color: #fbd291;
   text-decoration: none;
-  background: url('../assets/icons/arrow-blue.png') right 7px no-repeat;
 
-  &:hover,
+  @include chevron.link;
+
+  &:hover:not(:disabled),
   &:focus {
     color: #fff;
   }
@@ -71,7 +89,14 @@
   padding: 1px 12px 21px;
 
   .news & {
-    background: url('./assets/FrontNews/arrow.png') left 6px no-repeat;
+    position: relative;
+
+    &::before {
+      @include chevron.mark(14px, #fbd291);
+
+      left: 0;
+      top: 2px;
+    }
   }
 }
 

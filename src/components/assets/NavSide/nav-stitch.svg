@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="51" viewBox="0 0 32 51">
+  <defs>
+    <pattern id="dash" width="3" height="3" patternUnits="userSpaceOnUse">
+      <path fill="#0d1e30" d="M0 0h1v1H0Z"/>
+      <path fill="#193c66" d="M1 1h1v1H1zM2 2h1v1H2z"/>
+    </pattern>
+    <g id="edge" shape-rendering="crispEdges">
+      <path fill="#142231" d="M0 0h7l25 25v1h-3L5 2H0Z"/>
+      <path fill="#07101a" d="M0 0h7l25 25v1h-2L6 2H0Z"/>
+      <path fill="url(#dash)" d="M6 0h1l25 25v1h-1L6 1Z"/>
+      <path fill="#193c66" d="M1 0h2v1H1zM4 0h2v1H4z"/>
+    </g>
+  </defs>
+  <use href="#edge"/>
+  <use href="#edge" transform="translate(0 51) scale(1 -1)"/>
+</svg>

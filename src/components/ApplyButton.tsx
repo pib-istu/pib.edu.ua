@@ -1,12 +1,13 @@
 import type { FC } from 'react'
 
-import styles from './ApplyButton.module.scss'
+import { ActionLink } from './ActionLink'
 
-/** The text is a part of the picture. Has no margins, so `className` sets them */
-export const ApplyButton: FC<{ readonly className?: string }> = ({
-  className = '',
-}) => (
-  <a href="/entrant/apply" className={`${styles.root} ${className}`}>
+interface Props {
+  readonly className?: string
+}
+
+export const ApplyButton: FC<Props> = ({ className = '' }) => (
+  <ActionLink variant="wide" href="/entrant/apply" className={className}>
     Подати заявку на вступ
-  </a>
+  </ActionLink>
 )

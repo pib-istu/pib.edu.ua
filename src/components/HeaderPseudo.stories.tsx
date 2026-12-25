@@ -1,7 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, fn, userEvent, within } from 'storybook/test'
 
-import { waitUntilHidden, waitUntilShown } from '../../.storybook/play'
+import {
+  forceHover,
+  waitUntilHidden,
+  waitUntilShown,
+} from '../../.storybook/play'
 import HeaderPseudo from './HeaderPseudo'
 import headerStyles from './OtherHeader.module.scss'
 import { SCHEDULE_FILES } from './Schedule.fixtures'
@@ -23,6 +27,14 @@ type Story = StoryObj<typeof meta>
 
 export const Closed: Story = {}
 
+export const Hover: Story = {
+  play: ({ canvas }) => {
+    forceHover(canvas.getByRole('button'))
+  },
+}
+export const Focus: Story = {
+  play: ({ canvas }) => canvas.getByRole('button').focus(),
+}
 export const Open: Story = {
   parameters: { site: { hasClientScript: true } },
   play: async ({ canvas, canvasElement }) => {

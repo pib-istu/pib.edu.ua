@@ -13,7 +13,7 @@ export default () => {
           aria-controls="schedule-popup"
           data-schedule-button
         >
-          Розклад занять
+          <span className={styles.tab}>Розклад занять</span>
         </button>
         <div id="schedule-popup" className={styles.popup} hidden>
           <div className={styles.arrow} />

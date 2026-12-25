@@ -1,3 +1,6 @@
+@use 'chevron';
+@use 'photoFrame';
+
 .root {
   position: relative;
   width: 975px;
@@ -24,9 +27,10 @@
   font-size: 14px;
   color: #fbd291;
   text-decoration: none;
-  background: url('../assets/icons/arrow-blue.png') right 7px no-repeat;
 
-  &:hover,
+  @include chevron.link;
+
+  &:hover:not(:disabled),
   &:focus {
     color: #fff;
   }
@@ -36,9 +40,6 @@
   float: left;
   width: 121px;
   padding: 11px 17px 7px;
-  background: url('../assets/frames/photo.png') center no-repeat;
 
-  &:hover {
-    background-image: url('../assets/frames/photo-hover.png');
-  }
+  @include photoFrame.thumbnail;
 }

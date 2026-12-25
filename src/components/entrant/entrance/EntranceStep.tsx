@@ -8,7 +8,7 @@ interface Props {
 }
 
 export const EntranceStepHeader: FC<Props> = ({ number, title }) => (
-  <div className={styles.header}>
+  <div className={styles.root}>
     <div className={styles.number}>{number}</div>
     <h2 className={styles.title}>{title}</h2>
   </div>

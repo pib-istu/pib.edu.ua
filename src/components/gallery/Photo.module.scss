@@ -1,3 +1,5 @@
+@use '../photoFrame';
+
 .root {
   position: relative;
   box-sizing: border-box;
@@ -10,13 +12,31 @@
   width: 182px;
   height: 158px;
   padding: 1px 0 0;
-  background-repeat: no-repeat;
-  background-position: center -7px;
 
-  // Frame around the photo
-  &:hover,
-  &:focus {
-    background-image: url('./assets/Photo/hover.png');
+  isolation: isolate;
+
+  &::before {
+    position: absolute;
+    z-index: -1;
+    inset: -2px 0 auto;
+    margin-inline: auto;
+    width: 166px;
+    height: 144px;
+    border-radius: 2px;
+    background-color: #fff;
+    box-shadow: photoFrame.$glow;
+
+    // The gallery clips the upper edge of the frame at the top of the cell.
+    clip-path: inset(2px -5px -5px);
+  }
+
+  &:hover:not(:disabled)::before {
+    content: '';
+  }
+
+  // Keep this separate so browsers without :has() still apply the hover rule.
+  &:has(:focus-visible)::before {
+    content: '';
   }
 }
 

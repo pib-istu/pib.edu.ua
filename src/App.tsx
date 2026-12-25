@@ -25,12 +25,8 @@ const App: FC<Props> = ({ pathname, view: View }) => {
     <PathnameContext value={pathname}>
       <OtherHeader />
       <div className={styles.root}>
-        <div className={styles.top}>
-          <div className={styles.bottom}>
-            <div className={styles.wrapper}>
-              <View />
-            </div>
-          </div>
+        <div className={styles.wrapper}>
+          <View />
         </div>
       </div>
       <Footer />

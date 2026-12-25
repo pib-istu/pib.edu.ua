@@ -1,22 +1,36 @@
-.toggle {
-  padding: 0 13px 0 0;
+@use '../../chevron';
+
+.root {
+  padding: 0;
   margin: 0 0 0 30px;
   font: inherit;
   color: #fbd291;
   text-align: left;
   text-decoration: underline;
   cursor: pointer;
-  background: url('./assets/EntranceDetails/arrow-down.png') right center
-    no-repeat;
+  background-color: transparent;
   border: 0;
   transition: 120ms ease-in-out;
 
-  &:hover,
+  &:hover:not(:disabled),
   &:focus {
     color: #fff;
   }
+}
 
-  &[aria-expanded='true'] {
-    background-image: url('./assets/EntranceDetails/arrow-up.png');
+.label {
+  position: relative;
+  padding-right: 13px;
+
+  &::after {
+    @include chevron.mark(18px);
+
+    right: 0;
+    bottom: 0;
+    transform: rotate(90deg);
+
+    .root[aria-expanded='true'] & {
+      transform: rotate(-90deg);
+    }
   }
 }

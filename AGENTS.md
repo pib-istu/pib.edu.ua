@@ -204,6 +204,7 @@ Keep one term per concept everywhere: component, prop, CSS class, element ID, fi
 ### Styling
 
 Styles live in SCSS modules, `<Component>.module.scss` next to the component or view. `src/global.scss` is only for what every page needs. Its defaults and text classes are in `@layer global`, so any class of a module overrides them. Stylelint checks CSS and SCSS in `src/`.
+Shared drawing styles live in `_*.scss` partials at the narrowest common scope and are loaded with `@use`.
 
 - **The component's top element uses the class `.root`** when it has styles
 - **Keep states and variations with the element they change**, using `.parent… &`. This includes hover, focus, active, modifier classes and pseudo-elements:
@@ -243,7 +244,7 @@ Styles live in SCSS modules, `<Component>.module.scss` next to the component or 
 - Don't add CSS properties without a clear purpose
 - **Disabled elements**: Prefer `cursor: default` (not `not-allowed`) and `:disabled` (not a `.disabled` class) for native form elements
 - **Hover on disabled**: Use `&:hover:not(:disabled)`, so hover styles don't apply to disabled elements
-- Static SVG graphics live in `.svg` files next to the component that uses them, even when used once, and are styled through classes inside the file. Don't write inline `<svg>` markup, path strings or a component that only draws one
+- Static SVG graphics live in `.svg` files next to the component that uses them, even when used once, and are styled through classes inside the file. Gradient stops and the shapes that reference gradients can use SVG presentation attributes. Don't write inline `<svg>` markup, path strings or a component that only draws one
 
 ### Error Handling
 
@@ -286,7 +287,7 @@ ESLint and Stylelint check many of the rules above.
 - Parents set the width, the background and defaults of text. Recreate them with a decorator from `.storybook/decorators.tsx`. They must match the markup of `App.tsx` and `OtherHeader.tsx`
 - `parameters.site.pathname` sets the current path, and `parameters.site.hasClientScript` runs `src/client.ts` after the component renders
 - Put at most one story with `hasClientScript` in a file, and put it last, because the client script runs once per page and Vitest uses one page per file
-- Steps for `play` functions are in `.storybook/play.ts`. `waitUntilShown` also waits until an animation is over and checks that nothing covers the element, so prefer it to `toBeVisible`. `forceHover` shows `:hover` styles, which `userEvent.hover` doesn't
+- Steps for `play` functions are in `.storybook/play.ts`. `waitUntilShown` also waits until an animation is over and checks that nothing covers the element, so prefer it to `toBeVisible`. Use `forceHover` and `forceActive` for `:hover` and `:active` styles. Simulated pointer events alone don't activate these states
 - Stories are for components. A whole page gets one, next to its view, only when the story has steps that need the page, such as opening its accordions
 
 ## Testing

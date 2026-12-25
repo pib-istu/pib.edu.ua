@@ -1,0 +1,38 @@
+@mixin glyph {
+  content: '»';
+
+  // A separate feature query keeps the fallback in minified styles.
+  @supports (content: '»' / '') {
+    content: '»' / '';
+  }
+}
+
+// The empty text alternative keeps these decorative glyphs out of link names.
+@mixin mark($size: 14px, $color: #cedcef) {
+  @include glyph;
+
+  position: absolute;
+  pointer-events: none;
+  color: $color;
+  font:
+    400 $size 'PT Sans',
+    sans-serif;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  text-decoration: none;
+}
+
+@mixin link($size: 14px, $color: #cedcef, $top: 3px, $right: 0) {
+  position: relative;
+
+  &::after {
+    @include mark($size, $color);
+
+    top: $top;
+    right: $right;
+
+    // Keep the glyph's line box inside the link's focus outline.
+    bottom: 1px;
+    overflow: clip;
+  }
+}

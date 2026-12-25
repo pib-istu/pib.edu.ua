@@ -60,7 +60,18 @@
 }
 
 .arrow {
-  background: url('./assets/relatedCourses/arrow.png') left center no-repeat;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    margin-block: auto;
+    width: 15px;
+    height: 30px;
+    background: url('../../../assets/backgrounds/overlay-37.jpg');
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
 }
 
 .nextCourse {

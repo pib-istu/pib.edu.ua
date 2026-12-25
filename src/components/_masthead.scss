@@ -1,0 +1,12 @@
+@use '../surface';
+
+// The 202px diamond pattern starts behind the textured 18px top bar.
+// Lighten the page noise at the top, then let the shade deepen towards the rim.
+@mixin lighting($shade) {
+  background:
+    url('./assets/masthead/diamonds.svg') center top,
+    surface.$facets center top,
+    linear-gradient(#315898 19px, rgb(60 94 153 / 35%) 19px, $shade) no-repeat,
+    url('../assets/backgrounds/noise.jpg');
+  background-blend-mode: overlay, overlay, normal, normal;
+}
