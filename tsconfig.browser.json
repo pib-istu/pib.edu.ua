@@ -11,7 +11,6 @@
   "include": [
     "src/client.ts",
     "src/**/*.client.ts",
-    "src/legacy.d.ts",
 
     // Shared with components, so `tsconfig.site.json` checks them too
     "src/components/Files.helpers.ts"

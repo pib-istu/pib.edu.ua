@@ -4,8 +4,6 @@ interface View {
   readonly default: ComponentType
   /** Defaults to the title of the home page */
   readonly title?: string
-  /** Extra elements for the document's `<head>` */
-  readonly Head?: ComponentType
 }
 
 /**

@@ -8,19 +8,13 @@ import FrontTeaser from './FrontTeaser'
 const meta = {
   component: FrontTeaser,
   decorators: [
-    // The home page adds this stylesheet and positions the slider inside its header
+    // The home page positions the slider inside its header
     (Story) => (
-      <>
-        <link
-          rel="stylesheet"
-          href="/modules/mod_icetabs/themes/default-black/assets/style.css"
-        />
-        <div className={headerStyles.root}>
-          <div className={headerStyles.wrapper}>
-            <Story />
-          </div>
+      <div className={headerStyles.root}>
+        <div className={headerStyles.wrapper}>
+          <Story />
         </div>
-      </>
+      </div>
     ),
   ],
   parameters: {
@@ -37,14 +31,14 @@ export const Default: Story = {
   beforeEach: () => {
     changeAutoplay(2_000)
   },
-  play: async ({ canvas }) => {
-    /** Every teaser has a slide and an item in the list next to it */
+  play: async ({ canvas, canvasElement }) => {
+    /** Every teaser has a slide and a button in the list next to it */
     const findTeaser = (name: string) => ({
-      navItem: canvas.getByRole('heading', { name, level: 4 }),
-      slide: canvas.getByRole('heading', { name, level: 3, hidden: true }),
+      button: canvas.getByRole('button', { name }),
+      slide: canvas.getByText(name, { selector: 'h3' }),
     })
 
-    /** The picture of a slide and the text on it link to the same place */
+    /** The picture of the current slide and the text on it link to the same place */
     const checkLinks = async (name: string, href: string) => {
       const links = canvas.getAllByRole('link', {
         name: new RegExp(`^${name}`),
@@ -58,54 +52,74 @@ export const Default: Story = {
     const findPictureUrl = (name: string) =>
       canvas.getByTitle(name).querySelector('img')?.getAttribute('src') ?? ''
 
-    /** Waits for the slide, and checks that only its item in the list is highlighted */
+    /** Waits for the slide, and checks that only its button is highlighted */
     const waitForTeaser = async (name: string) => {
-      const { navItem, slide } = findTeaser(name)
+      const { button, slide } = findTeaser(name)
 
       await waitUntilShown(slide)
 
-      const { color } = getComputedStyle(navItem)
-      const sameItems = canvas
-        .getAllByRole('heading', { level: 4 })
+      const { color } = getComputedStyle(button)
+      const sameButtons = canvas
+        .getAllByRole('button')
         .filter((item) => getComputedStyle(item).color === color)
 
-      await expect(sameItems).toEqual([navItem])
+      await expect(sameButtons).toEqual([button])
+      await expect(button).toHaveAttribute('aria-current', 'true')
     }
 
     const choose = async (name: string) => {
-      await userEvent.click(findTeaser(name).navItem)
+      await userEvent.click(findTeaser(name).button)
       await waitForTeaser(name)
     }
 
-    // The slider moves on before any click
+    // The slider moves on before any click, but only once. Otherwise a slow browser could miss the slide,
+    // and autoplay could show a slide instead of a click
+    changeAutoplay(NEVER)
     await waitForTeaser('6 кроків для вступу')
 
-    // Otherwise autoplay could show a slide instead of the click. This click still can't tell, so the last item comes again below
-    changeAutoplay(NEVER)
     await choose('Військова кафедра')
+    await checkLinks('Військова кафедра', findPictureUrl('Військова кафедра'))
 
     await choose('Полтавський бізнес-коледж')
+    await checkLinks('Полтавський бізнес-коледж', '/business-college/about')
+
     await choose('Вступ без ЗНО')
-    await choose('6 кроків для вступу')
-    await choose('Вступ 2025')
-
-    // These open their picture in full size
-    for (const name of [
-      'Вступ 2025',
-      '6 кроків для вступу',
-      'Військова кафедра',
-    ])
-      await checkLinks(name, findPictureUrl(name))
-
     await checkLinks(
       'Вступ без ЗНО',
       '/images/hero/ФПБК%20ВСТУП%20БЕЗ%20%20ЗНО.doc',
     )
-    await checkLinks('Полтавський бізнес-коледж', '/business-college/about')
+
+    // These open their picture in full size, like the first one above
+    await choose('6 кроків для вступу')
+    await checkLinks(
+      '6 кроків для вступу',
+      findPictureUrl('6 кроків для вступу'),
+    )
+
+    await choose('Вступ 2025')
+    await checkLinks('Вступ 2025', findPictureUrl('Вступ 2025'))
+
+    // Focus in a slide that has left would scroll to it, and the frame would stay empty
+    const frame = canvasElement.querySelector('[data-slider]')
+
+    frame?.scrollTo({ left: 100, behavior: 'instant' })
+    await expect(frame?.scrollLeft).toBe(0)
 
     // Moves on after a click too, from the last slide to the first
     changeAutoplay(2_000)
     await choose('Військова кафедра')
+    // Focus from a script looks like focus from a keyboard, which stops the slider
+    findTeaser('Військова кафедра').button.blur()
+    changeAutoplay(NEVER)
     await waitForTeaser('Вступ 2025')
+
+    // Visitors who use a keyboard have time to read
+    changeAutoplay(2_000)
+    await userEvent.tab()
+    await userEvent.tab()
+    await userEvent.keyboard('{Enter}')
+    await waitForTeaser('6 кроків для вступу')
+    await new Promise((resolve) => setTimeout(resolve, 3_000))
+    await expect(findTeaser('6 кроків для вступу').slide).toBeVisible()
   },
 }

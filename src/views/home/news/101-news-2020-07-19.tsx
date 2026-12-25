@@ -23,12 +23,9 @@ export default () => {
           виховним департаментом навчального закладу привітав представниць
           жіночої статі зі святом та подарував приємні емоції.
         </p>
-        <div
-          className="phocagallery"
-          style={{ display: 'flex', flexWrap: 'wrap' }}
-        >
+        <div style={{ display: 'flex', flexWrap: 'wrap' }}>
           <div
-            className={`phocagallery-box-file pgplugin1 ${photoBox.root}`}
+            className={photoBox.root}
             style={{
               height: '158px',
               width: '182px',
@@ -36,7 +33,6 @@ export default () => {
             }}
           >
             <div
-              className="phocagallery-box-file-first"
               style={{
                 background: 'transparent',
                 margin: 'auto',
@@ -44,21 +40,18 @@ export default () => {
                 width: '162px',
               }}
             >
-              <div className="phocagallery-box-file-second">
-                <div className="phocagallery-box-file-third">
+              <div>
+                <div>
                   <div style={{ textAlign: 'center' }}>
                     <a
-                      className="shadowbox-button-rim"
                       style={{
                         height: '158px',
                         width: '182px',
                         objectFit: 'cover',
                       }}
                       href={photo9494}
-                      rel="shadowbox[PhocaGalleryPl1];options={slideshowDelay:5}"
                     >
                       <img
-                        className="pg-image"
                         style={{ height: '100%', width: '100%' }}
                         src={photo9494}
                       />
@@ -69,7 +62,7 @@ export default () => {
             </div>
           </div>
           <div
-            className={`phocagallery-box-file pgplugin1 ${photoBox.root}`}
+            className={photoBox.root}
             style={{
               height: '158px',
               width: '182px',
@@ -77,7 +70,6 @@ export default () => {
             }}
           >
             <div
-              className="phocagallery-box-file-first"
               style={{
                 background: 'transparent',
                 margin: 'auto',
@@ -85,21 +77,18 @@ export default () => {
                 width: '162px',
               }}
             >
-              <div className="phocagallery-box-file-second">
-                <div className="phocagallery-box-file-third">
+              <div>
+                <div>
                   <div style={{ textAlign: 'center' }}>
                     <a
-                      className="shadowbox-button-rim"
                       style={{
                         height: '158px',
                         width: '182px',
                         objectFit: 'cover',
                       }}
                       href={photo9508}
-                      rel="shadowbox[PhocaGalleryPl1];options={slideshowDelay:5}"
                     >
                       <img
-                        className="pg-image"
                         style={{ height: '100%', width: '100%' }}
                         src={photo9508}
                       />
@@ -110,7 +99,7 @@ export default () => {
             </div>
           </div>
           <div
-            className={`phocagallery-box-file pgplugin1 ${photoBox.root}`}
+            className={photoBox.root}
             style={{
               height: '158px',
               width: '182px',
@@ -118,7 +107,6 @@ export default () => {
             }}
           >
             <div
-              className="phocagallery-box-file-first"
               style={{
                 background: 'transparent',
                 margin: 'auto',
@@ -126,21 +114,18 @@ export default () => {
                 width: '162px',
               }}
             >
-              <div className="phocagallery-box-file-second">
-                <div className="phocagallery-box-file-third">
+              <div>
+                <div>
                   <div style={{ textAlign: 'center' }}>
                     <a
-                      className="shadowbox-button-rim"
                       style={{
                         height: '158px',
                         width: '182px',
                         objectFit: 'cover',
                       }}
                       href={photo9543}
-                      rel="shadowbox[PhocaGalleryPl1];options={slideshowDelay:5}"
                     >
                       <img
-                        className="pg-image"
                         style={{ height: '100%', width: '100%' }}
                         src={photo9543}
                       />
@@ -151,7 +136,7 @@ export default () => {
             </div>
           </div>
           <div
-            className={`phocagallery-box-file pgplugin1 ${photoBox.root}`}
+            className={photoBox.root}
             style={{
               height: '158px',
               width: '182px',
@@ -159,7 +144,6 @@ export default () => {
             }}
           >
             <div
-              className="phocagallery-box-file-first"
               style={{
                 background: 'transparent',
                 margin: 'auto',
@@ -167,21 +151,18 @@ export default () => {
                 width: '162px',
               }}
             >
-              <div className="phocagallery-box-file-second">
-                <div className="phocagallery-box-file-third">
+              <div>
+                <div>
                   <div style={{ textAlign: 'center' }}>
                     <a
-                      className="shadowbox-button-rim"
                       style={{
                         height: '158px',
                         width: '182px',
                         objectFit: 'cover',
                       }}
                       href={photo9561}
-                      rel="shadowbox[PhocaGalleryPl1];options={slideshowDelay:5}"
                     >
                       <img
-                        className="pg-image"
                         style={{ height: '100%', width: '100%' }}
                         src={photo9561}
                       />
@@ -192,7 +173,7 @@ export default () => {
             </div>
           </div>
           <div
-            className={`phocagallery-box-file pgplugin1 ${photoBox.root}`}
+            className={photoBox.root}
             style={{
               height: '158px',
               width: '182px',
@@ -200,7 +181,6 @@ export default () => {
             }}
           >
             <div
-              className="phocagallery-box-file-first"
               style={{
                 background: 'transparent',
                 margin: 'auto',
@@ -208,21 +188,18 @@ export default () => {
                 width: '162px',
               }}
             >
-              <div className="phocagallery-box-file-second">
-                <div className="phocagallery-box-file-third">
+              <div>
+                <div>
                   <div style={{ textAlign: 'center' }}>
                     <a
-                      className="shadowbox-button-rim"
                       style={{
                         height: '158px',
                         width: '182px',
                         objectFit: 'cover',
                       }}
                       href={photo9572}
-                      rel="shadowbox[PhocaGalleryPl1];options={slideshowDelay:5}"
                     >
                       <img
-                        className="pg-image"
                         style={{ height: '100%', width: '100%' }}
                         src={photo9572}
                       />

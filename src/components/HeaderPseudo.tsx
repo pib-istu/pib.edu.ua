@@ -5,23 +5,17 @@ export default () => {
   return (
     <div className={styles.root}>
       <div className={styles.wrapper}>
-        <a
-          className={`${styles.schedule} divslide`}
-          href="#"
-          data-rel="#header_pseudo_schedule_box"
+        <button
+          type="button"
+          className={styles.schedule}
           title="Розклад занять"
+          aria-expanded={false}
+          aria-controls="schedule-popup"
+          data-schedule-button
         >
           Розклад занять
-        </a>
-        {/* <div id="header_pseudo_search_box" className="toggleDiv tooltip-box" style={{display: 'none'}}>
-            <div className="arrow" />
-            <div className="box" />
-          </div> */}
-        <div
-          id="header_pseudo_schedule_box"
-          className={`${styles.popup} toggleDiv`}
-          style={{ display: 'none' }}
-        >
+        </button>
+        <div id="schedule-popup" className={styles.popup} hidden>
           <div className={styles.arrow} />
           <div className={styles.box}>
             <div>
@@ -35,12 +29,6 @@ export default () => {
             <Schedule className={styles.files} />
           </div>
         </div>
-        {/* <div id="header_mail_box" className="toggleDiv tooltip-box" style={{display: 'none'}}>
-            <div className="arrow" />
-            <div className="box">
-              Form goes here
-            </div>
-          </div> */}
       </div>
     </div>
   )

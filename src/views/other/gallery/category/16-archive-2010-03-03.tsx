@@ -1,7 +1,6 @@
 import { Album } from 'components/gallery/Album'
 import { findPhotos } from 'components/gallery/Album.helpers'
 
-export { default as Head } from 'components/GalleryLegacyStyles'
 export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Фотоархів - Отакі ми розумні!'
 
@@ -34,6 +33,4 @@ const PHOTOS = findPhotos(
   ],
 )
 
-export default () => (
-  <Album id="16-archive-2010-03-03" title="Отакі ми розумні!" photos={PHOTOS} />
-)
+export default () => <Album title="Отакі ми розумні!" photos={PHOTOS} />

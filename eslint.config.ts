@@ -123,11 +123,10 @@ export default defineConfig(
   },
 
   {
-    // Legacy scripts and styles rely on `href="#"`, links without `href` and empty `<a id>` anchors
+    // Links to `#`, links without `href` and empty `<a id>` anchors
     // @todo Remove files from both lists once their legacy markup is replaced
     files: [
-      'src/components/{HeaderPseudo,Nav,NavSide}.tsx',
-      'src/components/entrant/entrance/Entrance{Choices,Details}.tsx',
+      'src/components/{Nav,NavSide}.tsx',
       'src/views/{contact,index}.tsx',
       'src/views/home/reviews.tsx',
       'src/views/pib/{about,benefits}.tsx',
@@ -162,8 +161,6 @@ export default defineConfig(
       eslintReact.configs['disable-type-checked'],
     ],
     rules: {
-      // Astro has no keys
-      '@eslint-react/no-missing-key': 'off',
       // Inline scripts are mostly snippets of analytics and social networks, kept as their vendors wrote them
       'no-var': 'off',
       '@typescript-eslint/no-unused-expressions': 'off',

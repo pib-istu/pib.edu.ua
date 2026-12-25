@@ -1,7 +1,6 @@
 import { Album } from 'components/gallery/Album'
 import { findPhotos } from 'components/gallery/Album.helpers'
 
-export { default as Head } from 'components/GalleryLegacyStyles'
 export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Фотоархів - Чемпіонат з міні-футболу 2016'
 
@@ -33,10 +32,8 @@ export const PHOTOS = findPhotos(
 
 export default () => (
   <Album
-    id="32-news-2016-06-07"
     title="Чемпіонат з міні-футболу 2016"
     photoTitle="Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016"
     photos={PHOTOS}
-    formToken="5588bcc7f3b216ce32c2e6ed3808a272"
   />
 )

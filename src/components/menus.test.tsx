@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest'
 import { PathnameContext } from '../PathnameContext'
 import { ROUTES } from '../routes'
 import Nav from './Nav'
+import navStyles from './Nav.module.scss'
 import NavSide from './NavSide'
 import sideStyles from './NavSide.module.scss'
 
@@ -26,7 +27,7 @@ const findHrefs = (root: Element, selector: string) =>
   )
 
 describe.each([
-  { name: 'Nav', Menu: Nav, activeItem: 'li.active' },
+  { name: 'Nav', Menu: Nav, activeItem: `li.${navStyles.isActive}` },
   { name: 'NavSide', Menu: NavSide, activeItem: `li.${sideStyles.isActive}` },
 ])('$name', ({ Menu, activeItem }) => {
   it('marks only the link of the open page as current', () => {
@@ -66,7 +67,9 @@ describe.each([
 
 describe('Nav', () => {
   it('marks the home item as active only on the home page', () => {
-    expect(findHrefs(renderMenu(Nav, '/'), 'li.active > a')).toEqual(['/'])
+    expect(
+      findHrefs(renderMenu(Nav, '/'), `li.${navStyles.isActive} > a`),
+    ).toEqual(['/'])
   })
 })
 

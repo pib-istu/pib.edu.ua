@@ -1,662 +1,238 @@
 import { use } from 'react'
-import type {
-  AnchorHTMLAttributes,
-  CSSProperties,
-  FC,
-  HTMLAttributes,
-} from 'react'
+import type { FC, ReactNode } from 'react'
 
 import { PathnameContext } from '../PathnameContext'
 import styles from './Nav.module.scss'
 
-type NavLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
+interface NavLinkProps {
   readonly to: string
+  readonly target?: string
+  readonly className: string | undefined
+  readonly children: ReactNode
 }
 
-const COL_STYLE: CSSProperties = { width: '280px', float: 'left' }
-
-const NavLink: FC<NavLinkProps> = ({ children, to, ...props }) => {
-  const pathname = use(PathnameContext)
-  const isExternal = to.includes('//')
-
-  if (isExternal)
-    return (
-      <a {...props} href={to}>
-        {children}
-      </a>
-    )
-
-  const encodedTo = encodeURI(to)
-  const isCurrent = pathname === encodedTo
-  const isPartiallyCurrent = pathname.startsWith(encodedTo)
+const NavLink: FC<NavLinkProps> = ({ to, children, ...props }) => {
+  const isCurrent = use(PathnameContext) === encodeURI(to)
 
   return (
-    <a
-      aria-current={isCurrent ? 'page' : undefined}
-      {...props}
-      className={`${isPartiallyCurrent ? 'icemega_active active' : ''} ${isCurrent ? 'current' : ''} ${props.className ?? ''}`}
-      href={to}
-    >
+    <a {...props} href={to} aria-current={isCurrent ? 'page' : undefined}>
       {children}
     </a>
   )
 }
 
-type NavItemProps = HTMLAttributes<HTMLLIElement> & {
-  readonly match: string
-  readonly shouldBeExact?: boolean
+interface NavItemProps {
+  readonly to: string
+  readonly target?: string
+  readonly hasGap?: boolean
+  readonly children: ReactNode
 }
 
-const NavItem: FC<NavItemProps> = ({ children, ...props }) => {
-  const { match, shouldBeExact = false, className = '', ...rest } = props
-  const pathname = use(PathnameContext)
-  const hasMatch = shouldBeExact
-    ? pathname === match
-    : pathname.startsWith(match)
+const NavItem: FC<NavItemProps> = (props) => {
+  const { to, target, hasGap = false, children } = props
+  const isActive = use(PathnameContext).startsWith(to)
 
   return (
-    <li {...rest} className={`${hasMatch ? 'active' : ''} ${className}`}>
-      {children}
+    <li
+      className={`${styles.item} ${isActive ? styles.isActive : ''} ${hasGap ? styles.hasGap : ''}`}
+    >
+      <NavLink to={to} target={target} className={styles.itemLink}>
+        <span className={styles.itemTitle}>{children}</span>
+      </NavLink>
     </li>
   )
 }
 
-type NavItemLinkProps = HTMLAttributes<HTMLAnchorElement> & {
-  readonly id: string
-  readonly className: string
+interface NavParentProps {
+  readonly title: string
   readonly to: string
-  readonly linkClassName: string
-  readonly spanClassName: string
-  readonly target?: string
+  /** The item is active on pages with this beginning of the path */
+  readonly match: string
+  readonly isSubmenuHidden?: boolean
+  readonly children: ReactNode
 }
 
-const NavItemLink: FC<NavItemLinkProps> = ({ children, ...props }) => {
-  const { id, className, to, linkClassName, spanClassName, ...linkProps } =
-    props
+interface NavSectionProps extends NavParentProps {
+  readonly shouldBeExact?: boolean
+}
+
+/** Item of the menu bar */
+const NavSection: FC<NavSectionProps> = (props) => {
+  const { title, to, match, children } = props
+  const { shouldBeExact = false, isSubmenuHidden = false } = props
+  const pathname = use(PathnameContext)
+  const isActive = shouldBeExact
+    ? pathname === match
+    : pathname.startsWith(match)
 
   return (
-    <NavItem match={to} id={id} className={className}>
-      <NavLink {...linkProps} to={to} className={linkClassName}>
-        <span className={spanClassName}>{children}</span>
+    <li className={`${styles.section} ${isActive ? styles.isActive : ''}`}>
+      <NavLink to={to} className={styles.sectionLink}>
+        <span
+          className={`${styles.sectionTitle} ${isSubmenuHidden ? '' : styles.hasArrow}`}
+        >
+          {title}
+        </span>
       </NavLink>
-    </NavItem>
-  )
-}
-
-export default () => {
-  return (
-    <div className={`icemegamenu ${styles.root}`} id="menu_header">
-      <ul id="icemegamenu">
-        <NavItem
-          match="/"
-          shouldBeExact={true}
-          id="iceMenu_101"
-          className="iceMenuLiLevel_1 parent"
-        >
-          <NavLink to="/" className="iceMenuTitle">
-            <span className="icemega_title icemega_nosubtitle">Головна</span>
-          </NavLink>
-          <ul className="icesubMenu sub_level_1" style={{ width: '280px' }}>
-            <li>
-              <div style={COL_STYLE} className="iceCols">
-                <ul>
-                  <li id="iceMenu_179" className="iceMenuLiLevel_2">
-                    <a className=" iceMenuTitle">
-                      <span className="icemega_title icemega_nosubtitle">
-                        {' '}
-                      </span>
-                    </a>
-                  </li>
-                  <NavItemLink
-                    id="iceMenu_137"
-                    className="iceMenuLiLevel_2"
-                    to="/home/news"
-                    linkClassName=" iceMenuTitle"
-                    spanClassName="icemega_title icemega_nosubtitle"
-                  >
-                    Новини
-                  </NavItemLink>
-                  <NavItemLink
-                    id="iceMenu_138"
-                    className="iceMenuLiLevel_2"
-                    to="/home/events"
-                    linkClassName=" iceMenuTitle"
-                    spanClassName="icemega_title icemega_nosubtitle"
-                  >
-                    Розклад подій
-                  </NavItemLink>
-                  <NavItemLink
-                    id="iceMenu_139"
-                    className="iceMenuLiLevel_2"
-                    to="/home/reviews"
-                    linkClassName=" iceMenuTitle"
-                    spanClassName="icemega_title icemega_nosubtitle"
-                  >
-                    Відгуки
-                  </NavItemLink>
-                </ul>
-              </div>
-            </li>
-          </ul>
-        </NavItem>
-
-        <NavItem
-          match="/pib"
-          id="iceMenu_102"
-          className="iceMenuLiLevel_1 parent"
-        >
-          <NavLink to="/pib" className=" iceMenuTitle">
-            <span className="icemega_title icemega_nosubtitle">ПІБ МНТУ</span>
-          </NavLink>
-          <ul className="icesubMenu sub_level_1" style={{ width: '280px' }}>
-            <li>
-              <div style={COL_STYLE} className="iceCols">
-                <ul>
-                  <li id="iceMenu_180" className="iceMenuLiLevel_2">
-                    <a className=" iceMenuTitle">
-                      <span className="icemega_title icemega_nosubtitle">
-                        {' '}
-                      </span>
-                    </a>
-                  </li>
-                  <NavItemLink
-                    id="iceMenu_148"
-                    className="iceMenuLiLevel_2"
-                    to="/pib/about"
-                    linkClassName=" iceMenuTitle"
-                    spanClassName="icemega_title icemega_nosubtitle"
-                  >
-                    Про ПІБ МНТУ
-                  </NavItemLink>
-                  <NavItemLink
-                    id="iceMenu_149"
-                    className="iceMenuLiLevel_2"
-                    to="/pib/benefits"
-                    linkClassName=" iceMenuTitle"
-                    spanClassName="icemega_title icemega_nosubtitle"
-                  >
-                    Чому ПІБ МНТУ
-                  </NavItemLink>
-                  <NavItemLink
-                    id="iceMenu_151"
-                    className="iceMenuLiLevel_2"
-                    to="/pib/activity"
-                    linkClassName=" iceMenuTitle"
-                    spanClassName="icemega_title icemega_nosubtitle"
-                  >
-                    Наукоа діяльність
-                  </NavItemLink>
-                  <NavItemLink
-                    id="iceMenu_151"
-                    className="iceMenuLiLevel_2"
-                    to="/pib/public-info"
-                    linkClassName=" iceMenuTitle"
-                    spanClassName="icemega_title icemega_nosubtitle"
-                  >
-                    Публічна інформація
-                  </NavItemLink>
-                  <li id="iceMenu_193" className="iceMenuLiLevel_2">
-                    <a className=" iceMenuTitle">
-                      <span className="icemega_title icemega_nosubtitle">
-                        {' '}
-                      </span>
-                    </a>
-                  </li>
-                </ul>
-              </div>
-            </li>
-          </ul>
-        </NavItem>
-
-        <NavItem
-          match="/entrant"
-          id="iceMenu_103"
-          className="iceMenuLiLevel_1 parent"
-        >
-          <NavLink to="/entrant/courses" className=" iceMenuTitle">
-            <span className="icemega_title icemega_nosubtitle">
-              Абітурієнту
-            </span>
-          </NavLink>
-          <ul className="icesubMenu sub_level_1" style={{ width: '280px' }}>
-            <li>
-              <div style={COL_STYLE} className="iceCols">
-                <ul>
-                  <li id="iceMenu_181" className="iceMenuLiLevel_2">
-                    <a className=" iceMenuTitle">
-                      <span className="icemega_title icemega_nosubtitle">
-                        {' '}
-                      </span>
-                    </a>
-                  </li>
-                  <NavItem
-                    match="/entrant/courses"
-                    id="iceMenu_140"
-                    className="iceMenuLiLevel_2 parent"
-                  >
-                    <NavLink to="/entrant/courses" className=" iceMenuTitle">
-                      <span className="icemega_title icemega_nosubtitle">
-                        Спеціальності
-                      </span>
-                    </NavLink>
-                    <ul
-                      className="icesubMenu sub_level_2"
-                      style={{ width: '280px' }}
-                    >
-                      <li>
-                        <div style={COL_STYLE} className="iceCols">
-                          <ul>
-                            {/* <NavItemLink id="iceMenu_185" className="iceMenuLiLevel_3" to="/entrant/courses/course-law" linkClassName=" iceMenuTitle" spanClassName="icemega_title icemega_nosubtitle">Право</NavItemLink> */}
-                            <NavItemLink
-                              id="iceMenu_224"
-                              className="iceMenuLiLevel_3"
-                              to="/entrant/courses/course-psychology"
-                              linkClassName=" iceMenuTitle"
-                              spanClassName="icemega_title icemega_nosubtitle"
-                            >
-                              Психологія
-                            </NavItemLink>
-                            {/* <NavItemLink id="iceMenu_226" className="iceMenuLiLevel_3" to="/entrant/courses/course-petroleum-engineering-and-technology" linkClassName=" iceMenuTitle" spanClassName="icemega_title icemega_nosubtitle">Нафтогазова інженерія та технології</NavItemLink> */}
-                            <NavItemLink
-                              id="iceMenu_191"
-                              className="iceMenuLiLevel_3"
-                              to="/entrant/courses/course-it"
-                              linkClassName=" iceMenuTitle"
-                              spanClassName="icemega_title icemega_nosubtitle"
-                            >
-                              Інженерія програмного забезпечення
-                            </NavItemLink>
-                            {/* <NavItemLink id="iceMenu_223" className="iceMenuLiLevel_3" to="/entrant/courses/course-radio-electronic" linkClassName=" iceMenuTitle" spanClassName="icemega_title icemega_nosubtitle">Телекомунікації та радіотехніка</NavItemLink> */}
-                            {/* <NavItemLink id="iceMenu_225" className="iceMenuLiLevel_3" to="/entrant/courses/course-public-management-and-administration" linkClassName=" iceMenuTitle" spanClassName="icemega_title icemega_nosubtitle">Публічне управління та адміністрування</NavItemLink> */}
-                            <NavItemLink
-                              id="iceMenu_187"
-                              className="iceMenuLiLevel_3"
-                              to="/entrant/courses/course-health"
-                              linkClassName=" iceMenuTitle"
-                              spanClassName="icemega_title icemega_nosubtitle"
-                            >
-                              Фізична терапія, ерготерапія
-                            </NavItemLink>
-                            <NavItemLink
-                              id="iceMenu_188"
-                              className="iceMenuLiLevel_3"
-                              to="/entrant/courses/course-finance"
-                              linkClassName=" iceMenuTitle"
-                              spanClassName="icemega_title icemega_nosubtitle"
-                            >
-                              Фінанси, банківська справа та страхування
-                            </NavItemLink>
-                            <NavItemLink
-                              id="iceMenu_192"
-                              className="iceMenuLiLevel_3"
-                              to="/entrant/courses/course-accountancy"
-                              linkClassName=" iceMenuTitle"
-                              spanClassName="icemega_title icemega_nosubtitle"
-                            >
-                              Облік і оподаткування
-                            </NavItemLink>
-                            <NavItemLink
-                              id="iceMenu_201"
-                              className="iceMenuLiLevel_3"
-                              to="/entrant/courses/course-management"
-                              linkClassName=" iceMenuTitle"
-                              spanClassName="icemega_title icemega_nosubtitle"
-                            >
-                              Менеджмент
-                            </NavItemLink>
-                            {/* <NavItemLink id="iceMenu_190" className="iceMenuLiLevel_3" to="/entrant/courses/course-ecology" linkClassName=" iceMenuTitle" spanClassName="icemega_title icemega_nosubtitle">Екологія</NavItemLink> */}
-                          </ul>
-                        </div>
-                      </li>
-                    </ul>
-                  </NavItem>
-                  <NavItemLink
-                    id="iceMenu_147"
-                    className="iceMenuLiLevel_2"
-                    to="/entrant/military"
-                    linkClassName=" iceMenuTitle"
-                    spanClassName="icemega_title icemega_nosubtitle"
-                  >
-                    Військова кафедра
-                  </NavItemLink>
-                  <NavItem
-                    match="/entrant/entrance"
-                    id="iceMenu_152"
-                    className="iceMenuLiLevel_2 parent"
-                  >
-                    <NavLink to="/entrant/entrance" className=" iceMenuTitle">
-                      <span className="icemega_title icemega_nosubtitle">
-                        Вступ до ПІБ МНТУ
-                      </span>
-                    </NavLink>
-                    <ul
-                      className="icesubMenu sub_level_2"
-                      style={{ width: '280px' }}
-                    >
-                      <li>
-                        <div style={COL_STYLE} className="iceCols">
-                          <ul>
-                            <NavItemLink
-                              id="iceMenu_155"
-                              className="iceMenuLiLevel_3"
-                              to="https://mon.gov.ua/ua/osvita/visha-osvita/vstupna-kampaniya-2022/umovi-prijomu-dlya-zdobuttya-vishoyi-osviti-2022-roku"
-                              target="_blank"
-                              linkClassName=" iceMenuTitle"
-                              spanClassName="icemega_title icemega_nosubtitle"
-                            >
-                              Умови прийому МОН
-                            </NavItemLink>
-                            <NavItemLink
-                              id="iceMenu_183"
-                              className="iceMenuLiLevel_3"
-                              to="/media/docs/public-info/Правила прийому ПІБ МНТУ 2022.pdf"
-                              target="_blank"
-                              linkClassName=" iceMenuTitle"
-                              spanClassName="icemega_title icemega_nosubtitle"
-                            >
-                              Правила прийому ПІБ МНТУ
-                            </NavItemLink>
-                          </ul>
-                        </div>
-                      </li>
-                    </ul>
-                  </NavItem>
-                  <NavItemLink
-                    id="iceMenu_156"
-                    className="iceMenuLiLevel_2"
-                    to="/entrant/faq"
-                    linkClassName=" iceMenuTitle"
-                    spanClassName="icemega_title icemega_nosubtitle"
-                  >
-                    Часто запитують
-                  </NavItemLink>
-                  {/* <NavItemLink id="iceMenu_175" className="iceMenuLiLevel_2" to="/entrant/list" linkClassName=" iceMenuTitle" spanClassName="icemega_title icemega_nosubtitle">Рейтинговий список вступників</NavItemLink> */}
-                  {/* <NavItemLink id="iceMenu_176" className="iceMenuLiLevel_2" to="/entrant/apply" linkClassName=" iceMenuTitle" spanClassName="icemega_title icemega_nosubtitle">Подати заявку на вступ</NavItemLink> */}
-                </ul>
-              </div>
-            </li>
-          </ul>
-        </NavItem>
-
-        <NavItem
-          match="/business-college"
-          id="iceMenu_146"
-          className="iceMenuLiLevel_1 parent"
-        >
-          <NavLink to="/business-college/about" className=" iceMenuTitle">
-            <span className="icemega_title icemega_nosubtitle">
-              Бізнес-коледж
-            </span>
-          </NavLink>
-          <ul className="icesubMenu sub_level_1" style={{ width: '280px' }}>
-            <li>
-              <div style={COL_STYLE} className="iceCols">
-                <ul>
-                  <li id="iceMenu_162" className="iceMenuLiLevel_2">
-                    <a className=" iceMenuTitle">
-                      <span className="icemega_title icemega_nosubtitle">
-                        {' '}
-                      </span>
-                    </a>
-                  </li>
-                  <NavItem
-                    match="/business-college/courses"
-                    id="iceMenu_218"
-                    className="iceMenuLiLevel_2 parent"
-                  >
-                    <NavLink
-                      to="/business-college/about"
-                      className=" iceMenuTitle"
-                    >
-                      <span className="icemega_title icemega_nosubtitle">
-                        Спеціальності
-                      </span>
-                    </NavLink>
-                    <ul
-                      className="icesubMenu sub_level_2"
-                      style={{ width: '280px' }}
-                    >
-                      <li>
-                        <div style={COL_STYLE} className="iceCols">
-                          <ul>
-                            <NavItemLink
-                              id="iceMenu_202"
-                              className="iceMenuLiLevel_3"
-                              to="/business-college/courses/course-college-physical-education-and-sport"
-                              linkClassName=" iceMenuTitle"
-                              spanClassName="icemega_title icemega_nosubtitle"
-                            >
-                              Фізична культура і спорт
-                            </NavItemLink>
-                            <NavItemLink
-                              id="iceMenu_227"
-                              className="iceMenuLiLevel_3"
-                              to="/business-college/courses/course-college-law"
-                              linkClassName=" iceMenuTitle"
-                              spanClassName="icemega_title icemega_nosubtitle"
-                            >
-                              Право
-                            </NavItemLink>
-                            <NavItemLink
-                              id="iceMenu_228"
-                              className="iceMenuLiLevel_3"
-                              to="/business-college/courses/course-college-accountancy"
-                              linkClassName=" iceMenuTitle"
-                              spanClassName="icemega_title icemega_nosubtitle"
-                            >
-                              Облік і оподаткування
-                            </NavItemLink>
-                            <NavItemLink
-                              id="iceMenu_229"
-                              className="iceMenuLiLevel_3"
-                              to="/business-college/courses/course-college-finance"
-                              linkClassName=" iceMenuTitle"
-                              spanClassName="icemega_title icemega_nosubtitle"
-                            >
-                              Фінанси, банківська справа та страхування
-                            </NavItemLink>
-                            <NavItemLink
-                              id="iceMenu_230"
-                              className="iceMenuLiLevel_3"
-                              to="/business-college/courses/course-college-management"
-                              linkClassName=" iceMenuTitle"
-                              spanClassName="icemega_title icemega_nosubtitle"
-                            >
-                              Менеджмент
-                            </NavItemLink>
-                            <NavItemLink
-                              id="iceMenu_231"
-                              className="iceMenuLiLevel_3"
-                              to="/business-college/courses/course-college-it"
-                              linkClassName=" iceMenuTitle"
-                              spanClassName="icemega_title icemega_nosubtitle"
-                            >
-                              Інженерія програмного забезпечення
-                            </NavItemLink>
-                            <NavItemLink
-                              id="iceMenu_232"
-                              className="iceMenuLiLevel_3"
-                              to="/business-college/courses/course-college-petroleum-engineering-and-technology"
-                              linkClassName=" iceMenuTitle"
-                              spanClassName="icemega_title icemega_nosubtitle"
-                            >
-                              Нафтогазова інженерія та технології
-                            </NavItemLink>
-                          </ul>
-                        </div>
-                      </li>
-                    </ul>
-                  </NavItem>
-                  <NavItemLink
-                    id="iceMenu_220"
-                    className="iceMenuLiLevel_2"
-                    to="/business-college/about"
-                    linkClassName=" iceMenuTitle"
-                    spanClassName="icemega_title icemega_nosubtitle"
-                  >
-                    Про коледж
-                  </NavItemLink>
-                  <NavItem
-                    match="/business-college/entrance"
-                    id="iceMenu_219"
-                    className="iceMenuLiLevel_2"
-                  >
-                    <NavLink
-                      to="/business-college/entrance"
-                      className=" iceMenuTitle"
-                    >
-                      <span className="icemega_title icemega_nosubtitle">
-                        Вступ до коледжу
-                      </span>
-                    </NavLink>
-                    <ul
-                      className={`icesubMenu sub_level_2 ${styles.hiddenSubmenu}`}
-                      style={{ width: '280px' }}
-                    >
-                      <li>
-                        <div style={COL_STYLE} className="iceCols">
-                          <ul>
-                            <NavItemLink
-                              id="iceMenu_234"
-                              className="iceMenuLiLevel_3"
-                              to="/media/docs/dod3pbk.pdf?v2"
-                              target="_blank"
-                              linkClassName=" iceMenuTitle"
-                              spanClassName="icemega_title icemega_nosubtitle"
-                            >
-                              Перелік конкурсних предметів ПБК 2020
-                            </NavItemLink>
-                            <NavItemLink
-                              id="iceMenu_238"
-                              className="iceMenuLiLevel_3"
-                              to="/media/docs/dod4.pdf"
-                              target="_blank"
-                              linkClassName=" iceMenuTitle"
-                              spanClassName="icemega_title icemega_nosubtitle"
-                            >
-                              Перелік документiв для вступу ПБК 2020
-                            </NavItemLink>
-                            <NavItemLink
-                              id="iceMenu_235"
-                              className="iceMenuLiLevel_3"
-                              to="/media/docs/Правила прийому ПБК ПІБ МНТУ 2022.pdf"
-                              target="_blank"
-                              linkClassName=" iceMenuTitle"
-                              spanClassName="icemega_title icemega_nosubtitle"
-                            >
-                              Правила прийому ПБК МНТУ
-                            </NavItemLink>
-                          </ul>
-                        </div>
-                      </li>
-                    </ul>
-                  </NavItem>
-                </ul>
-              </div>
-            </li>
-          </ul>
-        </NavItem>
-
-        <NavItem
-          match="/other"
-          id="iceMenu_104"
-          className="iceMenuLiLevel_1 parent"
-        >
-          <a href="#" className=" iceMenuTitle">
-            <span className="icemega_title icemega_nosubtitle">Студенту</span>
-          </a>
-          <ul className="icesubMenu sub_level_1" style={{ width: '280px' }}>
-            <li>
-              <div style={COL_STYLE} className="iceCols">
-                <ul>
-                  <li id="iceMenu_182" className="iceMenuLiLevel_2">
-                    <a className=" iceMenuTitle">
-                      <span className="icemega_title icemega_nosubtitle">
-                        {' '}
-                      </span>
-                    </a>
-                  </li>
-                  <NavItemLink
-                    id="iceMenu_174"
-                    className="iceMenuLiLevel_2"
-                    to="/other/schedule"
-                    linkClassName=" iceMenuTitle"
-                    spanClassName="icemega_title icemega_nosubtitle"
-                  >
-                    Розклад занять
-                  </NavItemLink>
-                  {/* <NavItemLink id="iceMenu_158" className="iceMenuLiLevel_2" to="/other/juridical-help" linkClassName=" iceMenuTitle" spanClassName="icemega_title icemega_nosubtitle">Юридична клініка</NavItemLink> */}
-                  <NavItemLink
-                    id="iceMenu_157"
-                    className="iceMenuLiLevel_2"
-                    to="/other/gallery"
-                    linkClassName=" iceMenuTitle"
-                    spanClassName="icemega_title icemega_nosubtitle"
-                  >
-                    Фотоархів
-                  </NavItemLink>
-                  <NavItemLink
-                    id="iceMenu_160"
-                    className="iceMenuLiLevel_2"
-                    to="/other/pbc-student-self-governance"
-                    linkClassName=" iceMenuTitle"
-                    spanClassName="icemega_title icemega_nosubtitle"
-                  >
-                    Студентське самоврядування коледжу
-                  </NavItemLink>
-                  <NavItemLink
-                    id="iceMenu_160"
-                    className="iceMenuLiLevel_2"
-                    to="/other/pib-student-self-governance"
-                    linkClassName=" iceMenuTitle"
-                    spanClassName="icemega_title icemega_nosubtitle"
-                  >
-                    Студентське самоврядування інституту
-                  </NavItemLink>
-                  <NavItemLink
-                    id="iceMenu_160"
-                    className="iceMenuLiLevel_2"
-                    to="/other/ombudsman"
-                    linkClassName=" iceMenuTitle"
-                    spanClassName="icemega_title icemega_nosubtitle"
-                  >
-                    Офіс студентського омбудсмена
-                  </NavItemLink>
-                </ul>
-              </div>
-            </li>
-          </ul>
-        </NavItem>
-
-        <NavItem
-          match="/contact"
-          id="iceMenu_106"
-          className="iceMenuLiLevel_1 parent"
-        >
-          <NavLink to="/contact" className=" iceMenuTitle">
-            <span className="icemega_title icemega_nosubtitle">Контакти</span>
-          </NavLink>
-          <ul className="icesubMenu sub_level_1" style={{ width: '280px' }}>
-            <li>
-              <div style={COL_STYLE} className="iceCols">
-                <ul>
-                  <NavItemLink
-                    id="iceMenu_207"
-                    className="iceMenuLiLevel_2"
-                    to="/contact/email"
-                    linkClassName=" iceMenuTitle"
-                    spanClassName="icemega_title icemega_nosubtitle"
-                  >
-                    Написати email ПІБ МНТУ
-                  </NavItemLink>
-                </ul>
-              </div>
-            </li>
-          </ul>
-        </NavItem>
-
-        {/* <NavItemLink id="iceMenu_107" className="iceMenuLiLevel_1" to="/sitemap" linkClassName=" iceMenuTitle" spanClassName="icemega_title icemega_nosubtitle">Мапа сайту</NavItemLink> */}
+      <ul className={styles.submenu} hidden={isSubmenuHidden}>
+        {children}
       </ul>
-    </div>
+    </li>
   )
 }
+
+/** Item of a submenu that has a submenu too */
+const NavGroup: FC<NavParentProps> = (props) => {
+  const { title, to, match, children } = props
+  const { isSubmenuHidden = false } = props
+  const isActive = use(PathnameContext).startsWith(match)
+
+  return (
+    <li
+      className={`${styles.item} ${isActive ? styles.isActive : ''} ${isSubmenuHidden ? '' : styles.hasArrow}`}
+    >
+      <NavLink to={to} className={styles.itemLink}>
+        <span className={styles.itemTitle}>{title}</span>
+      </NavLink>
+      <ul className={styles.submenu} hidden={isSubmenuHidden}>
+        {children}
+      </ul>
+    </li>
+  )
+}
+
+export default () => (
+  <nav className={styles.root} aria-label="Головне меню">
+    <ul className={styles.list}>
+      <NavSection title="Головна" to="/" match="/" shouldBeExact>
+        <NavItem to="/home/news">Новини</NavItem>
+        <NavItem to="/home/events">Розклад подій</NavItem>
+        <NavItem to="/home/reviews">Відгуки</NavItem>
+      </NavSection>
+      <NavSection title="ПІБ МНТУ" to="/pib" match="/pib">
+        <NavItem to="/pib/about">Про ПІБ МНТУ</NavItem>
+        <NavItem to="/pib/benefits">Чому ПІБ МНТУ</NavItem>
+        <NavItem to="/pib/activity">Наукоа діяльність</NavItem>
+        <NavItem to="/pib/public-info">Публічна інформація</NavItem>
+      </NavSection>
+      <NavSection title="Абітурієнту" to="/entrant/courses" match="/entrant">
+        <NavGroup
+          title="Спеціальності"
+          to="/entrant/courses"
+          match="/entrant/courses"
+        >
+          <NavItem to="/entrant/courses/course-psychology">Психологія</NavItem>
+          <NavItem to="/entrant/courses/course-it">
+            Інженерія програмного забезпечення
+          </NavItem>
+          <NavItem to="/entrant/courses/course-health">
+            Фізична терапія, ерготерапія
+          </NavItem>
+          <NavItem to="/entrant/courses/course-finance">
+            Фінанси, банківська справа та страхування
+          </NavItem>
+          <NavItem to="/entrant/courses/course-accountancy">
+            Облік і оподаткування
+          </NavItem>
+          <NavItem to="/entrant/courses/course-management">Менеджмент</NavItem>
+        </NavGroup>
+        <NavItem to="/entrant/military">Військова кафедра</NavItem>
+        <NavGroup
+          title="Вступ до ПІБ МНТУ"
+          to="/entrant/entrance"
+          match="/entrant/entrance"
+          isSubmenuHidden
+        >
+          <NavItem
+            to="https://mon.gov.ua/ua/osvita/visha-osvita/vstupna-kampaniya-2022/umovi-prijomu-dlya-zdobuttya-vishoyi-osviti-2022-roku"
+            target="_blank"
+          >
+            Умови прийому МОН
+          </NavItem>
+          <NavItem
+            to="/media/docs/public-info/Правила прийому ПІБ МНТУ 2022.pdf"
+            target="_blank"
+          >
+            Правила прийому ПІБ МНТУ
+          </NavItem>
+        </NavGroup>
+        <NavItem to="/entrant/faq">Часто запитують</NavItem>
+      </NavSection>
+      <NavSection
+        title="Бізнес-коледж"
+        to="/business-college/about"
+        match="/business-college"
+      >
+        <NavGroup
+          title="Спеціальності"
+          to="/business-college/about"
+          match="/business-college/courses"
+        >
+          <NavItem
+            to="/business-college/courses/course-college-physical-education-and-sport"
+            hasGap
+          >
+            Фізична культура і спорт
+          </NavItem>
+          <NavItem to="/business-college/courses/course-college-law">
+            Право
+          </NavItem>
+          <NavItem to="/business-college/courses/course-college-accountancy">
+            Облік і оподаткування
+          </NavItem>
+          <NavItem to="/business-college/courses/course-college-finance">
+            Фінанси, банківська справа та страхування
+          </NavItem>
+          <NavItem to="/business-college/courses/course-college-management">
+            Менеджмент
+          </NavItem>
+          <NavItem to="/business-college/courses/course-college-it">
+            Інженерія програмного забезпечення
+          </NavItem>
+          <NavItem to="/business-college/courses/course-college-petroleum-engineering-and-technology">
+            Нафтогазова інженерія та технології
+          </NavItem>
+        </NavGroup>
+        <NavItem to="/business-college/about">Про коледж</NavItem>
+        <NavGroup
+          title="Вступ до коледжу"
+          to="/business-college/entrance"
+          match="/business-college/entrance"
+          isSubmenuHidden
+        >
+          <NavItem to="/media/docs/dod3pbk.pdf?v2" target="_blank">
+            Перелік конкурсних предметів ПБК 2020
+          </NavItem>
+          <NavItem to="/media/docs/dod4.pdf" target="_blank">
+            Перелік документiв для вступу ПБК 2020
+          </NavItem>
+          <NavItem
+            to="/media/docs/Правила прийому ПБК ПІБ МНТУ 2022.pdf"
+            target="_blank"
+          >
+            Правила прийому ПБК МНТУ
+          </NavItem>
+        </NavGroup>
+      </NavSection>
+      <NavSection title="Студенту" to="#" match="/other">
+        <NavItem to="/other/schedule">Розклад занять</NavItem>
+        <NavItem to="/other/gallery">Фотоархів</NavItem>
+        <NavItem to="/other/pbc-student-self-governance">
+          Студентське самоврядування коледжу
+        </NavItem>
+        <NavItem to="/other/pib-student-self-governance">
+          Студентське самоврядування інституту
+        </NavItem>
+        <NavItem to="/other/ombudsman">Офіс студентського омбудсмена</NavItem>
+      </NavSection>
+      <NavSection
+        title="Контакти"
+        to="/contact"
+        match="/contact"
+        isSubmenuHidden
+      >
+        <NavItem to="/contact/email">Написати email ПІБ МНТУ</NavItem>
+      </NavSection>
+    </ul>
+  </nav>
+)

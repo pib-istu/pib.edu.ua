@@ -30,7 +30,7 @@ export const Accordions: Story = {
   },
   play: async ({ canvas }) => {
     const findTrigger = (name: string | RegExp) =>
-      canvas.getByRole('link', { name })
+      canvas.getByRole('button', { name })
 
     const grade9 = canvas.getByText(/^Особи які здобули базову загальну/)
     const grade11 = canvas.getByText(/^Особи, які здобули повну загальну/)

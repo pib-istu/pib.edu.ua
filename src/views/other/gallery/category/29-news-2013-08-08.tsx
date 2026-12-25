@@ -1,7 +1,6 @@
 import { Album } from 'components/gallery/Album'
 import { findPhotos } from 'components/gallery/Album.helpers'
 
-export { default as Head } from 'components/GalleryLegacyStyles'
 export const title =
   'ПІБ МНТУ - Полтавський інститут Бізнесу - Фотоархів - Чемпіонат світу з  підводного спорту 2013'
 
@@ -29,7 +28,6 @@ export const PHOTOS = findPhotos(
 
 export default () => (
   <Album
-    id="29-news-2013-08-08"
     title="Чемпіонат світу з підводного спорту 2013"
     photoTitle="Чемпіонат світу з  підводного спорту 2013"
     photos={PHOTOS}

@@ -22,10 +22,8 @@ export default () => {
       </div>
       <div className={styles.photo}>
         <a
-          className="shadowbox-button-rim"
           title="Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016"
           href={photo0001Large}
-          rel="shadowbox[PhocaGalleryRIM5385df48];options={slideshowDelay:5}"
         >
           <img
             src={photo0001Small}
@@ -37,10 +35,8 @@ export default () => {
       </div>
       <div className={styles.photo}>
         <a
-          className="shadowbox-button-rim"
           title="Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016"
           href={photo0040Large}
-          rel="shadowbox[PhocaGalleryRIM5385df48];options={slideshowDelay:5}"
         >
           <img
             src={photo0040Small}
@@ -52,10 +48,8 @@ export default () => {
       </div>
       <div className={styles.photo}>
         <a
-          className="shadowbox-button-rim"
           title="Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016"
           href={photo0043Large}
-          rel="shadowbox[PhocaGalleryRIM5385df48];options={slideshowDelay:5}"
         >
           <img
             src={photo0043Small}
@@ -67,10 +61,8 @@ export default () => {
       </div>
       <div className={styles.photo}>
         <a
-          className="shadowbox-button-rim"
           title="Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016"
           href={photo0048Large}
-          rel="shadowbox[PhocaGalleryRIM5385df48];options={slideshowDelay:5}"
         >
           <img
             src={photo0048Small}
@@ -82,10 +74,8 @@ export default () => {
       </div>
       <div className={styles.photo}>
         <a
-          className="shadowbox-button-rim"
           title="Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016"
           href={photo0057Large}
-          rel="shadowbox[PhocaGalleryRIM5385df48];options={slideshowDelay:5}"
         >
           <img
             src={photo0057Small}

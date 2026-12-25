@@ -14,10 +14,16 @@ export const EntranceDetails: FC<PropsWithChildren<Props>> = ({
   children,
 }) => (
   <>
-    <a className={`divslide3 ${styles.toggle}`} href="#" data-rel3={`#${id}`}>
+    <button
+      type="button"
+      className={styles.toggle}
+      aria-expanded={false}
+      aria-controls={id}
+      data-entrance-details
+    >
       {title}
-    </a>
-    <div id={id} style={{ display: 'none' }}>
+    </button>
+    <div id={id} hidden data-shown-without-script>
       {children}
     </div>
   </>

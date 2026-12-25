@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { changeAutoplay, NEVER, waitUntilShown } from '../.storybook/play'
+import { changeAutoplay, NEVER } from '../.storybook/play'
 import App from './App'
 import NotFoundView from './views/404'
 import HomeView from './views/index'
@@ -23,11 +23,5 @@ export const Home: Story = {
   parameters: { site: { hasClientScript: true } },
   beforeEach: () => {
     changeAutoplay(NEVER)
-  },
-  // Until the slider starts, its last slide covers the first one
-  play: async ({ canvas }) => {
-    await waitUntilShown(
-      canvas.getByRole('heading', { name: 'Вступ 2025', level: 3 }),
-    )
   },
 }

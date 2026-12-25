@@ -1,30 +1,25 @@
-const startSlider = () => {
-  const root = $('icetabs92')
+import { Slider } from './Slider.client'
 
-  if (!root) return
+const root = document.querySelector<HTMLElement>('[data-teaser]')
 
-  const slider = new IceSlideShow(
-    root.getElement('.ice-main-wapper'),
-    root.getElement('.ice-navigator-outer .ice-navigator'),
-    root.getElement('.ice-navigator-outer'),
-    {
-      fxObject: {
-        transition: Fx.Transitions.Sine.easeInOut,
-        duration: 700,
-      },
-      mainItemSelector: 'div.ice-main-item',
-      interval: 8000,
-      direction: 'vrup',
-      navItemHeight: 74,
-      navItemWidth: 322,
-      navItemsDisplay: 5,
-      navPos: 'right',
-    },
+if (root) {
+  const buttons = root.querySelectorAll('[data-teaser-button]')
+
+  const slider = new Slider(root, {
+    interval: 8_000,
+    // Sine that starts and ends slowly
+    easing: 'cubic-bezier(0.364, 0, 0.636, 1)',
+    nextFrom: 'bottom',
+    onChange: (current) =>
+      buttons.forEach((button, index) => {
+        button.setAttribute('aria-current', String(index === current))
+      }),
+  })
+
+  buttons.forEach((button, index) =>
+    button.addEventListener('click', () =>
+      slider.show(index, index === slider.index - 1 ? 'previous' : 'next'),
+    ),
   )
-
-  slider.start(1, root.getElement('.preload'))
+  slider.play()
 }
-
-// The slider measures its size only once, when it starts. Right after the first page load it got a wrong height,
-// so the start is delayed. Two seconds is a guess that works, not a guarantee.
-setTimeout(startSlider, 2_000)

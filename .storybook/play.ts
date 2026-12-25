@@ -3,7 +3,7 @@ import { expect, spyOn, waitFor } from 'storybook/test'
 
 const HOVER_CLASS = 'is-hovered'
 
-/** Animations take less than a second and the teaser starts after two, but CI and busy computers are slow */
+/** Animations take less than a second, but CI and busy computers are slow */
 const TIMEOUT = 10_000
 
 const repeatHoverRules = (parent: CSSStyleSheet | CSSGroupingRule) => {
@@ -32,7 +32,7 @@ export const NEVER = 3_600_000
 
 /**
  * Sliders wait 8 or 10 seconds between slides, which is long for a test.
- * They keep the interval that they started with until the next click
+ * They keep the interval that they started with until the next slide
  */
 export const changeAutoplay = (interval: number) => {
   spyOn(globalThis, 'setInterval').mockImplementation((handler, delay = 0) =>
@@ -54,8 +54,8 @@ export const forceHover = (element: Element) => {
 
 /** Shows everything that waits for a click, without the scripts that open it */
 export const showHidden = (root: HTMLElement) => {
-  root.querySelectorAll<HTMLElement>('[style]').forEach((element) => {
-    if (element.style.display === 'none') element.style.display = ''
+  root.querySelectorAll<HTMLElement>('[hidden]').forEach((element) => {
+    element.hidden = false
   })
 }
 
@@ -76,6 +76,18 @@ const measure = (element: HTMLElement) => {
   return result
 }
 
+const isAnimated = (element: HTMLElement) => {
+  for (
+    let node: HTMLElement | null = element;
+    node;
+    node = node.parentElement
+  ) {
+    if (node.getAnimations().length > 0) return true
+  }
+
+  return false
+}
+
 /** Waits until a visitor can see the element and animations around it are over */
 export const waitUntilShown = (element: HTMLElement) =>
   waitFor(
@@ -87,6 +99,9 @@ export const waitUntilShown = (element: HTMLElement) =>
         top: element.getBoundingClientRect().top - window.innerHeight / 2,
         behavior: 'instant',
       })
+
+      // A busy browser can draw nothing between two measurements, so a moving element seems to stand still
+      await expect(isAnimated(element)).toBe(false)
 
       const before = measure(element)
 

@@ -7,15 +7,6 @@ import styles from './index.module.scss'
 export default () => {
   return (
     <>
-      <link
-        rel="stylesheet"
-        href="/modules/mod_icetabs/themes/default-white/assets/style.css"
-      />
-      <link
-        rel="stylesheet"
-        href="/modules/mod_icetabs/themes/default-black/assets/style.css"
-      />
-
       <div className={styles.main}>
         <ul className={styles.promo}>
           <li className={styles.promoItem}>

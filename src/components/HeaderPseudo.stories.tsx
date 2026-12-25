@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { userEvent } from 'storybook/test'
+import { expect, fn, userEvent, within } from 'storybook/test'
 
 import { waitUntilHidden, waitUntilShown } from '../../.storybook/play'
 import HeaderPseudo from './HeaderPseudo'
@@ -26,7 +26,7 @@ export const Closed: Story = {}
 export const Open: Story = {
   parameters: { site: { hasClientScript: true } },
   play: async ({ canvas, canvasElement }) => {
-    const trigger = canvas.getByRole('link', { name: 'Розклад занять' })
+    const trigger = canvas.getByRole('button', { name: 'Розклад занять' })
     const hint = canvas.getByText(/Тут Ви можете завжди знайти/)
     const file = await canvas.findByText('Розклад занять 1 курс')
 
@@ -47,6 +47,51 @@ export const Open: Story = {
     await waitUntilShown(file)
 
     await userEvent.click(trigger)
+    await waitUntilHidden(file)
+
+    // The second click turns the popup back while it opens
+    await userEvent.dblClick(trigger)
+    await waitUntilHidden(file)
+
+    await userEvent.keyboard('{Enter}')
+    await waitUntilShown(file)
+
+    // The popup opens again while it closes, so the end of the first animation must not hide it
+    const popup = canvasElement.querySelector<HTMLElement>('#schedule-popup')
+    const onHide = fn()
+    const observer = new MutationObserver(() => {
+      if (popup?.hidden) onHide()
+    })
+
+    if (popup) observer.observe(popup, { attributeFilter: ['hidden'] })
+
+    await userEvent.dblClick(trigger)
+    await new Promise((resolve) => setTimeout(resolve, 500))
+    observer.disconnect()
+    await expect(onHide).not.toHaveBeenCalled()
+    await waitUntilShown(file)
+
+    // Focus moves on from the last link. Outside of a full header, nothing else can get it
+    const lastLink = within(popup ?? canvasElement)
+      .getAllByRole('link')
+      .at(-1)
+    const outside = document.createElement('button')
+
+    canvasElement.append(outside)
+    lastLink?.focus()
+    await waitUntilShown(file)
+    await userEvent.tab()
+    await waitUntilHidden(file)
+    outside.remove()
+
+    await userEvent.click(trigger)
+    await waitUntilShown(file)
+
+    await userEvent.tab()
+    await userEvent.keyboard('{Escape}')
+    // The popup is still closing
+    file.focus()
+    await expect(trigger).toHaveFocus()
     await waitUntilHidden(file)
 
     await userEvent.click(trigger)

@@ -6,22 +6,6 @@ import FrontOpinions from './FrontOpinions'
 
 const meta = {
   component: FrontOpinions,
-  decorators: [
-    // The home page adds these stylesheets
-    (Story) => (
-      <>
-        <link
-          rel="stylesheet"
-          href="/modules/mod_icetabs/themes/default-white/assets/style.css"
-        />
-        <link
-          rel="stylesheet"
-          href="/modules/mod_icetabs/themes/default-black/assets/style.css"
-        />
-        <Story />
-      </>
-    ),
-  ],
   parameters: { site: { hasClientScript: true } },
 } satisfies Meta<typeof FrontOpinions>
 
@@ -37,13 +21,13 @@ export const Default: Story = {
     const first = canvas.getByText(/^-\sВячеслав Стрюк/)
     const second = canvas.getByText(/^-\sІщенко Роман Сергійович/)
     const last = canvas.getByText(/^-\sНечупієнко Єлізавета Володимирівна/)
-    const next = canvas.getByText('Next')
-    const previous = canvas.getByText('Previous')
+    const next = canvas.getByRole('button', { name: 'Наступний відгук' })
+    const previous = canvas.getByRole('button', { name: 'Попередній відгук' })
 
-    // The slider moves on before any click
+    // The slider moves on before any click, but only once, so a slow browser can't miss the second opinion
+    changeAutoplay(NEVER)
     await waitUntilShown(second)
 
-    changeAutoplay(NEVER)
     await userEvent.click(previous)
     await waitUntilShown(first)
 
@@ -51,6 +35,14 @@ export const Default: Story = {
     await waitUntilShown(second)
 
     await userEvent.click(previous)
+    await waitUntilShown(first)
+
+    await userEvent.click(previous)
+    await waitUntilShown(last)
+
+    // The second click comes while the first opinion still moves in. `userEvent` can be too slow for that
+    next.click()
+    next.click()
     await waitUntilShown(first)
 
     await userEvent.click(previous)

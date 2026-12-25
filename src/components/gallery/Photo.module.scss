@@ -1,0 +1,16 @@
+.root {
+  position: relative;
+  display: flex;
+  float: left;
+
+  // Photos higher than the frame start at its top
+  align-items: safe center;
+  justify-content: center;
+  width: 182px;
+  height: 158px;
+}
+
+.link {
+  // The frame has a shadow at the bottom
+  margin-bottom: 17px;
+}
