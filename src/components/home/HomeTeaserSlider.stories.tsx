@@ -27,8 +27,15 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-/** Without the script. `Slider` has a story that scrolls */
+/** The script would run only once per page, so only its mark is here. `Slider` has a story that scrolls */
 export const Phone: Story = {
+  beforeEach: () => {
+    document.documentElement.dataset.hasClientScript = ''
+
+    return () => {
+      delete document.documentElement.dataset.hasClientScript
+    }
+  },
   parameters: { site: { hasClientScript: false } },
   globals: { viewport: { value: 'mobile1' } },
 }
