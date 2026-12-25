@@ -66,18 +66,18 @@ export const CollegeGraduatesSection: FC = () => {
                     Фізичне виховання
                   </CourseWithCode>
                 </td>
-                <td rowSpan={3} className={styles.arrow}>
+                <td rowSpan={4} className={styles.arrow}>
                   &nbsp;&nbsp;&nbsp;&nbsp;
                 </td>
-                <td className={styles.nextCourse} rowSpan={3}>
+                <td className={styles.nextCourse} rowSpan={4}>
                   <CourseWithCode code="6.010203">
                     Здоров'я людини
                   </CourseWithCode>
                 </td>
-                <td rowSpan={3} className="center">
+                <td rowSpan={4} className="center">
                   2
                 </td>
-                <td rowSpan={3} className="center">
+                <td rowSpan={4} className="center">
                   3 (3,5)
                   <br />2 (2,5)
                 </td>
@@ -90,7 +90,7 @@ export const CollegeGraduatesSection: FC = () => {
                 </td>
               </tr>
               <tr>
-                <td className={`${styles.course} ${styles.isLast}`}>
+                <td className={styles.course}>
                   <CourseWithCode code="5.12010101">
                     Лікувальна справа
                   </CourseWithCode>
@@ -98,7 +98,7 @@ export const CollegeGraduatesSection: FC = () => {
               </tr>
               <tr>
                 <td className={`${styles.course} ${styles.isLast}`}>
-                  <CourseWithCode code="5.1210105">
+                  <CourseWithCode code="5.12010105">
                     Акушерська справа
                   </CourseWithCode>
                 </td>
@@ -588,7 +588,7 @@ export const CollegeGraduatesSection: FC = () => {
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <CourseWithCode code="5.05090104">
+                  <CourseWithCode code="5.05090304">
                     Виробництво апаратури автоматичного електрозв’язку
                   </CourseWithCode>
                 </td>
@@ -602,7 +602,7 @@ export const CollegeGraduatesSection: FC = () => {
               </tr>
               <tr>
                 <td className={styles.course}>
-                  <CourseWithCode code="5.05090300">
+                  <CourseWithCode code="5.05090306">
                     Монтаж, технічне обслуговування і ремонт обладнання
                     радіозв’язку, радіомовлення та телебачення
                   </CourseWithCode>
