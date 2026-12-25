@@ -3,7 +3,7 @@ $glow:
   0 0 6px 1px #0748a2;
 
 // The thumbnail is narrower than its link. Center the frame independently of the hit area.
-@mixin thumbnail($inset: 0) {
+@mixin frame($inset) {
   position: relative;
   isolation: isolate;
 
@@ -22,6 +22,10 @@ $glow:
     transition: box-shadow 120ms ease-in-out;
     box-shadow: 0 0 6px rgb(0 0 0 / 60%);
   }
+}
+
+@mixin thumbnail {
+  @include frame(0);
 
   @media (hover: hover) {
     &:hover::before {

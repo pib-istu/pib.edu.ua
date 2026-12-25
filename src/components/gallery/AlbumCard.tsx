@@ -13,7 +13,7 @@ interface Props {
 export const AlbumCard: FC<Props> = ({ href, title, coverSrc, photoCount }) => (
   <a className={styles.root} href={href}>
     <span className={styles.cover}>
-      <img src={coverSrc} alt="" />
+      <img className={styles.image} src={coverSrc} alt="" />
     </span>
     <span className={styles.text}>
       <span className={styles.title}>{title}</span>{' '}

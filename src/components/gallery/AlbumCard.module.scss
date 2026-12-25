@@ -23,13 +23,30 @@
 
   box-sizing: border-box;
   flex: none;
-  width: 139px;
+
+  // Reserve room for the longest word of a title and the gap beside it
+  width: clamp(80px, 100% - 9.5rem, 139px);
   padding: $padding;
   line-height: 1;
   text-align: center;
 
   // Keep the 2px rim above the photo independent of the line box below it.
-  @include photoFrame.thumbnail(($padding - 2px) 0 auto);
+  @include photoFrame.frame(($padding - 2px) 0 auto);
+
+  .root:focus-visible &::before {
+    box-shadow: photoFrame.$glow;
+  }
+
+  @media (hover: hover) {
+    .root:hover &::before {
+      box-shadow: photoFrame.$glow;
+    }
+  }
+}
+
+.image {
+  max-width: 100%;
+  height: auto;
 }
 
 .text {
@@ -44,6 +61,7 @@
   line-height: 1.25;
   color: #fbd291;
   text-decoration: underline;
+  transition: color 120ms ease-in-out;
 
   @include sizes.desktop {
     font-size: 1.25rem;

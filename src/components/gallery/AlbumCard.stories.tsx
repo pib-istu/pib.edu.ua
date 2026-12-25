@@ -31,7 +31,7 @@ export const Default: Story = {
 }
 
 export const Hover: Story = {
-  play: ({ canvas }) => forceHover(canvas.getByRole('presentation')),
+  play: ({ canvas }) => forceHover(canvas.getByRole('link')),
 }
 
 export const Phone: Story = {
