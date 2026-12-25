@@ -1,7 +1,18 @@
+@use '../../sizes';
+
 .opinions {
-  padding-top: 25px;
+  padding-top: 14px;
+
+  @include sizes.desktop {
+    padding-top: 25px;
+  }
 }
 
 .opinion {
-  min-height: 235px;
+  margin-bottom: 30px;
+
+  @include sizes.desktop {
+    min-height: 235px;
+    margin-bottom: 0;
+  }
 }

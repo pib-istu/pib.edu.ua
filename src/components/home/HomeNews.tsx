@@ -22,7 +22,7 @@ const ArticleItem: FC<Article> = ({ date, title, href }) => (
     <time className={styles.date}>{date}</time>
     <span className={styles.separator}>&nbsp;|&nbsp;</span>
     <span>
-      <a href={href}>
+      <a className={styles.link} href={href}>
         {title.length > MAX_TITLE_LENGTH
           ? `${title.slice(0, MAX_TITLE_LENGTH)}...`
           : title}

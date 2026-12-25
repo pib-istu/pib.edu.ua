@@ -1,159 +1,186 @@
 @use '../chevron';
+@use '../../sizes';
 @use '../../surface';
 
 // The different tile sizes keep the blue grain from repeating across a row.
 $frame-texture:
   surface.$grain, linear-gradient(rgb(54 132 210 / 18%) 0 0),
   url('../../assets/backgrounds/noise.jpg');
+$frame-shade: linear-gradient(rgb(54 83 150 / 30%), rgb(16 25 51 / 30%) 90%);
 $frame-width: 8px;
 
+// Covers the rounded corner of the surround when the first or last row meets it
+@mixin highlighted-row {
+  background:
+    linear-gradient(
+      to right,
+      rgb(42 64 106 / 40%) $frame-width,
+      rgb(22 33 57 / 53%) $frame-width
+    ),
+    $frame-texture;
+  background-blend-mode: normal, overlay, normal, normal;
+}
+
+// Slides with dots under them. On desktop, the dots are a list next to the slides
 .root {
   display: grid;
-  grid-template-columns: 615fr 322fr;
-  padding-left: $frame-width;
-  margin: 6px 17px 19px 13px;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 14px 0 19px;
   color: #ccc9c7;
 
-  // The picture surround. The list begins inside of its right side
+  @include sizes.desktop {
+    grid-template-columns: 615fr 322fr;
+    padding-left: $frame-width;
+    margin: 6px 17px 19px 13px;
+  }
+
+  // The surround of the slides and the dots. On desktop, only of the slides,
+  // and the list begins inside of its right side
   &::before {
     content: '';
-    grid-area: 1 / 1;
-    margin-inline: -$frame-width;
+    grid-area: 1 / 1 / span 2;
     border-radius: 4px;
-    background-image:
-      linear-gradient(to right, transparent 80%, rgb(33 60 97 / 56%) 99%),
-      linear-gradient(rgb(54 83 150 / 30%), rgb(16 25 51 / 30%) 90%),
-      $frame-texture;
-    background-blend-mode: normal, normal, overlay, normal, normal;
-  }
-}
-
-.list {
-  display: grid;
-  grid-area: 1 / 2;
-  grid-auto-rows: 1fr;
-}
-
-.button {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  gap: 11px;
-  align-items: center;
-  width: 100%;
-  height: 100%;
-  min-height: 58px;
-  padding: 0 10px 0 25px;
-  font: inherit;
-  color: #bed5e9;
-  text-align: left;
-  cursor: pointer;
-  background-color: transparent;
-  border: 0;
-
-  // The picture covers what is outside of it
-  outline-offset: -2px;
-  transition: 120ms ease-in-out;
-
-  &[aria-current='true'] {
-    color: #fff;
-  }
-
-  &::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    border-radius: 0 2px 2px 0;
-  }
-
-  &[aria-current='false']:hover:not(:disabled)::before,
-  &[aria-current='false']:focus-visible::before {
-    // Cover the rounded frame corner when the first or last row meets it.
-    background:
-      linear-gradient(
-        to right,
-        rgb(42 64 106 / 40%) $frame-width,
-        rgb(22 33 57 / 53%) $frame-width
-      ),
-      $frame-texture;
+    background-image: $frame-shade, $frame-texture;
     background-blend-mode: normal, overlay, normal, normal;
-  }
 
-  // The current row covers the rim even while another slide moves.
-  &[aria-current='true']::before {
-    background: linear-gradient(to right, #090710, #07050c), $frame-texture;
-    background-blend-mode: screen, overlay, normal, normal;
+    @include sizes.desktop {
+      grid-row-end: auto;
+      margin-inline: -$frame-width;
+      background-image:
+        linear-gradient(to right, transparent 80%, rgb(33 60 97 / 56%) 99%),
+        $frame-shade, $frame-texture;
+      background-blend-mode: normal, normal, overlay, normal, normal;
+    }
   }
 }
 
-.preview {
-  width: 88px;
-  height: 50px;
-  object-fit: cover;
-}
+// Slides
+// ======
 
 .slides {
   grid-area: 1 / 1;
-  margin-block: $frame-width ($frame-width + 1px);
+  margin: $frame-width $frame-width 0;
+
+  @include sizes.desktop {
+    margin: $frame-width 0 ($frame-width + 1px);
+  }
 }
 
 .link {
   display: block;
 
+  // Around pictures that are narrower than the slide
+  background-color: #05070c;
+
   // The slide cuts what is outside of it
   outline-offset: -2px;
+
+  @include sizes.desktop {
+    background-color: transparent;
+  }
 }
 
+// Posters have dates at their edges, so phones show the whole picture
 .picture {
   display: block;
   width: 100%;
-  aspect-ratio: 615 / 353;
-  object-fit: cover;
+
+  @include sizes.desktop {
+    aspect-ratio: 615 / 353;
+    object-fit: cover;
+  }
 
   // Would be blurred over the whole slide
   &.isSmall {
-    object-fit: scale-down;
+    width: auto;
+    max-width: 100%;
+    margin-inline: auto;
+
+    @include sizes.desktop {
+      width: 100%;
+      object-fit: scale-down;
+    }
   }
 }
 
 .description {
-  position: absolute;
-  right: 25px;
-  bottom: 19px;
-  width: 320px;
-  padding: 10px;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  align-items: baseline;
+  min-height: 2.75rem;
+  padding: 9px 12px 11px;
   color: #ccc9c7;
-  text-align: center;
   text-decoration: none;
   background-color: rgb(0 0 0 / 80%);
   border-top: 2px solid #00adff;
-  border-radius: 3px;
+  border-radius: 0 0 3px 3px;
+  outline-offset: -2px;
   transition-duration: 300ms;
 
-  &:hover:not(:disabled),
-  &:focus {
+  @include sizes.desktop {
+    position: absolute;
+    right: 25px;
+    bottom: 19px;
+    box-sizing: content-box;
+    display: block;
+    width: 320px;
+    min-height: 0;
+    padding: 10px;
+    text-align: center;
+    border-radius: 3px;
+    outline-offset: 0;
+  }
+
+  &:focus-visible {
     color: #fbd291;
     background-color: rgb(0 0 0 / 85%);
     border-top-color: #ecb831;
   }
+
+  @media (hover: hover) {
+    &:hover {
+      color: #fbd291;
+      background-color: rgb(0 0 0 / 85%);
+      border-top-color: #ecb831;
+    }
+  }
 }
 
 .title {
-  padding-bottom: 8px;
-  margin-bottom: 8px;
-  line-height: 0.9375rem;
+  font-size: 1.125rem;
+  line-height: 1.2;
   color: #fbd291;
-  border-bottom: 1px dashed #737873;
+
+  @include sizes.desktop {
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    font-size: 1.17em;
+    line-height: 0.9375rem;
+    border-bottom: 1px dashed #737873;
+  }
 }
 
 .text {
-  padding-bottom: 6px;
-  line-height: normal;
-  text-align: left;
+  // Under both the title and the words of the link
+  flex-basis: 100%;
+  order: 1;
+  padding: 4px 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+
+  @include sizes.desktop {
+    padding: 0 0 6px;
+    font-size: inherit;
+    line-height: normal;
+    text-align: left;
+  }
 }
 
 .more {
+  margin-left: auto;
+  font-size: 1rem;
   font-weight: 700;
   color: #fff;
 
@@ -161,8 +188,150 @@ $frame-width: 8px;
 
   transition: 120ms ease-in-out;
 
-  .description:hover:not(:disabled) &,
-  .description:focus & {
+  @include sizes.desktop {
+    margin-left: 0;
+    font-size: inherit;
+  }
+
+  .description:focus-visible & {
     color: #fbd291;
+  }
+
+  @media (hover: hover) {
+    .description:hover & {
+      color: #fbd291;
+    }
+  }
+}
+
+// Dots, a list on desktop
+// =======================
+
+.list {
+  display: flex;
+  grid-area: 2 / 1;
+  justify-content: center;
+
+  // Dots need the script. They keep their place, so the page doesn't move when it starts
+  visibility: hidden;
+
+  [data-has-client-script] & {
+    visibility: visible;
+  }
+
+  @include sizes.desktop {
+    display: grid;
+    grid-area: 1 / 2;
+    grid-auto-rows: 1fr;
+    justify-content: normal;
+    visibility: visible;
+  }
+}
+
+.button {
+  position: relative;
+  isolation: isolate;
+  width: 1.75rem;
+  height: 2.75rem;
+  padding: 0;
+  font: inherit;
+  color: #bed5e9;
+  text-align: left;
+  cursor: pointer;
+  background-color: transparent;
+  border: 0;
+
+  // The next row of the list covers what is outside of this one
+  outline-offset: -2px;
+  transition: 120ms ease-in-out;
+
+  @include sizes.desktop {
+    display: flex;
+    gap: 11px;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    min-height: 58px;
+    padding: 0 10px 0 25px;
+  }
+
+  &[aria-current='true'] {
+    color: #fff;
+  }
+
+  // The dot, the background of the row on desktop
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    width: 8px;
+    height: 8px;
+    margin: auto;
+    background-color: rgb(190 213 233 / 38%);
+    border-radius: 4px;
+    transition: 160ms ease-in-out;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+
+    @include sizes.desktop {
+      width: auto;
+      height: auto;
+      margin: 0;
+      background-color: transparent;
+      border-radius: 0 2px 2px 0;
+      transition: none;
+    }
+  }
+
+  &[aria-current='true']::before {
+    width: 20px;
+    background-color: #f69a0b;
+
+    // The current row covers the rim even while another slide moves.
+    @include sizes.desktop {
+      width: auto;
+      background: linear-gradient(to right, #090710, #07050c), $frame-texture;
+      background-blend-mode: screen, overlay, normal, normal;
+    }
+  }
+
+  @include sizes.desktop {
+    &[aria-current='false']:focus-visible::before {
+      @include highlighted-row;
+    }
+
+    @media (hover: hover) {
+      &[aria-current='false']:hover::before {
+        @include highlighted-row;
+      }
+    }
+  }
+}
+
+.preview {
+  display: none;
+
+  @include sizes.desktop {
+    display: inline;
+    width: 88px;
+    height: 50px;
+    object-fit: cover;
+  }
+}
+
+// The name of a dot for screen readers
+.buttonText {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+
+  @include sizes.desktop {
+    position: static;
+    overflow: visible;
+    clip-path: none;
   }
 }
