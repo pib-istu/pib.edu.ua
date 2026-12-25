@@ -42,7 +42,11 @@
   // They have different widths, so each has its own place
 
   &.reasons {
-    background-image: url('./assets/ActionTile/reasons.png');
+    background-image: url('../assets/icons/quality.svg?no-inline');
+    background-size: 39px auto;
+
+    // Centre the tick above its shadow.
+    background-position-y: calc(50% + 1px);
     background-position-x: 25px;
 
     &.large {
@@ -51,12 +55,14 @@
   }
 
   &.student {
-    background-image: url('./assets/ActionTile/student.png');
+    background-image: url('./assets/ActionTile/student@2x.webp?no-inline');
+    background-size: 35px 51px;
     background-position-x: 25px;
   }
 
   &.certificates {
-    background-image: url('./assets/ActionTile/certificates.png');
+    background-image: url('./assets/ActionTile/certificates@2x.webp?no-inline');
+    background-size: 42px 48px;
     background-position-x: 27px;
 
     &.large {
@@ -65,12 +71,13 @@
   }
 
   &.faq {
-    background-image: url('./assets/ActionTile/faq.png');
+    background-image: url('../assets/icons/question.svg?no-inline');
     background-position-x: 29px;
   }
 
   &.call {
-    background-image: url('./assets/ActionTile/call.png');
+    background-image: url('./assets/ActionTile/call@2x.webp?no-inline');
+    background-size: 42px 44px;
     background-position-x: 23px;
   }
 }

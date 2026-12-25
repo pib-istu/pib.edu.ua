@@ -5,15 +5,17 @@
   background-position: 30px 14px;
 
   &.quality {
-    background-image: url('../../assets/benefits/quality.png');
+    background-image: url('../../assets/icons/quality.svg?no-inline');
   }
 
   &.diploma {
-    background-image: url('../../assets/benefits/diploma.png');
+    background-image: url('../../assets/benefits/diploma@2x.webp?no-inline');
+    background-size: 39px 56px;
   }
 
   &.professionalism {
-    background-image: url('../../assets/benefits/professionalism.png');
+    background-image: url('../../assets/benefits/professionalism@2x.webp?no-inline');
+    background-size: 39px 44px;
   }
 }
 

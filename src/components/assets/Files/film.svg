@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <!-- Adapted from Silk, https://www.famfamfam.com/lab/icons/silk/ (CC BY 2.5) -->
+  <linearGradient id="reel" x2="1" y2="1">
+    <stop stop-color="#666"/>
+    <stop offset="1" stop-color="#080808"/>
+  </linearGradient>
+  <linearGradient id="sky" x2="1" y2="1">
+    <stop stop-color="#96d6ff"/>
+    <stop offset="1" stop-color="#3d98c5"/>
+  </linearGradient>
+  <rect x="2" y="1" width="12" height="14" fill="url(#reel)"/>
+  <rect x="5" y="3" width="6" height="4" fill="url(#sky)"/>
+  <rect x="5" y="9" width="6" height="4" fill="url(#sky)"/>
+  <style>
+    .hill { fill: #84cd4c }
+    .sun { fill: #efdb5e }
+    .holes { stroke: #151515; stroke-dasharray: 1 }
+  </style>
+  <path class="hill" d="M5 4l6 3H5zm0 6 6 3H5z"/>
+  <path class="sun" d="M10 3h1v1h-1zm0 6h1v1h-1z"/>
+  <path class="holes" d="M3.5 2v12m9-12v12"/>
+</svg>

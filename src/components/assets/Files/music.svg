@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <!-- Adapted from Silk, https://www.famfamfam.com/lab/icons/silk/ (CC BY 2.5) -->
+  <linearGradient id="metal" x2="1" y2="1">
+    <stop stop-color="#aaa"/>
+    <stop offset="1" stop-color="#3f3f3f"/>
+  </linearGradient>
+  <path fill="url(#metal)" d="M5 1h10v9c0 3-6 4-6 1.3C9 10 11 9 13 9V3H7v9c0 3-6 4-6 1 0-1.5 2-2.5 4-2.5Z"/>
+  <style>
+    .lines { fill: none; stroke: #ccc; stroke-width: 0.7 }
+  </style>
+  <path class="lines" d="M6 11V2h8v8"/>
+</svg>

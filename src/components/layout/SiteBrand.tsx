@@ -1,6 +1,6 @@
 import type { FC } from 'react'
 
-import logo from './assets/SiteBrand/logo.png?url'
+import logo from './assets/SiteBrand/logo.svg?url&no-inline'
 import styles from './SiteBrand.module.scss'
 
 export const SiteBrand: FC = () => {
