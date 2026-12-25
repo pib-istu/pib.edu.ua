@@ -55,13 +55,13 @@
   }
 
   &.student {
-    background-image: url('./assets/ActionTile/student@2x.webp?no-inline');
+    background-image: url('./assets/ActionTile/student@2x.webp');
     background-size: 35px 51px;
     background-position-x: 25px;
   }
 
   &.certificates {
-    background-image: url('./assets/ActionTile/certificates@2x.webp?no-inline');
+    background-image: url('./assets/ActionTile/certificates@2x.webp');
     background-size: 42px 48px;
     background-position-x: 27px;
 
@@ -76,7 +76,7 @@
   }
 
   &.call {
-    background-image: url('./assets/ActionTile/call@2x.webp?no-inline');
+    background-image: url('./assets/ActionTile/call@2x.webp');
     background-size: 42px 44px;
     background-position-x: 23px;
   }

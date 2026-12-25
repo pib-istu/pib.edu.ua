@@ -94,23 +94,20 @@
     width: 140px;
     height: 144px;
     background:
-      url('./assets/HomeActions/cap@2x.webp?no-inline') 22px 1px / 103px 70px
-        no-repeat,
+      url('./assets/HomeActions/cap@2x.webp') 22px 1px / 103px 70px no-repeat,
       radial-gradient(ellipse 52px 35px at 72px 62px, #0007, transparent);
   }
 
   &.juridicalHelp::before {
     left: -5px;
     background:
-      url('./assets/HomeActions/scales@2x.webp?no-inline') 25px 2px / 74px 78px
-        no-repeat,
+      url('./assets/HomeActions/scales@2x.webp') 25px 2px / 74px 78px no-repeat,
       radial-gradient(ellipse 61px 36px at 61px 69px, #0005, transparent);
   }
 
   &.apply::before {
     background:
-      url('./assets/HomeActions/student@2x.webp?no-inline') 18px 0 / 67px 96px
-        no-repeat,
+      url('./assets/HomeActions/student@2x.webp') 18px 0 / 67px 96px no-repeat,
       radial-gradient(ellipse 56px 43px at 51px 85px, #0007, transparent);
   }
 
