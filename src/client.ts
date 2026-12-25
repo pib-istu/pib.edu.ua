@@ -3,7 +3,6 @@
 import 'components/Schedule.client'
 import 'components/layout/TopBar.client'
 import 'components/home/HomeTeaserSlider.client'
-import 'components/Opinion.client'
 import 'components/home/HomeOpinions.client'
 import 'components/admission/AdmissionChoices.client'
 import 'components/admission/AdmissionDetails.client'
