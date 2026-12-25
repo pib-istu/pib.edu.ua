@@ -86,8 +86,8 @@
 }
 
 .date {
-  // As wide as any date, because kerning makes some of them narrower and titles start at the same place
-  min-width: 5.26em;
+  // Kerning makes some dates narrower, and then their titles don't start at the same place as the others
+  font-kerning: none;
   font-size: 12px;
   font-weight: 700;
   color: #fbd291;
