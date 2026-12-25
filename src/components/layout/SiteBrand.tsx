@@ -23,7 +23,6 @@ export const SiteBrand: FC = () => {
         </span>
       </div>
       <div className={styles.contact}>
-        {/* <a className="header_contact_mail" href="mailto:info@pib.edu.ua" rel="#header_mail_box" title="Написати нам">Написати нам</a> */}
         <span className={styles.phone}>050 15-57-774</span>
       </div>
     </>

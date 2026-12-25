@@ -1,9 +1,8 @@
 import { Album } from 'components/gallery/Album'
 import { findPhotos } from 'components/gallery/Album.helpers'
-import { PHOTO_NAMES } from './14-archive-2010-01-01.photos'
+import { ALBUM } from './14-archive-2010-01-01.album'
 
-export const title =
-  'ПІБ МНТУ - Полтавський інститут Бізнесу - Фотоархів - Поїздка до Диканьки'
+export const title = `ПІБ МНТУ - Полтавський інститут Бізнесу - Фотоархів - ${ALBUM.title}`
 
 const PHOTOS = findPhotos(
   '14-archive-2010-01-01',
@@ -21,7 +20,7 @@ const PHOTOS = findPhotos(
       eager: true,
     }),
   },
-  PHOTO_NAMES,
+  ALBUM.photoNames,
 )
 
-export default () => <Album title="Поїздка до Диканьки" photos={PHOTOS} />
+export default () => <Album title={ALBUM.title} photos={PHOTOS} />

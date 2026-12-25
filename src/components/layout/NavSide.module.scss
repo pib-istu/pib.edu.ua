@@ -1,3 +1,5 @@
+@use '../../pageLighting';
+@use '../../sizes';
 @use '../../surface';
 
 // The stitch wraps the 51px tab and meets the vertical page seam at both ends.
@@ -18,13 +20,12 @@ $light: radial-gradient(
     transparent 100%
   )
   content-box;
-$width: 314px;
 
 .root {
   position: absolute;
   top: 0;
   left: 0;
-  width: $width;
+  width: sizes.$side-menu-width;
   height: 100%;
   isolation: isolate;
 
@@ -57,7 +58,7 @@ $width: 314px;
 
     // The top starts two pixels into the stitch. The 78px repeat
     // starts in the centre of the page. The last run starts at the bottom.
-    padding-block: 48px 228px;
+    padding-block: pageLighting.$top-height pageLighting.$bottom-height;
 
     // Keep a dotted seam in browsers without mask composition.
     background: repeating-linear-gradient(#010102 0 2px, transparent 2px 4px)
@@ -75,7 +76,7 @@ $width: 314px;
           )
           intersect,
         repeating-linear-gradient(transparent 0 2px, #000 2px 4px) top / 100%
-          48px no-repeat,
+          pageLighting.$top-height no-repeat,
         repeating-linear-gradient(
             transparent 0 1px,
             #000 1px 3px,
@@ -83,28 +84,18 @@ $width: 314px;
           )
           center / 100% 78px repeat-y border-box content-box,
         repeating-linear-gradient(#000 0 2px, transparent 2px 4px) bottom / 100%
-          228px no-repeat;
+          pageLighting.$bottom-height no-repeat;
     }
   }
 }
 
 .menu {
-  width: $width;
-  padding-top: 15px;
+  width: sizes.$side-menu-width;
+  padding-top: 20px;
 }
 
 .submenu {
   padding: 0 0 10px 7px;
-}
-
-.separator {
-  display: block;
-  margin: 5px;
-}
-
-// Only the pages of a section are visible
-.sectionLink {
-  display: none;
 }
 
 .link {

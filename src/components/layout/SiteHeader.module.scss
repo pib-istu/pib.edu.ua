@@ -1,5 +1,6 @@
 @use '../../pageLighting';
 @use '../../surface';
+@use '../../sizes';
 
 // The 202px diamond pattern starts behind the textured 18px top bar.
 // Lighten the page noise at the top, then let the shade deepen towards the rim.
@@ -46,7 +47,7 @@
 
 .wrapper {
   position: relative;
-  width: 975px;
+  width: sizes.$page-width;
   height: 180px;
   margin: 0 auto;
 

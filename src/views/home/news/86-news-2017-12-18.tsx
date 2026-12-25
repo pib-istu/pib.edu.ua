@@ -1,18 +1,16 @@
 import { ArticleHeader } from 'components/ArticleHeader'
+import { findArticle } from 'components/articles'
 import { PageContent } from 'components/layout/PageContent'
 
-export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - ЗНО-2018'
+const ARTICLE = findArticle('/home/news/86-news-2017-12-18')
+
+export const title = `ПІБ МНТУ - Полтавський інститут Бізнесу - ${ARTICLE.title}`
 
 export default () => {
   return (
     <PageContent hasSidebar={true}>
       <div>
-        <ArticleHeader
-          date="18.12.2017"
-          title="ЗНО-2018"
-          href="/home/news/86-news-2017-12-18"
-          level={1}
-        />
+        <ArticleHeader {...ARTICLE} level={1} />
         <p>Шановні студенти!</p>
         <p>
           Надаємо інформацію щодо ЗНО-2018 в Полтавському інституті бізнесу.

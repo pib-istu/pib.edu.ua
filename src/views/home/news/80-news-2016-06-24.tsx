@@ -1,9 +1,11 @@
 import { ArticleHeader } from 'components/ArticleHeader'
+import { findArticle } from 'components/articles'
 import { findPhotos } from 'components/gallery/Album.helpers'
 import { PageContent } from 'components/layout/PageContent'
 
-export const title =
-  'ПІБ МНТУ - Полтавський інститут Бізнесу - Акредитація спеціальності «Розробка програмного забезпечення»'
+const ARTICLE = findArticle('/home/news/80-news-2016-06-24')
+
+export const title = `ПІБ МНТУ - Полтавський інститут Бізнесу - ${ARTICLE.title}`
 
 const SCANS = findPhotos(
   '80-news-2016-06-24',
@@ -28,12 +30,7 @@ export default () => {
   return (
     <PageContent hasSidebar={true}>
       <div>
-        <ArticleHeader
-          date="24.06.2016"
-          title="Акредитація спеціальності «Розробка програмного забезпечення»"
-          href="/home/news/80-news-2016-06-24"
-          level={1}
-        />
+        <ArticleHeader {...ARTICLE} level={1} />
         <p>
           В Полтавському бізнес-коледжі у період з 21 по 23 червня працювала
           експертна комісія щодо акредитаційної експертизи зі спеціальності

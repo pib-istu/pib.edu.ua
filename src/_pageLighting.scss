@@ -1,5 +1,9 @@
 @use 'surface';
 
+// The seam of the side menu changes its stitches where these lights end
+$top-height: 48px;
+$bottom-height: 228px;
+
 // Keep the page texture visible beneath the light beside the promo artwork.
 @mixin spill {
   height: 81px;
@@ -18,7 +22,7 @@
         #122b4d 1px,
         #102641 1px 2px,
         rgb(32 54 92 / 5%) 2px,
-        rgb(0 0 0 / 5%) 48px
+        rgb(0 0 0 / 5%) $top-height
       )
       no-repeat,
     surface.$noise,
@@ -29,8 +33,7 @@
 }
 
 @mixin footer-light {
-  // Ends at the same level as the bottom fade of the side menu.
-  height: 228px;
+  height: $bottom-height;
   background:
     surface.$shimmer left bottom,
     surface.$noise left bottom,

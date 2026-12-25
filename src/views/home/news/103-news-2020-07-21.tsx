@@ -1,10 +1,12 @@
 import { ArticleHeader } from 'components/ArticleHeader'
+import { findArticle } from 'components/articles'
 import { findPhotos } from 'components/gallery/Album.helpers'
 import { NewsPhotos } from 'components/gallery/NewsPhotos'
 import { PageContent } from 'components/layout/PageContent'
 
-export const title =
-  'ПІБ МНТУ - Полтавський інститут Бізнесу - Проведення свята для дітей в реабілітаційному центрі з ураженнями нервової системи'
+const ARTICLE = findArticle('/home/news/103-news-2020-07-21')
+
+export const title = `ПІБ МНТУ - Полтавський інститут Бізнесу - ${ARTICLE.title}`
 
 const PHOTOS = findPhotos(
   '103-news-2020-07-21',
@@ -49,12 +51,7 @@ export default () => {
   return (
     <PageContent hasSidebar={true}>
       <div>
-        <ArticleHeader
-          date="19.07.2020"
-          title="Проведення свята для дітей в реабілітаційному центрі з ураженнями нервової системи"
-          href="/home/news/103-news-2020-07-21"
-          level={1}
-        />
+        <ArticleHeader {...ARTICLE} level={1} />
         <p>
           20 грудня 2019 року Студентський парламент та студенти ПІБ МНТУ
           провели святковий захід до Дня Святого Миколая для дітей з різними
@@ -63,10 +60,7 @@ export default () => {
           проведеного заходу, а діти були вдячні за цікаве свято та подарунки
           від Святого Миколая.
         </p>
-        <NewsPhotos
-          title="Проведення свята для дітей в реабілітаційному центрі з ураженнями нервової системи"
-          photos={PHOTOS}
-        />
+        <NewsPhotos title={ARTICLE.title} photos={PHOTOS} />
         <div style={{ clear: 'both' }}> </div>
         <div style={{ height: '25px' }} />
       </div>

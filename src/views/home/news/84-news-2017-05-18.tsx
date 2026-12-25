@@ -1,19 +1,16 @@
 import { ArticleHeader } from 'components/ArticleHeader'
+import { findArticle } from 'components/articles'
 import { PageContent } from 'components/layout/PageContent'
 
-export const title =
-  'ПІБ МНТУ - Полтавський інститут Бізнесу - Результати науково-практичної конференції «Актуальні проблеми розвитку сучасної науки»'
+const ARTICLE = findArticle('/home/news/84-news-2017-05-18')
+
+export const title = `ПІБ МНТУ - Полтавський інститут Бізнесу - ${ARTICLE.title}`
 
 export default () => {
   return (
     <PageContent hasSidebar={true}>
       <div>
-        <ArticleHeader
-          date="18.05.2017"
-          title="Результати науково-практичної конференції «Актуальні проблеми розвитку сучасної науки»"
-          href="/home/news/84-news-2017-05-18"
-          level={1}
-        />
+        <ArticleHeader {...ARTICLE} level={1} />
         <p>
           18 травня 2017 року в Полтавському інституті бізнесу відбулася ХІІ
           Всеукраїнська науково-практична конференція «Актуальні проблеми

@@ -54,9 +54,6 @@
 }
 
 .headerEnd {
+  height: 11px;
   clear: both;
-
-  + p {
-    padding-top: 11px;
-  }
 }

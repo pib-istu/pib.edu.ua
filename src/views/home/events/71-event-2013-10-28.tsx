@@ -1,20 +1,18 @@
 import { ArticleHeader } from 'components/ArticleHeader'
+import { findArticle } from 'components/articles'
 import { PageHeading } from 'components/PageHeading'
 import { PageContent } from 'components/layout/PageContent'
 
-export const title =
-  'ПІБ МНТУ - Полтавський інститут Бізнесу - Тиждень іноземної мови'
+const ARTICLE = findArticle('/home/events/71-event-2013-10-28')
+
+export const title = `ПІБ МНТУ - Полтавський інститут Бізнесу - ${ARTICLE.title}`
 
 export default () => {
   return (
     <PageContent hasSidebar={true}>
       <div>
         <PageHeading>Розклад подій </PageHeading>
-        <ArticleHeader
-          date="28.10.2013"
-          title="Тиждень іноземної мови"
-          href="/home/events/71-event-2013-10-28"
-        />
+        <ArticleHeader {...ARTICLE} />
         Тиждень іноземної мови
         <p>
           <b>Час:</b> щодня з 28.10.2013 по 01.11.2013

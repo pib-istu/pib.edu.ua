@@ -1,9 +1,0 @@
-export const PHOTO_NAMES = [
-  'P2044087.JPG',
-  'P2044086.JPG',
-  'P2044085.JPG',
-  'P2044084.JPG',
-  'P2044083.JPG',
-  'P2044082.JPG',
-  'P2044081.JPG',
-]

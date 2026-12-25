@@ -68,6 +68,7 @@ Photos of the gallery and `public/` are large, and every build copies both to `d
 - **Scripts find elements by `data-` attributes**, such as `data-teaser`, never by classes or by IDs written in the script. Styles don't use these attributes. Name them after what the element is, not after what the script does. State lives in attributes that assistive technology knows, such as `aria-expanded`, `aria-current`, `hidden` and `inert`, and both scripts and styles may use them. For any other state, a script sets an attribute that starts with `data-is-`.
 - **Content stays reachable without scripts.** Mark content that a script opens with `data-shown-without-script`, and the document shows it when `src/client.ts` can't run or breaks.
 - **Stories and tests** (`*.stories.tsx`, `*.test.tsx`) are excluded from pages in `src/routes.ts`.
+- **Content that several places show is written once**, as typed data that they all read: menus in `src/components/layout/menu.ts`, news and events in `src/components/articles.ts`, reviews in `src/components/opinions.ts`, and albums in `*.album.ts` next to their views.
 - **The current path** comes from `PathnameContext` and has no trailing slash, like links in the menus. Pages are built with the active links already marked.
 
 ### Components
@@ -95,7 +96,7 @@ Pages use it only for documents and a few photos, never for scripts, styles or i
 
 - Images live in an `assets` folder next to the components that use them, or in the closest folder that holds all of these components. Name them in Latin letters without spaces.
 - **Import images with `?url`**: `import logo from './assets/SiteBrand/logo.png?url'`. It gives a URL string everywhere, while Astro turns an import without it into an object. A wrong path fails the build. Use the same import for links to full-size images.
-- **Gallery albums** are in `src/assets/gallery/`, named like their view. They hold only originals, which open when a visitor clicks a photo. `<album>.photos.ts` next to the view lists them in order, and the build fails if the list and the folder differ. It's a separate file so that `src/views/other/gallery.tsx` can count photos without loading them all.
+- **Gallery albums** are in `src/assets/gallery/`, named like their view. They hold only originals, which open when a visitor clicks a photo. `<album>.album.ts` next to the view has the title, the cover and the list of photos in order, and the build fails if the list and the folder differ. It's a separate file so that `src/views/other/gallery.tsx`, which finds all of them on its own, can count photos without loading them.
 - **Previews aren't in the repository.** `vite/photoPreviews.ts` makes them from originals, in pixels: `photo.jpg?preview` is 162×140 for album pages and news, `photo.jpg?square-preview` is 121×121 for album covers and the home page. Both are cropped around the centre. `photo.jpg?whole-preview` fits into 162×213 and isn't cropped, for scans and photos that lose their meaning otherwise. Tools that load images need this plugin in their Vite config, otherwise they show originals.
 - **`sharp` must stay on the version that Astro installs** (`npm ls sharp`). Update them together, otherwise two versions are installed.
 - Visitors can download originals with everything stored in them, so remove the location from new photos. The steps for adding photos and albums are in `README.md`.
@@ -221,7 +222,7 @@ Keep one term per concept everywhere: component, prop, CSS class, element ID, fi
 ### Styling
 
 Styles live in SCSS modules, `<Component>.module.scss` next to the component or view. `src/global.scss` is only for what every page needs. Its defaults and text classes are in `@layer global`, so any class of a module overrides them. Stylelint checks CSS and SCSS in `src/`.
-Shared drawing styles live in `_*.scss` partials at the narrowest common scope and are loaded with `@use`.
+Shared drawing styles live in `_*.scss` partials at the narrowest common scope and are loaded with `@use`. Sizes that several files must agree on, such as the page width, are in `src/_sizes.scss`.
 
 - **The component's top element uses the class `.root`** when it has styles
 - **Keep states and variations with the element they change**, using `.parent… &`. This includes hover, focus, active, modifier classes and pseudo-elements:
@@ -296,7 +297,6 @@ Browser scripts and the build log with `console`.
 ESLint and Stylelint check many of the rules above.
 
 - Fix violations instead of disabling rules. If a rule doesn't fit the project, turn it off in the config with a reason
-- `eslint.config.ts` turns off some accessibility rules for listed files with legacy markup. Remove a file from the list when its markup is fixed, and don't add new ones
 
 ## Storybook
 

@@ -1,10 +1,12 @@
 import { ArticleHeader } from 'components/ArticleHeader'
+import { findArticle } from 'components/articles'
 import { findPhotos } from 'components/gallery/Album.helpers'
 import { NewsPhotos } from 'components/gallery/NewsPhotos'
 import { PageContent } from 'components/layout/PageContent'
 
-export const title =
-  'ПІБ МНТУ - Полтавський інститут Бізнесу - Вибори Голови студентської ради міста Полтави'
+const ARTICLE = findArticle('/home/news/104-news-2020-07-22')
+
+export const title = `ПІБ МНТУ - Полтавський інститут Бізнесу - ${ARTICLE.title}`
 
 const PHOTOS = findPhotos(
   '104-news-2020-07-22',
@@ -36,22 +38,14 @@ export default () => {
   return (
     <PageContent hasSidebar={true}>
       <div>
-        <ArticleHeader
-          date="19.07.2020"
-          title="Вибори Голови студентської ради міста Полтави"
-          href="/home/news/104-news-2020-07-22"
-          level={1}
-        />
+        <ArticleHeader {...ARTICLE} level={1} />
         <p>
           4 грудня 2019 року 15 студентів з нашого навчального закладу були
           делеговані на вибори студентського Голови м.&nbsp;Полтави, де змогли
           віддати свій голос за кандидата, який на їх думку найвідповідальніший
           і зможе гідно представляти їх інтереси на зазначеній посаді.
         </p>
-        <NewsPhotos
-          title="Вибори Голови студентської ради міста Полтави"
-          photos={PHOTOS}
-        />
+        <NewsPhotos title={ARTICLE.title} photos={PHOTOS} />
         <div style={{ clear: 'both' }}> </div>
         <div style={{ height: '25px' }} />
       </div>

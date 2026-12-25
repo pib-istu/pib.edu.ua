@@ -1,9 +1,8 @@
 import { Album } from 'components/gallery/Album'
 import { findPhotos } from 'components/gallery/Album.helpers'
-import { PHOTO_NAMES } from './30-news-2013-09-02.photos'
+import { ALBUM } from './30-news-2013-09-02.album'
 
-export const title =
-  'ПІБ МНТУ - Полтавський інститут Бізнесу - Фотоархів - День знань 2013'
+export const title = `ПІБ МНТУ - Полтавський інститут Бізнесу - Фотоархів - ${ALBUM.title}`
 
 /** The news about this event shows them too */
 export const PHOTOS = findPhotos(
@@ -22,7 +21,7 @@ export const PHOTOS = findPhotos(
       eager: true,
     }),
   },
-  PHOTO_NAMES,
+  ALBUM.photoNames,
 )
 
-export default () => <Album title="День знань 2013" photos={PHOTOS} />
+export default () => <Album title={ALBUM.title} photos={PHOTOS} />

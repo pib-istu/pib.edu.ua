@@ -1,3 +1,5 @@
+@use '../../sizes';
+
 @mixin paint-tab($light, $left, $right, $fill) {
   // The calendar interrupts the glow on the right, making that corner narrower.
   background:
@@ -34,7 +36,7 @@
 
 .wrapper {
   position: relative;
-  width: 975px;
+  width: sizes.$page-width;
   height: 18px;
   margin: 0 auto;
 }

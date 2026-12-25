@@ -1,5 +1,6 @@
 @use '../chevron';
 @use '../../surface';
+@use '../../sizes';
 
 .root {
   position: relative;
@@ -81,7 +82,7 @@
 
     top: 9px;
     bottom: 0;
-    width: 975px;
+    width: sizes.$page-width;
     margin-inline: auto;
     box-shadow:
       0 0 0 1px rgb(0 0 0 / 21%),
@@ -306,7 +307,7 @@
 
 .bottomWrapper {
   position: relative;
-  width: 975px;
+  width: sizes.$page-width;
   margin: 0 auto;
 }
 

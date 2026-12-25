@@ -13,6 +13,7 @@ import { AdmissionSection } from 'components/admission/AdmissionSection'
 import { AdmissionSectionFooter } from 'components/admission/AdmissionSectionFooter'
 import { AdmissionStepHeader } from 'components/admission/AdmissionStep'
 import { AdmissionTerms } from 'components/admission/AdmissionTerms'
+import { AdmissionText } from 'components/admission/AdmissionText'
 import relatedCourses from 'components/admission/relatedCourses.module.scss'
 import { PageHeading } from 'components/PageHeading'
 import { PageContent } from 'components/layout/PageContent'
@@ -63,10 +64,10 @@ export default () => {
         <AdmissionTerms>
           {/* Prettier would join the space with the text, and the bold part would move by half a pixel */}
           {/* prettier-ignore */}
-          <p>
+          <AdmissionText>
             Особи які здобули базову загальну середню освіту і бажають вступити
             до Полтавського бізнес-коледжу{' '}<b>здають вступні випробування</b>:
-          </p>
+          </AdmissionText>
           <table style={{ border: 0 }} cellSpacing={0} cellPadding={0}>
             <tbody>
               <tr className={styles.header}>
@@ -132,38 +133,38 @@ export default () => {
       </AdmissionSection>
       <AdmissionSection id="entrance-item2">
         <AdmissionTerms>
-          <p>
+          <AdmissionText>
             Особи, які здобули повну загальну середню освіту і бажають вступити
             до Полтавського бізнес-коледжу:
-          </p>
+          </AdmissionText>
           <div className="center">
-            <p>
+            <AdmissionText>
               <span className="bold">
                 подають документи, що підтверджують їх право брати участь у
                 конкурсі за результатами зовнішнього незалежного оцінювання
               </span>
-            </p>
+            </AdmissionText>
           </div>
           <div className="center">
-            <p>
+            <AdmissionText>
               <span className="italic">або</span>
-            </p>
+            </AdmissionText>
           </div>
           <div className="center">
             {' '}
-            <p>
+            <AdmissionText>
               <span className="bold">
                 поступають за результатами вступних іспитів з конкурсних
                 предметів в МНТУ
               </span>
-            </p>
+            </AdmissionText>
           </div>
           {/* Like above, the space has to be separate */}
           {/* prettier-ignore */}
-          <p style={{ paddingTop: '15px' }}>
+          <AdmissionText hasGap>
             Вступники мають право подавати сертифікат зовнішнього незалежного
             оцінювання, виданий у{' '}<span className="bold">2015</span> році.
-          </p>
+          </AdmissionText>
         </AdmissionTerms>
         <AdmissionDocuments>
           <ul className={styles.documents}>
@@ -189,12 +190,12 @@ export default () => {
       </AdmissionSection>
       <AdmissionSection id="entrance-item3">
         <AdmissionTerms>
-          <p>
+          <AdmissionText>
             Випускники професійно-технічних навчальних закладів, які бажають
             продовжити навчання за спорідненими професіями в Полтавському
             бізнес-коледжі, зараховуються за результатами{' '}
             <b>фахового вступного випробування</b>.
-          </p>
+          </AdmissionText>
           <AdmissionDetails
             id="entrance-spec"
             title="Споріднені професії кваліфікованого робітника"

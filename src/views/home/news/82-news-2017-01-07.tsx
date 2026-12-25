@@ -1,19 +1,16 @@
 import { ArticleHeader } from 'components/ArticleHeader'
+import { findArticle } from 'components/articles'
 import { PageContent } from 'components/layout/PageContent'
 
-export const title =
-  'ПІБ МНТУ - Полтавський інститут Бізнесу - Запрошуємо студентів відвідати конференцію'
+const ARTICLE = findArticle('/home/news/82-news-2017-01-07')
+
+export const title = `ПІБ МНТУ - Полтавський інститут Бізнесу - ${ARTICLE.title}`
 
 export default () => {
   return (
     <PageContent hasSidebar={true}>
       <div>
-        <ArticleHeader
-          date="07.01.2017"
-          title="Запрошуємо студентів відвідати конференцію"
-          href="/home/news/82-news-2017-01-07"
-          level={1}
-        />
+        <ArticleHeader {...ARTICLE} level={1} />
         <p>До уваги студентів!</p>
         <p>
           <strong>25 лютого 2017</strong> року відбудеться практична конференція

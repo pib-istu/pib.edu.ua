@@ -61,33 +61,36 @@ Before committing, run `npm run lint:fix` to format the files and `npm run build
 ### A page
 
 1. Add a view to `src/views/`. It exports a component by default and a `title` that no other page has. Wrap the content in `PageContent` and start it with `PageHeading`, as `src/views/pib/about.tsx` does.
-2. Link it in the menus where it belongs: `Nav.tsx` (top), `NavSide.tsx` (side) and `Footer.tsx` in `src/components/layout/`.
+2. Link it where it belongs: in `MENU` of `src/components/layout/menu.ts`, which the top and the side menus share, and in `Footer.tsx` next to it. A page also gets the side menu of the section that its URL starts with.
 
 ### A news item
 
-1. Copy `src/views/home/news/101-news-2020-07-19.tsx` in the same folder and name the copy `<next number>-news-<date>.tsx`.
-2. Put the photos into `src/views/home/news/assets/<name of the view>/`, without their location.
-3. Change everything in the copy that belongs to the old item:
-   - `title` of the page, which no other page may have
+1. Add it to the top of `NEWS` in `src/components/articles.ts`. `href` is the URL of its page, `/home/news/<next number>-news-<date>`. The archive shows all news, and the home page shows six with the highest numbers.
+2. Copy `src/views/home/news/101-news-2020-07-19.tsx` in the same folder and name the copy like the end of `href`.
+3. Put the photos into `src/views/home/news/assets/<name of the view>/`, without their location.
+4. Change everything in the copy that belongs to the old item:
+   - the address in `findArticle`. The build fails if `NEWS` doesn't have it
    - the album name, both `base` folders and the file names in `findPhotos`. The names set the order of photos
-   - `date`, `title` and `href` of `ArticleHeader`. `href` is the page's own URL, `/home/news/<name of the view>`
-   - the text and `title` of `NewsPhotos`
+   - the text
 
    Without photos, remove `PHOTOS`, `<NewsPhotos>` and their two imports.
 
-4. Add an `ArticleHeader` with the same `date`, `title` and `href` to the top of `src/views/home/news.tsx`, the archive.
-5. Add it to the top of the list in `src/components/home/HomeNews.tsx`, the home page, and remove the oldest one there.
+An event is the same, but with `EVENTS` and `src/views/home/events/`.
 
 ### An album
 
 Albums are in `src/assets/gallery/`, one folder of originals for each. The build makes small previews from them, so don't add resized copies. Visitors get originals as they are, so remove the location from photos first.
 
 1. Put the photos into `src/assets/gallery/<album>/`.
-2. In `src/views/other/gallery/category/`, copy `<album>.tsx` and `<album>.photos.ts` of another album and name both after the folder. In the view, change the import of the list, both titles, the album name and both `base` folders. In the list, change the file names, which set the order of photos.
-3. In `src/views/other/gallery.tsx`, import a cover, `<photo>.jpg?square-preview`, and `PHOTO_NAMES` of the album, and add an `AlbumCard` with them to the top.
+2. In `src/views/other/gallery/category/`, copy `<album>.tsx` and `<album>.album.ts` of another album and name both after the folder. Start the name with the next number, because the gallery shows albums with higher numbers first.
+3. In `<album>.album.ts`, change the title, the cover, `<photo>.jpg?square-preview`, and the file names, which set the order of photos. In the view, change the import of this file, the album name and both `base` folders.
 4. To show the album on the home page, replace the photos in `src/components/home/HomePhotos.tsx`.
 
-To add a photo to an existing album, put it into the folder and add its name to `<album>.photos.ts`. The build fails when the list and the folder differ.
+To add a photo to an existing album, put it into the folder and add its name to `<album>.album.ts`. The build fails when the list and the folder differ.
+
+### A review
+
+Put the photo, 149×199 pixels, into `src/assets/opinions/` and add the review to `src/components/opinions.ts`. The home page and `/home/reviews/` both show this list. Pick the largest `textSize` with which the text fits into the slider of the home page.
 
 ## Storybook
 

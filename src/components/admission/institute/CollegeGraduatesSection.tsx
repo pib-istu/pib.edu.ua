@@ -10,6 +10,7 @@ import { AdmissionExemptions } from '../AdmissionExemptions'
 import { AdmissionSection } from '../AdmissionSection'
 import { AdmissionSectionFooter } from '../AdmissionSectionFooter'
 import { AdmissionTerms } from '../AdmissionTerms'
+import { AdmissionText } from '../AdmissionText'
 import styles from '../relatedCourses.module.scss'
 
 /** For graduates of colleges, which the page calls institutions of accreditation levels I–II */
@@ -17,12 +18,12 @@ export const CollegeGraduatesSection: FC = () => {
   return (
     <AdmissionSection id="entrance-item3">
       <AdmissionTerms>
-        <p>
+        <AdmissionText>
           Випускники вищих навчальних закладів І-ІІ рівня акредитації, які
           бажають продовжити навчання за спорідненими спеціальностями в ПІБ
           МНТУ, зараховуються за результатами{' '}
           <span className="bold">фахового вступного випробування</span>.
-        </p>
+        </AdmissionText>
         <AdmissionDetails
           id="entrance-spec"
           title="Споріднені спеціальності освітньо-кваліфікаційного рівня молодшого спеціаліста"

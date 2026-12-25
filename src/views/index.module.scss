@@ -1,8 +1,9 @@
 @use '../pageLighting';
+@use '../sizes';
 
 .main {
   position: relative;
-  width: 975px;
+  width: sizes.$page-width;
   height: 520px;
   margin: 0 auto;
 }

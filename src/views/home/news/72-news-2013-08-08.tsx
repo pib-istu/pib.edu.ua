@@ -1,21 +1,18 @@
 import { ArticleHeader } from 'components/ArticleHeader'
+import { findArticle } from 'components/articles'
 import { NewsPhotos } from 'components/gallery/NewsPhotos'
 import { PageContent } from 'components/layout/PageContent'
 import { PHOTOS } from '../../other/gallery/category/29-news-2013-08-08'
 
-export const title =
-  'ПІБ МНТУ - Полтавський інститут Бізнесу - Чемпіонат світу з підводного спорту 2013'
+const ARTICLE = findArticle('/home/news/72-news-2013-08-08')
+
+export const title = `ПІБ МНТУ - Полтавський інститут Бізнесу - ${ARTICLE.title}`
 
 export default () => {
   return (
     <PageContent hasSidebar={true}>
       <div>
-        <ArticleHeader
-          date="08.08.2013"
-          title="Чемпіонат світу з підводного спорту 2013"
-          href="/home/news/72-news-2013-08-08"
-          level={1}
-        />
+        <ArticleHeader {...ARTICLE} level={1} />
         <p>
           8-9 серпня 2013 року в м. Казань (Росія) на{' '}
           <b>Чемпіонаті світу з підводного спорту</b> (2-і Всесвітні ігри CMAS)
@@ -36,10 +33,7 @@ export default () => {
             місцями!
           </b>
         </p>
-        <NewsPhotos
-          title="Чемпіонат світу з  підводного спорту 2013"
-          photos={PHOTOS}
-        />
+        <NewsPhotos title={ARTICLE.title} photos={PHOTOS} />
         <div style={{ clear: 'both' }}> </div>
         <p>
           Джерело:{' '}
