@@ -5,7 +5,7 @@ import { PageContent } from 'components/layout/PageContent'
 
 const ARTICLE = findArticle('/home/events/71-event-2013-10-28')
 
-export const title = `ПІБ МНТУ - Полтавський інститут Бізнесу - ${ARTICLE.title}`
+export const title = `ПІБ МНТУ - Полтавський інститут бізнесу - ${ARTICLE.title}`
 
 export default () => {
   return (
@@ -33,7 +33,7 @@ export default () => {
           <li>
             <span className="text-dim">Вівторок</span>{' '}
             <span className="text-blue bold">29.10.2013</span> − Стінгазети на
-            тему «Короткий путівник по англомовним країнам»
+            тему «Короткий путівник по англомовних країнах»
           </li>
           <li>
             <span className="text-dim">Середа</span>{' '}
@@ -47,7 +47,7 @@ export default () => {
           </li>
           <li>
             <span className="text-dim">П'ятниця</span>{' '}
-            <span className="text-blue bold">01.11.2013</span> − «Хелоуін»
+            <span className="text-blue bold">01.11.2013</span> − «Геловін»
           </li>
         </ul>
       </div>

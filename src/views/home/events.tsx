@@ -3,7 +3,7 @@ import { EVENTS } from 'components/articles'
 import { PageHeading } from 'components/PageHeading'
 import { PageContent } from 'components/layout/PageContent'
 
-export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Розклад подій'
+export const title = 'ПІБ МНТУ - Полтавський інститут бізнесу - Розклад подій'
 
 export default () => {
   return (

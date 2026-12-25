@@ -4,7 +4,7 @@ import { OPINIONS } from 'components/opinions'
 import { PageContent } from 'components/layout/PageContent'
 import styles from './reviews.module.scss'
 
-export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Відгуки'
+export const title = 'ПІБ МНТУ - Полтавський інститут бізнесу - Відгуки'
 
 export default () => {
   return (
@@ -25,7 +25,7 @@ export default () => {
           <a href="mailto:admin@pib.edu.ua" className="gold">
             admin@pib.edu.ua
           </a>{' '}
-          з приміткою "Відгук для сайта".
+          з приміткою "Відгук для сайту".
         </p>
       </div>
     </PageContent>

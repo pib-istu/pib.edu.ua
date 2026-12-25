@@ -4,7 +4,7 @@ import { PageContent } from 'components/layout/PageContent'
 
 const ARTICLE = findArticle('/home/news/83-news-2017-06-26')
 
-export const title = `ПІБ МНТУ - Полтавський інститут Бізнесу - ${ARTICLE.title}`
+export const title = `ПІБ МНТУ - Полтавський інститут бізнесу - ${ARTICLE.title}`
 
 export default () => {
   return (
@@ -12,7 +12,7 @@ export default () => {
       <div>
         <ArticleHeader {...ARTICLE} level={1} />
         <p>
-          В Полтавському інститутті бізнесу у період з 21 по 23 червня 2017 року
+          У Полтавському інституті бізнесу у період з 21 по 23 червня 2017 року
           працювала експертна комісія щодо акредитаційної експертизи з
           підготовки бакалаврів напряму підготовки 6.050103 «Програмна
           інженерія»

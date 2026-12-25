@@ -2,7 +2,7 @@ import { Album } from 'components/gallery/Album'
 import { findPhotos } from 'components/gallery/Album.helpers'
 import { ALBUM } from './7-archive-2008-12-23.album'
 
-export const title = `ПІБ МНТУ - Полтавський інститут Бізнесу - Фотоархів - ${ALBUM.title}`
+export const title = `ПІБ МНТУ - Полтавський інститут бізнесу - Фотоархів - ${ALBUM.title}`
 
 const PHOTOS = findPhotos(
   '7-archive-2008-12-23',

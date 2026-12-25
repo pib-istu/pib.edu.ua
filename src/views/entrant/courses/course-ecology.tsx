@@ -7,7 +7,7 @@ import { ApplyBanner } from 'components/ApplyBanner'
 import { CourseActions } from 'components/courses/CourseActions'
 import illustration from './assets/ecology.jpg?url'
 
-export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Екологія'
+export const title = 'ПІБ МНТУ - Полтавський інститут бізнесу - Екологія'
 
 export default () => {
   return (
@@ -56,7 +56,7 @@ export default () => {
             Організації, що здійснюють постійний моніторинг стану навколишнього
             середовища;
           </li>
-          <li>Підприємства з екологічно-небезпечними технологіями;</li>
+          <li>Підприємства з екологічно небезпечними технологіями;</li>
           <li>Науково-дослідні установи;</li>
           <li>Природоохоронні організації;</li>
           <li>Муніципальні структури;</li>

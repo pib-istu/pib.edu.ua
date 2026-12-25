@@ -6,7 +6,7 @@ import { ActionTile } from 'components/ActionTile'
 import { ApplyBanner } from 'components/ApplyBanner'
 import styles from './pib.module.scss'
 
-export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - ПІБ МНТУ'
+export const title = 'ПІБ МНТУ - Полтавський інститут бізнесу - ПІБ МНТУ'
 
 export default () => {
   return (

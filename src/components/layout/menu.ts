@@ -186,7 +186,7 @@ export const MENU: readonly MenuSection[] = [
             target: '_blank',
           },
           {
-            title: 'Перелік документiв для вступу ПБК 2020',
+            title: 'Перелік документів для вступу ПБК 2020',
             href: '/media/docs/dod4.pdf',
             target: '_blank',
           },

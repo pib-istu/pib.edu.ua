@@ -6,7 +6,7 @@ import { PHOTOS } from '../../other/gallery/category/31-news-2016-05-19'
 
 const ARTICLE = findArticle('/home/news/79-news-2016-05-19')
 
-export const title = `ПІБ МНТУ - Полтавський інститут Бізнесу - ${ARTICLE.title}`
+export const title = `ПІБ МНТУ - Полтавський інститут бізнесу - ${ARTICLE.title}`
 
 export default () => {
   return (

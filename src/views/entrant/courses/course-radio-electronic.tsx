@@ -8,7 +8,7 @@ import { CourseActions } from 'components/courses/CourseActions'
 import illustration from './assets/radio-electronic.jpg?url'
 
 export const title =
-  'ПІБ МНТУ - Полтавський інститут Бізнесу - Телекомунікації та радіотехніка'
+  'ПІБ МНТУ - Полтавський інститут бізнесу - Телекомунікації та радіотехніка'
 
 export default () => {
   return (

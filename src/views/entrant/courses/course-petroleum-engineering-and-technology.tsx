@@ -6,7 +6,7 @@ import { CourseActions } from 'components/courses/CourseActions'
 import illustration from '../../assets/courses/petroleum-engineering-and-technology.jpg?url'
 
 export const title =
-  'ПІБ МНТУ - Полтавський інститут Бізнесу - Нафтогазова інженерія та технології'
+  'ПІБ МНТУ - Полтавський інститут бізнесу - Нафтогазова інженерія та технології'
 
 export default () => {
   return (

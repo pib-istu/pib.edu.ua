@@ -5,7 +5,7 @@ import { PageContent } from 'components/layout/PageContent'
 
 const ARTICLE = findArticle('/home/events/70-event-2013-12-11')
 
-export const title = `ПІБ МНТУ - Полтавський інститут Бізнесу - ${ARTICLE.title}`
+export const title = `ПІБ МНТУ - Полтавський інститут бізнесу - ${ARTICLE.title}`
 
 export default () => {
   return (
@@ -16,7 +16,7 @@ export default () => {
         <p>Шановні колеги!</p>
         <p>
           До участі у науково-практичній конференції запрошуємо магістрантів,
-          студентів вищих навчальних закладів І-IV рівнів акредитації.
+          студентів вищих навчальних закладів I-IV рівнів акредитації.
         </p>
         <p>
           Конференція відбудеться <b>11 грудня 2013 р.</b> у{' '}

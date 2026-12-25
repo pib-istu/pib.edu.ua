@@ -11,7 +11,7 @@ import { UniversityGraduatesSection } from 'components/admission/institute/Unive
 import { PageContent } from 'components/layout/PageContent'
 
 export const title =
-  'ПІБ МНТУ - Полтавський інститут Бізнесу - Вступ до ПІБ МНТУ'
+  'ПІБ МНТУ - Полтавський інститут бізнесу - Вступ до ПІБ МНТУ'
 
 export default () => {
   return (
@@ -24,7 +24,7 @@ export default () => {
       </AdmissionIntro>
       <AdmissionStepHeader
         number={1}
-        title="Будь-ласка, вкажіть випускником якого навчального закладу Ви є:"
+        title="Будь ласка, вкажіть, випускником якого навчального закладу Ви є:"
       />
       <AdmissionChoices>
         <AdmissionChoice sectionId="entrance-item1">
@@ -37,7 +37,7 @@ export default () => {
           Вищих навчальних закладів <b>І-ІІ рівня акредитації</b>
         </AdmissionChoice>
         <AdmissionChoice sectionId="entrance-item2">
-          Вищих навчальних закладів <b>ІІІ-ІУ рівня акредитації</b>
+          Вищих навчальних закладів <b>III-IV рівня акредитації</b>
         </AdmissionChoice>
       </AdmissionChoices>
 

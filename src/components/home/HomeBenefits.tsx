@@ -26,7 +26,7 @@ export const HomeBenefits: FC = () => (
         </span>
         <br />
         <span className={styles.text}>
-          Відкрийте для себе шлях закордон з дипломом МНТУ
+          Відкрийте для себе шлях за кордон з дипломом МНТУ
         </span>
       </a>
     </li>

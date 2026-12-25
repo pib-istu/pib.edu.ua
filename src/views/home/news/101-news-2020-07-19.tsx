@@ -6,7 +6,7 @@ import { PageContent } from 'components/layout/PageContent'
 
 const ARTICLE = findArticle('/home/news/101-news-2020-07-19')
 
-export const title = `ПІБ МНТУ - Полтавський інститут Бізнесу - ${ARTICLE.title}`
+export const title = `ПІБ МНТУ - Полтавський інститут бізнесу - ${ARTICLE.title}`
 
 const PHOTOS = findPhotos(
   '101-news-2020-07-19',
@@ -39,9 +39,9 @@ export default () => {
       <div>
         <ArticleHeader {...ARTICLE} level={1} />
         <p>
-          5 березня 2020 року Студентський парламент спільно з навчально-
-          виховним департаментом навчального закладу привітав представниць
-          жіночої статі зі святом та подарував приємні емоції.
+          5 березня 2020 року Студентський парламент спільно з
+          навчально-виховним департаментом навчального закладу привітав
+          представниць жіночої статі зі святом та подарував приємні емоції.
         </p>
         <NewsPhotos title={ARTICLE.title} photos={PHOTOS} />
         <div style={{ clear: 'both' }}> </div>

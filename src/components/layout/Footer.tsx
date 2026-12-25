@@ -23,7 +23,7 @@ export const Footer: FC = () => {
             <div className={styles.content}>
               <p className={styles.about}>
                 Вищий навчальний заклад IV ступеня акредитації, підпорядкований
-                Мiнiстерству освіти i науки, молоді та спорту України.
+                Міністерству освіти і науки, молоді та спорту України.
               </p>
               <p className={styles.about}>
                 Місія університету: надання якісної вищої технічної,
@@ -92,19 +92,19 @@ export const Footer: FC = () => {
                 <img
                   className={styles.partner}
                   src={onlineAdmissionBanner}
-                  alt="Система Еклектронний вступ"
+                  alt="Система Електронний вступ"
                 />
               </a>
               <a
                 href="http://rabota.ua/полтава"
                 rel="nofollow"
                 target="_blank"
-                title="Rabota.ua — работа в Полтаві"
+                title="Rabota.ua — робота в Полтаві"
               >
                 <img
                   className={styles.partner}
                   src={rabotaUaBanner}
-                  alt="Rabota.ua — работа в Полтаві"
+                  alt="Rabota.ua — робота в Полтаві"
                   width={129}
                 />
               </a>
@@ -122,7 +122,7 @@ export const Footer: FC = () => {
                 (0532) 50-81-78
               </p>
               <p className={styles.contact}>
-                36039 м. Полтава, вул. Сінна 7&nbsp;
+                36039 м. Полтава, вул. Сінна, 7&nbsp;
                 <a
                   className={styles.contactLink}
                   href="https://maps.google.com/maps?q=%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D0%B0+%D1%81%D0%B5%D0%BD%D0%BD%D0%BD%D0%B0%D1%8F+7&hl=en&ie=UTF8&sll=49.588267,34.551417&sspn=0.183173,0.308647&t=m&view=map&cid=16253679154153765982&hq=%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D0%B0+%D1%81%D0%B5%D0%BD%D0%BD%D0%BD%D0%B0%D1%8F+7&z=15&iwloc=A"
@@ -190,7 +190,7 @@ export const Footer: FC = () => {
         <div className={styles.bottomWrapper}>
           <div className={styles.copyright}>
             <a className={styles.homeLink} href="/">
-              Полтавський інститут Бізнесу
+              Полтавський інститут бізнесу
             </a>
             <br />© 2000-<span data-current-year>{CURRENT_YEAR}</span>
           </div>

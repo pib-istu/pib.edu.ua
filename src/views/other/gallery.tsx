@@ -4,7 +4,7 @@ import { PageHeading } from 'components/PageHeading'
 import { PageContent } from 'components/layout/PageContent'
 import styles from './gallery.module.scss'
 
-export const title = 'ПІБ МНТУ - Полтавський інститут Бізнесу - Фотоархів'
+export const title = 'ПІБ МНТУ - Полтавський інститут бізнесу - Фотоархів'
 
 /** The newest albums have the highest numbers and come first */
 const ALBUMS = Object.entries(

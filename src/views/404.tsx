@@ -1,7 +1,7 @@
 import { PageContent } from 'components/layout/PageContent'
 
 export const title =
-  'ПІБ МНТУ - Полтавський інститут Бізнесу - Нічого не знайдено'
+  'ПІБ МНТУ - Полтавський інститут бізнесу - Нічого не знайдено'
 
 export default () => (
   <PageContent hasSidebar={false}>
