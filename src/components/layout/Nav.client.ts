@@ -30,6 +30,10 @@ class Nav {
       else this.#close()
     })
     backdrop.addEventListener('click', () => this.#close())
+    // Back can restore the page with its menu open and the rest of the page inert.
+    window.addEventListener('pagehide', () => {
+      if (this.#isMobile && !panel.hidden) this.#close()
+    })
     for (const toggle of this.#toggles) {
       toggle.addEventListener('click', () => this.#toggle(toggle))
     }

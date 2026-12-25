@@ -112,7 +112,7 @@ html:has(.backdrop:not([hidden])) {
     color: inherit;
 
     .isActive > &,
-    .section:has([aria-current]) > &,
+    .section:has([aria-current], .isActive) > &,
     &[aria-current='page'] {
       color: $cream;
     }
@@ -149,7 +149,7 @@ html:has(.backdrop:not([hidden])) {
     position: relative;
     align-items: center;
     justify-content: center;
-    min-width: 56px;
+    min-width: calc(56px + env(safe-area-inset-right));
     padding: 0 env(safe-area-inset-right) 0 0;
     font: inherit;
     color: #c2d7ec;
@@ -238,11 +238,16 @@ html:has(.backdrop:not([hidden])) {
 
   // Without the script every list stays open in the flow
   [data-has-client-script] {
+    .sectionLink:has(+ .wholeRow) {
+      display: none;
+    }
+
     .toggle {
       display: flex;
     }
 
-    .sectionLink:has(+ .wholeRow),
+    // Keep a rule between the two display: none blocks. The minifier joins adjacent
+    // selectors and browsers without :has() then skip the whole rule.
     .toggle[aria-expanded='false'] + .submenu {
       display: none;
     }
@@ -325,7 +330,7 @@ html:has(.backdrop:not([hidden])) {
     font-weight: 400;
     background: none;
     box-shadow: none;
-    outline-offset: initial;
+    outline-offset: revert;
   }
 
   .sectionLink {
@@ -508,9 +513,14 @@ html:has(.backdrop:not([hidden])) {
       background-color: #140000;
     }
 
-    @media (hover: hover) {
-      .section:hover:not(:disabled) > .submenu > &,
-      .item:hover:not(:disabled) > .submenu > & {
+    .section:hover:not(:disabled) > .submenu > &,
+    .item:hover:not(:disabled) > .submenu > & {
+      @media (hover: hover) {
+        @include open;
+      }
+
+      // Without the script, touch browsers use a tap to emulate hover on the section link.
+      :root:not([data-has-client-script]) & {
         @include open;
       }
     }
@@ -650,8 +660,14 @@ html:has(.backdrop:not([hidden])) {
 
       .wholeRow {
         gap: 12px;
+        padding-top: 0;
         font-size: 1.0625rem;
         color: #cedcef;
+        border-radius: 3px;
+      }
+
+      .section.isActive > .wholeRow {
+        background-color: #091019;
       }
 
       // The section titles leave room for their pointers underneath.

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj, StoryContext } from '@storybook/react-vite'
-import { expect, userEvent } from 'storybook/test'
+import { expect, userEvent, waitFor } from 'storybook/test'
 
 import { withHeader } from '../../../.storybook/decorators'
 import { forceHover, waitUntilShown } from '../../../.storybook/play'
@@ -130,7 +130,7 @@ export const CurrentCourse: Story = {
       <button type="button">Outside</button>
     </>
   ),
-  play: async ({ canvas, canvasElement }) => {
+  play: async ({ canvas, canvasElement, step }) => {
     const menu = canvas.getByRole('button', { name: 'Відкрити меню' })
     const outside = canvas.getByRole('button', { name: 'Outside' })
     const toggle = (title: string) =>
@@ -186,5 +186,25 @@ export const CurrentCourse: Story = {
     await userEvent.click(backdrop)
     await expect(menu).toHaveFocus()
     await expect(course).not.toBeVisible()
+
+    // Only the browser test runner can resize the story's viewport.
+    if ('__vitest_browser__' in window) {
+      await step('Switch to desktop with the menu open', async () => {
+        const { page } = await import('vitest/browser')
+
+        await page.viewport(974, 640)
+        await userEvent.click(menu)
+        await expect(outside.inert).toBe(true)
+        await page.viewport(975, 640)
+        await waitFor(() => expect(outside.inert).toBe(false))
+        await expect(panel).toBeVisible()
+        await expect(backdrop).not.toBeVisible()
+        await expect(section).toHaveAttribute('aria-expanded', 'false')
+
+        await page.viewport(320, 640)
+        await waitFor(() => expect(panel).not.toBeVisible())
+        await expect(menu).toHaveAttribute('aria-expanded', 'false')
+      })
+    }
   },
 }
