@@ -78,18 +78,23 @@
 }
 
 .item {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: baseline;
   padding: 1px 12px 21px;
   line-height: calc(15 / 14);
+}
+
+.date {
+  // As wide as any date, because kerning makes some of them narrower and titles start at the same place
+  min-width: 5.26em;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fbd291;
 
   .news & {
     @include chevron.bullet(12px, $color: #fbd291);
   }
-}
-
-.date {
-  font-size: 12px;
-  font-weight: 700;
-  color: #fbd291;
 }
 
 .separator {

@@ -19,15 +19,15 @@ const LATEST_NEWS = NEWS.toSorted((a, b) =>
 
 const ArticleItem: FC<Article> = ({ date, title, href }) => (
   <li className={styles.item}>
-    <span className={styles.date}>{date}</span>&nbsp;
-    <span className={styles.separator}>|</span>&nbsp;
-    <a href={href}>
-      <span>
+    <time className={styles.date}>{date}</time>
+    <span className={styles.separator}>&nbsp;|&nbsp;</span>
+    <span>
+      <a href={href}>
         {title.length > MAX_TITLE_LENGTH
           ? `${title.slice(0, MAX_TITLE_LENGTH)}...`
           : title}
-      </span>
-    </a>
+      </a>
+    </span>
   </li>
 )
 
