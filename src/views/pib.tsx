@@ -1,93 +1,100 @@
+import { PageHeader } from 'components/PageHeader'
 import { WithSidebar } from 'components/WithSidebar'
 import Courses from 'components/Courses'
-import ReadyBannerFullSize from 'components/ReadyBannerFullSize'
+import { CoursesSection } from 'components/CoursesSection'
+import { OverlayLink } from 'components/OverlayLink'
+import ReadyBanner from 'components/ReadyBanner'
+import styles from './pib.module.scss'
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - ПІБ МНТУ"
 
 export default () => {
   return (
     <WithSidebar shouldShowSidebar={false}>
-      <div id="page-header">
-        <h1 className="text">ПІБ МНТУ </h1>
-      </div>
-      <ul id="pib-buttons-top">
-        <li className="item1 float-left rlt">
-          <a href="/pib/about" className="pib-about unline block">
-            <span className="title">Про ПІБ МНТУ</span>
+      <PageHeader>ПІБ МНТУ </PageHeader>
+      <ul id="pib-buttons-top" className={styles.top}>
+        <li className={styles.card}>
+          <a href="/pib/about" className={`${styles.cardLink} ${styles.about}`}>
+            <span className={styles.cardTitle}>Про ПІБ МНТУ</span>
           </a>
-          <ul className="abs">
+          <ul className={styles.cardLinks}>
             <li>
-              <a href="/pib/about" className="block unline">
-                <span className="title gold ">Про ВНЗ</span>
+              <a href="/pib/about" className={styles.link}>
+                <span className={styles.linkTitle}>Про ВНЗ</span>
                 <br />
-                <span className="desc">Дізнатися більше про ПІБ МНТУ</span>
-              </a>
-            </li>
-            <li>
-              <a href="/pib/about#history" className="block unline">
-                <span className="title gold ">Історія</span>
-                <br />
-                <span className="desc">Як був заносваний ПІБ МНТУ</span>
-              </a>
-            </li>
-          </ul>
-        </li>
-        <li className="item2 float-left">
-          <ul>
-            <li className="item2-1 button-overlay">
-              <a href="/pib/benefits" className="block unline">
-                <span className="title">Чому ПІБ МНТУ</span>
-                <br />
-                <span className="desc">
-                  Дізнайтеся про наші ключові переваги
+                <span className={styles.linkDescription}>
+                  Дізнатися більше про ПІБ МНТУ
                 </span>
               </a>
             </li>
-            <li className="item2-2 button-overlay">
-              <a href="/pib/public-info" className="block unline">
-                <span className="title">Публічна інформація</span>
+            <li>
+              <a href="/pib/about#history" className={styles.link}>
+                <span className={styles.linkTitle}>Історія</span>
                 <br />
+                <span className={styles.linkDescription}>
+                  Як був заносваний ПІБ МНТУ
+                </span>
               </a>
             </li>
           </ul>
         </li>
+        <li className={styles.buttons}>
+          <ul>
+            <OverlayLink
+              href="/pib/benefits"
+              title="Чому ПІБ МНТУ"
+              description="Дізнайтеся про наші ключові переваги"
+              className={styles.benefits}
+              icon="reasons"
+              size="large"
+            />
+            <OverlayLink
+              href="/pib/public-info"
+              title="Публічна інформація"
+              icon="certificates"
+              size="large"
+            />
+          </ul>
+        </li>
       </ul>
-      <div className="clear-both" />
-      <div className="other-wrapper">
-        <a id="courses" />
-        <h1 className="pib highlight center orange uppercase">Спеціальності</h1>
-        <div className="pib-courses-wrapper">
-          <div className="pib-faculty">
-            <h2 className="float-left gold unbold noise-bg">
-              Факультет соціально-технічних наук та управління
-            </h2>
-          </div>
-          <div className="clear-both" />
-          <Courses />
+      <div className={styles.end} />
+      <CoursesSection title="Спеціальності">
+        <div className={styles.faculty}>
+          <h2 className={styles.facultyName}>
+            Факультет соціально-технічних наук та управління
+          </h2>
         </div>
-      </div>
-      <ul id="pib-buttons-bottom">
-        <li className="item1 float-left">
-          <a href="/business-college/about" className="unline block">
-            <span className="title">Полтавський бізнес-коледж</span>
-            <span className="desc block">
+        <div className={styles.end} />
+        <Courses />
+      </CoursesSection>
+      <ul id="pib-buttons-bottom" className={styles.bottom}>
+        <li className={styles.card}>
+          <a
+            href="/business-college/about"
+            className={`${styles.cardLink} ${styles.college}`}
+          >
+            <span className={styles.cardTitle}>Полтавський бізнес-коледж</span>
+            <span className={styles.cardDescription}>
               ПІБ МНТУ на базі факультету військової підготовки Військового
               інституту телекомунікацій та інформатизації Національного
             </span>
           </a>
         </li>
-        <li className="item2 float-left">
-          <a href="/entrant/military" className="unline block">
-            <span className="title">Військова Кафедра</span>
-            <span className="desc block">
+        <li className={styles.card}>
+          <a
+            href="/entrant/military"
+            className={`${styles.cardLink} ${styles.military}`}
+          >
+            <span className={styles.cardTitle}>Військова Кафедра</span>
+            <span className={styles.cardDescription}>
               Для студентів денної форми навчання ПІБ МНТУ на базі факультету
               військової підготовки Військового інституту йськової йськової{' '}
             </span>
           </a>
         </li>
       </ul>
-      <div className="clear-both" />
+      <div className={styles.end} />
 
-      <ReadyBannerFullSize />
+      <ReadyBanner isFullSize />
     </WithSidebar>
   )
 }

@@ -1,0 +1,55 @@
+.icon {
+  float: left;
+  width: 118px;
+  height: 128px;
+  margin-top: 4px;
+  background: url('./assets/juridical-help/icon.png') no-repeat;
+}
+
+.intro {
+  // To the right of the icon
+  padding: 20px 0 15px 140px;
+}
+
+.note {
+  float: left;
+  width: 280px;
+  padding: 15px 15px 5px;
+  margin: 30px 0;
+  text-align: center;
+  background-image: url('../../assets/backgrounds/overlay-37.jpg');
+  border-left: 3px solid #03aa96;
+  border-radius: 3px;
+}
+
+.noteText {
+  font-size: 14px;
+
+  &.isMain {
+    font-size: 18px;
+    font-weight: 700;
+    color: #8dc4ff;
+    text-transform: uppercase;
+  }
+}
+
+.info {
+  float: right;
+  width: 280px;
+  padding: 15px;
+  margin-top: 30px;
+  font-size: 14px;
+}
+
+.infoTitle {
+  padding-bottom: 8px;
+  color: #f69a0b;
+}
+
+.clear {
+  clear: both;
+}
+
+.end {
+  height: 30px;
+}

@@ -1,17 +1,18 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Юридична клініка"
 
+import { PageHeader } from 'components/PageHeader'
+import { SectionHeading } from 'components/SectionHeading'
 import { WithSidebar } from 'components/WithSidebar'
+import styles from './juridical-help.module.scss'
 
 export default () => {
   return (
     <WithSidebar shouldShowSidebar={true}>
-      <div id="page-header">
-        <h1 className="text">Юридична клініка </h1>
-      </div>
-      <div className="other-juridical-help">
-        <div id="intro" className="other-juridical-help">
-          <div className="illustration float-left" />
-          <p className="first">
+      <PageHeader>Юридична клініка </PageHeader>
+      <div>
+        <div id="intro">
+          <div className={styles.icon} />
+          <p className={styles.intro}>
             У 2009 році на базі Полтавського інституту бізнесу відкрилась
             юридична клініка <span className="bold">«ВАШЕ ПРАВО»</span>, в
             рамках якої студенти старших курсів під керівництвом викладацького
@@ -19,31 +20,29 @@ export default () => {
             та області.
           </p>
         </div>
-        <div className="clear-both" />
-        <div className="highlight blue center float-left">
-          <p>
+        <div className={styles.clear} />
+        <div className={styles.note}>
+          <p className={styles.noteText}>
             Надання консультацій для громадян в юридичній клініці «ВАШЕ ПРАВО»
             здійснюється
           </p>
-          <p className="middle uppercase light bold">безкоштовно</p>
-          <p>студентами старшого курсу</p>
+          <p className={`${styles.noteText} ${styles.isMain}`}>безкоштовно</p>
+          <p className={styles.noteText}>студентами старшого курсу</p>
         </div>
-        <div className="info float-right">
-          <h4 className="orange">графік роботи:</h4>
+        <div className={styles.info}>
+          <h4 className={styles.infoTitle}>графік роботи:</h4>
           <p className="center">
             понеділок-середа з 13:00 до 15:00
             <br />
             (упродовж навчального року)
           </p>
-          <h4 className="orange">адреса клініки:</h4>
+          <h4 className={styles.infoTitle}>адреса клініки:</h4>
           <p className="center">
             м. Полтава, вул. Сінна, 7<br /> кабінет 102 (І поверх)
           </p>
         </div>
-        <div className="clear-both" />
-        <h2 className="dashed bg gold">
-          Метою діяльності юридичної клініки є:
-        </h2>
+        <div className={styles.clear} />
+        <SectionHeading>Метою діяльності юридичної клініки є:</SectionHeading>
         <ul className="list-dots">
           <li>
             підвищення рівня практичних знань, умінь і навичок студентів
@@ -70,10 +69,10 @@ export default () => {
             студентів-правників у сфері юридичних послуг.
           </li>
         </ul>
-        <h2 className="dashed bg gold">
+        <SectionHeading>
           Наша юридична клініка «ВАШЕ ПРАВО» здійснює свою роботу в наступних
           напрямках:{' '}
-        </h2>
+        </SectionHeading>
         <ul className="list-dots">
           <li>консультування малозабезпечених верств населення; </li>
           <li>складання процесуальних документів; </li>
@@ -87,7 +86,7 @@ export default () => {
             виступи на правові теми, участь у круглих столах.
           </li>
         </ul>
-        <div className="other-juridical-help last" />
+        <div className={styles.end} />
       </div>
     </WithSidebar>
   )

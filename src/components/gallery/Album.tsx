@@ -1,7 +1,10 @@
 import type { FC } from 'react'
 
+import { PageHeader } from '../PageHeader'
 import { WithSidebar } from '../WithSidebar'
 import type { Photo } from './Album.helpers'
+import styles from './Album.module.scss'
+import photoBox from './photoBox.module.scss'
 
 interface Props {
   /** The last part of the page's URL */
@@ -23,15 +26,16 @@ export const Album: FC<Props> = ({
 }) => (
   <WithSidebar shouldShowSidebar={false}>
     <div id="phocagallery" className="pg-category-view">
-      <div id="page-header">
-        <h1 className="text">{`Фотоархів - ${title}`}</h1>
-      </div>
+      <PageHeader>{`Фотоархів - ${title}`}</PageHeader>
       <div id="pg-icons" />
       <div style={{ clear: 'both' }} />
-      <div id="phocagallery-categories-detail" className="pg-cats-cv">
+      <div id="phocagallery-categories-detail" className={styles.back}>
         <ul>
-          <li>
-            <a href="/other/gallery">До фотоархіву</a>&nbsp;
+          <li className={styles.backItem}>
+            <a href="/other/gallery" className={styles.backLink}>
+              До фотоархіву
+            </a>
+            &nbsp;
           </li>
         </ul>
       </div>
@@ -39,7 +43,7 @@ export const Album: FC<Props> = ({
       {photos.map(({ large, medium }) => (
         <div
           key={large}
-          className="phocagallery-box-file pg-box-image"
+          className={`phocagallery-box-file pg-box-image ${photoBox.root}`}
           style={{ height: '158px', width: '182px' }}
         >
           <div

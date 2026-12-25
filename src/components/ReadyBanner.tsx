@@ -1,18 +1,29 @@
-export default () => {
-  return (
-    <div className="custom">
-      <div id="ready-apply-other" className="highlight">
-        <div className="header bold float-left">
-          Вже вирішив?
-          <br />
-          Подай заявку на вступ!
-        </div>
-        <div className="apply float-left">
-          <a href="/entrant/apply" className="button-apply block indent">
-            Подати заявку на вступ
-          </a>
-        </div>
-      </div>
-    </div>
-  )
+import type { FC } from 'react'
+
+import { ApplyButton } from './ApplyButton'
+import styles from './ReadyBanner.module.scss'
+
+interface Props {
+  /** For pages without the side menu */
+  readonly isFullSize?: boolean
 }
+
+const ReadyBanner: FC<Props> = ({ isFullSize = false }) => (
+  <div
+    id={isFullSize ? 'ready-apply' : 'ready-apply-other'}
+    className={`${styles.root} ${isFullSize ? styles.isFullSize : ''}`}
+  >
+    <div className={styles.title}>
+      Вже вирішив?
+      <br />
+      {isFullSize
+        ? 'Подай заявку на вступ в режимі онлайн!'
+        : 'Подай заявку на вступ!'}
+    </div>
+    <div className={styles.action}>
+      <ApplyButton className={styles.button} />
+    </div>
+  </div>
+)
+
+export default ReadyBanner

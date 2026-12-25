@@ -1,5 +1,6 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016"
 
+import { ArticleHeader } from 'components/ArticleHeader'
 import { NewsPhotos } from 'components/gallery/NewsPhotos'
 import { WithSidebar } from 'components/WithSidebar'
 import { PHOTOS } from '../../other/gallery/category/32-news-2016-06-07'
@@ -9,18 +10,12 @@ export { default as Head } from 'components/GalleryLegacyStyles'
 export default () => {
   return (
     <WithSidebar shouldShowSidebar={true}>
-      <div className="item-page_blog">
-        <div className="blog-item-header">
-          <div className="date">07.06.2016</div>
-          <h2>
-            {' '}
-            <a href="/home/news/81-news-2016-06-07">
-              Чемпіонат з міні-футболу на кубок ректора Полтавського інституту
-              бізнесу 2016
-            </a>
-          </h2>
-          <div className="clear-both" />
-        </div>
+      <div>
+        <ArticleHeader
+          date="07.06.2016"
+          title="Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016"
+          href="/home/news/81-news-2016-06-07"
+        />
         <p>
           7 червня 2016 року пройшов чемпіонат з міні-футболу на кубок ректора
           Полтавського інституту бізнесу.

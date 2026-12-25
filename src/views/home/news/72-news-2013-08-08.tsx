@@ -1,5 +1,6 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Чемпіонат світу з  підводного спорту 2013"
 
+import { ArticleHeader } from 'components/ArticleHeader'
 import { NewsPhotos } from 'components/gallery/NewsPhotos'
 import { WithSidebar } from 'components/WithSidebar'
 import { PHOTOS } from '../../other/gallery/category/29-news-2013-08-08'
@@ -9,17 +10,12 @@ export { default as Head } from 'components/GalleryLegacyStyles'
 export default () => {
   return (
     <WithSidebar shouldShowSidebar={true}>
-      <div className="item-page_blog">
-        <div className="blog-item-header">
-          <div className="date">08.08.2013</div>
-          <h2>
-            {' '}
-            <a href="/home/news/72-news-2013-08-08">
-              Чемпіонат світу з підводного спорту 2013
-            </a>
-          </h2>
-          <div className="clear-both" />
-        </div>
+      <div>
+        <ArticleHeader
+          date="08.08.2013"
+          title="Чемпіонат світу з підводного спорту 2013"
+          href="/home/news/72-news-2013-08-08"
+        />
         <p>
           8-9 серпня 2013 року в м. Казань (Росія) на{' '}
           <b>Чемпіонаті світу з підводного спорту</b> (2-і Всесвітні ігри CMAS)

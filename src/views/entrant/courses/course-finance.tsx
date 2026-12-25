@@ -1,5 +1,8 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Фінанси, банківська справа та страхування"
 
+import { Course } from 'components/Course'
+import { PageHeader } from 'components/PageHeader'
+import { SectionHeading } from 'components/SectionHeading'
 import { WithSidebar } from 'components/WithSidebar'
 import ReadyBanner from 'components/ReadyBanner'
 import ReadyBanner2 from 'components/ReadyBanner2'
@@ -8,23 +11,12 @@ import illustration from '../../assets/courses/finance.jpg?url'
 export default () => {
   return (
     <WithSidebar shouldShowSidebar={true}>
-      <div id="page-header">
-        <h1 className="text">Фінанси, банківська справа та страхування </h1>
-      </div>
-      <div id="pib-spec">
-        <ul className="course">
-          <li className="course float-left bold center">напрям:</li>
-          <li className="desc float-left center">
-            Фінанси, банківська справа та страхування
-          </li>
-        </ul>
-        <ul className="spec">
-          <li className="top_course_image_wrapper">
-            <img src={illustration} alt="" />
-          </li>
-        </ul>
-        <div className="clear-both" />
-        <p className="first">
+      <PageHeader>Фінанси, банківська справа та страхування </PageHeader>
+      <Course
+        name="Фінанси, банківська справа та страхування"
+        imageSrc={illustration}
+      >
+        <p>
           Галузь діяльності фінансиста - планування та управління фінансовими
           потоками. Головне завдання фінансиста - планувати, куди вкласти гроші;
           кому, в кого і скільки позичити; які акції придбати і як вигідно
@@ -34,10 +26,10 @@ export default () => {
           ефективні форми розрахунків та умови платежів; орієнтуватися в
           оподаткуванні, вміти захищати заощадження від інфляції.
         </p>
-        <h2 className="dashed bg gold">
+        <SectionHeading>
           Спеціальність «Фінанси, банківська справа та страхування» надає
           знання, необхідні в сферах:
-        </h2>
+        </SectionHeading>
         <ul className="list-dots">
           <li>державних і муніципальних фінансів, податків;</li>
           <li>банківської і страхової справи, грошового обігу;</li>
@@ -55,7 +47,7 @@ export default () => {
           <li>фінансів підприємств, корпоративної власності;</li>
           <li>організаційно-управлінській, науково-дослідній та освітній.</li>
         </ul>
-        <p className="first">
+        <p style={{ paddingTop: '11px' }}>
           Спеціаліст за фахом «Фінанси, банківська справа та страхування»
           готовий до професійної роботи у фінансових органах державного,
           регіонального і муніципального рівнів, банках, біржах, страхових
@@ -63,7 +55,7 @@ export default () => {
           організацій всіх форм власності, на посадах, що вимагають вищої
           економічної освіти.
         </p>
-      </div>
+      </Course>
 
       <ReadyBanner2 />
       <ReadyBanner />

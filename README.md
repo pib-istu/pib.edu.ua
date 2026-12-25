@@ -22,15 +22,17 @@ npm run storybook    # Storybook on http://localhost:6006
 
 ## Structure
 
-| Path                            | Purpose                                                                 |
-| ------------------------------- | ----------------------------------------------------------------------- |
-| `src/views/`                    | Pages. The file path is the URL: `views/pib/about.tsx` is `/pib/about/` |
-| `src/components/`               | React components, rendered to HTML at build time                        |
-| `src/components/**/*.client.ts` | Behaviour of components in the browser, loaded through `src/client.ts`  |
-| `src/App.tsx`                   | Header, footer and page frame                                           |
-| `src/pages/`                    | Astro routes: the HTML document for all views and `sitemap.xml`         |
-| `src/**/assets/`                | Images, next to the components that use them                            |
-| `public/`                       | Files copied to the site as they are, including legacy CSS and scripts  |
+| Path                            | Purpose                                                                           |
+| ------------------------------- | --------------------------------------------------------------------------------- |
+| `src/views/`                    | Pages. The file path is the URL: `views/pib/about.tsx` is `/pib/about/`           |
+| `src/components/`               | React components, rendered to HTML at build time                                  |
+| `src/components/**/*.client.ts` | Behaviour of components in the browser, loaded through `src/client.ts`            |
+| `src/App.tsx`                   | Header, footer and page frame                                                     |
+| `src/**/*.module.scss`          | Styles, next to the components and pages that use them                            |
+| `src/global.scss`               | Fonts, defaults of elements and classes for plain text                            |
+| `src/pages/`                    | Astro routes: the HTML document for all views and `sitemap.xml`                   |
+| `src/**/assets/`                | Images and fonts, next to the code that uses them                                 |
+| `public/`                       | Files copied to the site as they are, including CSS and scripts of legacy modules |
 
 To add a page, add a file to `src/views/`. It exports a component by default and, optionally, a `title` and a `Head` component with extra elements for `<head>`.
 

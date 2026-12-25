@@ -1,0 +1,67 @@
+$width: 314px;
+
+.root {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: $width;
+  height: 100%;
+  background: url('./assets/NavSide/bottom.jpg') bottom left no-repeat;
+}
+
+.menu {
+  width: $width;
+  padding-top: 15px;
+  background: url('./assets/NavSide/top.jpg') top left no-repeat;
+}
+
+.submenu {
+  padding: 0 0 10px 7px;
+}
+
+.separator {
+  display: block;
+  margin: 5px;
+}
+
+// Only the pages of a section are visible
+.sectionLink {
+  display: none;
+}
+
+.link {
+  display: block;
+  height: 37px;
+  padding: 14px 30px 0 22px;
+  font-size: 14px;
+  color: #92b9e2;
+  text-decoration: none;
+
+  &:hover,
+  &:focus {
+    color: #fff;
+    background-image: url('./assets/NavSide/link-hover.png');
+  }
+
+  .isActive > & {
+    font-weight: 700;
+    color: #fff;
+    background-image: url('./assets/NavSide/link-active.png');
+
+    &:hover,
+    &:focus {
+      background-image: url('./assets/NavSide/link-active-hover.png');
+    }
+  }
+
+  .submenu & {
+    height: auto;
+    padding: 10px 40px 0 25px;
+    background-image: none;
+
+    &:hover,
+    &:focus {
+      background-image: none;
+    }
+  }
+}

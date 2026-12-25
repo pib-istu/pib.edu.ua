@@ -5,27 +5,28 @@ import onlineAdmissionBanner from './assets/Footer/online-admission.gif?url'
 import rabotaUaBanner from './assets/Footer/rabota-ua.png?url'
 import mapPinIcon from './assets/Footer/map-pin.png?url'
 import privat24Banner from './assets/Footer/privat24.png?url'
+import styles from './Footer.module.scss'
 
 const CURRENT_YEAR = new Date().getFullYear()
 
 export default () => {
   return (
     <>
-      <div id="footer_upper">
-        <div className="shadow">
-          <div className="bg">
-            <div className="wrapper">
-              <div className="slot1">
-                <div className="header">
-                  <span className="text">Про ПІБ МНТУ</span>
+      <div className={styles.upper}>
+        <div className={styles.upperShadow}>
+          <div className={styles.upperContent}>
+            <div className={styles.upperWrapper}>
+              <div className={styles.column}>
+                <div className={styles.title}>
+                  <span className={styles.titleText}>Про ПІБ МНТУ</span>
                 </div>
-                <div className="content">
-                  <p>
+                <div className={styles.content}>
+                  <p className={styles.about}>
                     Вищий навчальний заклад IV ступеня акредитації,
                     підпорядкований Мiнiстерству освіти i науки, молоді та
                     спорту України.
                   </p>
-                  <p>
+                  <p className={styles.about}>
                     Місія університету: надання якісної вищої технічної,
                     економічної, гуманітарної освіти, щоб гарантувати
                     випускникам ефективну участь у громадській і професійній
@@ -34,19 +35,19 @@ export default () => {
                     цінностей, збереження кращого вітчизняного досвіду вищої
                     школи, традицій європейського гуманізму.
                   </p>
-                  <p className="last">
-                    <a className="link" href="/pib/about">
+                  <p className={styles.about}>
+                    <a className={styles.moreLink} href="/pib/about">
                       Детальніше
                     </a>
                   </p>
                 </div>
               </div>
-              <div className="vline" />
-              <div className="slot2">
-                <div className="header">
-                  <span className="text">Партнери</span>
+              <div className={styles.gap} />
+              <div className={`${styles.column} ${styles.partners}`}>
+                <div className={styles.title}>
+                  <span className={styles.titleText}>Партнери</span>
                 </div>
-                <div className="content">
+                <div className={styles.content}>
                   <a
                     href="http://www.cbs.poltava.ua"
                     rel="nofollow"
@@ -54,7 +55,7 @@ export default () => {
                     title="Полтавська міська ЦБС"
                   >
                     <img
-                      className="img_float_left"
+                      className={styles.partner}
                       src={cityLibraryBanner}
                       alt="Полтавська міська ЦБС"
                     />
@@ -66,7 +67,7 @@ export default () => {
                     title="Полтавська обласна бібліотека для юнацтва імені Олеся Гончара"
                   >
                     <img
-                      className="img_float_left"
+                      className={styles.partner}
                       src={youthLibraryBanner}
                       alt="Полтавська обласна бібліотека для юнацтва імені Олеся Гончара"
                     />
@@ -78,7 +79,7 @@ export default () => {
                     title="Сайт Міністерства освіти і науки, молоді та спорту України"
                   >
                     <img
-                      className="img_float_left"
+                      className={styles.partner}
                       src={ministryOfEducationBanner}
                       alt="Міністерство освіти і науки, молоді та спорту України"
                     />
@@ -90,7 +91,7 @@ export default () => {
                     title="Сайт системи Електронний вступ"
                   >
                     <img
-                      className="img_float_left"
+                      className={styles.partner}
                       src={onlineAdmissionBanner}
                       alt="Система Еклектронний вступ"
                     />
@@ -102,7 +103,7 @@ export default () => {
                     title="Rabota.ua — работа в Полтаві"
                   >
                     <img
-                      className="img_float_left"
+                      className={styles.partner}
                       src={rabotaUaBanner}
                       alt="Rabota.ua — работа в Полтаві"
                       width={129}
@@ -110,52 +111,63 @@ export default () => {
                   </a>
                 </div>
               </div>
-              <div className="vline" />
-              <div className="slot3">
-                <div className="header">
-                  <span className="text">Контакти</span>
+              <div className={styles.gap} />
+              <div className={`${styles.column} ${styles.contacts}`}>
+                <div className={styles.title}>
+                  <span className={styles.titleText}>Контакти</span>
                 </div>
-                <div className="content">
-                  <p className="phone">
+                <div className={styles.content}>
+                  <p className={styles.phone}>
                     050 15-57-774
                     <br />
                     (0532) 50-81-78
                   </p>
-                  <p className="contact">
+                  <p className={styles.contact}>
                     36039 м. Полтава, вул. Сінна 7&nbsp;
                     <a
+                      className={styles.contactLink}
                       href="https://maps.google.com/maps?q=%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D0%B0+%D1%81%D0%B5%D0%BD%D0%BD%D0%BD%D0%B0%D1%8F+7&hl=en&ie=UTF8&sll=49.588267,34.551417&sspn=0.183173,0.308647&t=m&view=map&cid=16253679154153765982&hq=%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D0%B0+%D1%81%D0%B5%D0%BD%D0%BD%D0%BD%D0%B0%D1%8F+7&z=15&iwloc=A"
                       title="Показати ПІБ МНТУ на мапі"
                       target="_blank"
                     >
-                      <img src={mapPinIcon} alt="Показати ПІБ МНТУ на мапі" />
+                      <img
+                        className={styles.contactImage}
+                        src={mapPinIcon}
+                        alt="Показати ПІБ МНТУ на мапі"
+                      />
                     </a>
                   </p>
-                  <p className="contact">
-                    <a href="/contact/email">написати нам</a>&nbsp;|&nbsp;
-                    <a href="/contact/#req">реквізити</a>
+                  <p className={styles.contact}>
+                    <a className={styles.contactLink} href="/contact/email">
+                      написати нам
+                    </a>
+                    &nbsp;|&nbsp;
+                    <a className={styles.contactLink} href="/contact/#req">
+                      реквізити
+                    </a>
                   </p>
                 </div>
                 <a
+                  className={styles.contactLink}
                   target="_blank"
                   href='https://next.privat24.ua/payments/form/{"token":"b1141b64-69ca-413c-8d76-1c5f9593f8d2"}'
                 >
                   <img
+                    className={`${styles.contactImage} ${styles.payment}`}
                     src={privat24Banner}
-                    style={{ marginTop: '60px' }}
                     alt="Оплатити через Приват24"
                   />
                 </a>
               </div>
-              <div className="vline2" />
-              <div className="vline2" />
-              <div className="slot5">
-                <div className="header">
-                  <span className="text">Ми в мережі</span>
+              <div className={`${styles.gap} ${styles.isShort}`} />
+              <div className={`${styles.gap} ${styles.isShort}`} />
+              <div className={`${styles.column} ${styles.social}`}>
+                <div className={styles.title}>
+                  <span className={styles.titleText}>Ми в мережі</span>
                 </div>
-                <div className="content">
+                <div className={styles.content}>
                   <a
-                    className="fb"
+                    className={`${styles.network} ${styles.facebook}`}
                     href="https://www.facebook.com/plt.business.mntu"
                     target="_blank"
                     title="ПІБ МНТУ в Facebook"
@@ -163,7 +175,7 @@ export default () => {
                     ПІБ МНТУ в Facebook
                   </a>
                   <a
-                    className="inst"
+                    className={`${styles.network} ${styles.instagram}`}
                     href="https://instagram.com/plt_business_mntu?igshid=1qoeg2592v3se"
                     target="_blank"
                     title="ПІБ МНТУ в Instagram"
@@ -177,41 +189,59 @@ export default () => {
         </div>
       </div>
 
-      <div id="footer_bottom">
-        <div className="wrapper">
-          <div className="copyright">
-            <a className="pib" href="/">
+      <div className={styles.bottom}>
+        <div className={styles.bottomWrapper}>
+          <div className={styles.copyright}>
+            <a className={styles.homeLink} href="/">
               Полтавський інститут Бізнесу
             </a>
             <br />© 2000-<span data-current-year>{CURRENT_YEAR}</span>
           </div>
-          <ul className="menu" id="footer_menu">
-            <li className="item-164">
-              <a href="/">Головна</a>
+          <ul className={styles.menu}>
+            <li className={styles.menuItem}>
+              <a className={styles.menuLink} href="/">
+                Головна
+              </a>
             </li>
-            <li className="item-165">
-              <a href="/pib/benefits">Чому ПІБ МНТУ</a>
+            <li className={styles.menuItem}>
+              <a className={styles.menuLink} href="/pib/benefits">
+                Чому ПІБ МНТУ
+              </a>
             </li>
-            <li className="item-172">
-              <a href="/entrant/entrance">Вступ</a>
+            <li className={styles.menuItem}>
+              <a className={styles.menuLink} href="/entrant/entrance">
+                Вступ
+              </a>
             </li>
-            <li className="item-167">
-              <a href="/home/news">Останні новини</a>
+            <li className={styles.menuItem}>
+              <a className={styles.menuLink} href="/home/news">
+                Останні новини
+              </a>
             </li>
-            <li className="item-168">
-              <a href="/entrant/faq">Часто запитують</a>
+            <li className={styles.menuItem}>
+              <a className={styles.menuLink} href="/entrant/faq">
+                Часто запитують
+              </a>
             </li>
-            <li className="item-166">
-              <a href="/other/schedule">Розклад занять</a>
+            <li className={styles.menuItem}>
+              <a className={styles.menuLink} href="/other/schedule">
+                Розклад занять
+              </a>
             </li>
-            <li className="item-170">
-              <a href="/contact">Контакти</a>
+            <li className={styles.menuItem}>
+              <a className={styles.menuLink} href="/contact">
+                Контакти
+              </a>
             </li>
-            <li className="item-171">
-              <a href="/pib/public-info">Публічна інформація</a>
+            <li className={styles.menuItem}>
+              <a className={styles.menuLink} href="/pib/public-info">
+                Публічна інформація
+              </a>
             </li>
-            <li className="item-169">
-              <a href="/other/gallery">Фотоархів</a>
+            <li className={styles.menuItem}>
+              <a className={styles.menuLink} href="/other/gallery">
+                Фотоархів
+              </a>
             </li>
           </ul>
         </div>

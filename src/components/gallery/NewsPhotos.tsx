@@ -1,6 +1,7 @@
 import type { FC } from 'react'
 
 import type { Photo } from './Album.helpers'
+import photoBox from './photoBox.module.scss'
 
 interface Props {
   readonly title: string
@@ -13,12 +14,11 @@ export const NewsPhotos: FC<Props> = ({ title, photos }) => (
     {photos.map(({ large, medium }) => (
       <div
         key={large}
-        className="phocagallery-box-file pgplugin1"
+        className={`phocagallery-box-file pgplugin1 ${photoBox.root}`}
         style={{
           height: '158px',
           width: '182px',
           margin: '0px',
-          padding: '0px',
         }}
       >
         <div

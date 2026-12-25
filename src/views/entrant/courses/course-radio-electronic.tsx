@@ -1,5 +1,9 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Телекомунікації та радіотехніка"
 
+import { ColumnList } from 'components/ColumnList'
+import { Course } from 'components/Course'
+import { PageHeader } from 'components/PageHeader'
+import { SectionHeading } from 'components/SectionHeading'
 import { WithSidebar } from 'components/WithSidebar'
 import ReadyBanner from 'components/ReadyBanner'
 import ReadyBanner2 from 'components/ReadyBanner2'
@@ -8,23 +12,9 @@ import illustration from '../../assets/courses/radio-electronic.jpg?url'
 export default () => {
   return (
     <WithSidebar shouldShowSidebar={true}>
-      <div id="page-header">
-        <h1 className="text">Телекомунікації та радіотехніка </h1>
-      </div>
-      <div id="pib-spec">
-        <ul className="course">
-          <li className="course float-left bold center">напрям:</li>
-          <li className="desc float-left center">
-            Телекомунікації та радіотехніка
-          </li>
-        </ul>
-        <ul className="spec">
-          <li className="top_course_image_wrapper">
-            <img src={illustration} alt="" />
-          </li>
-        </ul>
-        <div className="clear-both" />
-        <p className="first">
+      <PageHeader>Телекомунікації та радіотехніка </PageHeader>
+      <Course name="Телекомунікації та радіотехніка" imageSrc={illustration}>
+        <p>
           Розвиток телекомунікаційних і радіотехнічних технологій призводить до
           того, що в розвинених країнах світу телекомунікації входять у список
           найпрестижніших навчальних напрямів. Спеціалістами щороку створюються
@@ -59,11 +49,11 @@ export default () => {
           освітніх установах, науково-дослідних інститутах та вищих навчальних
           закладах.
         </p>
-        <h2 className="dashed bg gold">
+        <SectionHeading>
           Завдяки ґрунтовній підготовці випускники можуть займати дуже широкий
           спектр посад:
-        </h2>
-        <ul className="list-dots items list1 float-left">
+        </SectionHeading>
+        <ColumnList>
           <li>системний адміністратор;</li>
           <li>розробник пристроїв цифрової обробки сигналів;</li>
           <li>проектувальник локальних мереж;</li>
@@ -78,8 +68,8 @@ export default () => {
           <li>аналітик комп’ютерних систем та мереж;</li>
           <li>конструктор комп’ютерних мереж;</li>
           <li>технік-технолог та технік-конструктор;</li>
-        </ul>
-        <ul className="list-dots items list2 float-left">
+        </ColumnList>
+        <ColumnList>
           <li>технік зі зв’язку;</li>
           <li>технік з радіолокації;</li>
           <li>диспетчер зв’язку;</li>
@@ -98,8 +88,8 @@ export default () => {
           <li>радіотехнік;</li>
           <li>диспетчер та технік поштового зв’язку;</li>
           <li>науковий співробітник, викладач.</li>
-        </ul>
-      </div>
+        </ColumnList>
+      </Course>
 
       <ReadyBanner2 />
       <ReadyBanner />

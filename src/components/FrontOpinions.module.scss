@@ -1,0 +1,53 @@
+// The slider itself is styled by `modules/mod_icetabs`
+
+.root {
+  position: relative;
+  width: 975px;
+  height: 233px;
+  margin: 0 auto;
+}
+
+.slider {
+  position: absolute;
+  top: 0;
+  left: 81px;
+  width: 655px;
+}
+
+.aside {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 209px;
+}
+
+.likes {
+  padding-top: 8px;
+}
+
+.like {
+  margin-bottom: 13px;
+}
+
+.action {
+  padding: 0;
+  line-height: normal;
+
+  &:first-of-type {
+    padding: 9px 0 10px;
+  }
+}
+
+.link {
+  padding-right: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fbd291;
+  text-decoration: none;
+  background: url('../assets/icons/arrow-blue-large.png') right 8px no-repeat;
+
+  &:hover,
+  &:focus {
+    color: #fff;
+  }
+}

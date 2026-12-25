@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { PageHeader } from './PageHeader'
 import { withPage } from '../../.storybook/decorators'
 import { WithSidebar } from './WithSidebar'
 
@@ -9,9 +10,7 @@ const meta = {
   args: {
     children: (
       <>
-        <div id="page-header">
-          <h1 className="text">Розклад занять </h1>
-        </div>
+        <PageHeader>Розклад занять </PageHeader>
         <p>
           Тут Ви можете завжди знайти останній розклад занять для Вашого курсу
         </p>

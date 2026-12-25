@@ -1,0 +1,184 @@
+// The only global styles: fonts, defaults of elements, and classes for text that pages write as plain content.
+// Styles of components belong in their SCSS modules.
+
+// Fonts
+// =====
+// Every page uses them
+
+@font-face {
+  font-family: 'PT Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: auto;
+  src:
+    local('PT Sans'),
+    url('./assets/fonts/PTS55F_W.woff') format('woff'),
+    url('./assets/fonts/PTS55F_W.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'PT Sans';
+  font-style: italic;
+  font-weight: 400;
+  font-display: auto;
+  src:
+    local('PT Sans Italic'),
+    url('./assets/fonts/PTS56F_W.woff') format('woff'),
+    url('./assets/fonts/PTS56F_W.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'PT Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: auto;
+  src:
+    local('PT Sans Bold'),
+    url('./assets/fonts/PTS75F_W.woff') format('woff'),
+    url('./assets/fonts/PTS75F_W.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'PT Sans';
+  font-style: italic;
+  font-weight: 700;
+  font-display: auto;
+  src:
+    local('PT Sans Bold Italic'),
+    url('./assets/fonts/PTS76F_W.woff') format('woff'),
+    url('./assets/fonts/PTS76F_W.ttf') format('truetype');
+}
+
+// Styles outside of layers win over this one whatever their specificity and place are,
+// so components can change any of these defaults with one class
+@layer global {
+  // Elements
+  // ========
+
+  body,
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  ul,
+  ol,
+  table,
+  td,
+  input {
+    margin: 0;
+    padding: 0;
+  }
+
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    display: table;
+    width: 100%;
+    font-family: 'PT Sans', Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    color: #fff;
+    background-color: #1d304d;
+    background-image: url('./assets/backgrounds/noise.jpg');
+  }
+
+  img {
+    border: 0;
+  }
+
+  ol,
+  ul {
+    list-style: none;
+  }
+
+  a {
+    color: #fff;
+    text-decoration: underline;
+    transition-timing-function: ease-in-out;
+    transition-duration: 120ms;
+
+    &:hover,
+    &:focus {
+      color: #fbd291;
+    }
+  }
+
+  h2 {
+    margin: 0.83em 0;
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  p {
+    padding-bottom: 15px;
+    line-height: 23px;
+  }
+
+  td {
+    font-family: 'PT Sans', Arial, Helvetica, sans-serif;
+    font-size: 15px;
+  }
+
+  // Plain content
+  // =============
+  // Pages use these classes inside of their texts
+
+  .bold {
+    font-weight: 700;
+  }
+
+  .italic {
+    font-style: italic;
+  }
+
+  .center {
+    text-align: center;
+  }
+
+  .gold {
+    color: #fbd291;
+
+    &:any-link:hover,
+    &:any-link:focus {
+      color: #fff;
+    }
+  }
+
+  .orange {
+    color: #f69a0b;
+  }
+
+  .text-blue {
+    color: #8dc4ff;
+  }
+
+  .text-dim {
+    color: #3e6087;
+  }
+
+  .list-dots,
+  .list-ordered {
+    padding-left: 40px;
+    line-height: 20px;
+
+    li {
+      padding-bottom: 10px;
+    }
+  }
+
+  .list-dots {
+    list-style: square;
+  }
+
+  .list-ordered {
+    list-style: decimal;
+  }
+
+  .external {
+    padding-right: 15px;
+    background: url('./assets/icons/external.gif') right center no-repeat;
+  }
+}

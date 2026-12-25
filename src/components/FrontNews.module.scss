@@ -1,0 +1,86 @@
+.root {
+  position: relative;
+  width: 952px;
+  padding-top: 28px;
+  padding-left: 8px;
+  margin: 0 auto;
+  overflow: auto;
+}
+
+.column {
+  float: left;
+  width: 430px;
+  padding: 0 22px;
+
+  &.events {
+    width: 429px;
+  }
+}
+
+.divider {
+  float: left;
+  width: 5px;
+  height: 213px;
+  background-image: url('./assets/FrontNews/divider.jpg');
+}
+
+.header {
+  height: 25px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  border-bottom: 1px dashed #838c96;
+}
+
+.title {
+  display: block;
+  float: left;
+  padding-left: 1px;
+}
+
+.all {
+  display: block;
+  float: right;
+  padding-right: 2px;
+}
+
+.allLink {
+  padding-right: 10px;
+  font-size: 14px;
+  line-height: 27px;
+  color: #fbd291;
+  text-decoration: none;
+  background: url('../assets/icons/arrow-blue.png') right 7px no-repeat;
+
+  &:hover,
+  &:focus {
+    color: #fff;
+  }
+}
+
+.content {
+  padding-top: 10px;
+}
+
+.news {
+  padding: 0 7px;
+  line-height: 15px;
+}
+
+.item {
+  padding: 1px 12px 21px;
+
+  .news & {
+    background: url('./assets/FrontNews/arrow.png') left 6px no-repeat;
+  }
+}
+
+.date {
+  font-size: 12px;
+  font-weight: 700;
+  color: #fbd291;
+}
+
+.separator {
+  color: #393939;
+}

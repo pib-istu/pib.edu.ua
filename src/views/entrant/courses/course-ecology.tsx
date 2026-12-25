@@ -1,5 +1,9 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Екологія"
 
+import { ColumnList } from 'components/ColumnList'
+import { Course } from 'components/Course'
+import { PageHeader } from 'components/PageHeader'
+import { SectionHeading } from 'components/SectionHeading'
 import { WithSidebar } from 'components/WithSidebar'
 import ReadyBanner from 'components/ReadyBanner'
 import ReadyBanner2 from 'components/ReadyBanner2'
@@ -8,24 +12,12 @@ import illustration from '../../assets/courses/ecology.jpg?url'
 export default () => {
   return (
     <WithSidebar shouldShowSidebar={true}>
-      <div id="page-header">
-        <h1 className="text">
-          Екологія, охорона навколишнього середовища та збалансоване
-          природо...{' '}
-        </h1>
-      </div>
-      <div id="pib-spec">
-        <ul className="course">
-          <li className="course float-left bold center">напрям:</li>
-          <li className="desc float-left center">Екологія</li>
-        </ul>
-        <ul className="spec">
-          <li className="top_course_image_wrapper">
-            <img src={illustration} alt="" />
-          </li>
-        </ul>
-        <div className="clear-both" />
-        <p className="first">
+      <PageHeader>
+        Екологія, охорона навколишнього середовища та збалансоване
+        природо...{' '}
+      </PageHeader>
+      <Course name="Екологія" imageSrc={illustration}>
+        <p>
           Екологічні проблеми, серед яких охорона природи і здоров'я людей,
           постають одними з найсуттєвіших на сучасному етапі розвитку людського
           суспільства. Беручи до уваги стан екології та тенденції розвитку
@@ -51,9 +43,9 @@ export default () => {
           працівників екологічних держінспекцій, інженерів-проектувальників і
           експлуатаційників очисного обладнання тощо.
         </p>
-        <h2 className="dashed bg gold">
+        <SectionHeading>
           Випускники можуть працювати в таких установах:
-        </h2>
+        </SectionHeading>
         <ul className="list-dots">
           <li>
             Підприємства, що оцінюють рівень забруднення та здійснюють контроль
@@ -69,8 +61,8 @@ export default () => {
           <li>Природоохоронні організації;</li>
           <li>Муніципальні структури;</li>
         </ul>
-        <h2 className="dashed bg gold">Посади, які може займати:</h2>
-        <ul className="list-dots items list1 float-left">
+        <SectionHeading>Посади, які може займати:</SectionHeading>
+        <ColumnList>
           <li>Начальник відділу техногенно-екологічної безпеки;</li>
           <li>Соціологія</li>
           <li>Начальник відділу охорони навколишнього середовища;</li>
@@ -81,8 +73,8 @@ export default () => {
           <li>Інженер з охорони природних екосистем;</li>
           <li>Інженер з охорони та захисту лісу;</li>
           <li>Інженер з охорони тваринного світу;</li>
-        </ul>
-        <ul className="list-dots items list2 float-left">
+        </ColumnList>
+        <ColumnList>
           <li>Екологічний аудитор;</li>
           <li>Експерт з екології;</li>
           <li>Лаборант хімічного аналізу;</li>
@@ -96,8 +88,8 @@ export default () => {
           <li>Фахівець з економічного моделювання екологічних систем;</li>
           <li>Фахівець з рекреації;</li>
           <li>Фахівець з управління природокористуванням.</li>
-        </ul>
-      </div>
+        </ColumnList>
+      </Course>
 
       <ReadyBanner2 />
       <ReadyBanner />

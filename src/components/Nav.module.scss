@@ -1,0 +1,15 @@
+// The menu itself is styled by `modules/mod_icemegamenu`
+
+.root {
+  // Submenus of the open section react faster than the rest
+  :global(.iceMenuLiLevel_2.active .sub_level_2 .iceMenuTitle),
+  :global(.icesubMenu li.active .icemega_title) {
+    // @todo Remove `!important` together with the legacy stylesheet, which has IDs in its selectors
+    // stylelint-disable-next-line declaration-no-important
+    transition: 120ms ease-in-out !important;
+  }
+}
+
+.hiddenSubmenu {
+  display: none;
+}

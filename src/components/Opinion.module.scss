@@ -1,0 +1,90 @@
+.photo {
+  float: right;
+  width: 149px;
+  height: 199px;
+  padding: 4px;
+  margin-left: 16px;
+  background: url('./assets/Opinion/photo-shadow.jpg') no-repeat;
+}
+
+.bubble {
+  padding-right: 13px;
+  margin-top: 4px;
+  overflow: auto;
+  background: url('./assets/Opinion/bubble-arrow.jpg') right 32px no-repeat;
+}
+
+.wrapper {
+  position: relative;
+}
+
+// Corners and the edges between them
+$corner: 10px;
+
+.topLeft,
+.topRight,
+.bottomLeft,
+.bottomRight {
+  width: $corner;
+  height: $corner;
+  background-repeat: no-repeat;
+}
+
+.topLeft {
+  float: left;
+  background-image: url('./assets/Opinion/bubble-tl.jpg');
+}
+
+.topRight {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-image: url('./assets/Opinion/bubble-tr.jpg');
+}
+
+.bottomLeft {
+  float: left;
+  background-image: url('./assets/Opinion/bubble-bl.jpg');
+}
+
+.bottomRight {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  background-image: url('./assets/Opinion/bubble-br.jpg');
+}
+
+.edge {
+  height: $corner;
+  margin: 0 $corner;
+  background-image: url('./assets/Opinion/bubble.jpg');
+}
+
+.content {
+  padding: 3px 14px 0 8px;
+  overflow: hidden;
+  background-image: url('./assets/Opinion/bubble.jpg');
+
+  // Paragraphs come from the outside
+  p {
+    font-size: 16px;
+    font-style: italic;
+    color: #e9f0f5;
+
+    .isCompact & {
+      padding-left: 5px;
+      line-height: 18px;
+    }
+  }
+}
+
+.author {
+  float: right;
+  padding-top: 12px;
+  margin-right: 21px;
+  line-height: 15px;
+}
+
+.end {
+  clear: both;
+}

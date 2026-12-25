@@ -6,6 +6,24 @@ const HOVER_CLASS = 'is-hovered'
 /** Animations take less than a second and the teaser starts after two, but CI and busy computers are slow */
 const TIMEOUT = 10_000
 
+const repeatHoverRules = (parent: CSSStyleSheet | CSSGroupingRule) => {
+  // From the end, because every copy moves the rules after it
+  for (const [index, rule] of [...parent.cssRules]
+    .entries()
+    .toArray()
+    .reverse()) {
+    if (rule instanceof CSSStyleRule) {
+      if (rule.selectorText.includes(':hover'))
+        parent.insertRule(
+          rule.cssText.replaceAll(':hover', `.${HOVER_CLASS}`),
+          index + 1,
+        )
+    }
+    // Layers and media queries
+    else if (rule instanceof CSSGroupingRule) repeatHoverRules(rule)
+  }
+}
+
 /** Not replaced by `changeAutoplay`, so that can run more than once */
 const startInterval = globalThis.setInterval.bind(globalThis)
 
@@ -28,19 +46,7 @@ export const changeAutoplay = (interval: number) => {
  * so its rules are repeated for a class. As in a browser, everything around the element is hovered too
  */
 export const forceHover = (element: Element) => {
-  for (const sheet of document.styleSheets) {
-    // From the end, because every copy moves the rules after it
-    for (const [index, rule] of [...sheet.cssRules]
-      .entries()
-      .toArray()
-      .reverse()) {
-      if (rule instanceof CSSStyleRule && rule.selectorText.includes(':hover'))
-        sheet.insertRule(
-          rule.cssText.replaceAll(':hover', `.${HOVER_CLASS}`),
-          index + 1,
-        )
-    }
-  }
+  for (const sheet of document.styleSheets) repeatHoverRules(sheet)
 
   for (let node: Element | null = element; node; node = node.parentElement)
     node.classList.add(HOVER_CLASS)

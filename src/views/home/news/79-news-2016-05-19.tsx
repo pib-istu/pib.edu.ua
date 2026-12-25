@@ -1,5 +1,6 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Конференція 2016 «Актуальні проблеми розвитку сучасної науки»"
 
+import { ArticleHeader } from 'components/ArticleHeader'
 import { NewsPhotos } from 'components/gallery/NewsPhotos'
 import { WithSidebar } from 'components/WithSidebar'
 import { PHOTOS } from '../../other/gallery/category/31-news-2016-05-19'
@@ -9,17 +10,12 @@ export { default as Head } from 'components/GalleryLegacyStyles'
 export default () => {
   return (
     <WithSidebar shouldShowSidebar={true}>
-      <div className="item-page_blog">
-        <div className="blog-item-header">
-          <div className="date">19.05.2016</div>
-          <h2>
-            {' '}
-            <a href="/home/news/79-news-2016-05-19">
-              Конференція 2016 «Актуальні проблеми розвитку сучасної науки»
-            </a>
-          </h2>
-          <div className="clear-both" />
-        </div>
+      <div>
+        <ArticleHeader
+          date="19.05.2016"
+          title="Конференція 2016 «Актуальні проблеми розвитку сучасної науки»"
+          href="/home/news/79-news-2016-05-19"
+        />
         <p>
           19 травня 2016 року у Полтавському інституті бізнесу відбулася
           науково-практична конференція «Актуальні проблеми розвитку сучасної

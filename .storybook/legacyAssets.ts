@@ -1,3 +1,4 @@
+import globalStylesheet from '../src/global.scss?url'
 import { LEGACY_SCRIPTS, LEGACY_STYLESHEETS } from '../src/legacyAssets'
 
 /** Same files as on the CDN, so stories and their tests don't depend on it */
@@ -19,7 +20,7 @@ const createStylesheet = (href: string) => {
 
   link.rel = 'stylesheet'
   link.href = href
-  link.dataset.legacy = ''
+  link.dataset.site = ''
   return link
 }
 
@@ -41,10 +42,11 @@ export const waitForStylesheets = (root: HTMLElement) =>
       .map(waitForLoad),
   )
 
-export const loadLegacyStylesheets = async () => {
-  if (document.querySelector('link[data-legacy]')) return
+/** Stylesheets of the whole site. A URL instead of a usual import lets `removeStylesheets` take them away */
+export const loadStylesheets = async () => {
+  if (document.querySelector('link[data-site]')) return
 
-  const links = LEGACY_STYLESHEETS.map(createStylesheet)
+  const links = [...LEGACY_STYLESHEETS, globalStylesheet].map(createStylesheet)
   const loading = Promise.all(links.map(waitForLoad))
 
   // Before styles of components, as on the site
@@ -52,10 +54,8 @@ export const loadLegacyStylesheets = async () => {
   await loading
 }
 
-export const removeLegacyStylesheets = () => {
-  document
-    .querySelectorAll('link[data-legacy]')
-    .forEach((link) => link.remove())
+export const removeStylesheets = () => {
+  document.querySelectorAll('link[data-site]').forEach((link) => link.remove())
 }
 
 export const loadLegacyScripts = async () => {

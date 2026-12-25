@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, userEvent } from 'storybook/test'
 
 import { changeAutoplay, NEVER, waitUntilShown } from '../../.storybook/play'
+import headerStyles from './FrontHeader.module.scss'
 import FrontTeaser from './FrontTeaser'
 
 const meta = {
@@ -14,8 +15,8 @@ const meta = {
           rel="stylesheet"
           href="/modules/mod_icetabs/themes/default-black/assets/style.css"
         />
-        <div id="front_header">
-          <div id="front_header_wrapper">
+        <div className={headerStyles.root}>
+          <div className={headerStyles.wrapper}>
             <Story />
           </div>
         </div>

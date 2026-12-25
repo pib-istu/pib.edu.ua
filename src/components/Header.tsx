@@ -1,27 +1,28 @@
 import logo from './assets/Header/logo.png?url'
+import styles from './Header.module.scss'
 
 export default () => {
   return (
     <>
-      <div id="header_logo">
-        <a className="link" href="/" title="На головну">
-          <img className="img_float_left" src={logo} alt="ПІБ МНТУ" />
+      <div className={styles.logo}>
+        <a className={styles.link} href="/" title="На головну">
+          <img className={styles.image} src={logo} alt="ПІБ МНТУ" />
         </a>{' '}
         <br />
-        <span className="title">
-          <a className="link" href="/" title="На головну">
+        <span className={styles.title}>
+          <a className={styles.link} href="/" title="На головну">
             Полтавський інститут Бізнесу
           </a>
         </span>
-        <span className="title_sub">
-          <a className="link" href="/" title="На головну">
+        <span className={styles.subtitle}>
+          <a className={styles.link} href="/" title="На головну">
             Міжнародний науково-технічний університет імені академіка Юрія Бугая
           </a>
         </span>
       </div>
-      <div id="header_contact">
+      <div className={styles.contact}>
         {/* <a className="header_contact_mail" href="mailto:info@pib.edu.ua" rel="#header_mail_box" title="Написати нам">Написати нам</a> */}
-        <span className="header_contact_phone">050 15-57-774</span>
+        <span className={styles.phone}>050 15-57-774</span>
       </div>
     </>
   )

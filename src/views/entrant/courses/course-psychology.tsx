@@ -1,5 +1,8 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Психологія"
 
+import { Course } from 'components/Course'
+import { PageHeader } from 'components/PageHeader'
+import { SectionHeading } from 'components/SectionHeading'
 import { WithSidebar } from 'components/WithSidebar'
 import ReadyBanner from 'components/ReadyBanner'
 import ReadyBanner2 from 'components/ReadyBanner2'
@@ -8,21 +11,9 @@ import illustration from '../../assets/courses/psychology.jpg?url'
 export default () => {
   return (
     <WithSidebar shouldShowSidebar={true}>
-      <div id="page-header">
-        <h1 className="text">Психологія </h1>
-      </div>
-      <div id="pib-spec">
-        <ul className="course">
-          <li className="course float-left bold center">напрям:</li>
-          <li className="desc float-left center">Психологія</li>
-        </ul>
-        <ul className="spec">
-          <li className="top_course_image_wrapper">
-            <img src={illustration} alt="" />
-          </li>
-        </ul>
-        <div className="clear-both" />
-        <p className="first">
+      <PageHeader>Психологія </PageHeader>
+      <Course name="Психологія" imageSrc={illustration}>
+        <p>
           <span className="bold">Психологія </span> - одна з тих наук, які з
           повним правом можна назвати універсальними та вічними. Людська
           цивілізація стрімко рухається шляхом прогресу, винаходить нові
@@ -31,7 +22,7 @@ export default () => {
           сучасному світі найбільшою загадкою, альфою та омегою, початком та
           кінцем всього лишається людина.
         </p>
-        <h2 className="dashed bg gold">Навчаючись на психолога ви:</h2>
+        <SectionHeading>Навчаючись на психолога ви:</SectionHeading>
         <ul className="list-dots">
           <li>
             отримаєте фундаментальні та всебічні знання про природу психіки, її
@@ -73,9 +64,9 @@ export default () => {
         </ul>
         <br />
         <br />
-        <h2 className="dashed bg gold">
+        <SectionHeading>
           Спеціальність «Психологія» та ринок праці
-        </h2>
+        </SectionHeading>
         <p>
           Специфіка професії дозволяє кожному з випускників факультету шукати
           свою, найзручнішу нішу у рамках сучасного ринку праці. Формат
@@ -165,11 +156,11 @@ export default () => {
           складні закони мають імідж політиків та зірок шоу-бізнесу, керування
           великими групами людей, бізнесові процеси тощо.
         </p>
-        <h2 className="dashed bg gold">
+        <SectionHeading>
           Окрім того, отримавши фахову освіту психолога, ви разом з нею
           отримаєте цілий комплекс навичок, що сприятимуть вашому успіху на
           ринку праці. Зокрема:
-        </h2>
+        </SectionHeading>
         <ul className="list-dots">
           <li>аналітичні навички</li>
           <li>
@@ -195,7 +186,7 @@ export default () => {
             розуміння специфіки діяльності реабілітаційно-профілактичної сфери
           </li>
         </ul>
-      </div>
+      </Course>
 
       <ReadyBanner2 />
       <ReadyBanner />

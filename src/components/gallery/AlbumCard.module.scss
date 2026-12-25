@@ -1,0 +1,30 @@
+.root {
+  width: 450px;
+  margin-left: 30px;
+}
+
+.cover {
+  display: block;
+  padding: 7px;
+  line-height: 1;
+  background: url('../../assets/frames/photo.png') center no-repeat;
+
+  &:hover,
+  &:focus {
+    background-image: url('../../assets/frames/photo-hover.png');
+  }
+}
+
+.title {
+  font-size: 20px;
+  color: #fbd291;
+
+  &:hover,
+  &:focus {
+    color: #fff;
+  }
+}
+
+.count {
+  font-size: 12px;
+}

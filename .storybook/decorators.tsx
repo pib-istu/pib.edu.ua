@@ -1,13 +1,15 @@
-// Parents that components have on the site, because many styles depend on their IDs.
+// Parents that components have on the site, because they set the width, the background and defaults of text.
 // Must match `App.tsx` and `OtherHeader.tsx`
 import type { Decorator } from '@storybook/react-vite'
 
+import pageStyles from '../src/App.module.scss'
+import headerStyles from '../src/components/OtherHeader.module.scss'
 import { WithSidebar } from '../src/components/WithSidebar'
 
 /** Header of every page except the home page */
 export const withHeader: Decorator = (Story) => (
-  <div id="other_header">
-    <div id="other_header_wrapper">
+  <div className={headerStyles.root}>
+    <div className={headerStyles.wrapper}>
       <Story />
     </div>
   </div>
@@ -15,10 +17,10 @@ export const withHeader: Decorator = (Story) => (
 
 /** Main part of every page except the home page. Views render directly inside it */
 export const withPage: Decorator = (Story) => (
-  <div id="other_main">
-    <div className="top">
-      <div className="bottom">
-        <div className="wrapper">
+  <div className={pageStyles.root}>
+    <div className={pageStyles.top}>
+      <div className={pageStyles.bottom}>
+        <div className={pageStyles.wrapper}>
           <Story />
         </div>
       </div>

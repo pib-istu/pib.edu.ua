@@ -1,0 +1,36 @@
+.root {
+  padding: 23px 0 30px 42px;
+  margin: 51px 0 41px;
+  overflow: auto;
+  background-image: url('../assets/backgrounds/overlay-37.jpg');
+  border-radius: 3px;
+
+  &.isFullSize {
+    padding-left: 77px;
+    margin: 51px 37px 41px;
+  }
+}
+
+.title {
+  float: left;
+  width: 303px;
+  margin-top: 9px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+  color: #d0dce8;
+  background: url('./assets/ReadyBanner/arrow.png') top right no-repeat;
+
+  .isFullSize & {
+    width: 493px;
+  }
+}
+
+.action {
+  float: left;
+  width: 239px;
+}
+
+.button {
+  margin: 19px 0 0 12px;
+}

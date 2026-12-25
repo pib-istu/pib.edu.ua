@@ -1,3 +1,5 @@
+import { HighlightLink } from 'components/HighlightLink'
+import { PageHeader } from 'components/PageHeader'
 import { WithSidebar } from 'components/WithSidebar'
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Подати заявку на вступ"
 
@@ -11,9 +13,7 @@ export default () => {
       <script src="/components/com_chronoforms/js/formcheck/formcheck-max.js"></script>
       <script src="/components/com_chronoforms/js/formcheck/lang/ru.js"></script> */}
 
-      <div id="page-header">
-        <h1 className="text">Подати заявку на вступ</h1>
-      </div>
+      <PageHeader>Подати заявку на вступ</PageHeader>
 
       <p>Дякуємо за вибір ПІБ МНТУ!</p>
       <p>
@@ -26,14 +26,9 @@ export default () => {
 
       <div className="center">
         <p>
-          <a
-            href="mailto:info@pib.edu.ua?subject=Заявка%20на%20вступ"
-            className="highlight gold"
-            style={{ display: 'inline-block', padding: '20px' }}
-            target="_blank"
-          >
+          <HighlightLink href="mailto:info@pib.edu.ua?subject=Заявка%20на%20вступ">
             Написати листа
-          </a>
+          </HighlightLink>
         </p>
 
         <p>

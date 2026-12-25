@@ -3,13 +3,14 @@ import { userEvent } from 'storybook/test'
 
 import { waitUntilHidden, waitUntilShown } from '../../.storybook/play'
 import HeaderPseudo from './HeaderPseudo'
+import headerStyles from './OtherHeader.module.scss'
 import { SCHEDULE_FILES } from './Schedule.fixtures'
 
 const meta = {
   component: HeaderPseudo,
   decorators: [
     (Story) => (
-      <div id="other_header">
+      <div className={headerStyles.root}>
         <Story />
       </div>
     ),

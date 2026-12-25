@@ -1,16 +1,16 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Військова кафедра"
 
+import { PageHeader } from 'components/PageHeader'
 import { WithSidebar } from 'components/WithSidebar'
 import ReadyBanner from 'components/ReadyBanner'
 import studentsPhoto from './assets/military/students.jpg?url'
 import lozaPhoto from './assets/military/loza.jpg?url'
+import styles from './military.module.scss'
 
 export default () => {
   return (
     <WithSidebar shouldShowSidebar={true}>
-      <div id="page-header">
-        <h1 className="text">Військова кафедра </h1>
-      </div>
+      <PageHeader>Військова кафедра </PageHeader>
       <a
         style={{}}
         className="thumbnail"
@@ -24,7 +24,7 @@ export default () => {
           alt="Студенти військової кафедри"
           title="Студенти військової кафедри"
           width="200px"
-          className="thumb float-left border first"
+          className={styles.photo}
           height={150}
         />
       </a>
@@ -37,7 +37,7 @@ export default () => {
         Національного технічного університету України «Київський політехнічний
         інститут» організовано навчання за програмою підготовки офіцерів запасу.
       </p>
-      <p className="clear-both">
+      <p className={styles.training}>
         Навчання триває <span className="bold">два роки</span>.
       </p>
       <p>
@@ -45,9 +45,9 @@ export default () => {
         оборони України випускникам присвоюється військове звання{' '}
         <span className="bold">молодший лейтенант запасу</span>.
       </p>
-      <div className="highlight military">
+      <div className={styles.requirements}>
         <h3>Студентам до початку конкурсного відбору необхідно:</h3>
-        <ul className="list-dots">
+        <ul className={`list-dots ${styles.requirementList}`}>
           <li>
             подати заяву на ім’я декана факультету (директора інституту) про
             бажання проходити військову підготовку;
@@ -67,13 +67,13 @@ export default () => {
           <a
             href="http://kpi.ua/vp"
             target="_blank"
-            className="external gold unline"
+            className={`external gold ${styles.link}`}
           >
             пам’яткою студенту військової підготовки
           </a>
         </p>
       </div>
-      <div className="thumb border float-right" style={{ width: '250px' }}>
+      <div className={styles.portrait}>
         <a
           style={{}}
           className="thumbnail"
@@ -86,15 +86,14 @@ export default () => {
             src={lozaPhoto}
             alt="Голова Факультету військової підготовки, полковник Лоза Олександр Михайлович"
             width="250px"
-            className="thumb"
             height={187}
           />
         </a>
-        <span>
+        <span className={styles.caption}>
           Голова Факультету військової підготовки
           <br />
           полковник <strong>Лоза Олександр Михайлович</strong>
-          <span />
+          <span className={styles.caption} />
         </span>
       </div>
       <p>
@@ -118,7 +117,7 @@ export default () => {
         <a
           href="http://fvp.kpi.ua/"
           target="_blank"
-          className="external gold unline"
+          className={`external gold ${styles.link}`}
         >
           www.fvp.kpi.ua
         </a>

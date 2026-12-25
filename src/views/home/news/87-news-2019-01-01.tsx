@@ -1,30 +1,24 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - ЗНО-2019"
 
+import { HighlightLink } from 'components/HighlightLink'
+import { ArticleHeader } from 'components/ArticleHeader'
 import { WithSidebar } from 'components/WithSidebar'
 
 export default () => {
   return (
     <WithSidebar shouldShowSidebar={true}>
-      <div className="item-page_blog">
-        <div className="blog-item-header">
-          <div className="date">01.01.2019</div>
-          <h2>
-            {' '}
-            <a href="/home/news/87-news-2019-01-01">ЗНО-2019</a>
-          </h2>
-          <div className="clear-both" />
-        </div>
+      <div>
+        <ArticleHeader
+          date="01.01.2019"
+          title="ЗНО-2019"
+          href="/home/news/87-news-2019-01-01"
+        />
         <p>Шановні студенти!</p>
         <p>Надаємо загальну інформацію щодо ЗНО-2019.</p>
         <p>
-          <a
-            href="/media/docs/news/news-2019-01-01/ЗНО-2019.pdf"
-            className="highlight gold"
-            style={{ display: 'inline-block', padding: '20px' }}
-            target="_blank"
-          >
+          <HighlightLink href="/media/docs/news/news-2019-01-01/ЗНО-2019.pdf">
             Порядок проведення ЗНО-2019
-          </a>
+          </HighlightLink>
         </p>
         <p>Корисні посилання:</p>
         <ul className="list-dots">

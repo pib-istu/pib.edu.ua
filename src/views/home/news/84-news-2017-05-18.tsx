@@ -1,22 +1,17 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Результати науково-практичної конференції «Актуальні проблеми розвитку сучасної науки»"
 
+import { ArticleHeader } from 'components/ArticleHeader'
 import { WithSidebar } from 'components/WithSidebar'
 
 export default () => {
   return (
     <WithSidebar shouldShowSidebar={true}>
-      <div className="item-page_blog">
-        <div className="blog-item-header">
-          <div className="date">18.05.2017</div>
-          <h2>
-            {' '}
-            <a href="/home/news/84-news-2017-05-18">
-              Результати науково-практичної конференції «Актуальні проблеми
-              розвитку сучасної науки»
-            </a>
-          </h2>
-          <div className="clear-both" />
-        </div>
+      <div>
+        <ArticleHeader
+          date="18.05.2017"
+          title="Результати науково-практичної конференції «Актуальні проблеми розвитку сучасної науки»"
+          href="/home/news/84-news-2017-05-18"
+        />
         <p>
           18 травня 2017 року в Полтавському інституті бізнесу відбулася ХІІ
           Всеукраїнська науково-практична конференція «Актуальні проблеми

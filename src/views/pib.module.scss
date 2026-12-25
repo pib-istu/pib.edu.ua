@@ -1,0 +1,149 @@
+.top,
+.bottom {
+  padding: 0 37px 0 30px;
+}
+
+.bottom {
+  width: 930px;
+  margin-top: 35px;
+}
+
+// Big cards
+// =========
+
+.card {
+  float: left;
+
+  .top & {
+    position: relative;
+  }
+
+  .bottom &:first-child {
+    margin-right: 29px;
+  }
+}
+
+.cardLink {
+  display: block;
+  width: 443px;
+  padding-top: 28px;
+  text-decoration: none;
+  background-repeat: no-repeat;
+
+  &.about {
+    height: 189px;
+    background-image: url('./assets/pib/about.jpg');
+
+    .card:hover & {
+      background-image: url('./assets/pib/about-hover.jpg');
+    }
+  }
+
+  &.college {
+    height: 173px;
+    background-image: url('./assets/pib/college.jpg');
+
+    .card:hover & {
+      background-image: url('./assets/pib/college-hover.jpg');
+    }
+  }
+
+  &.military {
+    height: 173px;
+    background-image: url('./assets/pib/military.jpg');
+
+    .card:hover & {
+      background-image: url('./assets/pib/military-hover.jpg');
+    }
+  }
+}
+
+.cardTitle {
+  padding-bottom: 1px;
+  margin-left: 39px;
+  font-size: 23px;
+  color: #f69a0b;
+  border-bottom: 1px dashed #5e502d;
+
+  .card:hover & {
+    color: #fbd291;
+  }
+}
+
+.cardDescription {
+  display: block;
+  padding: 21px 32px 0 152px;
+  line-height: 22px;
+  color: #bed5e9;
+}
+
+// Links on top of the card
+// ------------------------
+
+.cardLinks {
+  position: absolute;
+  bottom: 42px;
+  left: 170px;
+}
+
+.link {
+  display: block;
+  margin-top: 11px;
+  line-height: 19px;
+  text-decoration: none;
+}
+
+.linkTitle {
+  font-size: 18px;
+  color: #fbd291;
+
+  .link:hover &,
+  .link:focus & {
+    color: #fff;
+  }
+}
+
+.linkDescription {
+  color: #578ec7;
+
+  .link:hover &,
+  .link:focus & {
+    color: #6ca7e4;
+  }
+}
+
+// Buttons next to the card
+// ========================
+
+.buttons {
+  float: left;
+  padding: 22px 0 0 40px;
+}
+
+.benefits {
+  margin-bottom: 11px;
+}
+
+.end {
+  clear: both;
+}
+
+// Courses
+// =======
+
+.faculty {
+  overflow: auto;
+  background: url('./assets/pib/dashes.png') center repeat-x;
+}
+
+.facultyName {
+  float: left;
+  padding-right: 14px;
+  margin: 0;
+  font-size: 23px;
+  font-weight: 400;
+  color: #fbd291;
+
+  // Hides the dashes behind the text
+  background-image: url('../assets/backgrounds/noise.jpg');
+}
