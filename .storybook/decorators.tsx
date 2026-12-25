@@ -17,11 +17,11 @@ export const withHeader: Decorator = (Story) => (
 
 /** Main part of every page except the home page. Views render directly inside it */
 export const withPage: Decorator = (Story) => (
-  <div className={pageStyles.root}>
+  <main className={pageStyles.root}>
     <div className={pageStyles.wrapper}>
       <Story />
     </div>
-  </div>
+  </main>
 )
 
 /** Content of a page with the side menu */

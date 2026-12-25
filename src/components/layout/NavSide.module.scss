@@ -1,4 +1,5 @@
 @use '../../pageLighting';
+@use '../../sizes';
 @use '../../surface';
 
 // The stitch wraps the 51px tab and meets the vertical page seam at both ends.
@@ -21,11 +22,17 @@ $light: radial-gradient(
   content-box;
 
 .root {
+  // The menu of the bar has the same pages
+  display: none;
   position: relative;
   isolation: isolate;
 
   // Contain the light vertically but leave room for link outlines at the sides.
   overflow-y: clip;
+
+  @include sizes.desktop {
+    display: block;
+  }
 
   // The tabs extend 30px past the seam. The upper and lower lights line up
   // with the page, while the seam continues down pages of any height.
@@ -107,9 +114,14 @@ $light: radial-gradient(
   // The narrowest page starts at the edge of the window
   outline-offset: -2px;
 
-  &:hover:not(:disabled),
-  &:focus {
+  &:focus-visible {
     color: #fff;
+  }
+
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      color: #fff;
+    }
   }
 
   .isActive > & {
@@ -269,11 +281,16 @@ $light: radial-gradient(
     }
   }
 
-  &:hover:not(:disabled)::before,
-  &:focus::before,
-  &:hover:not(:disabled)::after,
-  &:focus::after {
+  &:focus-visible::before,
+  &:focus-visible::after {
     opacity: 1;
+  }
+
+  @media (hover: hover) {
+    &:hover:not(:disabled)::before,
+    &:hover:not(:disabled)::after {
+      opacity: 1;
+    }
   }
 
   .submenu & {

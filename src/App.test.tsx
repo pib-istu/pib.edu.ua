@@ -23,6 +23,16 @@ describe('every page', () => {
     ).toEqual([])
   })
 
+  it('starts with a link to its content', () => {
+    expect(
+      PAGES.filter(({ root }) => {
+        const href = root.querySelector('a')?.getAttribute('href')
+
+        return !href?.startsWith('#') || !root.querySelector(`${href} h1`)
+      }).map(({ pathname }) => pathname),
+    ).toEqual([])
+  })
+
   it('gives links to different photos different names', () => {
     expect(
       PAGES.filter(({ root }) => {
