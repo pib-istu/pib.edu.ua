@@ -1,0 +1,18 @@
+// The bundle that every page loads
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    // Makes imports of files from other projects, such as React components, an error
+    "composite": true,
+    "tsBuildInfoFile": "./node_modules/.cache/tsc/browser.tsbuildinfo",
+    "lib": ["ESNext", "DOM", "DOM.Iterable"]
+  },
+  "include": [
+    "src/client.ts",
+    "src/**/*.client.ts",
+    "src/legacy.d.ts",
+
+    // Shared with components, so `tsconfig.site.json` checks them too
+    "src/components/Files.helpers.ts"
+  ]
+}

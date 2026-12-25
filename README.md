@@ -16,6 +16,7 @@ npm run serve        # Serve the production build on http://localhost:3000
 npm run check:types  # Check types
 npm run lint         # Check code, styles and formatting
 npm run lint:fix     # Fix what can be fixed automatically
+npm test             # Run all tests
 npm run storybook    # Storybook on http://localhost:6006
 ```
 
@@ -32,6 +33,8 @@ npm run storybook    # Storybook on http://localhost:6006
 
 To add a page, add a file to `src/views/`. It exports a component by default and, optionally, a `title` and a `Head` component with extra elements for `<head>`.
 
+Type checks know where each file runs: for example, components can't use `document`, and browser scripts can't use Node.js. `AGENTS.md` lists the TypeScript projects.
+
 React runs only during the build, so hooks such as `useEffect` and event handlers do nothing on the site. Put browser behaviour into a `*.client.ts` file next to the component and import it in `src/client.ts`.
 
 ## Storybook
@@ -45,6 +48,20 @@ Stories live next to their components in `<Component>.stories.tsx`. They get the
 
 Storybook is only for development and isn't published. `npm run build:storybook` skips photos and documents from `public/`; if a component needs another folder there, add it to `.storybook/main.ts`.
 
+## Tests
+
+Tests run with [Vitest](https://vitest.dev). Stories are tests too: each one is rendered in Chromium, runs its `play` function and is checked for accessibility.
+
+```bash
+npx playwright install --only-shell chromium # Once, and after Playwright updates
+npm test                                     # Everything
+npm run test:unit                            # Only `*.test.ts(x)`, without a browser
+npm run test:unit:watch                      # The same, again after every change
+npm run test:stories                         # Only stories
+```
+
+Tests need no internet: the browser can't reach other hosts, and Storybook uses a local copy of jQuery.
+
 ## Deployment
 
-Every push to `master` is built and deployed to production by [GitHub Actions](.github/workflows/build.yaml). Pull requests are only checked and built.
+Every push to `master` is built and deployed to production by [GitHub Actions](.github/workflows/build.yaml). Pull requests are only checked, tested and built.

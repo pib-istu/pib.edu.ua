@@ -1,0 +1,22 @@
+// Views, components and what they share. Astro renders them in Node.js and Storybook in a browser,
+// so they can use neither the DOM nor Node.js
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    // Makes imports of files from other projects, such as tests, an error
+    "composite": true,
+    "tsBuildInfoFile": "./node_modules/.cache/tsc/site.tsbuildinfo",
+    "types": ["vite/client"]
+  },
+  "include": ["src"],
+  "exclude": [
+    "src/pages",
+    "src/middleware.ts",
+    "src/client.ts",
+    "src/**/*.client.ts",
+    "src/legacy.d.ts",
+    "src/**/*.test.ts",
+    "src/**/*.test.tsx",
+    "src/**/*.stories.tsx"
+  ]
+}

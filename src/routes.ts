@@ -23,4 +23,9 @@ export const ROUTES = Object.entries(
     view,
   }))
   .sort((a, b) => (a.file < b.file ? -1 : 1))
-  .map(({ file, view }) => ({ path: file.replace(/(?:^|\/)index$/, ''), view }))
+  .map(({ file, view }) => {
+    const path = file.replace(/(?:^|\/)index$/, '')
+
+    // Menus compare `pathname` with their links, which have no trailing slash
+    return { path, pathname: `/${path}`, view }
+  })

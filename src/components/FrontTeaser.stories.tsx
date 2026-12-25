@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, userEvent, waitFor } from 'storybook/test'
 
 import FrontTeaser from './FrontTeaser'
 
@@ -30,4 +31,43 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {}
+export const Default: Story = {
+  play: async ({ canvas, canvasElement }) => {
+    const frame = canvasElement.querySelector('.ice-main-wapper')
+    const slides = Array.from(canvasElement.querySelectorAll('.ice-main-item'))
+    const [first, second] = canvas
+      .getAllByRole('listitem')
+      .map((navItem, index) => ({ navItem, slide: slides[index] }))
+
+    if (!first || !second) throw new Error('The slider needs two slides')
+
+    /** Slides move in and out of the frame, so only the shown one fills it */
+    const findShownSlides = () => {
+      const area = JSON.stringify(frame?.getBoundingClientRect())
+
+      return slides.filter(
+        (slide) => JSON.stringify(slide.getBoundingClientRect()) === area,
+      )
+    }
+
+    const waitForSlide = ({ navItem, slide }: typeof first) =>
+      waitFor(
+        async () => {
+          await expect(navItem).toHaveClass('active')
+          await expect(findShownSlides()).toEqual([slide])
+          await expect(slide).toBeVisible()
+        },
+        // The slider starts 2 seconds after its script loads, and slides change on their own every 8 seconds
+        { timeout: 5_000 },
+      )
+
+    await waitForSlide(first)
+
+    await userEvent.click(second.navItem)
+    await waitForSlide(second)
+
+    // Back to the first slide, so the story ends as it starts
+    await userEvent.click(first.navItem)
+    await waitForSlide(first)
+  },
+}

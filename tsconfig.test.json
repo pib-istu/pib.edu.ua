@@ -1,0 +1,18 @@
+// Unit tests, stories and Storybook's preview. They need both the DOM and Node.js:
+// tests use both, and Storybook's types always add Node.js
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.cache/tsc/test.tsbuildinfo",
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "types": ["node", "vite/client"]
+  },
+  "include": [
+    "src/**/*.test.ts",
+    "src/**/*.test.tsx",
+    "src/**/*.stories.tsx",
+    "src/legacy.d.ts",
+    ".storybook/**/*"
+  ],
+  "exclude": [".storybook/main.ts", ".storybook/*.config.ts"]
+}

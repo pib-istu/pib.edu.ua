@@ -1,0 +1,9 @@
+// Configs of tools, which run in Node.js
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.cache/tsc/tooling.tsbuildinfo",
+    "types": ["node"]
+  },
+  "include": ["*.config.ts", ".storybook/main.ts", ".storybook/*.config.ts"]
+}
