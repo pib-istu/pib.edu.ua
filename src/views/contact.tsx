@@ -238,9 +238,9 @@ export default () => {
                   <td className={styles.value}>25733656</td>
                 </tr>
                 <tr className={styles.row}>
-                  <td className={styles.label}>П. І. Б.:</td>
+                  <td className={styles.label}>ПІБ:</td>
                   <td className={styles.value}>
-                    П. І. Б. студента (повністю), група
+                    ПІБ студента (повністю), група
                   </td>
                 </tr>
                 <tr className={styles.row}>
@@ -355,9 +355,9 @@ export default () => {
                   <td className={styles.value}>25733656</td>
                 </tr>
                 <tr className={styles.row}>
-                  <td className={styles.label}>П. І. Б.:</td>
+                  <td className={styles.label}>ПІБ:</td>
                   <td className={styles.value}>
-                    П. І. Б. студента (повністю), група
+                    ПІБ студента (повністю), група
                   </td>
                 </tr>
                 <tr className={styles.row}>
