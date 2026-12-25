@@ -8,7 +8,8 @@ export const InstituteCourseList: FC = () => {
       <CourseList>
         {/* <CourseLink
           href="/entrant/courses/course-law"
-          title="081 Право"
+          code="081"
+          title="Право"
         >
           Юрист - це одна з найбільш поширених, необхідних і
           високооплачуваних професій у цивілізованому суспільстві.
@@ -16,7 +17,8 @@ export const InstituteCourseList: FC = () => {
         </CourseLink> */}
         <CourseLink
           href="/entrant/courses/course-it"
-          title="121 Інженерія програмного забезпечення"
+          code="121"
+          title="Інженерія програмного забезпечення"
         >
           Інженерія програмного забезпечення – спеціальність, спрямована на
           розробку програмних систем, які працюють надійно та ефективно,
@@ -30,7 +32,8 @@ export const InstituteCourseList: FC = () => {
         </CourseLink>
         {/* <CourseLink
           href="/entrant/courses/course-radio-electronic"
-          title="172 Телекомунікації та радіотехніка"
+          code="172"
+          title="Телекомунікації та радіотехніка"
         >
           Розвиток телекомунікаційних і радіотехнічних технологій
           призводить до того, що в розвинених країнах світу
@@ -44,7 +47,8 @@ export const InstituteCourseList: FC = () => {
         </CourseLink> */}
         <CourseLink
           href="/entrant/courses/course-health"
-          title="227 Фізична терапія, ерготерапія"
+          code="227"
+          title="Фізична терапія, ерготерапія"
         >
           Фізична терапія, ерготерапія (Фізична реабілітація) покращує якість
           лікування, прискорює процес відновлення функцій органів та систем,
@@ -56,7 +60,8 @@ export const InstituteCourseList: FC = () => {
         </CourseLink>
         <CourseLink
           href="/entrant/courses/course-finance"
-          title="072 Фінанси, банківська справа та страхування"
+          code="072"
+          title="Фінанси, банківська справа та страхування"
         >
           Галузь діяльності фінансиста - планування та управління фінансовими
           потоками. Головне завдання фінансиста - планувати, куди вкласти гроші;
@@ -69,7 +74,8 @@ export const InstituteCourseList: FC = () => {
         </CourseLink>
         <CourseLink
           href="/entrant/courses/course-accountancy"
-          title="071 Облік і оподаткування"
+          code="071"
+          title="Облік і оподаткування"
         >
           У сучасних умовах облік і аудит — інструменти управління, підвищення
           ефективності господарювання, оскільки забезпечують власників і
@@ -78,7 +84,8 @@ export const InstituteCourseList: FC = () => {
         </CourseLink>
         <CourseLink
           href="/entrant/courses/course-management"
-          title="073 Менеджмент"
+          code="073"
+          title="Менеджмент"
         >
           Підготовка студентів за спеціальністю «Менеджмент» здійснюється для
           виконання ними в майбутньому організаційно-управлінської, комерційної,
@@ -88,7 +95,8 @@ export const InstituteCourseList: FC = () => {
         </CourseLink>
         {/* <CourseLink
           href="/entrant/courses/course-ecology"
-          title="101 Екологія"
+          code="101"
+          title="Екологія"
         >
           Екологічні проблеми, серед яких охорона природи і здоров'я
           людей, постають одними з найсуттєвіших на сучасному етапі
@@ -98,7 +106,8 @@ export const InstituteCourseList: FC = () => {
         </CourseLink> */}
         <CourseLink
           href="/entrant/courses/course-psychology"
-          title="053 Психологія"
+          code="053"
+          title="Психологія"
         >
           Психологія - одна з тих наук, які з повним правом можна назвати
           універсальними та вічними. Людська цивілізація стрімко рухається
@@ -110,7 +119,8 @@ export const InstituteCourseList: FC = () => {
         </CourseLink>
         {/* <CourseLink
           href="/entrant/courses/course-public-management-and-administration"
-          title="281 Публічне управління та адміністрування"
+          code="281"
+          title="Публічне управління та адміністрування"
         >
           Це якісна управлінська освіта, яка є гарантом вашої
           особистої конкурентоспроможності як менеджера. Мистецтво
@@ -127,7 +137,8 @@ export const InstituteCourseList: FC = () => {
         </CourseLink> */}
         {/* <CourseLink
           href="/entrant/courses/course-petroleum-engineering-and-technology"
-          title="185 Нафтогазова інженерія та технології"
+          code="185"
+          title="Нафтогазова інженерія та технології"
         >
           Жодна сировина не викликає стільки хвилювань та не приносить стільки
           прибутків, як нафта та газ, які є головними енергоносіями.

@@ -14,6 +14,13 @@ export default () => {
       <h2>Розклад занять:</h2>
 
       <Schedule />
+      <p hidden data-shown-without-script>
+        Щоб дізнатися розклад,{' '}
+        <a className="gold" href="/contact/">
+          зв’яжіться з нами
+        </a>
+        .
+      </p>
     </PageContent>
   )
 }

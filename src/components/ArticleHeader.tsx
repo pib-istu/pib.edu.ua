@@ -13,13 +13,11 @@ export const ArticleHeader: FC<Props> = ({ date, title, href, level = 2 }) => {
   const Heading = `h${level}` as const
 
   return (
-    <div className={styles.root}>
+    <a className={styles.root} href={href}>
       <div className={styles.date}>{date.split('-').reverse().join('.')}</div>
       <Heading className={styles.title}>
-        <a href={href} className={styles.link}>
-          {title}
-        </a>
+        <span className={styles.text}>{title}</span>
       </Heading>
-    </div>
+    </a>
   )
 }
