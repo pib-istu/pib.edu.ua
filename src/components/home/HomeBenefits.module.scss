@@ -22,6 +22,9 @@ $icon-shadow: drop-shadow(0 0 3px rgb(0 0 0 / 16%));
   position: relative;
   display: grid;
 
+  // The natural height of lines depends on the font: PT Sans installed on a computer has higher ones
+  min-height: 122px;
+
   &::before {
     content: '';
     position: absolute;
@@ -192,6 +195,5 @@ $icon-shadow: drop-shadow(0 0 3px rgb(0 0 0 / 16%));
 .text {
   display: block;
   font-size: 13px;
-  line-height: 1.385;
   color: #7fa1be;
 }
