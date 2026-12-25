@@ -18,8 +18,8 @@ const animate = vi.fn()
 const getAnimations = vi.fn<() => Partial<Animation>[]>(() => [])
 const scrollTo = vi.fn()
 const onChange = vi.fn()
-/** Reports new sizes of slides */
-let reportSizes = () => {}
+/** Reports the new size of an element, if anything observes it */
+let reportSize: (element: Element | undefined) => void = () => {}
 
 /** Sizes that jsdom doesn't measure, and scrolling that it doesn't do */
 const layOut = (frame: HTMLElement) => {
@@ -30,7 +30,7 @@ const layOut = (frame: HTMLElement) => {
   frame.querySelectorAll('[data-slide]').forEach((slide, index) => {
     Object.defineProperties(slide, {
       offsetLeft: { value: index * WIDTH },
-      offsetHeight: { value: HEIGHTS[index] },
+      offsetHeight: { value: HEIGHTS[index], configurable: true },
     })
   })
   frame.scrollTo = scrollTo
@@ -97,11 +97,17 @@ beforeEach(() => {
   vi.stubGlobal(
     'ResizeObserver',
     class {
+      readonly #observed = new Set<Element>()
+
       constructor(callback: () => void) {
-        reportSizes = callback
+        reportSize = (element) => {
+          if (element && this.#observed.has(element)) callback()
+        }
       }
 
-      observe() {}
+      observe(element: Element) {
+        this.#observed.add(element)
+      }
     },
   )
   Object.assign(Element.prototype, {
@@ -272,9 +278,9 @@ describe('Slider that visitors scroll', () => {
   })
 
   it('is as high as the current slide after scrolling ends', () => {
-    const { frame } = createSlider({ isScrollable: true })
+    const { frame, slides } = createSlider({ isScrollable: true })
 
-    reportSizes()
+    reportSize(slides[0])
     expect(frame.style.height).toBe('100px')
 
     scroll(frame, WIDTH)
@@ -282,6 +288,34 @@ describe('Slider that visitors scroll', () => {
 
     vi.advanceTimersByTime(SCROLL_END_MS)
     expect(frame.style.height).toBe('200px')
+  })
+
+  it('follows the height of every slide while it is current', () => {
+    const { frame, slides } = createSlider({ isScrollable: true })
+
+    slides.forEach((slide, index) => {
+      scroll(frame, index * WIDTH)
+      vi.advanceTimersByTime(SCROLL_END_MS)
+      Object.defineProperty(slide, 'offsetHeight', { value: 300 + index })
+      reportSize(slide)
+
+      expect(frame.style.height).toBe(`${300 + index}px`)
+    })
+  })
+
+  it('keeps a choice that comes before the end of an earlier scroll', () => {
+    const { slider, frame } = createSlider({ isScrollable: true })
+
+    scroll(frame, WIDTH)
+    vi.advanceTimersByTime(SCROLL_END_MS / 2)
+    slider.show(2, 'next')
+    // A browser can also start to scroll late
+    vi.advanceTimersByTime(SCROLL_END_MS)
+    scroll(frame, WIDTH * 1.2)
+    scroll(frame, WIDTH * 2)
+    vi.advanceTimersByTime(SCROLL_END_MS)
+
+    expect(onChange.mock.calls).toEqual([[1], [2]])
   })
 
   it('scrolls to the chosen slide past the others', () => {

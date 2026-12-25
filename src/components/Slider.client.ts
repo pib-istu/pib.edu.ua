@@ -160,6 +160,9 @@ export class Slider {
     if (!entering || !leaving || entering === leaving) return
 
     if (this.#isScrollable) {
+      // The end of an earlier scroll would override this choice. Only `scroll` events start the timer again,
+      // because browsers can start to scroll later than it runs out
+      clearTimeout(this.#scrollTimer)
       this.#isScrollingToChosen = true
       this.#scrollTo(
         entering,
