@@ -1,5 +1,3 @@
-// Sizes that components of the page frame and the home page have to agree on
-
-/// Content of every page. Backgrounds go on to the edges of the window
+/// Content of every page. The only width to change: everything inside takes its share of it,
+/// and backgrounds go on to the edges of the window
 $page-width: 975px;
-$side-menu-width: 314px;

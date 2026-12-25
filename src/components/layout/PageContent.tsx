@@ -7,13 +7,9 @@ export const PageContent: FC<
   PropsWithChildren<{ readonly hasSidebar?: boolean }>
 > = ({ hasSidebar = true, children }) => {
   return (
-    <>
+    <div className={`${styles.root} ${hasSidebar ? styles.hasSidebar : ''}`}>
       {hasSidebar && <NavSide />}
-      <div
-        className={`${styles.content} ${hasSidebar ? styles.hasSidebar : ''}`}
-      >
-        {children}
-      </div>
-    </>
+      <div className={styles.content}>{children}</div>
+    </div>
   )
 }
