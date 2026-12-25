@@ -1,3 +1,5 @@
+@use '../sizes';
+
 .root {
   display: flex;
   gap: 12px;
@@ -26,6 +28,10 @@
 
   // The same for every heading level
   font-size: 20px;
+
+  @include sizes.when-growing {
+    text-wrap: balance;
+  }
 }
 
 .link {
