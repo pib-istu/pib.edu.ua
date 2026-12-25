@@ -212,11 +212,19 @@ $frame-width: 8px;
   grid-area: 2 / 1;
   justify-content: center;
 
+  // Dots need the script. They keep their place, so the page doesn't move when it starts
+  visibility: hidden;
+
+  [data-has-client-script] & {
+    visibility: visible;
+  }
+
   @include sizes.desktop {
     display: grid;
     grid-area: 1 / 2;
     grid-auto-rows: 1fr;
     justify-content: normal;
+    visibility: visible;
   }
 }
 
@@ -263,6 +271,10 @@ $frame-width: 8px;
     background-color: rgb(190 213 233 / 38%);
     border-radius: 4px;
     transition: 160ms ease-in-out;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
 
     @include sizes.desktop {
       width: auto;
