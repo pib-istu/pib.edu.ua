@@ -48,12 +48,9 @@ export default () => {
           <div className={styles.map}>
             <iframe
               title="ПІБ МНТУ на мапі"
+              className={styles.mapFrame}
               width={419}
               height={341}
-              frameBorder={0}
-              scrolling="no"
-              marginHeight={0}
-              marginWidth={0}
               src="https://maps.google.com/maps?f=q&source=s_q&hl=en&geocode=&q=%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D0%B0+%D1%81%D0%B5%D0%BD%D0%BD%D0%BD%D0%B0%D1%8F+7&aq=&sll=49.588267,34.551417&sspn=0.183173,0.308647&t=m&ie=UTF8&view=map&cid=16253679154153765982&hq=%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D0%B0+%D1%81%D0%B5%D0%BD%D0%BD%D0%BD%D0%B0%D1%8F+7&hnear=&ll=49.588236,34.539428&spn=0.009487,0.017939&z=15&iwloc=A&output=embed"
             />
             <span className={styles.mapLink}>
@@ -70,12 +67,7 @@ export default () => {
         <ul id="contacts-other" className={styles.other}>
           <li className={`${styles.item} ${styles.departments}`}>
             <h2 className={styles.title}>Відділи ПІБ МНТУ</h2>
-            <table
-              width={388}
-              className={styles.table}
-              cellSpacing={0}
-              cellPadding={0}
-            >
+            <table width={388} className={styles.table}>
               <tbody>
                 <tr className={styles.row}>
                   <td className={styles.label}>Приймальня ректора:</td>
@@ -108,12 +100,7 @@ export default () => {
           </li>
           <li className={`${styles.item} ${styles.hours}`}>
             <h2 className={styles.title}>Години праці</h2>
-            <table
-              width={320}
-              className={styles.table}
-              cellSpacing={0}
-              cellPadding={0}
-            >
+            <table width={320} className={styles.table}>
               <tbody>
                 <tr className={styles.row}>
                   <td className={styles.label}>Понеділок‑Четвер:</td>
@@ -144,12 +131,7 @@ export default () => {
             <h2 id="req" className={styles.title}>
               Реквізити
             </h2>
-            <table
-              width={388}
-              className={styles.table}
-              cellSpacing={0}
-              cellPadding={0}
-            >
+            <table width={388} className={styles.table}>
               <tbody>
                 <tr className={styles.row}>
                   <td className={styles.label}>Назва організації:</td>
@@ -216,12 +198,7 @@ export default () => {
               </a>{' '}
               за наступними реквізитами:
             </p>
-            <table
-              width={430}
-              className={styles.table}
-              cellSpacing={0}
-              cellPadding={0}
-            >
+            <table width={430} className={styles.table}>
               <tbody>
                 <tr className={styles.row}>
                   <td className={styles.label}>Назва організації:</td>
@@ -260,12 +237,7 @@ export default () => {
               </a>
               :
             </p>
-            <table
-              width={430}
-              className={styles.table}
-              cellSpacing={0}
-              cellPadding={0}
-            >
+            <table width={430} className={styles.table}>
               <tbody>
                 <tr className={styles.row}>
                   <td className={styles.label}>Р/р:</td>
@@ -290,12 +262,7 @@ export default () => {
               </a>
               :
             </p>
-            <table
-              width={430}
-              className={styles.table}
-              cellSpacing={0}
-              cellPadding={0}
-            >
+            <table width={430} className={styles.table}>
               <tbody>
                 <tr className={styles.row}>
                   <td className={styles.label}>Р/р:</td>
@@ -333,12 +300,7 @@ export default () => {
               </a>{' '}
               за наступними реквізитами:
             </p>
-            <table
-              width={430}
-              className={styles.table}
-              cellSpacing={0}
-              cellPadding={0}
-            >
+            <table width={430} className={styles.table}>
               <tbody>
                 <tr className={styles.row}>
                   <td className={styles.label}>Назва організації:</td>
@@ -377,12 +339,7 @@ export default () => {
               </a>
               :
             </p>
-            <table
-              width={430}
-              className={styles.table}
-              cellSpacing={0}
-              cellPadding={0}
-            >
+            <table width={430} className={styles.table}>
               <tbody>
                 <tr className={styles.row}>
                   <td className={styles.label}>Р/р:</td>
@@ -407,12 +364,7 @@ export default () => {
               </a>
               :
             </p>
-            <table
-              width={430}
-              className={styles.table}
-              cellSpacing={0}
-              cellPadding={0}
-            >
+            <table width={430} className={styles.table}>
               <tbody>
                 <tr className={styles.row}>
                   <td className={styles.label}>Р/р:</td>
