@@ -12,13 +12,33 @@ import {
   AdmissionChoiceGroup,
   AdmissionChoices,
 } from './AdmissionChoices'
+import { AdmissionDetails } from './AdmissionDetails'
 import { AdmissionSection } from './AdmissionSection'
 import { AdmissionStepHeader } from './AdmissionStep'
 import { AdmissionTerms } from './AdmissionTerms'
 
 const meta = {
   component: AdmissionChoices,
-  decorators: [withContent],
+  decorators: [
+    (Story) => (
+      <AdmissionChoiceGroup>
+        <AdmissionStepHeader number={1} title="Випускником чого Ви є:" />
+        <Story />
+        <AdmissionSection id="entrance-item1">
+          <AdmissionTerms>Вступ після школи</AdmissionTerms>
+        </AdmissionSection>
+        <AdmissionSection id="entrance-item2">
+          <AdmissionTerms>
+            <p>Вступ після коледжу</p>
+            <AdmissionDetails id="entrance-spec" title="Споріднені професії">
+              <p>Перелік професій</p>
+            </AdmissionDetails>
+          </AdmissionTerms>
+        </AdmissionSection>
+      </AdmissionChoiceGroup>
+    ),
+    withContent,
+  ],
   args: {
     children: (
       <>
@@ -57,24 +77,11 @@ export const Phone: Story = {
 export const PhoneChosen: Story = {
   globals: { viewport: { value: 'mobile1' } },
   parameters: { site: { hasClientScript: true } },
-  decorators: [
-    (Story) => (
-      <AdmissionChoiceGroup>
-        <AdmissionStepHeader number={1} title="Випускником чого Ви є:" />
-        <Story />
-        <AdmissionSection id="entrance-item1">
-          <AdmissionTerms>Вступ після школи</AdmissionTerms>
-        </AdmissionSection>
-        <AdmissionSection id="entrance-item2">
-          <AdmissionTerms>Вступ після коледжу</AdmissionTerms>
-        </AdmissionSection>
-      </AdmissionChoiceGroup>
-    ),
-  ],
   play: async ({ canvas }) => {
     const school = canvas.getByRole('button', { name: /^Середніх/ })
     const college = canvas.getByRole('button', { name: /^Вищих/ })
     const steps = canvas.getByText('Вступ після коледжу')
+    const list = canvas.getByText('Перелік професій')
 
     await expect(college).not.toHaveAccessibleName(/Змінити/)
 
@@ -83,14 +90,18 @@ export const PhoneChosen: Story = {
     await expect(school).not.toBeVisible()
     await expect(college).toHaveAccessibleName(/спеціальностями Змінити$/)
 
+    await userEvent.click(canvas.getByRole('button', { name: /^Споріднені/ }))
+    await waitUntilShown(list)
+
     await userEvent.click(college)
     await expect(school).toBeVisible()
     await expect(college).toHaveFocus()
     await expect(college).not.toHaveAccessibleName(/Змінити/)
     await waitUntilHidden(steps)
 
-    // Leaves the chosen row to look at
+    // The steps open from their start
     await userEvent.click(college)
     await waitUntilShown(steps)
+    await expect(list).not.toBeVisible()
   },
 }

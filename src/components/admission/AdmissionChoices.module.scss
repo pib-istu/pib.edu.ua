@@ -8,7 +8,8 @@ $lit-tint: #fcfbfc;
 $pointer-height: 10px;
 $wide-pointer-height: 15px;
 
-// Phones have the choices in rows and mix them with the sections, see `.choice`
+// Phones have the choices in rows and mix them with the sections, see `.choice`.
+// The script recognizes them by `flex`
 .group {
   display: flex;
   flex-direction: column;

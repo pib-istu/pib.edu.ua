@@ -28,7 +28,6 @@ export const AdmissionChoice: FC<PropsWithChildren<AdmissionChoiceProps>> = ({
     <button
       type="button"
       className={styles.button}
-      aria-expanded={false}
       aria-controls={sectionId}
       data-admission-choice
     >
@@ -36,9 +35,7 @@ export const AdmissionChoice: FC<PropsWithChildren<AdmissionChoiceProps>> = ({
         {children}
         {note && <span className={styles.note}>{note}</span>}
       </span>
-      <span className={styles.change} data-admission-change>
-        Змінити
-      </span>
+      <span className={styles.change}>Змінити</span>
     </button>
   </li>
 )
