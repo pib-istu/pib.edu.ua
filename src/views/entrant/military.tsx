@@ -12,15 +12,10 @@ export default () => {
   return (
     <PageContent hasSidebar={true}>
       <PageHeading>Військова кафедра </PageHeading>
-      <a
-        href={studentsPhoto}
-        title="Студенти військової кафедри"
-        target="_blank"
-      >
+      <a href={studentsPhoto} target="_blank">
         <img
           src={studentsPhoto}
           alt="Студенти військової кафедри"
-          title="Студенти військової кафедри"
           width="200px"
           className={styles.photo}
           height={150}
@@ -74,11 +69,7 @@ export default () => {
         </p>
       </div>
       <div className={styles.portrait}>
-        <a
-          href={lozaPhoto}
-          title="Голова Факультету військової підготовки, полковник Лоза Олександр Михайлович"
-          target="_blank"
-        >
+        <a href={lozaPhoto} target="_blank">
           <img
             src={lozaPhoto}
             alt="Голова Факультету військової підготовки, полковник Лоза Олександр Михайлович"

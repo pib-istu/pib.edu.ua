@@ -42,12 +42,7 @@ export default () => {
           "молодший спеціаліст".
         </p>
         {SCANS.map(({ original, preview }, index) => (
-          <a
-            key={original}
-            href={original}
-            title={`Висновки експертної комісії, сторінка ${index + 1}`}
-            target="_blank"
-          >
+          <a key={original} href={original} target="_blank">
             <img
               src={preview}
               alt={`Висновки експертної комісії, сторінка ${index + 1}`}

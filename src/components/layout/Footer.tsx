@@ -51,7 +51,6 @@ export const Footer: FC = () => {
                 href="http://www.cbs.poltava.ua"
                 rel="nofollow"
                 target="_blank"
-                title="Полтавська міська ЦБС"
               >
                 <img
                   className={styles.partner}
@@ -59,12 +58,7 @@ export const Footer: FC = () => {
                   alt="Полтавська міська ЦБС"
                 />
               </a>
-              <a
-                href="http://libgonchar.org"
-                rel="nofollow"
-                target="_blank"
-                title="Полтавська обласна бібліотека для юнацтва імені Олеся Гончара"
-              >
+              <a href="http://libgonchar.org" rel="nofollow" target="_blank">
                 <img
                   className={styles.partner}
                   src={youthLibraryBanner}
@@ -75,32 +69,21 @@ export const Footer: FC = () => {
                 href="http://www.mon.gov.ua/ua/"
                 rel="nofollow"
                 target="_blank"
-                title="Сайт Міністерства освіти і науки, молоді та спорту України"
               >
                 <img
                   className={styles.partner}
                   src={ministryOfEducationBanner}
-                  alt="Міністерство освіти і науки, молоді та спорту України"
+                  alt="Сайт Міністерства освіти і науки, молоді та спорту України"
                 />
               </a>
-              <a
-                href="http://iosvita.com.ua"
-                rel="nofollow"
-                target="_blank"
-                title="Сайт системи Електронний вступ"
-              >
+              <a href="http://iosvita.com.ua" rel="nofollow" target="_blank">
                 <img
                   className={styles.partner}
                   src={onlineAdmissionBanner}
-                  alt="Система Електронний вступ"
+                  alt="Сайт системи Електронний вступ"
                 />
               </a>
-              <a
-                href="http://rabota.ua/полтава"
-                rel="nofollow"
-                target="_blank"
-                title="Rabota.ua — робота в Полтаві"
-              >
+              <a href="http://rabota.ua/полтава" rel="nofollow" target="_blank">
                 <img
                   className={styles.partner}
                   src={rabotaUaBanner}
@@ -126,7 +109,6 @@ export const Footer: FC = () => {
                 <a
                   className={styles.contactLink}
                   href="https://maps.google.com/maps?q=%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D0%B0+%D1%81%D0%B5%D0%BD%D0%BD%D0%BD%D0%B0%D1%8F+7&hl=en&ie=UTF8&sll=49.588267,34.551417&sspn=0.183173,0.308647&t=m&view=map&cid=16253679154153765982&hq=%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D0%B0+%D1%81%D0%B5%D0%BD%D0%BD%D0%BD%D0%B0%D1%8F+7&z=15&iwloc=A"
-                  title="Показати ПІБ МНТУ на мапі"
                   target="_blank"
                 >
                   <img

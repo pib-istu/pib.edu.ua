@@ -8,7 +8,7 @@ import { Photo } from './Photo'
 
 interface Props {
   readonly title: string
-  /** Shown with the number of the photo when hovering it. Defaults to `title` */
+  /** Describes each photo together with its number. Defaults to `title` */
   readonly photoTitle?: string
   readonly photos: readonly PhotoUrls[]
 }
@@ -26,7 +26,7 @@ export const Album: FC<Props> = ({ title, photoTitle = title, photos }) => (
         <Photo
           key={photo.original}
           photo={photo}
-          title={`${photoTitle}, фото ${index + 1}`}
+          alt={`${photoTitle}, фото ${index + 1}`}
         />
       ))}
     </div>
