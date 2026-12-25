@@ -55,13 +55,29 @@ export const Phone: Story = {
     )),
   },
   globals: { viewport: { value: 'mobile1' } },
+  beforeEach: () => () => {
+    delete document.documentElement.dataset.hasClientScript
+  },
   play: async ({ canvasElement, canvas }) => {
+    const frame = canvasElement.querySelector('[data-slider-frame]')
+
+    // As high as the first slide from the beginning, so the page doesn't jump when the script starts
+    await expect(frame?.clientHeight).toBe(100)
+
+    // Without the script, as high as the highest one after a while
+    frame
+      ?.getAnimations({ subtree: true })
+      .forEach((animation) => animation.finish())
+    await expect(frame?.clientHeight).toBe(200)
+
     const controller = new SliderController(canvasElement, {
       intervalMs: NEVER,
       nextFrom: 'left',
       easing: 'linear',
     })
-    const frame = canvasElement.querySelector('[data-slider-frame]')
+
+    document.documentElement.dataset.hasClientScript = ''
+
     const waitForSlide = async (index: number, height: number) => {
       await waitUntilShown(canvas.getByRole('link', { name: `${index + 1}` }))
       await waitFor(() => expect(frame?.clientHeight).toBe(height))

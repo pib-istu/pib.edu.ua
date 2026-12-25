@@ -11,7 +11,7 @@ interface Props {
  * As wide as its parent. Shows one `Slide` at a time and is as high as the highest one.
  * `Slider.client.ts` moves them, and without it visitors can scroll.
  *
- * On phones visitors always scroll, and the script makes it as high as the current slide
+ * On phones visitors always scroll. It's as high as the first slide until the script makes it as high as the current one
  */
 export const Slider: FC<PropsWithChildren<Props>> = ({
   controls,
