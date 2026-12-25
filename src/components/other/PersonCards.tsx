@@ -9,10 +9,12 @@ interface PersonCardProps {
 const PersonCard: FC<PersonCardProps> = ({ title, name, position }) => {
   return (
     <li>
-      <b>{title}</b><br />
-      <span className="text-blue">{name}</span>{position ? <span className="text-dim">, {position}</span> : null}
+      <b>{title}</b>
+      <br />
+      <span className="text-blue">{name}</span>
+      {position ? <span className="text-dim">, {position}</span> : null}
     </li>
-  );
+  )
 }
 
 interface PersonCardsProps {
@@ -22,7 +24,9 @@ interface PersonCardsProps {
 export const PersonCards: FC<PersonCardsProps> = ({ persons }) => {
   return (
     <ul className="list-dots">
-      {persons.map((person) => (<PersonCard {...person} />))}
+      {persons.map((person) => (
+        <PersonCard {...person} />
+      ))}
     </ul>
   )
 }

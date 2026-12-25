@@ -2,6 +2,7 @@
   "extends": "astro/tsconfigs/strict",
   "compilerOptions": {
     "allowJs": false,
+    "moduleDetection": "force",
     "jsx": "react-jsx",
     "jsxImportSource": "react",
     "types": ["astro/client"],
@@ -17,5 +18,5 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true
   },
-  "include": [".astro/types.d.ts", "astro.config.ts", "src"]
+  "include": [".astro/types.d.ts", "*.config.ts", ".storybook/*", "src"]
 }

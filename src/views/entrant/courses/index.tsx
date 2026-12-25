@@ -3,7 +3,7 @@
 import { WithSidebar } from 'components/WithSidebar'
 import ReadyBanner2 from 'components/ReadyBanner2'
 import Courses from 'components/Courses'
-import ReadyBannerFullSize from 'components/ReadyBannerFullSize';
+import ReadyBannerFullSize from 'components/ReadyBannerFullSize'
 
 export default () => {
   return (

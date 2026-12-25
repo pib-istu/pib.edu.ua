@@ -1,0 +1,11 @@
+.astro
+.context
+dist
+storybook-static
+package-lock.json
+
+# Copied to the site as it is
+public
+
+# Archive of old page content
+unused-pages.md

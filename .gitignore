@@ -6,6 +6,7 @@
 
 # Build
 dist
+storybook-static
 .astro
 
 # Misc

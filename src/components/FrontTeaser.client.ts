@@ -1,5 +1,6 @@
 const startSlider = () => {
   const root = $('icetabs92')
+
   if (!root) return
 
   const slider = new IceSlideShow(
@@ -20,6 +21,7 @@ const startSlider = () => {
       navPos: 'right',
     },
   )
+
   slider.start(1, root.getElement('.preload'))
 }
 

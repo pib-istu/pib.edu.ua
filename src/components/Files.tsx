@@ -1,4 +1,5 @@
 import type { FC, HTMLAttributes } from 'react'
+
 import { findFileInfo } from './Files.helpers'
 
 interface FileProps {
@@ -11,9 +12,20 @@ const File: FC<FileProps> = ({ name, ext, url }) => {
   const info = findFileInfo(ext)
 
   return (
-    <li className='easyfolderlisting__item'>
-      <img className='easyfolderlisting__icon' src={info.iconSrc} alt={info.alt} />{' '}
-      <a className='easyfolderlisting__link' href={url} target="_blank" rel="nofollow noreferrer">{name}</a>
+    <li className="easyfolderlisting__item">
+      <img
+        className="easyfolderlisting__icon"
+        src={info.iconSrc}
+        alt={info.alt}
+      />{' '}
+      <a
+        className="easyfolderlisting__link"
+        href={url}
+        target="_blank"
+        rel="nofollow noreferrer"
+      >
+        {name}
+      </a>
     </li>
   )
 }
@@ -32,10 +44,11 @@ interface Props extends HTMLAttributes<HTMLDivElement> {
 export const Files: FC<Props> = ({ files, ...props }) => {
   return (
     <div className="easyfolderlisting" {...props}>
-      <ul style={{listStyle: 'none'}}>
-        {files.map((f) => <File key={f.url} {...f} />)}
+      <ul style={{ listStyle: 'none' }}>
+        {files.map((f) => (
+          <File key={f.url} {...f} />
+        ))}
       </ul>
     </div>
   )
 }
-

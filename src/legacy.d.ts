@@ -7,10 +7,18 @@ interface LegacyJQuery {
   addClass(name: string): LegacyJQuery
   removeClass(name: string): LegacyJQuery
   /** `assets/pib/js/showHide.js` */
-  showHide(options: { speed: number, easing: string, changeText: 0 | 1 }): LegacyJQuery
+  showHide(options: {
+    speed: number
+    easing: string
+    changeText: 0 | 1
+  }): LegacyJQuery
 }
 
-type LegacyJQueryStatic = (target: string | Element | Document) => LegacyJQuery
+interface LegacyJQueryStatic {
+  (target: string | Element | Document): LegacyJQuery
+  /** Gives `$` back to MooTools */
+  noConflict(): void
+}
 
 interface Window {
   /** Comes from a CDN, so it can be missing */
@@ -38,6 +46,9 @@ declare class IceSlideShow {
     navigatorOuter: MooToolsElement | null,
     options: Readonly<Record<string, unknown>>,
   )
-  registerButtonsControl(event: string, buttons: Readonly<Record<'next' | 'previous', MooToolsElement | null>>): this
+  registerButtonsControl(
+    event: string,
+    buttons: Readonly<Record<'next' | 'previous', MooToolsElement | null>>,
+  ): this
   start(isStart: 0 | 1, preloader: MooToolsElement | null): void
 }

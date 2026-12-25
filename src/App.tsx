@@ -1,4 +1,5 @@
 import type { ComponentType, FC } from 'react'
+
 import FrontHeader from 'components/FrontHeader'
 import OtherHeader from 'components/OtherHeader'
 import Footer from 'components/Footer'
@@ -10,13 +11,14 @@ interface Props {
 }
 
 const App: FC<Props> = ({ pathname, view: View }) => {
-  if (pathname === '/') return (
-    <PathnameContext value={pathname}>
-      <FrontHeader />
-      <View />
-      <Footer />
-    </PathnameContext>
-  )
+  if (pathname === '/')
+    return (
+      <PathnameContext value={pathname}>
+        <FrontHeader />
+        <View />
+        <Footer />
+      </PathnameContext>
+    )
 
   return (
     <PathnameContext value={pathname}>
