@@ -9,7 +9,11 @@
 }
 
 .link {
-  display: block;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
   text-decoration: none;
   background-repeat: no-repeat;
   background-position-y: center;
@@ -18,34 +22,19 @@
   // -----
 
   &.small {
-    width: 203px;
-    height: 59px;
-    padding: 21px 0 0 80px;
+    min-height: 80px;
+    padding: 0 0 1px 80px;
     font-size: 14px;
   }
 
   &.medium {
-    width: 200px;
-    height: 54px;
-    padding: 16px 0 0 90px;
-
-    &.isSingleLine {
-      height: 70px;
-      padding-top: 0;
-      line-height: 70px;
-    }
+    min-height: 70px;
+    padding-left: 90px;
   }
 
   &.large {
-    width: 278px;
-    height: 59px;
-    padding: 22px 0 0 100px;
-
-    &.isSingleLine {
-      height: 81px;
-      padding-top: 0;
-      line-height: 81px;
-    }
+    min-height: 81px;
+    padding: 1px 0 0 100px;
   }
 
   // Icons
@@ -89,6 +78,11 @@
 .title {
   font-size: 16px;
   color: #b3d2f2;
+
+  // The two lines look centred slightly below the middle
+  &:not(:last-child) {
+    margin-top: 3px;
+  }
 
   .link:hover &,
   .link:focus & {

@@ -5,10 +5,13 @@
 }
 
 .link {
-  display: block;
+  display: grid;
+
+  // Lines of the description don't get longer on pages with more space
+  grid-template-columns: 227px minmax(0, 545px);
+  gap: 15px;
   padding: 15px;
   margin-top: 15px;
-  overflow: auto;
   text-decoration: none;
   background-image: url('../../assets/backgrounds/noise.jpg');
 
@@ -20,10 +23,6 @@
 }
 
 .title {
-  display: block;
-  float: left;
-  width: 227px;
-  padding-right: 15px;
   font-size: 18px;
 }
 
@@ -37,9 +36,6 @@
 }
 
 .description {
-  display: block;
-  float: left;
-  width: 545px;
   color: #bed5e9;
 }
 

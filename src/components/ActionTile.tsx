@@ -22,17 +22,9 @@ export const ActionTile: FC<Props> = ({
   className = '',
 }) => (
   <li className={`${styles.root} ${className}`}>
-    <a
-      href={href}
-      className={`${styles.link} ${styles[size]} ${styles[icon]} ${description ? '' : styles.isSingleLine}`}
-    >
+    <a href={href} className={`${styles.link} ${styles[size]} ${styles[icon]}`}>
       <span className={styles.title}>{title}</span>
-      {description && (
-        <>
-          <br />
-          <span className={styles.description}>{description}</span>
-        </>
-      )}
+      {description && <span className={styles.description}>{description}</span>}
     </a>
   </li>
 )
