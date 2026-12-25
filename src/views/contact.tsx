@@ -163,7 +163,11 @@ export default () => {
             <table className={styles.table}>
               <tbody>
                 <tr className={styles.row}>
-                  <td className={styles.label}>Понеділок‑Четвер:</td>
+                  <td className={styles.label}>
+                    Понеділок‑
+                    <wbr />
+                    Четвер:
+                  </td>
                   <td className={`${styles.value} center bold`}>
                     8:30 <span className={styles.dim}>–</span> 17:30
                   </td>
@@ -240,7 +244,7 @@ export default () => {
             <img
               src={rectorPhoto}
               alt="Лавриненко Сергій Іванович"
-              style={{ maxWidth: '100%' }}
+              className={styles.rectorPhoto}
             />
           </li>
           <li className={styles.payment}>

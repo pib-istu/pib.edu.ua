@@ -4,11 +4,8 @@
 $title-space: 40px;
 
 .root {
-  overflow-wrap: anywhere;
-
   @include sizes.desktop {
     padding: 0 37px;
-    overflow-wrap: normal;
   }
 }
 
@@ -111,6 +108,11 @@ $title-space: 40px;
   text-decoration-color: rgb(255 255 255 / 35%);
   text-underline-offset: 3px;
 
+  .requisitesNote & {
+    display: inline;
+    line-height: inherit;
+  }
+
   @include sizes.desktop {
     text-decoration: none;
   }
@@ -210,6 +212,7 @@ $title-space: 40px;
 
 .other {
   display: grid;
+  container-type: inline-size;
   grid-template-columns: minmax(0, 1fr);
   column-gap: 41px;
   padding-bottom: 30px;
@@ -241,8 +244,14 @@ $title-space: 40px;
 
 .table {
   width: 100%;
+  overflow-wrap: anywhere;
   border: 0;
   border-spacing: 0;
+
+  // Once both columns can fit their longest words, let those words set the minimum widths
+  @container (min-width: 13em) {
+    overflow-wrap: inherit;
+  }
 
   @include sizes.desktop {
     .departments &,
@@ -351,6 +360,14 @@ $radius: 5px;
 .value {
   color: #fff;
 
+  &:has(.phoneLink) {
+    padding-block: 0;
+
+    @include sizes.desktop {
+      padding-block: 14px;
+    }
+  }
+
   .row:first-child & {
     border-top-right-radius: $radius;
   }
@@ -415,6 +432,14 @@ $radius: 5px;
 
   @include sizes.when-growing {
     text-wrap: balance;
+  }
+}
+
+.rectorPhoto {
+  max-width: min(100%, 26rem);
+
+  @include sizes.desktop {
+    max-width: 100%;
   }
 }
 
