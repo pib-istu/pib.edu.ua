@@ -175,7 +175,7 @@ jobs:
 
           # `--links`, so that a symlink is noticed instead of skipped
           rsync --links --ignore-missing-args -e "$ssh_command" "$DEPLOY_USER@$DEPLOY_HOST:${DEPLOY_PATH%/}/.htaccess" "$RUNNER_TEMP/server.htaccess"
-          .github/scripts/keep-php-version.sh "$RUNNER_TEMP/server.htaccess" dist/.htaccess
+          .github/scripts/merge-htaccess.sh "$RUNNER_TEMP/server.htaccess" dist/.htaccess
 
           rsync --recursive --links --checksum --compress \
             --delete-delay --delay-updates \
