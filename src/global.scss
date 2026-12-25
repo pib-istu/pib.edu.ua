@@ -68,14 +68,17 @@
     padding: 0;
   }
 
-  html,
-  body {
+  html {
     height: 100%;
   }
 
+  // At least as high as the window, so the footer reaches its bottom on short pages.
+  // At least as wide as the content, so backgrounds don't end before it in narrow windows.
   body {
-    display: table;
-    width: 100%;
+    display: flex;
+    flex-direction: column;
+    min-width: min-content;
+    min-height: 100%;
     font-family: 'PT Sans', Arial, Helvetica, sans-serif;
     font-size: 14px;
     color: #fff;
