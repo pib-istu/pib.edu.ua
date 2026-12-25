@@ -129,3 +129,5 @@ Dependabot checks npm packages and GitHub Actions monthly and opens a few pull r
 ## Deployment
 
 Every push to `master` is built and deployed to production by [GitHub Actions](.github/workflows/build.yaml). A failed check holds the deploy back. Pull requests are only checked, tested and built.
+
+Edit the site's `.htaccess` rules in [`public/.htaccess`](public/.htaccess), not on the server, because every deploy replaces them.
