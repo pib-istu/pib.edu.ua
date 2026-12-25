@@ -1,5 +1,4 @@
 @use '../chevron';
-@use '../../sizes';
 
 .root {
   padding-left: 14px;
@@ -8,8 +7,8 @@
 .link {
   display: grid;
 
-  // Lines of the description don't get longer on pages with more space, so titles take it
-  grid-template-columns: calc(227px + sizes.$page-growth) minmax(0, 545px);
+  // The golden ratio
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr);
   gap: 15px;
   padding: 15px;
   margin-top: 15px;
@@ -24,7 +23,11 @@
 }
 
 .title {
+  // Wrapped lines start under the name, not under its code of three digits
+  padding-left: 1.9em;
   font-size: 18px;
+  text-indent: -1.9em;
+  text-wrap: balance;
 }
 
 .name {
