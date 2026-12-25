@@ -36,6 +36,9 @@ export class Disclosure {
     this.button = button
     this.content = content
     this.#durationMs = durationMs
+
+    // Not in the markup, because without the script the content is open
+    button.setAttribute('aria-expanded', String(!content.hidden))
   }
 
   get isOpen() {
