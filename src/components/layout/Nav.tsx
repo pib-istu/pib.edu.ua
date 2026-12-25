@@ -37,13 +37,13 @@ const Submenu: FC<{ readonly items: readonly MenuItem[] }> = ({ items }) => (
 
 /** Item of a submenu */
 const NavItem: FC<{ readonly item: MenuItem }> = ({ item }) => {
-  const { title, hasGap = false, hasItemsOnlyInSide = false } = item
+  const { title, hasItemsOnlyInSide = false } = item
   const items = hasItemsOnlyInSide ? undefined : item.items
   const isOpen = isItemOpen(item, use(PathnameContext))
 
   return (
     <li
-      className={`${styles.item} ${isOpen ? styles.isActive : ''} ${hasGap ? styles.hasGap : ''} ${items ? styles.hasArrow : ''}`}
+      className={`${styles.item} ${isOpen ? styles.isActive : ''} ${items ? styles.hasArrow : ''}`}
     >
       <NavLink item={item} className={styles.itemLink}>
         <span className={styles.itemTitle}>{title}</span>

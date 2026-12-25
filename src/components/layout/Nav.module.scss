@@ -103,8 +103,8 @@
 // Submenus
 // ========
 
-@mixin open($padding-top) {
-  padding-top: $padding-top;
+@mixin open {
+  padding-top: 18px;
   margin-top: 0;
   visibility: visible;
   opacity: 1;
@@ -114,7 +114,9 @@
   position: absolute;
   z-index: 1;
   width: 280px;
-  padding-bottom: 10px;
+
+  // The last item adds 8px, so an open submenu has 18px on both sides
+  padding: 14px 0 10px;
   visibility: hidden;
   border-radius: 3px;
   opacity: 0;
@@ -123,24 +125,24 @@
   .section > & {
     top: 49px;
     left: 0;
-    padding-top: 14px;
     margin-top: 20px;
     background-color: #000;
   }
 
   .item > & {
-    top: -16px;
+    // Its first item is level with the item that opens it
+    top: -18px;
     left: 259px;
     margin-left: 20px;
     background-color: #140000;
   }
 
   .section:hover:not(:disabled) > & {
-    @include open(18px);
+    @include open;
   }
 
   .item:hover:not(:disabled) > & {
-    @include open(4px);
+    @include open;
   }
 
   // Apart from hover, because browsers from 2022 don't know `:has()` and skip the whole rule
@@ -148,11 +150,11 @@
     // Over the submenu of another section, which opens under a resting pointer
     z-index: 2;
 
-    @include open(18px);
+    @include open;
   }
 
   .item:has(:focus-visible) > & {
-    @include open(4px);
+    @include open;
   }
 
   // Triangle that points at the menu bar
@@ -172,10 +174,6 @@
 .item {
   position: relative;
   display: block;
-
-  &.hasGap {
-    padding-top: 17px;
-  }
 
   &::before {
     @include chevron.mark;
