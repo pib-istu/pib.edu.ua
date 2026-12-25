@@ -70,21 +70,50 @@
   }
 
   html {
+    // stylelint-disable-next-line property-disallowed-list -- All sizes that depend on the page inherit it, and it changes with the layout
+    --page-width: calc(100vw - 2 * #{sizes.$page-gutter});
+
     height: 100%;
+
+    // Links to a part of the page stop below the bar at the top, when the page has one
+    scroll-padding-top: calc(var(--bar-height, 0px) + 0.75rem);
+
+    // Phones on their side would enlarge some of the texts
+    // stylelint-disable-next-line property-no-vendor-prefix -- Safari knows only this name, and the build doesn't add it
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+
+    @include sizes.desktop {
+      // stylelint-disable-next-line property-disallowed-list -- Same as above
+      --page-width: clamp(
+        #{sizes.$page-base-width},
+        100vw - 2 * #{sizes.$page-margin},
+        #{sizes.$page-max-width}
+      );
+
+      scroll-padding-top: auto;
+    }
   }
 
-  // At least as high as the window, so the footer reaches its bottom on short pages.
-  // At least as wide as the content, so backgrounds don't end before it in narrow windows.
+  // At least as high as the window, so the footer reaches its bottom on short pages
   body {
     display: flex;
     flex-direction: column;
-    min-width: min-content;
     min-height: 100%;
     font-family: 'PT Sans', Arial, Helvetica, sans-serif;
-    font-size: 14px;
+    font-size: 0.875rem;
     color: #fff;
     background-color: #1d304d;
     background-image: url('./assets/backgrounds/noise.jpg');
+
+    @include sizes.desktop {
+      // At least as wide as the content, so backgrounds don't end before it when a scrollbar takes some space
+      min-width: min-content;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid #fbd291;
   }
 
   img {
@@ -102,26 +131,40 @@
     transition-timing-function: ease-in-out;
     transition-duration: 120ms;
 
-    &:hover,
-    &:focus {
+    &:focus-visible {
       color: #fbd291;
+    }
+
+    // Touch screens would keep it after a tap
+    @media (hover: hover) {
+      &:hover {
+        color: #fbd291;
+      }
     }
   }
 
   h2 {
     margin: 0.83em 0;
-    font-size: 20px;
+    font-size: 1.25rem;
     font-weight: 700;
   }
 
   p {
     padding-bottom: 15px;
-    line-height: sizes.growing-text(23px);
+    line-height: 1.5;
+
+    @include sizes.desktop {
+      line-height: sizes.growing-text(1.4375rem);
+    }
   }
 
   td {
     font-family: 'PT Sans', Arial, Helvetica, sans-serif;
-    font-size: sizes.growing-text(15px);
+    font-size: 1rem;
+
+    @include sizes.desktop {
+      font-size: sizes.growing-text(0.9375rem);
+    }
   }
 
   // Plain content
@@ -143,9 +186,14 @@
   .gold {
     color: #fbd291;
 
-    &:any-link:hover,
-    &:any-link:focus {
+    &:any-link:focus-visible {
       color: #fff;
+    }
+
+    @media (hover: hover) {
+      &:any-link:hover {
+        color: #fff;
+      }
     }
   }
 
@@ -164,7 +212,11 @@
   .list-dots,
   .list-ordered {
     padding-left: 40px;
-    line-height: sizes.growing-text(20px);
+    line-height: 1.5;
+
+    @include sizes.desktop {
+      line-height: sizes.growing-text(1.25rem);
+    }
 
     li {
       padding-bottom: 10px;

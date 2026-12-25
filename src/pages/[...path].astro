@@ -24,6 +24,13 @@ const { default: View, title } = view
 <html lang="uk-ua">
   <head>
     <meta charset="UTF-8" />
+    {/* `viewport-fit=cover` lets backgrounds go on under the cutout of the screen */}
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    {/* Otherwise iOS also makes links from fax numbers and other digits */}
+    <meta name="format-detection" content="telephone=no" />
     <meta
       name="description"
       content="Сайт Полтавського інституту бізнесу Міжнародного науково-технічного університету імені академіка Бугая - все про ПІБ МНТУ для абітурієнтів"
