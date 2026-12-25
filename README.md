@@ -130,4 +130,4 @@ Dependabot checks npm packages and GitHub Actions monthly and opens a few pull r
 
 Every push to `master` is built and deployed to production by [GitHub Actions](.github/workflows/build.yaml). A failed check holds the deploy back. Pull requests are only checked, tested and built.
 
-cPanel keeps its own settings in the `.htaccess` on the server, so a deploy replaces only the rules between the `pib.edu.ua` markers there. Edit them in [`public/.htaccess`](public/.htaccess), not on the server. The first deploy that finds no markers keeps only the blocks marked as cPanel-generated. Don't change PHP settings in cPanel while a deploy runs, because it may overwrite them.
+Edit the site's `.htaccess` rules in [`public/.htaccess`](public/.htaccess), not on the server, because every deploy replaces them.
