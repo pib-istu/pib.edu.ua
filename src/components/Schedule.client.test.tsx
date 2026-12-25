@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import { renderToStaticMarkup } from 'react-dom/server'
-import { beforeEach, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
+import { TopBar } from './layout/TopBar'
 import { Files } from './Files'
 import { Schedule } from './Schedule'
 import { createScheduleServer, SCHEDULE_URL } from './Schedule.fixtures'
@@ -13,7 +14,9 @@ const XLSX = {
   url: '/media/schedule/2.xlsx',
 }
 
-const stubServer = (createResponse: () => Response) => {
+const stubServer = (
+  createResponse: (request: Request) => Response | Promise<Response>,
+) => {
   const fetchMock = vi.fn(createScheduleServer(createResponse))
 
   vi.stubGlobal('fetch', fetchMock)
@@ -41,11 +44,44 @@ beforeEach(() => {
   // As on `/other/schedule/`: one list in the popup of the top bar, one on the page
   document.body.innerHTML = renderToStaticMarkup(
     <>
-      <Schedule />
+      <TopBar />
       <Schedule />
       <Files id="unrelated" files={[]} />
     </>,
   )
+})
+
+afterEach(() => {
+  vi.useRealTimers()
+})
+
+const findStatuses = () =>
+  Array.from(document.querySelectorAll('[role="status"]'))
+
+const expectMessage = (message: string) => {
+  expect(findStatuses()).toHaveLength(2)
+  for (const status of findStatuses()) {
+    const visible = status.querySelectorAll(':scope > :not([hidden])')
+
+    expect(visible).toHaveLength(1)
+    expect(visible[0]?.textContent).toContain(message)
+  }
+}
+
+it('waits for the first opening when only the popup has a schedule', async () => {
+  const fetchMock = stubServer(() => Response.json([PDF]))
+
+  document.body.innerHTML = renderToStaticMarkup(<TopBar />)
+  await runClientScript()
+  expect(fetchMock).not.toHaveBeenCalled()
+
+  const button = document.querySelector('button')
+
+  button?.click()
+  button?.click()
+  button?.click()
+  await vi.waitFor(() => expect(findLists()[0]?.childElementCount).toBe(1))
+  expect(fetchMock).toHaveBeenCalledOnce()
 })
 
 it('fills only the schedule lists, with one request', async () => {
@@ -57,6 +93,8 @@ it('fills only the schedule lists, with one request', async () => {
       expect(Array.from(list.children)).toEqual(renderFiles([PDF, XLSX]))
   })
 
+  document.querySelector('button')?.click()
+  expectMessage(PDF.name)
   expect(findLists()).toHaveLength(2)
   expect(document.querySelectorAll('#unrelated li')).toHaveLength(0)
   expect(fetchMock).toHaveBeenCalledOnce()
@@ -99,18 +137,18 @@ it('accepts an empty list without an error', async () => {
   const consoleError = vi.spyOn(console, 'error').mockReturnValue()
 
   stubServer(() => Response.json([]))
-  // Something to remove, so it's visible when the script is done
-  findLists().forEach((list) => list.append(document.createElement('li')))
 
   await runClientScript()
-  await vi.waitFor(() =>
-    expect(findLists().map((list) => list.childElementCount)).toEqual([0, 0]),
-  )
+  await vi.waitFor(() => expectMessage('Розкладу поки немає.'))
 
   expect(consoleError).not.toHaveBeenCalled()
 })
 
 it.each<{ name: string; createResponse: () => Response }>([
+  {
+    name: 'the response has an error status',
+    createResponse: () => Response.json([], { status: 503 }),
+  },
   {
     name: 'the server has no schedule folder',
     createResponse: () => Response.json(null),
@@ -139,6 +177,42 @@ it.each<{ name: string; createResponse: () => Response }>([
     await runClientScript()
     await vi.waitFor(() => expect(consoleError).toHaveBeenCalledOnce())
 
+    expectMessage('Не вдалося завантажити розклад.')
+    for (const status of findStatuses())
+      expect(
+        status.querySelector(':scope > :not([hidden]) button')?.textContent,
+      ).toBe('Спробувати ще раз')
     expect(findLists().map((list) => list.childElementCount)).toEqual([0, 0])
   },
 )
+
+it('times out at ten seconds and shares one retry across both lists', async () => {
+  const consoleError = vi.spyOn(console, 'error').mockReturnValue()
+  const fetchMock = stubServer(
+    (request) =>
+      new Promise((_resolve, reject) => {
+        request.signal.addEventListener('abort', () =>
+          reject(new DOMException('Aborted', 'AbortError')),
+        )
+      }),
+  )
+
+  vi.useFakeTimers()
+  await runClientScript()
+  await vi.advanceTimersByTimeAsync(9999)
+  expectMessage('Завантажуємо розклад…')
+  await vi.advanceTimersByTimeAsync(1)
+  expect(consoleError).toHaveBeenCalledOnce()
+
+  fetchMock.mockImplementation(createScheduleServer(() => Response.json([PDF])))
+  const retry = findStatuses().at(-1)?.querySelector('button')
+
+  retry?.click()
+  retry?.click()
+  expectMessage('Завантажуємо розклад…')
+  vi.useRealTimers()
+  await vi.waitFor(() =>
+    expect(findLists().map((list) => list.childElementCount)).toEqual([1, 1]),
+  )
+  expect(fetchMock).toHaveBeenCalledTimes(2)
+})

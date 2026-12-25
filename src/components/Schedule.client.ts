@@ -3,6 +3,7 @@ import * as z from 'zod/mini'
 import { findFileInfo } from './Files.helpers'
 import styles from './Files.module.scss'
 
+const TIMEOUT_MS = 10_000
 const SCHEDULE_URL = 'https://pib.edu.ua/api/schedule-files/'
 
 /** The endpoint returns `null` when the server has no schedule folder */
@@ -49,28 +50,60 @@ const createFileItem = ({
   return item
 }
 
-const loadSchedule = async (lists: NodeListOf<Element>) => {
-  const response = await fetch(SCHEDULE_URL, {
-    cache: 'no-cache',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-  })
-  const files = ScheduleFilesSchema.parse(await response.json())
-
-  if (!files) {
-    console.error(
-      'Failed to load the schedule: the server has no folder for it',
-    )
-    return
-  }
-
-  lists.forEach((list) => list.replaceChildren(...files.map(createFileItem)))
-}
-
+const states = document.querySelectorAll<HTMLElement>('[data-schedule-state]')
 const lists = document.querySelectorAll('[data-schedule] ul')
 
-if (lists.length > 0)
-  loadSchedule(lists).catch((error) =>
-    console.error('Failed to load the schedule', error),
-  )
+const show = (state: 'loading' | 'files' | 'empty' | 'failed') => {
+  for (const element of states)
+    element.hidden = element.dataset.scheduleState !== state
+}
+
+const loadSchedule = async () => {
+  show('loading')
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS)
+
+  try {
+    const response = await fetch(SCHEDULE_URL, {
+      cache: 'no-cache',
+      signal: controller.signal,
+    })
+
+    if (!response.ok) throw new Error(`HTTP ${response.status}`)
+
+    const files = ScheduleFilesSchema.parse(await response.json())
+
+    if (!files) throw new Error('Missing schedule folder')
+
+    for (const list of lists) list.replaceChildren(...files.map(createFileItem))
+    show(files.length ? 'files' : 'empty')
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+const startLoading = () => {
+  loadSchedule().catch((error) => {
+    show('failed')
+    console.error('Failed to load the schedule', error)
+  })
+}
+
+if (lists.length) {
+  // Either trigger fills both lists, including the one in the closed popup.
+  if (document.querySelector('[data-schedule="page"]')) startLoading()
+  else
+    document
+      .querySelector('[data-schedule-button]')
+      ?.addEventListener('click', startLoading, { once: true })
+
+  for (const retry of document.querySelectorAll('[data-schedule-retry]')) {
+    retry.addEventListener('click', () => {
+      if (retry.closest('[hidden]')) return
+
+      // Keep Tab inside the schedule when the retry button disappears.
+      retry.closest<HTMLElement>('[data-schedule]')?.focus()
+      startLoading()
+    })
+  }
+}
