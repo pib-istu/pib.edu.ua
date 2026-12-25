@@ -1,18 +1,46 @@
+@use '../sizes';
+
 .file {
   display: flex;
-  gap: 5px;
-  align-items: flex-start;
+  gap: 10px;
+  align-items: center;
 
   & + & {
-    margin-top: 10px;
+    margin-top: 2px;
+  }
+
+  @include sizes.desktop {
+    gap: 5px;
+    align-items: flex-start;
+
+    & + & {
+      margin-top: 10px;
+    }
   }
 }
 
 .icon {
   flex: none;
-  margin-top: 1px;
+
+  @include sizes.desktop {
+    margin-top: 1px;
+  }
 }
 
 .link {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding-block: 6px;
+  overflow-wrap: anywhere;
   text-decoration: none;
+
+  @include sizes.desktop {
+    display: block;
+    min-height: 0;
+    padding-block: 0;
+    overflow-wrap: normal;
+  }
 }

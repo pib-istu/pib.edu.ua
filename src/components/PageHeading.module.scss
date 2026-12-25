@@ -1,15 +1,30 @@
+@use '../sizes';
+
 .root {
-  min-height: 25px;
+  padding-bottom: 8px;
   margin-bottom: 15px;
   border-bottom: 1px dashed #838c96;
+
+  @include sizes.desktop {
+    min-height: 25px;
+    padding-bottom: 0;
+  }
 }
 
 .title {
-  padding-left: 1px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-size: 1.125rem;
+  overflow-wrap: break-word;
+  font-size: 1.375rem;
   font-weight: 700;
+  line-height: 1.2;
   color: #fff;
-  white-space: nowrap;
+  text-wrap: balance;
+
+  @include sizes.desktop {
+    padding-left: 1px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 1.125rem;
+    line-height: normal;
+    white-space: nowrap;
+  }
 }

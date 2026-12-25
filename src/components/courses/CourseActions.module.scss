@@ -5,8 +5,16 @@ $tile-width: calc(283px + sizes.$page-growth / 2);
 
 .root {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, $tile-width));
   gap: 12px;
-  justify-content: center;
-  padding: 30px 42px 12px 30px;
+  padding-top: 24px;
+
+  @include sizes.wide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include sizes.desktop {
+    grid-template-columns: repeat(2, minmax(0, $tile-width));
+    justify-content: center;
+    padding: 30px 42px 12px 30px;
+  }
 }
