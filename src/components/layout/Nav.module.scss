@@ -17,6 +17,8 @@
 
 .section {
   position: relative;
+  anchor-name: --opener;
+  anchor-scope: --opener;
 }
 
 .sectionLink {
@@ -101,6 +103,62 @@
 // Submenus
 // ========
 
+// When neither side has room, over the menu that opens it
+@position-try --at-window-edge {
+  right: 0;
+  left: auto;
+}
+
+// Place of a submenu. It's apart from the list, because Chromium shows an element for a moment
+// while the page loads if it has both an anchor and a transition
+.submenu {
+  position: absolute;
+  z-index: 1;
+  width: 280px;
+
+  // Always there, unlike the list, so it lets the pointer through
+  pointer-events: none;
+
+  .section > & {
+    top: 49px;
+    left: 0;
+  }
+
+  .item > & {
+    // Its first item is level with the item that opens it
+    top: -18px;
+    left: 279px;
+  }
+
+  .section:has(:focus-visible) > & {
+    // Over the submenu of another section, which opens under a resting pointer
+    z-index: 2;
+  }
+
+  // Browsers from before 2026 may not know this. There, submenus always open to the right
+  // and make narrow windows scroll sideways
+  @supports (anchor-scope: --opener) {
+    // Doesn't widen the page, and opens to the other side when the window has no room
+    position: fixed;
+    position-anchor: --opener;
+    position-try-fallbacks: flip-inline, --at-window-edge;
+
+    // Only the width decides about the side, even when the window is too low
+    bottom: -100vh;
+    height: max-content;
+
+    .section > & {
+      top: calc(anchor(top) + 49px);
+      left: anchor(left);
+    }
+
+    .item > & {
+      top: calc(anchor(top) - 18px);
+      left: calc(anchor(right) - 1px);
+    }
+  }
+}
+
 @mixin open {
   padding-top: 18px;
   margin-top: 0;
@@ -108,56 +166,44 @@
   opacity: 1;
 }
 
-.submenu {
-  position: absolute;
-  z-index: 1;
-  width: 280px;
-
+.items {
   // The last item adds 8px, so an open submenu has 18px on both sides
   padding: 14px 0 10px;
+  pointer-events: auto;
   visibility: hidden;
   border-radius: 3px;
   opacity: 0;
   transition: all 200ms ease-in-out;
 
-  .section > & {
-    top: 49px;
-    left: 0;
+  .section > .submenu > & {
     margin-top: 20px;
     background-color: #000;
   }
 
-  .item > & {
-    // Its first item is level with the item that opens it
-    top: -18px;
-    left: 259px;
-    margin-left: 20px;
+  .item > .submenu > & {
     background-color: #140000;
   }
 
-  .section:hover:not(:disabled) > & {
+  .section:hover:not(:disabled) > .submenu > & {
     @include open;
   }
 
-  .item:hover:not(:disabled) > & {
+  .item:hover:not(:disabled) > .submenu > & {
     @include open;
   }
 
   // Apart from hover, because browsers from 2022 don't know `:has()` and skip the whole rule
-  .section:has(:focus-visible) > & {
-    // Over the submenu of another section, which opens under a resting pointer
-    z-index: 2;
-
+  .section:has(:focus-visible) > .submenu > & {
     @include open;
   }
 
-  .item:has(:focus-visible) > & {
+  .item:has(:focus-visible) > .submenu > & {
     @include open;
   }
 
   // Triangle that points at the menu bar
   &::before {
-    .section > & {
+    .section > .submenu > & {
       position: absolute;
       top: -6px;
       left: 40px;
@@ -165,6 +211,15 @@
       border: 6px solid transparent;
       border-top: 0;
       border-bottom-color: #000;
+
+      // Stays under the title when the submenu opens to the left
+      @supports (anchor-scope: --opener) {
+        position: fixed;
+        position-anchor: --opener;
+        top: calc(anchor(top) + 43px);
+        left: calc(anchor(left) + 40px);
+        margin-top: inherit;
+      }
     }
   }
 }
@@ -172,6 +227,8 @@
 .item {
   position: relative;
   display: block;
+  anchor-name: --opener;
+  anchor-scope: --opener;
 }
 
 .itemLink {
