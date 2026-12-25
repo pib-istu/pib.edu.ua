@@ -1,6 +1,16 @@
-/// Content of every page. The only width to change: everything inside takes its share of it,
+$page-min-width: 975px;
+$page-max-width: 1216px;
+
+/// Space on both sides of the content while it grows with the window
+$page-margin: 32px;
+
+/// Content of every page. Everything inside takes its share of it,
 /// and backgrounds go on to the edges of the window
-$page-width: 975px;
+$page-width: clamp($page-min-width, 100vw - 2 * $page-margin, $page-max-width);
+
+/// How much wider than the narrowest one the page is now, from 0 to 241px.
+/// Spaces that take a part of it are the same as without it in narrow windows
+$page-growth: calc($page-width - $page-min-width);
 
 /// The longest lines of text, about 100 characters of the usual 15px. It's all the space
 /// next to the side menu on the narrowest page, so there texts stay as they are when the page grows
@@ -11,4 +21,11 @@ $text-width: 650px;
 @mixin text($inset: 0px) {
   box-sizing: border-box;
   max-width: $text-width - $inset;
+}
+
+/// From here on, the page grows with the window
+@mixin when-growing {
+  @media (min-width: ($page-min-width + 2 * $page-margin)) {
+    @content;
+  }
 }

@@ -128,9 +128,14 @@
   gap: 36px 49px;
   width: sizes.$page-width;
 
-  // The odd page width starts at a half of a pixel in most windows, and pictures have to be sharp
+  // The narrowest page has an odd width, so it starts at a half of a pixel in most windows,
+  // and pictures have to be sharp. A growing page starts at a whole one
   padding: 28px 35.5px 19px 37.5px;
   margin: 0 auto;
+
+  @include sizes.when-growing {
+    padding-inline: 38px 35px;
+  }
 }
 
 .column {

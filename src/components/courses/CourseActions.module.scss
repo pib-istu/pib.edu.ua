@@ -1,5 +1,7 @@
-// The tiles don't get wider on pages without the side menu
-$tile-width: 283px;
+@use '../../sizes';
+
+// As wide as fits next to the side menu. The tiles don't get wider on pages without it
+$tile-width: calc(283px + sizes.$page-growth / 2);
 
 .root {
   display: grid;

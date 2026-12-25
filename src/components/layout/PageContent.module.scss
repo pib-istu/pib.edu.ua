@@ -1,3 +1,5 @@
+@use '../../sizes';
+
 .root {
   display: grid;
   flex-grow: 1;
@@ -5,7 +7,7 @@
 
   &.hasSidebar {
     grid-template-columns: minmax(0, 314fr) minmax(0, 650fr);
-    gap: 11px;
+    gap: calc(11px + sizes.$page-growth / 8);
   }
 }
 

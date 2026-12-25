@@ -10,7 +10,9 @@
 
   // Space below the photo when all signatures are short
   min-height: 235px;
-  padding-left: 81px;
+
+  // Stays under the introduction
+  padding-left: calc(81px + sizes.$page-growth / 2);
   margin: 0 auto;
 }
 

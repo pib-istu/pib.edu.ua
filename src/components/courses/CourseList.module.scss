@@ -1,4 +1,5 @@
 @use '../chevron';
+@use '../../sizes';
 
 .root {
   padding-left: 14px;
@@ -7,8 +8,8 @@
 .link {
   display: grid;
 
-  // Lines of the description don't get longer on pages with more space
-  grid-template-columns: 227px minmax(0, 545px);
+  // Lines of the description don't get longer on pages with more space, so titles take it
+  grid-template-columns: calc(227px + sizes.$page-growth) minmax(0, 545px);
   gap: 15px;
   padding: 15px;
   margin-top: 15px;

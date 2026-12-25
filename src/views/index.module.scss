@@ -10,7 +10,9 @@
 // ============
 
 .intro {
-  padding: 33px 58px 52px 55px;
+  // Lines are already long on the narrowest page, so only the space around them grows
+  padding: 33px calc(58px + sizes.$page-growth / 2) 52px
+    calc(55px + sizes.$page-growth / 2);
 }
 
 .introTitle {

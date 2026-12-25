@@ -36,6 +36,8 @@ interface TeaserProps {
   url: string
   heading: string
   imageSrc: string
+  /** The image is narrower than the widest slide, which is 773px */
+  isImageSmall?: boolean
   target?: string
   children?: ReactNode
 }
@@ -43,6 +45,7 @@ interface TeaserProps {
 const Teaser: FC<TeaserProps> = ({
   url,
   imageSrc,
+  isImageSmall = false,
   heading,
   target,
   children,
@@ -50,7 +53,11 @@ const Teaser: FC<TeaserProps> = ({
   return (
     <Slide>
       <a target={target} href={url} title={heading} aria-label={heading}>
-        <img className={styles.picture} src={imageSrc} alt={heading} />
+        <img
+          className={`${styles.picture} ${isImageSmall ? styles.isSmall : ''}`}
+          src={imageSrc}
+          alt={heading}
+        />
       </a>
       <a className={styles.description} target={target} href={url}>
         <h3 className={styles.title}>{heading}</h3>
@@ -94,6 +101,8 @@ const TEASERS = [
     heading: 'Полтавський бізнес-коледж',
     url: '/business-college/about',
     imageSrc: businessCollegeImage,
+    // @todo Remove `isImageSmall` when the image is at least 773px wide. Now it's 615px
+    isImageSmall: true,
     children: (
       <p className={styles.text}>
         Запрошуємо на навчання випускників 9-х, 11-х класів до бізнес-коледжу із
