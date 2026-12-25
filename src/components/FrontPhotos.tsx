@@ -1,3 +1,14 @@
+import photo0001Large from '../assets/gallery/32-news-2016-06-07/large/DSC_0001.JPG?url'
+import photo0001Small from '../assets/gallery/32-news-2016-06-07/small/DSC_0001.JPG?url'
+import photo0040Large from '../assets/gallery/32-news-2016-06-07/large/DSC_0040.JPG?url'
+import photo0040Small from '../assets/gallery/32-news-2016-06-07/small/DSC_0040.JPG?url'
+import photo0043Large from '../assets/gallery/32-news-2016-06-07/large/DSC_0043.JPG?url'
+import photo0043Small from '../assets/gallery/32-news-2016-06-07/small/DSC_0043.JPG?url'
+import photo0048Large from '../assets/gallery/32-news-2016-06-07/large/DSC_0048.JPG?url'
+import photo0048Small from '../assets/gallery/32-news-2016-06-07/small/DSC_0048.JPG?url'
+import photo0057Large from '../assets/gallery/32-news-2016-06-07/large/DSC_0057.JPG?url'
+import photo0057Small from '../assets/gallery/32-news-2016-06-07/small/DSC_0057.JPG?url'
+
 export default () => {
   return (
     <div id="front_photo_wrapper">
@@ -12,11 +23,11 @@ export default () => {
         <a
           className="shadowbox-button-rim"
           title="Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016"
-          href="/images/phocagallery/news_2016-06-07/thumbs/phoca_thumb_l_DSC_0001.JPG"
+          href={photo0001Large}
           rel="shadowbox[PhocaGalleryRIM5385df48];options={slideshowDelay:5}"
         >
           <img
-            src="/images/phocagallery/news_2016-06-07/thumbs/phoca_thumb_s_DSC_0001.JPG"
+            src={photo0001Small}
             alt="Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016"
             width={121}
             height={121}
@@ -27,11 +38,11 @@ export default () => {
         <a
           className="shadowbox-button-rim"
           title="Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016"
-          href="/images/phocagallery/news_2016-06-07/thumbs/phoca_thumb_l_DSC_0040.JPG"
+          href={photo0040Large}
           rel="shadowbox[PhocaGalleryRIM5385df48];options={slideshowDelay:5}"
         >
           <img
-            src="/images/phocagallery/news_2016-06-07/thumbs/phoca_thumb_s_DSC_0040.JPG"
+            src={photo0040Small}
             alt="Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016"
             width={121}
             height={121}
@@ -42,11 +53,11 @@ export default () => {
         <a
           className="shadowbox-button-rim"
           title="Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016"
-          href="/images/phocagallery/news_2016-06-07/thumbs/phoca_thumb_l_DSC_0043.JPG"
+          href={photo0043Large}
           rel="shadowbox[PhocaGalleryRIM5385df48];options={slideshowDelay:5}"
         >
           <img
-            src="/images/phocagallery/news_2016-06-07/thumbs/phoca_thumb_s_DSC_0043.JPG"
+            src={photo0043Small}
             alt="Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016"
             width={121}
             height={121}
@@ -57,11 +68,11 @@ export default () => {
         <a
           className="shadowbox-button-rim"
           title="Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016"
-          href="/images/phocagallery/news_2016-06-07/thumbs/phoca_thumb_l_DSC_0048.JPG"
+          href={photo0048Large}
           rel="shadowbox[PhocaGalleryRIM5385df48];options={slideshowDelay:5}"
         >
           <img
-            src="/images/phocagallery/news_2016-06-07/thumbs/phoca_thumb_s_DSC_0048.JPG"
+            src={photo0048Small}
             alt="Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016"
             width={121}
             height={121}
@@ -72,11 +83,11 @@ export default () => {
         <a
           className="shadowbox-button-rim"
           title="Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016"
-          href="/images/phocagallery/news_2016-06-07/thumbs/phoca_thumb_l_DSC_0057.JPG"
+          href={photo0057Large}
           rel="shadowbox[PhocaGalleryRIM5385df48];options={slideshowDelay:5}"
         >
           <img
-            src="/images/phocagallery/news_2016-06-07/thumbs/phoca_thumb_s_DSC_0057.JPG"
+            src={photo0057Small}
             alt="Чемпіонат з міні-футболу на кубок ректора Полтавського інституту бізнесу 2016"
             width={121}
             height={121}

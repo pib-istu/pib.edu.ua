@@ -1,6 +1,21 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Похід в Музей військових конфліктів"
 
 import { WithSidebar } from 'components/WithSidebar'
+import photo01 from './assets/102-news-2020-07-20/01.jpg?url'
+import photo02 from './assets/102-news-2020-07-20/02.jpg?url'
+import photo03 from './assets/102-news-2020-07-20/03.jpg?url'
+import photo04 from './assets/102-news-2020-07-20/04.jpg?url'
+import photo05 from './assets/102-news-2020-07-20/05.jpg?url'
+import photo06 from './assets/102-news-2020-07-20/06.jpg?url'
+import photo07 from './assets/102-news-2020-07-20/07.jpg?url'
+import photo08 from './assets/102-news-2020-07-20/08.jpg?url'
+import photo09 from './assets/102-news-2020-07-20/09.jpg?url'
+import photo10 from './assets/102-news-2020-07-20/10.jpg?url'
+import photo11 from './assets/102-news-2020-07-20/11.jpg?url'
+import photo12 from './assets/102-news-2020-07-20/12.jpg?url'
+import photo13 from './assets/102-news-2020-07-20/13.jpg?url'
+import photo14 from './assets/102-news-2020-07-20/14.jpg?url'
+import photo15 from './assets/102-news-2020-07-20/15.jpg?url'
 
 export default () => {
   return (
@@ -54,7 +69,7 @@ export default () => {
                     <a
                       className="shadowbox-button-rim"
                       style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href="/images/news/14/0-02-04-2c079daad4f0bcc8b139a061ad9259cbfab6adfe3ea9857a8d068a9b8dcba7db_f5e7c7c5.jpg"
+                      href={photo01}
                       rel="shadowbox[PhocaGalleryPl1];options={slideshowDelay:5}"
                     >
                       <img
@@ -64,7 +79,7 @@ export default () => {
                           width: '100%',
                           objectFit: 'contain',
                         }}
-                        src="/images/news/14/0-02-04-2c079daad4f0bcc8b139a061ad9259cbfab6adfe3ea9857a8d068a9b8dcba7db_f5e7c7c5.jpg"
+                        src={photo01}
                       />
                     </a>
                   </div>
@@ -102,7 +117,7 @@ export default () => {
                     <a
                       className="shadowbox-button-rim"
                       style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href="/images/news/14/0-02-04-3a56592b3e375be5d9faa9d42d9bdccdead27b43d53b14e88b68e2b86774a743_83b117a.jpg"
+                      href={photo02}
                       rel="shadowbox[PhocaGalleryPl1];options={slideshowDelay:5}"
                     >
                       <img
@@ -112,7 +127,7 @@ export default () => {
                           width: '100%',
                           objectFit: 'contain',
                         }}
-                        src="/images/news/14/0-02-04-3a56592b3e375be5d9faa9d42d9bdccdead27b43d53b14e88b68e2b86774a743_83b117a.jpg"
+                        src={photo02}
                       />
                     </a>
                   </div>
@@ -150,7 +165,7 @@ export default () => {
                     <a
                       className="shadowbox-button-rim"
                       style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href="/images/news/14/0-02-04-6a6beccd54c61ba67d297d076c0cd79317f674253410b68ace4c4842461b0267_70edf693.jpg"
+                      href={photo03}
                       rel="shadowbox[PhocaGalleryPl1];options={slideshowDelay:5}"
                     >
                       <img
@@ -160,7 +175,7 @@ export default () => {
                           width: '100%',
                           objectFit: 'contain',
                         }}
-                        src="/images/news/14/0-02-04-6a6beccd54c61ba67d297d076c0cd79317f674253410b68ace4c4842461b0267_70edf693.jpg"
+                        src={photo03}
                       />
                     </a>
                   </div>
@@ -198,7 +213,7 @@ export default () => {
                     <a
                       className="shadowbox-button-rim"
                       style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href="/images/news/14/0-02-04-7daf5a85a194f3dc76efadc791920b37ed8101094887c296c761eccf5e63a4af_3ee99a8c.jpg"
+                      href={photo04}
                       rel="shadowbox[PhocaGalleryPl1];options={slideshowDelay:5}"
                     >
                       <img
@@ -208,7 +223,7 @@ export default () => {
                           width: '100%',
                           objectFit: 'contain',
                         }}
-                        src="/images/news/14/0-02-04-7daf5a85a194f3dc76efadc791920b37ed8101094887c296c761eccf5e63a4af_3ee99a8c.jpg"
+                        src={photo04}
                       />
                     </a>
                   </div>
@@ -246,7 +261,7 @@ export default () => {
                     <a
                       className="shadowbox-button-rim"
                       style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href="/images/news/14/0-02-04-7eae745d229f767b6f6ca6fdc5f0db555f3eb71bb8d7edc22dd9641be99f5877_39c82878.jpg"
+                      href={photo05}
                       rel="shadowbox[PhocaGalleryPl1];options={slideshowDelay:5}"
                     >
                       <img
@@ -256,7 +271,7 @@ export default () => {
                           width: '100%',
                           objectFit: 'contain',
                         }}
-                        src="/images/news/14/0-02-04-7eae745d229f767b6f6ca6fdc5f0db555f3eb71bb8d7edc22dd9641be99f5877_39c82878.jpg"
+                        src={photo05}
                       />
                     </a>
                   </div>
@@ -294,7 +309,7 @@ export default () => {
                     <a
                       className="shadowbox-button-rim"
                       style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href="/images/news/14/0-02-04-236aeb03192e5b6d44e01b9b5138c1e5cddb2aa7725c81acef1a51f24cf0c937_65826d94.jpg"
+                      href={photo06}
                       rel="shadowbox[PhocaGalleryPl1];options={slideshowDelay:5}"
                     >
                       <img
@@ -304,7 +319,7 @@ export default () => {
                           width: '100%',
                           objectFit: 'contain',
                         }}
-                        src="/images/news/14/0-02-04-236aeb03192e5b6d44e01b9b5138c1e5cddb2aa7725c81acef1a51f24cf0c937_65826d94.jpg"
+                        src={photo06}
                       />
                     </a>
                   </div>
@@ -342,7 +357,7 @@ export default () => {
                     <a
                       className="shadowbox-button-rim"
                       style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href="/images/news/14/0-02-04-30519a696c2205d41b3c417bc316739029c83319e9a76a98e98b1cbb1bdc77bb_46bcb81f.jpg"
+                      href={photo07}
                       rel="shadowbox[PhocaGalleryPl1];options={slideshowDelay:5}"
                     >
                       <img
@@ -352,7 +367,7 @@ export default () => {
                           width: '100%',
                           objectFit: 'contain',
                         }}
-                        src="/images/news/14/0-02-04-30519a696c2205d41b3c417bc316739029c83319e9a76a98e98b1cbb1bdc77bb_46bcb81f.jpg"
+                        src={photo07}
                       />
                     </a>
                   </div>
@@ -390,7 +405,7 @@ export default () => {
                     <a
                       className="shadowbox-button-rim"
                       style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href="/images/news/14/0-02-04-119009b936676623003fa36f428bdf3dbaf4af7b575948ff210edf86064576d1_3774b810.jpg"
+                      href={photo08}
                       rel="shadowbox[PhocaGalleryPl1];options={slideshowDelay:5}"
                     >
                       <img
@@ -400,7 +415,7 @@ export default () => {
                           width: '100%',
                           objectFit: 'contain',
                         }}
-                        src="/images/news/14/0-02-04-119009b936676623003fa36f428bdf3dbaf4af7b575948ff210edf86064576d1_3774b810.jpg"
+                        src={photo08}
                       />
                     </a>
                   </div>
@@ -438,7 +453,7 @@ export default () => {
                     <a
                       className="shadowbox-button-rim"
                       style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href="/images/news/14/0-02-04-934703e90f940a827902f5510ff14894ac5e8c938ceb3aac4ab3f433f7dcf683_83d5eefe.jpg"
+                      href={photo09}
                       rel="shadowbox[PhocaGalleryPl1];options={slideshowDelay:5}"
                     >
                       <img
@@ -448,7 +463,7 @@ export default () => {
                           width: '100%',
                           objectFit: 'contain',
                         }}
-                        src="/images/news/14/0-02-04-934703e90f940a827902f5510ff14894ac5e8c938ceb3aac4ab3f433f7dcf683_83d5eefe.jpg"
+                        src={photo09}
                       />
                     </a>
                   </div>
@@ -486,7 +501,7 @@ export default () => {
                     <a
                       className="shadowbox-button-rim"
                       style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href="/images/news/14/0-02-04-b949745107a24dcd95e92b2a39f6814d5a182f39a5779d6e0cfb834aebee0f9b_2ffeb766.jpg"
+                      href={photo10}
                       rel="shadowbox[PhocaGalleryPl1];options={slideshowDelay:5}"
                     >
                       <img
@@ -496,7 +511,7 @@ export default () => {
                           width: '100%',
                           objectFit: 'contain',
                         }}
-                        src="/images/news/14/0-02-04-b949745107a24dcd95e92b2a39f6814d5a182f39a5779d6e0cfb834aebee0f9b_2ffeb766.jpg"
+                        src={photo10}
                       />
                     </a>
                   </div>
@@ -534,7 +549,7 @@ export default () => {
                     <a
                       className="shadowbox-button-rim"
                       style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href="/images/news/14/0-02-04-be47ecb5d2f906ab0737efdf569b686c0d26c63443048f62c983555f7ff2914f_a58b143c.jpg"
+                      href={photo11}
                       rel="shadowbox[PhocaGalleryPl1];options={slideshowDelay:5}"
                     >
                       <img
@@ -544,7 +559,7 @@ export default () => {
                           width: '100%',
                           objectFit: 'contain',
                         }}
-                        src="/images/news/14/0-02-04-be47ecb5d2f906ab0737efdf569b686c0d26c63443048f62c983555f7ff2914f_a58b143c.jpg"
+                        src={photo11}
                       />
                     </a>
                   </div>
@@ -582,7 +597,7 @@ export default () => {
                     <a
                       className="shadowbox-button-rim"
                       style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href="/images/news/14/0-02-04-c115264eee22302242f894aaf7679a32e1eb9212387578d4cbc2677e5add1463_9606a2b7.jpg"
+                      href={photo12}
                       rel="shadowbox[PhocaGalleryPl1];options={slideshowDelay:5}"
                     >
                       <img
@@ -592,7 +607,7 @@ export default () => {
                           width: '100%',
                           objectFit: 'contain',
                         }}
-                        src="/images/news/14/0-02-04-c115264eee22302242f894aaf7679a32e1eb9212387578d4cbc2677e5add1463_9606a2b7.jpg"
+                        src={photo12}
                       />
                     </a>
                   </div>
@@ -630,7 +645,7 @@ export default () => {
                     <a
                       className="shadowbox-button-rim"
                       style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href="/images/news/14/0-02-04-d73a2f96f9f7d13add31eb0aabcdf33c5c565b1948d877ab1dbd0d1450becd61_c0cc68a5.jpg"
+                      href={photo13}
                       rel="shadowbox[PhocaGalleryPl1];options={slideshowDelay:5}"
                     >
                       <img
@@ -640,7 +655,7 @@ export default () => {
                           width: '100%',
                           objectFit: 'contain',
                         }}
-                        src="/images/news/14/0-02-04-d73a2f96f9f7d13add31eb0aabcdf33c5c565b1948d877ab1dbd0d1450becd61_c0cc68a5.jpg"
+                        src={photo13}
                       />
                     </a>
                   </div>
@@ -678,7 +693,7 @@ export default () => {
                     <a
                       className="shadowbox-button-rim"
                       style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href="/images/news/14/0-02-04-dc05121a350c51b02020abbe8c6ee0de930926395e31946e2e411c68114848d9_97833b62.jpg"
+                      href={photo14}
                       rel="shadowbox[PhocaGalleryPl1];options={slideshowDelay:5}"
                     >
                       <img
@@ -688,7 +703,7 @@ export default () => {
                           width: '100%',
                           objectFit: 'contain',
                         }}
-                        src="/images/news/14/0-02-04-dc05121a350c51b02020abbe8c6ee0de930926395e31946e2e411c68114848d9_97833b62.jpg"
+                        src={photo14}
                       />
                     </a>
                   </div>
@@ -726,7 +741,7 @@ export default () => {
                     <a
                       className="shadowbox-button-rim"
                       style={{ height: '100%', width: '100%', display: 'flex' }}
-                      href="/images/news/14/0-02-04-ea6799a97b2a5b2093d7ac8497e6be599e94640d2373bd30c44ec88ff3044787_d25011bf.jpg"
+                      href={photo15}
                       rel="shadowbox[PhocaGalleryPl1];options={slideshowDelay:5}"
                     >
                       <img
@@ -736,7 +751,7 @@ export default () => {
                           width: '100%',
                           objectFit: 'contain',
                         }}
-                        src="/images/news/14/0-02-04-ea6799a97b2a5b2093d7ac8497e6be599e94640d2373bd30c44ec88ff3044787_d25011bf.jpg"
+                        src={photo15}
                       />
                     </a>
                   </div>

@@ -1,4 +1,5 @@
 import { WithSidebar } from 'components/WithSidebar'
+import rectorPhoto from './assets/contact/rector.jpg?url'
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Контакти"
 
 export default () => {
@@ -185,7 +186,7 @@ export default () => {
               Контактний телефон: 50-81-78
             </p>
             <img
-              src="/images/pib_rector_lsi.jpg"
+              src={rectorPhoto}
               alt="Лавриненко Сергій Іванович"
               style={{ maxWidth: '100%' }}
             />

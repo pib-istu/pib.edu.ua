@@ -3,6 +3,7 @@
 import { WithSidebar } from 'components/WithSidebar'
 import ReadyBanner from 'components/ReadyBanner'
 import ReadyBanner2 from 'components/ReadyBanner2'
+import illustration from '../../assets/courses/law.jpg?url'
 
 export default () => {
   return (
@@ -17,7 +18,7 @@ export default () => {
         </ul>
         <ul className="spec">
           <li className="top_course_image_wrapper">
-            <img src="/../assets/pib/img/universal_pictures/3.jpg" alt="" />
+            <img src={illustration} alt="" />
           </li>
         </ul>
         <div className="clear-both" />

@@ -2,6 +2,8 @@
 
 import { WithSidebar } from 'components/WithSidebar'
 import ReadyBanner from 'components/ReadyBanner'
+import studentsPhoto from './assets/military/students.jpg?url'
+import lozaPhoto from './assets/military/loza.jpg?url'
 
 export default () => {
   return (
@@ -12,13 +14,13 @@ export default () => {
       <a
         style={{}}
         className="thumbnail"
-        href="/images/articles/military.jpg"
+        href={studentsPhoto}
         rel="lightbox[11]"
         title="Студенти військової кафедри"
         target="_blank"
       >
         <img
-          src="/images/articles/military.jpg"
+          src={studentsPhoto}
           alt="Студенти військової кафедри"
           title="Студенти військової кафедри"
           width="200px"
@@ -75,13 +77,13 @@ export default () => {
         <a
           style={{}}
           className="thumbnail"
-          href="/images/articles/military_loza.jpg"
+          href={lozaPhoto}
           rel="lightbox[11]"
           title="Голова Факультету військової підготовки, полковник Лоза Олександр Михайлович"
           target="_blank"
         >
           <img
-            src="/images/articles/military_loza.jpg"
+            src={lozaPhoto}
             alt="Голова Факультету військової підготовки, полковник Лоза Олександр Михайлович"
             width="250px"
             className="thumb"

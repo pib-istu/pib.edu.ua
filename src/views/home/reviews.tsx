@@ -1,6 +1,11 @@
 // $prev_title: "ПІБ МНТУ - Полтавський інститут Бізнесу - Відгуки"
 
 import { WithSidebar } from 'components/WithSidebar'
+import strukPhoto from '../../assets/opinions/V-Struk.jpg?url'
+import shenkoPhoto from '../../assets/opinions/R-S-Shenko.jpg?url'
+import lavkaPhoto from '../../assets/opinions/I-Lavka.jpg?url'
+import gromikPhoto from '../../assets/opinions/Y-Gromik.jpg?url'
+import nechupienkoPhoto from '../../assets/opinions/E-Nechupienko.jpg?url'
 
 export default () => {
   return (
@@ -32,7 +37,7 @@ export default () => {
           <div className="ice-main-item1">
             <div className="opinions_photo">
               <img
-                src="/images/opinions/V-Struk.jpg"
+                src={strukPhoto}
                 title="Вячеслав Стрюк, начальник відділення ПАТ «КБ «ГЛОБУС»"
                 alt="Вячеслав Стрюк, начальник відділення ПАТ «КБ «ГЛОБУС»"
               />{' '}
@@ -85,7 +90,7 @@ export default () => {
           <div className="ice-main-item1">
             <div className="opinions_photo">
               <img
-                src="/images/opinions/R-S-Shenko.jpg"
+                src={shenkoPhoto}
                 title="Іщенко Роман Сергійович, керівник департаменту непрямих продажів Корпорації «SI GROUP»"
                 alt="Іщенко Роман Сергійович, керівник департаменту непрямих продажів Корпорації «SI GROUP»"
               />{' '}
@@ -119,7 +124,7 @@ export default () => {
           <div className="ice-main-item1">
             <div className="opinions_photo">
               <img
-                src="/images/opinions/I-Lavka.jpg"
+                src={lavkaPhoto}
                 alt='Лавка Ірина, ПАТ " Альфа-банк", спеціаліст відділу забезпечення продаж'
               />{' '}
             </div>
@@ -172,7 +177,7 @@ export default () => {
           <div className="ice-main-item1">
             <div className="opinions_photo">
               <img
-                src="/images/opinions/Y-Gromik.jpg"
+                src={gromikPhoto}
                 title="Громик Юрій Юрійович, головний спеціаліст та інспектор якості, економіст УАР Криничанської райдержадміністрації"
                 alt="Громик Юрій Юрійович, головний спеціаліст та інспектор якості, економіст УАР Криничанської райдержадміністрації"
               />{' '}
@@ -240,7 +245,7 @@ export default () => {
           <div className="ice-main-item1">
             <div className="opinions_photo">
               <img
-                src="/images/opinions/E-Nechupienko.jpg"
+                src={nechupienkoPhoto}
                 title="Нечупієнко Єлізавета Володимирівна, інспектор Управління Державної казначейської служби України"
                 alt="Нечупієнко Єлізавета Володимирівна, інспектор Управління Державної казначейської служби України"
               />{' '}
