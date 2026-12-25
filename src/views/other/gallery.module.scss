@@ -2,7 +2,7 @@
   display: grid;
 
   // Two columns, and three on wide pages
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(21.25rem, 1fr));
   column-gap: 30px;
   padding: 0 15px 30px 30px;
 }

@@ -32,10 +32,10 @@
 }
 
 .noteText {
-  font-size: sizes.growing-text(14px);
+  font-size: sizes.growing-text(0.875rem);
 
   &.isMain {
-    font-size: 18px;
+    font-size: 1.125rem;
     font-weight: 700;
     color: #8dc4ff;
     text-transform: uppercase;
@@ -44,7 +44,7 @@
 
 .info {
   padding: 15px;
-  font-size: sizes.growing-text(14px);
+  font-size: sizes.growing-text(0.875rem);
 }
 
 .infoTitle {

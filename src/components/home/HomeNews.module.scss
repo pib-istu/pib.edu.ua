@@ -42,7 +42,7 @@
   justify-content: space-between;
   align-items: baseline;
   min-height: 25px;
-  font-size: 18px;
+  font-size: 1.125rem;
   font-weight: 700;
   color: #fff;
   border-bottom: 1px dashed #838c96;
@@ -57,7 +57,7 @@
 }
 
 .allLink {
-  font-size: 14px;
+  font-size: 0.875rem;
   color: #fbd291;
   text-decoration: none;
 
@@ -88,12 +88,12 @@
 .date {
   // Kerning makes some dates narrower, and then their titles don't start at the same place as the others
   font-kerning: none;
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 700;
   color: #fbd291;
 
   .news & {
-    @include chevron.bullet(12px, $color: #fbd291);
+    @include chevron.bullet(0.75rem, $color: #fbd291);
   }
 }
 

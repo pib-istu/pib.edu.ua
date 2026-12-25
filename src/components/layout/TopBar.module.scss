@@ -48,7 +48,7 @@
   // Hangs out of the bar, over the header that follows it
   z-index: 999;
   min-width: 156px;
-  height: 29px;
+  height: 1.8125rem;
   padding: 0;
   margin-right: 100px;
   overflow: hidden;
@@ -61,7 +61,7 @@
   text-decoration: none;
   text-transform: uppercase;
   font:
-    700 12px / 1.083 'PT Sans',
+    700 0.75rem / 1.083 'PT Sans',
     sans-serif;
 }
 
@@ -81,7 +81,7 @@
 
   // The right padding reserves room for the calendar, even with a longer label.
   min-width: 98px;
-  height: 19px;
+  height: 1.1875rem;
   padding: 2px 31.5px 2px 12.5px;
   margin-inline: 8px 4px;
   color: #e4e4e4;

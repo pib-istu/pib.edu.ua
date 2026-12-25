@@ -90,31 +90,6 @@
   align-items: flex-start;
   justify-content: space-between;
 
-  &::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset: 48px auto auto 0;
-    width: 140px;
-    height: 144px;
-    background:
-      url('./assets/HomeActions/cap@2x.webp') 22px 1px / 103px 70px no-repeat,
-      radial-gradient(ellipse 52px 35px at 72px 62px, #0007, transparent);
-  }
-
-  &.juridicalHelp::before {
-    left: -5px;
-    background:
-      url('./assets/HomeActions/scales@2x.webp') 25px 2px / 74px 78px no-repeat,
-      radial-gradient(ellipse 61px 36px at 61px 69px, #0005, transparent);
-  }
-
-  &.apply::before {
-    background:
-      url('./assets/HomeActions/student@2x.webp') 18px 0 / 67px 96px no-repeat,
-      radial-gradient(ellipse 56px 43px at 51px 85px, #0007, transparent);
-  }
-
   // Opposite edges of the middle column, with the blue reflection one pixel above the dots.
   &:not(:first-child)::after {
     content: '';
@@ -131,8 +106,8 @@
 .actionTitle {
   padding-bottom: 1px;
   margin-left: 18px;
-  font-size: 23px;
-  line-height: 30px;
+  font-size: 1.4375rem;
+  line-height: 1.875rem;
   color: #f69a0b;
   text-decoration: none;
   border-bottom: 1px dashed #5e502d;
@@ -145,10 +120,11 @@
 }
 
 .actionText {
+  position: relative;
   padding: 0 20px 0 131px;
   margin: 13px 0 10px;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
   color: #91abc1;
 
   .juridicalHelp & {
@@ -158,6 +134,32 @@
   .apply & {
     padding-left: 93px;
   }
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 5px auto auto 0;
+    width: 140px;
+    height: 144px;
+    background:
+      url('./assets/HomeActions/cap@2x.webp') 22px 1px / 103px 70px no-repeat,
+      radial-gradient(ellipse 52px 35px at 72px 62px, #0007, transparent);
+
+    .juridicalHelp & {
+      left: -5px;
+      background:
+        url('./assets/HomeActions/scales@2x.webp') 25px 2px / 74px 78px
+          no-repeat,
+        radial-gradient(ellipse 61px 36px at 61px 69px, #0005, transparent);
+    }
+
+    .apply & {
+      background:
+        url('./assets/HomeActions/student@2x.webp') 18px 0 / 67px 96px no-repeat,
+        radial-gradient(ellipse 56px 43px at 51px 85px, #0007, transparent);
+    }
+  }
 }
 
 // Clear the portrait beside the link.
@@ -166,7 +168,7 @@
 }
 
 .actionLink {
-  font-size: 16px;
+  font-size: 1rem;
   text-decoration: none;
   border-bottom: 1px dashed #939daa;
 
@@ -177,7 +179,7 @@
 }
 
 .actionArrow {
-  font-size: 16px;
+  font-size: 1rem;
 }
 
 .actionButton {
