@@ -7,7 +7,7 @@ import styles from './HomeOpinions.module.scss'
 
 export const HomeOpinions: FC = () => {
   return (
-    <div id="front_opinions_wrapper" className={styles.root}>
+    <div className={styles.root}>
       <div className={styles.slider} data-opinions>
         <Slider>
           {OPINIONS.map((opinion) => (

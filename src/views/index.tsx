@@ -14,7 +14,7 @@ export default () => {
       <div className={styles.main}>
         <HomeBenefits />
 
-        <div id="front_info" className={styles.intro}>
+        <div className={styles.intro}>
           <h1 className={styles.introTitle}>«Почни життя з якісної освіти!»</h1>
           <p className={styles.introText}>
             Успішна кар'єра починається з якісного навчання. Всіх наших
@@ -66,7 +66,7 @@ export default () => {
       <HomeOpinions />
 
       <HomeActions />
-      <div id="front_news" className={styles.news}>
+      <div className={styles.news}>
         <HomeNews />
         <HomePhotos />
       </div>

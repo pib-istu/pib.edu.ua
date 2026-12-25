@@ -24,7 +24,7 @@ const PHOTOS = [
 
 export const HomePhotos: FC = () => {
   return (
-    <div id="front_photo_wrapper" className={styles.root}>
+    <div className={styles.root}>
       <div className={styles.header}>
         Останні фото:
         <br />

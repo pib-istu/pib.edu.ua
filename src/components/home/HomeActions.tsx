@@ -5,7 +5,7 @@ import { ApplyButton } from '../ApplyButton'
 import styles from './HomeActions.module.scss'
 
 export const HomeActions: FC = () => (
-  <div id="front_action" className={styles.root}>
+  <div className={styles.root}>
     <div className={styles.actionsWrapper}>
       <div className={styles.action}>
         <a className={styles.actionTitle} href="/pib#courses">

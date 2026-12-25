@@ -12,7 +12,7 @@ export default () => {
   return (
     <PageContent hasSidebar={false}>
       <PageHeading>ПІБ МНТУ </PageHeading>
-      <ul id="pib-buttons-top" className={styles.top}>
+      <ul className={styles.top}>
         <li className={`${styles.card} ${styles.about}`}>
           <a href="/pib/about" className={styles.cardLink}>
             <span className={styles.cardTitle}>Про ПІБ МНТУ</span>
@@ -67,7 +67,7 @@ export default () => {
         <div className={styles.end} />
         <InstituteCourseList />
       </CoursesSection>
-      <ul id="pib-buttons-bottom" className={styles.bottom}>
+      <ul className={styles.bottom}>
         <li className={`${styles.card} ${styles.college}`}>
           <a href="/business-college/about" className={styles.cardLink}>
             <span className={styles.cardTitle}>Полтавський бізнес-коледж</span>
