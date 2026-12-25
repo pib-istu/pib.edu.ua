@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="39" height="46" viewBox="0 0 39 46">
+  <linearGradient id="face" x2="0" y2="1">
+    <stop stop-color="#dcfa5a"/>
+    <stop offset=".1" stop-color="#c1ef40"/>
+    <stop offset=".56" stop-color="#80c31e"/>
+    <stop offset=".9" stop-color="#77b114"/>
+    <stop offset="1" stop-color="#74a911"/>
+  </linearGradient>
+  <linearGradient id="edge" x2="0" y2="1">
+    <stop stop-color="#e4fa77"/>
+    <stop offset=".6" stop-color="#88c827"/>
+    <stop offset="1" stop-color="#93c31b"/>
+  </linearGradient>
+  <radialGradient id="shadow">
+    <stop stop-opacity=".7"/>
+    <stop offset="1" stop-opacity="0"/>
+  </radialGradient>
+  <g transform="translate(19.6 23.5) scale(1.011)">
+    <ellipse cy="18" rx="19" ry="3.1" fill="url(#shadow)"/>
+    <circle r="18.35" fill="url(#face)" stroke="url(#edge)" stroke-width="1.3"/>
+    <style>
+      .mark { fill: white }
+    </style>
+    <path class="mark" d="M-6.7-10.4Q-4-12.5.7-12.5c4.5 0 7.6 2.6 7.6 6.4 0 6.1-7 5.7-7 11h-4.5c-.6-6.7 6.1-6.7 6.1-10.6 0-2.9-4.2-3.7-7.8-.9Z"/>
+    <circle class="mark" cx="-.9" cy="10" r="3"/>
+  </g>
+</svg>

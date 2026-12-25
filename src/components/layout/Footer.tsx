@@ -1,12 +1,12 @@
 import type { FC } from 'react'
 
-import cityLibraryBanner from './assets/Footer/city-library.gif?url'
+import cityLibraryBanner from './assets/Footer/city-library@2x.webp?url'
 import youthLibraryBanner from './assets/Footer/youth-library.gif?url'
-import ministryOfEducationBanner from './assets/Footer/ministry-of-education.gif?url'
-import onlineAdmissionBanner from './assets/Footer/online-admission.gif?url'
+import ministryOfEducationBanner from './assets/Footer/ministry-of-education@2x.webp?url'
+import onlineAdmissionBanner from './assets/Footer/online-admission@2x.webp?url'
 import rabotaUaBanner from './assets/Footer/rabota-ua.png?url'
-import mapPinIcon from './assets/Footer/map-pin.png?url'
-import privat24Banner from './assets/Footer/privat24.png?url'
+import mapPinIcon from './assets/Footer/map-pin.svg?url&no-inline'
+import privat24Banner from './assets/Footer/privat24@2x.webp?url'
 import styles from './Footer.module.scss'
 
 const CURRENT_YEAR = new Date().getFullYear()
@@ -56,6 +56,8 @@ export const Footer: FC = () => {
                 <img
                   className={styles.partner}
                   src={cityLibraryBanner}
+                  width={129}
+                  height={54}
                   alt="Полтавська міська ЦБС"
                 />
               </a>
@@ -82,6 +84,8 @@ export const Footer: FC = () => {
                 <img
                   className={styles.partner}
                   src={ministryOfEducationBanner}
+                  width={129}
+                  height={54}
                   alt="Міністерство освіти і науки, молоді та спорту України"
                 />
               </a>
@@ -95,6 +99,8 @@ export const Footer: FC = () => {
                 <img
                   className={styles.partner}
                   src={onlineAdmissionBanner}
+                  width={122}
+                  height={54}
                   alt="Система Електронний вступ"
                 />
               </a>
@@ -158,6 +164,8 @@ export const Footer: FC = () => {
               <img
                 className={styles.payment}
                 src={privat24Banner}
+                width={268}
+                height={79}
                 alt="Оплатити через Приват24"
               />
             </a>
