@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="39" height="44" viewBox="0 0 39 44">
+  <linearGradient id="ribbon">
+    <stop stop-color="#b4400f"/>
+    <stop offset=".07" stop-color="#c05022"/>
+    <stop offset=".15" stop-color="#e99a68"/>
+    <stop offset=".25" stop-color="#ec9458"/>
+    <stop offset=".45" stop-color="#e6640f"/>
+    <stop offset=".85" stop-color="#e4600f"/>
+    <stop offset="1" stop-color="#b8420f"/>
+  </linearGradient>
+  <linearGradient id="edge" x2="0" y2="1">
+    <stop stop-color="#de7a2c"/>
+    <stop offset=".5" stop-color="#c8692c"/>
+    <stop offset=".8" stop-color="#bb6420"/>
+    <stop offset=".93" stop-color="#bd8033"/>
+  </linearGradient>
+  <linearGradient id="rim" x2="0" y2="1">
+    <stop stop-color="#f7e9d6"/>
+    <stop offset=".25" stop-color="#f1e2b4"/>
+    <stop offset=".55" stop-color="#ead766"/>
+    <stop offset=".8" stop-color="#ddb91f"/>
+    <stop offset="1" stop-color="#d0a30a"/>
+  </linearGradient>
+  <linearGradient id="gold" x2="0" y2="1">
+    <stop stop-color="#ebe780"/>
+    <stop offset=".45" stop-color="#e9d83c"/>
+    <stop offset=".8" stop-color="#dcb608"/>
+    <stop offset="1" stop-color="#d4ae02"/>
+  </linearGradient>
+  <linearGradient id="ring" x2="0" y2="1">
+    <stop stop-color="#ea9a28"/>
+    <stop offset=".5" stop-color="#da8c18"/>
+    <stop offset="1" stop-color="#c8740c"/>
+  </linearGradient>
+  <linearGradient id="face" x2="0" y2="1">
+    <stop stop-color="#f4f3b8"/>
+    <stop offset=".3" stop-color="#ebe06a"/>
+    <stop offset=".55" stop-color="#e7d036"/>
+    <stop offset="1" stop-color="#ecc806"/>
+  </linearGradient>
+  <linearGradient id="shine" x2="0" y2="1">
+    <stop stop-color="#fbfae0"/>
+    <stop offset=".5" stop-color="#f4e8a4"/>
+    <stop offset=".8" stop-color="#ecc83c" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="digit" x2="0" y2="1">
+    <stop stop-color="#b06c36"/>
+    <stop offset="1" stop-color="#96541c"/>
+  </linearGradient>
+  <style>
+    /* Round caps of empty dashes, 36 around the medal */
+    .scallops { stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 0 2.6005 }
+    .rim { stroke-width: 1.8; stroke-dasharray: 0 2.426 }
+    .ring { stroke-width: 1.4 }
+    .hem { fill: #b43e10; fill-opacity: .9 }
+  </style>
+  <g id="left" transform="translate(2.9 40.9)rotate(27)">
+    <path fill="url(#ribbon)" d="M0-18h9.2V0H0z"/>
+    <path class="hem" d="M0-1h9.2v1H0z"/>
+  </g>
+  <use href="#left" transform="matrix(-1 0 0 1 38.9 0)"/>
+  <g transform="translate(19.6 16.4)">
+    <circle class="scallops" r="14.9" fill="url(#edge)" stroke="url(#edge)"/>
+    <circle class="scallops rim" r="13.9" fill="url(#rim)" stroke="url(#rim)"/>
+    <circle r="12.4" fill="url(#gold)"/>
+    <circle class="ring" r="9.9" fill="url(#shine)" stroke="url(#ring)"/>
+    <circle r="7.9" fill="url(#face)"/>
+  </g>
+  <path fill="url(#digit)" d="M19 11.3h1.5V21h2v1.5h-6V21H19v-7h-2.6v-1.1q1.9-.2 2.6-1.6"/>
+</svg>
