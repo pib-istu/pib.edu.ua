@@ -11,7 +11,7 @@ interface Props {
 /** Photo of an album that opens in full size */
 export const Photo: FC<Props> = ({ photo: { original, preview }, alt }) => (
   <div className={styles.root}>
-    <a className={styles.link} href={original}>
+    <a className={styles.link} href={original} aria-label={alt}>
       <img className={styles.image} src={preview} alt={alt} />
     </a>
   </div>

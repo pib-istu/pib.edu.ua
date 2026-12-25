@@ -51,6 +51,8 @@ export const Footer: FC = () => {
                 href="http://www.cbs.poltava.ua"
                 rel="nofollow"
                 target="_blank"
+                title="Полтавська міська ЦБС"
+                aria-label="Полтавська міська ЦБС"
               >
                 <img
                   className={styles.partner}
@@ -58,7 +60,13 @@ export const Footer: FC = () => {
                   alt="Полтавська міська ЦБС"
                 />
               </a>
-              <a href="http://libgonchar.org" rel="nofollow" target="_blank">
+              <a
+                href="http://libgonchar.org"
+                rel="nofollow"
+                target="_blank"
+                title="Полтавська обласна бібліотека для юнацтва імені Олеся Гончара"
+                aria-label="Полтавська обласна бібліотека для юнацтва імені Олеся Гончара"
+              >
                 <img
                   className={styles.partner}
                   src={youthLibraryBanner}
@@ -69,21 +77,35 @@ export const Footer: FC = () => {
                 href="http://www.mon.gov.ua/ua/"
                 rel="nofollow"
                 target="_blank"
+                title="Сайт Міністерства освіти і науки, молоді та спорту України"
+                aria-label="Сайт Міністерства освіти і науки, молоді та спорту України"
               >
                 <img
                   className={styles.partner}
                   src={ministryOfEducationBanner}
-                  alt="Сайт Міністерства освіти і науки, молоді та спорту України"
+                  alt="Міністерство освіти і науки, молоді та спорту України"
                 />
               </a>
-              <a href="http://iosvita.com.ua" rel="nofollow" target="_blank">
+              <a
+                href="http://iosvita.com.ua"
+                rel="nofollow"
+                target="_blank"
+                title="Сайт системи Електронний вступ"
+                aria-label="Сайт системи Електронний вступ"
+              >
                 <img
                   className={styles.partner}
                   src={onlineAdmissionBanner}
-                  alt="Сайт системи Електронний вступ"
+                  alt="Система Електронний вступ"
                 />
               </a>
-              <a href="http://rabota.ua/полтава" rel="nofollow" target="_blank">
+              <a
+                href="http://rabota.ua/полтава"
+                rel="nofollow"
+                target="_blank"
+                title="Rabota.ua — робота в Полтаві"
+                aria-label="Rabota.ua — робота в Полтаві"
+              >
                 <img
                   className={styles.partner}
                   src={rabotaUaBanner}
@@ -109,10 +131,12 @@ export const Footer: FC = () => {
                 <a
                   className={styles.contactLink}
                   href="https://maps.google.com/maps?q=%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D0%B0+%D1%81%D0%B5%D0%BD%D0%BD%D0%BD%D0%B0%D1%8F+7&hl=en&ie=UTF8&sll=49.588267,34.551417&sspn=0.183173,0.308647&t=m&view=map&cid=16253679154153765982&hq=%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D0%B0+%D1%81%D0%B5%D0%BD%D0%BD%D0%BD%D0%B0%D1%8F+7&z=15&iwloc=A"
+                  title="Показати ПІБ МНТУ на мапі"
+                  aria-label="Показати ПІБ МНТУ на мапі"
                   target="_blank"
                 >
                   <img
-                    className={styles.contactImage}
+                    className={`${styles.contactImage} ${styles.mapPin}`}
                     src={mapPinIcon}
                     alt="Показати ПІБ МНТУ на мапі"
                   />
@@ -132,6 +156,7 @@ export const Footer: FC = () => {
               className={styles.contactLink}
               target="_blank"
               href='https://next.privat24.ua/payments/form/{"token":"b1141b64-69ca-413c-8d76-1c5f9593f8d2"}'
+              aria-label="Оплатити через Приват24"
             >
               <img
                 className={`${styles.contactImage} ${styles.payment}`}
@@ -140,7 +165,6 @@ export const Footer: FC = () => {
               />
             </a>
           </div>
-          <div className={`${styles.gap} ${styles.isShort}`} />
           <div className={`${styles.gap} ${styles.isShort}`} />
           <div className={`${styles.column} ${styles.social}`}>
             <div className={styles.title}>

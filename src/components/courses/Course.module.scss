@@ -12,11 +12,13 @@
 .field {
   @include box;
 
+  display: flex;
+  align-items: center;
+
   margin-bottom: 15px;
 }
 
 .label {
-  float: left;
   width: 114px;
   padding: 12px 0;
   font-size: 14px;
@@ -26,7 +28,6 @@
 }
 
 .name {
-  float: left;
   width: 516px;
   padding: 12px 10px;
   font-size: 17px;

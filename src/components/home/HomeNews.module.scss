@@ -42,6 +42,9 @@
 }
 
 .header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
   height: 25px;
   font-size: 18px;
   font-weight: 700;
@@ -50,21 +53,15 @@
 }
 
 .title {
-  display: block;
-  float: left;
   padding-left: 1px;
 }
 
 .all {
-  display: block;
-  float: right;
   padding-right: 2px;
 }
 
 .allLink {
-  padding-right: 10px;
   font-size: 14px;
-  line-height: 27px;
   color: #fbd291;
   text-decoration: none;
 
@@ -82,21 +79,14 @@
 
 .news {
   padding: 0 7px;
-  line-height: 15px;
 }
 
 .item {
   padding: 1px 12px 21px;
+  line-height: calc(15 / 14);
 
   .news & {
-    position: relative;
-
-    &::before {
-      @include chevron.mark(14px, #fbd291);
-
-      left: 0;
-      top: 2px;
-    }
+    @include chevron.bullet(12px, $color: #fbd291);
   }
 }
 

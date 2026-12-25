@@ -44,9 +44,8 @@
 }
 
 .more {
-  padding-right: 10px;
   color: #fbd291;
   text-decoration: underline;
 
-  @include chevron.link(18px, #fbd291, 2px, -1px);
+  @include chevron.link(18px, #fbd291);
 }

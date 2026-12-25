@@ -12,14 +12,12 @@ interface TeaserButtonProps {
   imageSrc: string
   heading: string
   isCurrent: boolean
-  shouldUseSingleLine?: boolean
 }
 
 const TeaserButton: FC<TeaserButtonProps> = ({
   imageSrc,
   heading,
   isCurrent,
-  shouldUseSingleLine = true,
 }) => {
   return (
     <button
@@ -29,11 +27,7 @@ const TeaserButton: FC<TeaserButtonProps> = ({
       data-teaser-button
     >
       <img className={styles.preview} src={imageSrc} alt="" />
-      <span
-        className={`${styles.buttonTitle} ${shouldUseSingleLine ? styles.isSingleLine : ''}`}
-      >
-        {heading}
-      </span>
+      <span>{heading}</span>
     </button>
   )
 }
@@ -55,7 +49,7 @@ const Teaser: FC<TeaserProps> = ({
 }) => {
   return (
     <Slide>
-      <a target={target} href={url}>
+      <a target={target} href={url} title={heading} aria-label={heading}>
         <img className={styles.picture} src={imageSrc} alt={heading} />
       </a>
       <a className={styles.description} target={target} href={url}>
@@ -81,7 +75,6 @@ const TEASERS = [
     url: admission2025StepsImage,
     target: '_blank',
     imageSrc: admission2025StepsImage,
-    shouldUseSingleLine: false,
   },
   // Вступ без ЗНО
   // <img src="images/hero/without-oir.jpg" border="0" alt="" />
@@ -104,7 +97,7 @@ const TEASERS = [
     children: (
       <p className={styles.text}>
         Запрошуємо на навчання випускників 9-х, 11-х класів до бізнес-коледжу із
-        зарахування на III курс ПІБ МНТУ після закінчення
+        зарахуванням на III курс ПІБ МНТУ після закінчення
       </p>
     ),
   },
@@ -114,7 +107,6 @@ const TEASERS = [
   //   url: "/9-home/teaser/32-spec-management",
   //   imageSrc: "/images/hero/spec-management-sob.jpg",
   //   children: <p>Унікальна спеціалізація для тих, кто дбає про безпеку</p>,
-  //   shouldUseSingleLine: false,
   // },
 
   // Унікальна спеціалізація: юрист релігійної сфери
@@ -133,12 +125,11 @@ export const HomeTeaserSlider: FC = () => {
   return (
     <div className={styles.root} data-teaser>
       <ul className={styles.list}>
-        {TEASERS.map(({ heading, imageSrc, shouldUseSingleLine }, index) => (
+        {TEASERS.map(({ heading, imageSrc }, index) => (
           <li key={heading}>
             <TeaserButton
               heading={heading}
               imageSrc={imageSrc}
-              shouldUseSingleLine={shouldUseSingleLine}
               isCurrent={index === 0}
             />
           </li>
@@ -146,7 +137,7 @@ export const HomeTeaserSlider: FC = () => {
       </ul>
       <div className={styles.slides}>
         <Slider>
-          {TEASERS.map(({ shouldUseSingleLine: _, ...teaser }) => (
+          {TEASERS.map((teaser) => (
             <Teaser key={teaser.heading} {...teaser} />
           ))}
         </Slider>
