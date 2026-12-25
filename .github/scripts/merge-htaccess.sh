@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
-# cPanel keeps its own settings, such as the PHP version, in the server's `.htaccess`.
-# Turns the build's `.htaccess` into the server's one with new rules of the site: they are between two markers at the
-# end, and everything else stays as it is. Fails if the result could break the site.
-# Never prints the server's file, because logs are public.
+# Merges the site's rules into the current `.htaccess`: they go between two markers at the end, and everything else
+# stays as it is. Fails if the result could break the site.
+# Never prints the current file, because logs are public.
 #
 # Usage: merge-htaccess.sh <copy of the server's .htaccess> <build's .htaccess>
 set -euo pipefail
@@ -22,7 +21,7 @@ fail() {
 kept=
 # The server may have no `.htaccess` yet
 if [ -e "$server_file" ]; then
-  # Without the site's markers, everything outside cPanel's blocks is an old copy of the site's rules
+  # Without the site's markers, everything outside generated blocks is an old copy of the site's rules
   kept=$(awk '
     {
       line = $0
@@ -42,7 +41,7 @@ if [ -e "$server_file" ]; then
       if (broken || block) exit 1
       printf "%s", has_rules ? outside : generated
     }
-  ' "$server_file") || fail "BEGIN and END of cPanel's blocks or the site's rules don't pair up in the server's .htaccess"
+  ' "$server_file") || fail "BEGIN and END of generated blocks or the site's rules don't pair up in the server's .htaccess"
 fi
 
 rules=$(cat "$build_file")
