@@ -37,8 +37,14 @@ const layOut = (frame: HTMLElement) => {
 }
 
 /** Styles depend on the width of the window */
-const setScrollable = (frame: HTMLElement, isScrollable: boolean) => {
+const applyStyles = (frame: HTMLElement, isScrollable: boolean) => {
   frame.style.scrollSnapType = isScrollable ? 'x mandatory' : 'none'
+  // Slides that visitors scroll are fitted here
+  frame.style.alignItems = isScrollable ? 'start' : 'stretch'
+}
+
+const setScrollable = (frame: HTMLElement, isScrollable: boolean) => {
+  applyStyles(frame, isScrollable)
   window.dispatchEvent(new Event('resize'))
 }
 
@@ -63,7 +69,7 @@ const createSlider = ({ isScrollable = false, scrollLeft = 0 } = {}) => {
   if (!root || !area || !frame) throw new Error('No slider')
 
   layOut(frame)
-  frame.style.scrollSnapType = isScrollable ? 'x mandatory' : 'none'
+  applyStyles(frame, isScrollable)
   frame.scrollLeft = scrollLeft
 
   const slider = new Slider(root, {

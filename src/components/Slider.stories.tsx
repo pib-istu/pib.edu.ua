@@ -46,6 +46,7 @@ export const Started: Story = {
 /** Visitors scroll slides, and the script follows them */
 export const Phone: Story = {
   args: {
+    isFitted: true,
     children: [100, 200, 150].map((height, index) => (
       <Slide key={height}>
         <a href="/pib/about" style={{ display: 'block', height }}>
@@ -61,19 +62,20 @@ export const Phone: Story = {
   play: async ({ canvasElement, canvas }) => {
     const frame = canvasElement.querySelector('[data-slider-frame]')
 
-    // As high as the first slide while the page waits for the script, so it doesn't jump then
+    // As high as the highest slide without the script, and as the first one while the page waits for it
+    await expect(frame?.clientHeight).toBe(200)
     document.documentElement.dataset.isClientScriptPending = ''
     await expect(frame?.clientHeight).toBe(100)
-
-    // Without the script, as high as the highest one
-    delete document.documentElement.dataset.isClientScriptPending
-    await expect(frame?.clientHeight).toBe(200)
 
     const controller = new SliderController(canvasElement, {
       intervalMs: NEVER,
       nextFrom: 'left',
       easing: 'linear',
     })
+
+    // The page stops waiting before the script measures slides, and the frame must not grow until then
+    delete document.documentElement.dataset.isClientScriptPending
+    await expect(frame?.clientHeight).toBe(100)
 
     const waitForSlide = async (index: number, height: number) => {
       await waitUntilShown(canvas.getByRole('link', { name: `${index + 1}` }))

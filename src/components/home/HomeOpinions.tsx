@@ -10,6 +10,7 @@ export const HomeOpinions: FC = () => {
     <div className={styles.root}>
       <div className={styles.slider} data-opinions>
         <Slider
+          isFitted
           controls={
             // They need the script, so it shows them
             <div className={styles.controls} hidden data-opinions-controls>

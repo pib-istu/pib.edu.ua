@@ -58,6 +58,8 @@ interface TeaserProps {
   /** For the desktop layout */
   widePoster: PreviewImage
   isFirst: boolean
+  /** Phones crop it to make room for the text. Posters have dates at their edges, so phones show them whole */
+  isPhoto?: boolean
   /** The image is narrower than the widest slide of desktop, which is 773px */
   isImageSmall?: boolean
   target?: string
@@ -69,6 +71,7 @@ const Teaser: FC<TeaserProps> = ({
   poster,
   widePoster,
   isFirst,
+  isPhoto = false,
   isImageSmall = false,
   heading,
   target,
@@ -76,39 +79,37 @@ const Teaser: FC<TeaserProps> = ({
 }) => {
   return (
     <Slide>
-      <a
-        className={styles.link}
-        target={target}
-        href={url}
-        title={heading}
-        aria-label={heading}
-      >
-        <picture>
-          <source
-            media="(min-width: 975px)"
-            srcSet={widePoster.srcSet}
-            sizes={isImageSmall ? `${widePoster.width}px` : DESKTOP_WIDTH}
-          />
-          <img
-            className={`${styles.picture} ${isImageSmall ? styles.isSmall : ''}`}
-            {...poster}
-            sizes={
-              isImageSmall
-                ? `min(${poster.width}px, ${PHONE_WIDTH})`
-                : PHONE_WIDTH
-            }
-            alt={heading}
-            loading={isFirst ? 'eager' : 'lazy'}
-            data-teaser-poster
-            fetchPriority={isFirst ? 'high' : undefined}
-          />
-        </picture>
-      </a>
-      <a className={styles.description} target={target} href={url}>
-        <h3 className={styles.title}>{heading}</h3>
-        {children}
-        <span className={styles.more}>Дізнатися&nbsp;більше</span>
-      </a>
+      <div className={styles.teaser}>
+        <a
+          className={`${styles.link} ${isPhoto ? styles.isPhoto : ''}`}
+          target={target}
+          href={url}
+          title={heading}
+          aria-label={heading}
+        >
+          <picture>
+            <source
+              media="(min-width: 975px)"
+              srcSet={widePoster.srcSet}
+              sizes={isImageSmall ? `${widePoster.width}px` : DESKTOP_WIDTH}
+            />
+            <img
+              className={`${styles.picture} ${isImageSmall ? styles.isSmall : ''}`}
+              {...poster}
+              sizes={PHONE_WIDTH}
+              alt={heading}
+              loading={isFirst ? 'eager' : 'lazy'}
+              data-teaser-poster
+              fetchPriority={isFirst ? 'high' : undefined}
+            />
+          </picture>
+        </a>
+        <a className={styles.description} target={target} href={url}>
+          <h3 className={styles.title}>{heading}</h3>
+          {children}
+          <span className={styles.more}>Дізнатися&nbsp;більше</span>
+        </a>
+      </div>
     </Slide>
   )
 }
@@ -139,6 +140,7 @@ const TEASERS = [
     target: '_blank',
     poster: admissionWithoutZnoPoster,
     widePoster: admissionWithoutZnoWidePoster,
+    isPhoto: true,
     children: (
       <p className={styles.text}>
         Перелік спеціальностей та умов за яких можливий вступ без ЗНО
@@ -150,6 +152,7 @@ const TEASERS = [
     url: '/business-college/about',
     poster: businessCollegePoster,
     widePoster: businessCollegeWidePoster,
+    isPhoto: true,
     // @todo Remove `isImageSmall` when the image is at least 773px wide. Now it's 615px
     isImageSmall: true,
     children: (

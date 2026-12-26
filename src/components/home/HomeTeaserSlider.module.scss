@@ -66,6 +66,18 @@ $frame-width: 8px;
   }
 }
 
+// All slides are as high as the highest one, and their pictures and descriptions share this height
+.teaser {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  @include sizes.desktop {
+    display: block;
+    height: auto;
+  }
+}
+
 .link {
   display: block;
 
@@ -75,29 +87,56 @@ $frame-width: 8px;
   // The slide cuts what is outside of it
   outline-offset: -2px;
 
+  // Takes what the description leaves
+  &.isPhoto {
+    position: relative;
+    flex: 1 0 auto;
+
+    // Not lower than this, otherwise it would cut faces
+    aspect-ratio: 5 / 2;
+  }
+
   @include sizes.desktop {
     background-color: transparent;
+
+    &.isPhoto {
+      position: static;
+      aspect-ratio: auto;
+    }
   }
 }
 
-// Posters have dates at their edges, so phones show the whole picture
 .picture {
   display: block;
   width: 100%;
   height: auto;
 
-  @include sizes.desktop {
+  // Posters have different proportions, which add up on wide slides
+  @include sizes.wide {
     aspect-ratio: 615 / 353;
-    object-fit: cover;
+    object-fit: contain;
   }
 
-  // Would be blurred over the whole slide. Its place has to be known before it loads
-  &.isSmall {
-    width: min(615px, 100%);
-    margin-inline: auto;
+  .isPhoto & {
+    position: absolute;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: top;
+  }
 
-    @include sizes.desktop {
-      width: 100%;
+  @include sizes.desktop {
+    object-fit: cover;
+
+    .isPhoto & {
+      position: static;
+      height: auto;
+      aspect-ratio: 615 / 353;
+      object-position: center;
+    }
+
+    // Would be blurred over the whole slide
+    &.isSmall {
       object-fit: scale-down;
     }
   }
@@ -108,6 +147,7 @@ $frame-width: 8px;
   display: flex;
   flex-wrap: wrap;
   gap: 2px 12px;
+  align-content: space-between;
   align-items: baseline;
   min-height: 2.75rem;
   padding: 9px 12px 11px;
@@ -118,6 +158,11 @@ $frame-width: 8px;
   border-radius: 0 0 3px 3px;
   outline-offset: -2px;
   transition-duration: 300ms;
+
+  // Pictures of other slides leave some height, and the link stays at the bottom
+  .link:not(.isPhoto) + & {
+    flex-grow: 1;
+  }
 
   @include sizes.desktop {
     position: absolute;
@@ -163,9 +208,7 @@ $frame-width: 8px;
 }
 
 .text {
-  // Under both the title and the words of the link
   flex-basis: 100%;
-  order: 1;
   padding: 4px 0 0;
   font-size: 0.9375rem;
   line-height: 1.35;
@@ -179,7 +222,8 @@ $frame-width: 8px;
 }
 
 .more {
-  margin-left: auto;
+  flex-basis: 100%;
+  text-align: right;
   font-size: 1rem;
   font-weight: 700;
   color: #fff;
@@ -189,7 +233,6 @@ $frame-width: 8px;
   transition: 120ms ease-in-out;
 
   @include sizes.desktop {
-    margin-left: 0;
     font-size: inherit;
   }
 

@@ -9,7 +9,6 @@
   display: grid;
   grid-auto-columns: 100%;
   grid-auto-flow: column;
-  align-items: start;
   overflow: auto hidden;
 
   // Otherwise a swipe on the first slide would leave the page
@@ -21,24 +20,29 @@
   // Otherwise it would flash before the script starts
   scrollbar-width: none;
 
-  // The script sets the height of the current slide
-  transition: height 200ms ease-in-out;
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
-
   @media (scripting: none) {
     scrollbar-width: auto;
   }
 
   @include sizes.desktop {
-    // As high as the highest slide
-    align-items: stretch;
     overflow: auto;
     overscroll-behavior-x: auto;
     scroll-snap-type: none;
-    transition: none;
+  }
+
+  &.isFitted {
+    // The script reads it: when slides aren't stretched, it sets the height of the current one
+    align-items: start;
+    transition: height 200ms ease-in-out;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+
+    @include sizes.desktop {
+      align-items: stretch;
+      transition: none;
+    }
   }
 
   &[data-is-started] {
@@ -61,7 +65,7 @@
   scroll-snap-stop: always;
 
   // Until the script sets the height, the frame is as high as the first slide, otherwise the page would jump then
-  [data-is-client-script-pending] & + & {
+  [data-is-client-script-pending] .isFitted &:not(:first-child) {
     height: 0;
     overflow: visible;
 

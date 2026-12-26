@@ -63,7 +63,7 @@ export class Slider {
       // Visitors can scroll before the script starts
       this.#setCurrent(this.#nearestIndex)
       // Slides are measured later, and until then the frame would grow to the highest one
-      frame.style.height = `${frame.offsetHeight}px`
+      if (this.#isFitted) frame.style.height = `${frame.offsetHeight}px`
     } else this.#start()
 
     // Styles change with the width of the window
@@ -113,6 +113,11 @@ export class Slider {
 
   get #canScroll() {
     return getComputedStyle(this.#frame).scrollSnapType.startsWith('x')
+  }
+
+  /** The frame is as high as the current slide, not as the highest one */
+  get #isFitted() {
+    return getComputedStyle(this.#frame).alignItems === 'start'
   }
 
   /** The slide that takes most of the frame. All slides are as wide as the frame */
@@ -274,7 +279,7 @@ export class Slider {
   #fitHeight() {
     const current = this.#slides[this.#index]
 
-    if (this.#isScrollable && current)
+    if (this.#isScrollable && this.#isFitted && current)
       this.#frame.style.height = `${current.offsetHeight}px`
   }
 
