@@ -1,20 +1,14 @@
 @use '../sizes';
 
 .root {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-
-  // The arrow leads from the text to the button, so extra space goes around all three
-  justify-content: center;
-  gap: 16px;
+  // The arrow and the places of the text and the button depend on the width of the banner
+  container-type: inline-size;
   padding: 20px 16px;
-  margin: 32px 0 8px;
+  margin-top: 32px;
   background-image: url('../assets/backgrounds/overlay-37.jpg');
   border-radius: 3px;
 
   @include sizes.desktop {
-    gap: 12px;
     padding: 31px 54px 31px 42px;
     margin: 51px 0 41px;
 
@@ -25,30 +19,80 @@
   }
 }
 
-.title {
-  box-sizing: border-box;
-  flex: 1 1 14rem;
-  min-width: 0;
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
 
-  // Room for the arrow
-  padding-right: 56px;
+  // The text with the arrow next to it, and the button below both
+  @container (min-width: 18.75em) {
+    grid-template-columns: auto max-content minmax(0, 1fr);
+  }
+
+  // All three in a row. Fits the longer text on three lines
+  @container (min-width: 33.5em) {
+    grid-template-columns: auto max-content max-content;
+    gap: 12px;
+    justify-content: space-between;
+  }
+
+  @include sizes.desktop {
+    // Room for the text and the arrow
+    grid-template-columns: 303px max-content;
+    justify-content: center;
+
+    .root.isFullSize & {
+      grid-template-columns: 493px max-content;
+    }
+  }
+}
+
+.title {
   font-size: 1.25rem;
   font-weight: 700;
   line-height: 1.3;
   color: #d0dce8;
-  background: url('./assets/ApplyBanner/arrow.svg') right center no-repeat;
+  text-wrap: balance;
 
   @include sizes.desktop {
-    // Room for the text and the arrow
-    flex: none;
-    width: 303px;
-    padding-right: 0;
+    grid-area: 1 / 1;
     font-size: 1.5rem;
     line-height: 2rem;
-    background-position: right top;
+    text-wrap: wrap;
+  }
+}
 
-    .root.isFullSize & {
-      width: 493px;
-    }
+/// Has a place of its own, so the text never reaches it
+.arrow {
+  // Small banners have no room for it
+  display: none;
+
+  @container (min-width: 18.75em) {
+    display: block;
+    align-self: end;
+    width: 44px;
+    height: 46px;
+    background: url('./assets/ApplyBanner/arrow-down.svg') no-repeat;
+  }
+
+  @container (min-width: 33.5em) {
+    align-self: center;
+    width: 72px;
+    height: 33px;
+    background-image: url('./assets/ApplyBanner/arrow.svg');
+  }
+
+  @include sizes.desktop {
+    grid-area: 1 / 1;
+    place-self: start end;
+  }
+}
+
+.button {
+  grid-column: 1 / -1;
+
+  @container (min-width: 33.5em) {
+    grid-column: auto;
   }
 }
