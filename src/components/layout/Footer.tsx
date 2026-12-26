@@ -258,10 +258,6 @@ export const Footer: FC = () => {
             <a className={styles.homeLink} href="/">
               Полтавський інститут бізнесу
             </a>
-            <span className={styles.university}>
-              Міжнародний науково-технічний університет імені академіка Юрія
-              Бугая
-            </span>
             <br />© 2000-<span data-current-year>{CURRENT_YEAR}</span>
           </div>
         </div>
