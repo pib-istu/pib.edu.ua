@@ -39,3 +39,8 @@ export const Default: Story = {
 export const Empty: Story = {
   args: { files: [] },
 }
+
+export const Phone: Story = {
+  ...Default,
+  globals: { viewport: { value: 'mobile1' } },
+}

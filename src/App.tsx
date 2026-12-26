@@ -12,23 +12,25 @@ interface Props {
 }
 
 export const App: FC<Props> = ({ pathname, view: View }) => {
-  if (pathname === '/')
-    return (
-      <PathnameContext value={pathname}>
-        <SiteHeader teaser={<HomeTeaserSlider />} />
-        <View />
-        <Footer />
-      </PathnameContext>
-    )
+  const isHome = pathname === '/'
 
   return (
     <PathnameContext value={pathname}>
-      <SiteHeader />
-      <div className={styles.root}>
-        <div className={styles.wrapper}>
+      <a className={styles.skipLink} href="#content">
+        Перейти до вмісту
+      </a>
+      <SiteHeader teaser={isHome ? <HomeTeaserSlider /> : undefined} />
+      {isHome ? (
+        <main id="content">
           <View />
+        </main>
+      ) : (
+        <div className={styles.root}>
+          <div className={styles.wrapper}>
+            <View />
+          </div>
         </div>
-      </div>
+      )}
       <Footer />
     </PathnameContext>
   )

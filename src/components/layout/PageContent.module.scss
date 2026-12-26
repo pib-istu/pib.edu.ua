@@ -6,12 +6,20 @@
   grid-template-columns: minmax(0, 1fr);
 
   &.hasSidebar {
-    // Items of the menu are short, so the content takes most of the space when the page grows
-    grid-template-columns: calc(314px + sizes.$page-growth / 16) minmax(0, 1fr);
-    gap: calc(11px + sizes.$page-growth / 8);
+    @include sizes.desktop {
+      // Items of the menu are short, so the content takes most of the space when the page grows
+      grid-template-columns:
+        calc(314px + sizes.$page-growth / 16)
+        minmax(0, 1fr);
+      gap: calc(11px + sizes.$page-growth / 8);
+    }
   }
 }
 
 .content {
-  padding-top: 22px;
+  padding-top: 14px;
+
+  @include sizes.tablet {
+    padding-top: 22px;
+  }
 }

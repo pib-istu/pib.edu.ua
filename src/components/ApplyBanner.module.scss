@@ -1,3 +1,5 @@
+@use '../sizes';
+
 .root {
   display: flex;
   flex-wrap: wrap;
@@ -5,29 +7,48 @@
 
   // The arrow leads from the text to the button, so extra space goes around all three
   justify-content: center;
-  gap: 12px;
-  padding: 31px 54px 31px 42px;
-  margin: 51px 0 41px;
+  gap: 16px;
+  padding: 20px 16px;
+  margin: 32px 0 8px;
   background-image: url('../assets/backgrounds/overlay-37.jpg');
   border-radius: 3px;
 
-  &.isFullSize {
-    padding-inline: 77px 80px;
-    margin: 51px 37px 41px;
+  @include sizes.desktop {
+    gap: 12px;
+    padding: 31px 54px 31px 42px;
+    margin: 51px 0 41px;
+
+    &.isFullSize {
+      padding-inline: 77px 80px;
+      margin-inline: 37px;
+    }
   }
 }
 
 .title {
-  // Room for the text and the arrow
-  flex: none;
-  width: 303px;
-  font-size: 1.5rem;
-  font-weight: 700;
-  line-height: 2rem;
-  color: #d0dce8;
-  background: url('./assets/ApplyBanner/arrow.svg') top right no-repeat;
+  box-sizing: border-box;
+  flex: 1 1 14rem;
+  min-width: 0;
 
-  .root.isFullSize & {
-    width: 493px;
+  // Room for the arrow
+  padding-right: 56px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #d0dce8;
+  background: url('./assets/ApplyBanner/arrow.svg') right center no-repeat;
+
+  @include sizes.desktop {
+    // Room for the text and the arrow
+    flex: none;
+    width: 303px;
+    padding-right: 0;
+    font-size: 1.5rem;
+    line-height: 2rem;
+    background-position: right top;
+
+    .root.isFullSize & {
+      width: 493px;
+    }
   }
 }

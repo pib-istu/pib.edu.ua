@@ -1,14 +1,27 @@
+@use '../sizes';
+
 .root {
-  display: inline-block;
-  padding: 20px;
+  display: block;
+  padding: 16px;
   color: #fbd291;
   text-decoration: none;
   background-image: url('../assets/backgrounds/overlay-37.jpg');
   border-radius: 3px;
 
-  &:hover,
-  &:focus {
+  @include sizes.desktop {
+    display: inline-block;
+    padding: 20px;
+  }
+
+  &:focus-visible {
     color: #fff;
     background-image: url('../assets/backgrounds/overlay-63.jpg');
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      color: #fff;
+      background-image: url('../assets/backgrounds/overlay-63.jpg');
+    }
   }
 }

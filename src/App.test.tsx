@@ -23,6 +23,24 @@ describe('every page', () => {
     ).toEqual([])
   })
 
+  it('starts with a link to its only main part, which has no menu', () => {
+    expect(
+      PAGES.filter(({ root }) => {
+        const href = root.querySelector('a')?.getAttribute('href')
+        const [content, ...others] = root.querySelectorAll('main')
+
+        return (
+          !content ||
+          others.length > 0 ||
+          href !== `#${content.id}` ||
+          !content.querySelector('h1') ||
+          // The side menu marks the open page
+          content.querySelector('[aria-current]')
+        )
+      }).map(({ pathname }) => pathname),
+    ).toEqual([])
+  })
+
   it('gives links to different photos different names', () => {
     expect(
       PAGES.filter(({ root }) => {
