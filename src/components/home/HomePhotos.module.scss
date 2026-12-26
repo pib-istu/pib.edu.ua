@@ -4,50 +4,108 @@
 
 .root {
   box-sizing: border-box;
-  display: flex;
-  gap: 10px;
   width: sizes.$page-width;
-  padding: 28px 22px 21px 33px;
+  padding-block: 18px 21px;
   margin: 0 auto;
+
+  @include sizes.desktop {
+    display: flex;
+    gap: 10px;
+    padding: 28px 22px 21px 33px;
+  }
 }
 
 .header {
-  flex: none;
-  width: 8.4375rem;
-  padding-top: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 6px;
   font-size: 1.125rem;
   font-weight: 700;
-  line-height: 2.3125rem;
   color: #fff;
-  text-align: center;
+  border-bottom: 1px dashed #838c96;
+
+  @include sizes.desktop {
+    display: block;
+    flex: none;
+    width: 8.4375rem;
+    padding-top: 30px;
+    margin-bottom: 0;
+    line-height: 2.3125rem;
+    text-align: center;
+    border-bottom: 0;
+  }
+}
+
+.title {
+  display: block;
 }
 
 .link {
-  font-size: 0.875rem;
+  display: inline-block;
+  font-size: 0.9375rem;
+  line-height: 2.75rem;
   color: #fbd291;
   text-decoration: none;
 
   @include chevron.link;
 
-  &:hover:not(:disabled),
-  &:focus {
+  @include sizes.desktop {
+    display: inline;
+    font-size: 0.875rem;
+    line-height: inherit;
+  }
+
+  &:focus-visible {
     color: #fff;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      color: #fff;
+    }
   }
 }
 
+// Three and two in a row on phones, all of them from 600px
 .photos {
-  flex-grow: 1;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+
+  @include sizes.desktop {
+    display: grid;
+    flex-grow: 1;
+    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  }
 }
 
+$photo-size: min(121px, 100% - 14px);
+
 .photo {
+  flex: 0 0 calc(100% / 3);
   padding-block: 11px;
   text-align: center;
 
   @include photoFrame.thumbnail;
+
+  @include sizes.wide {
+    flex-basis: 20%;
+  }
+
+  // @todo Remove when `photoFrame.thumbnail` fits into narrow columns itself. Now its frame is always 125px wide
+  &::before {
+    width: calc($photo-size + 4px);
+    height: auto;
+    aspect-ratio: 1;
+  }
 }
 
 .image {
+  width: $photo-size;
+  height: auto;
+  aspect-ratio: 1;
   vertical-align: top;
 }

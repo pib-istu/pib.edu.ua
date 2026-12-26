@@ -4,26 +4,42 @@
 .root {
   box-sizing: border-box;
   display: grid;
-  grid-template-columns: minmax(0, 655fr) minmax(0, 209fr);
-  gap: 30px;
+  grid-template-columns: minmax(0, 1fr);
   width: sizes.$page-width;
-
-  // Space below the photo when all signatures are short
-  min-height: 235px;
-
-  // Stays under the introduction
-  padding-left: calc(81px + sizes.$page-growth / 2);
+  padding-bottom: 14px;
   margin: 0 auto;
+
+  @include sizes.desktop {
+    grid-template-columns: minmax(0, 655fr) minmax(0, 209fr);
+    gap: 30px;
+
+    // Space below the photo when all signatures are short
+    min-height: 235px;
+
+    // Stays under the introduction
+    padding: 0 0 0 calc(81px + sizes.$page-growth / 2);
+  }
 }
 
+// Under the opinion, with dots between the arrows. On desktop, only the arrows, below the bubble
 .controls {
-  position: absolute;
-  bottom: 30px;
-  left: 40px;
   display: flex;
-  justify-content: space-between;
-  width: 79px;
-  height: 19px;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 6px;
+
+  @include sizes.desktop {
+    position: absolute;
+    bottom: 30px;
+    left: 40px;
+    gap: 0;
+    align-items: normal;
+    justify-content: space-between;
+    width: 79px;
+    height: 19px;
+    margin-top: 0;
+  }
 
   &[hidden] {
     display: none;
@@ -31,35 +47,55 @@
 }
 
 .control {
-  width: 35px;
-  height: 12px;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
   padding: 0;
   overflow: hidden;
-
-  cursor: pointer;
-  border: 0;
-  opacity: 0;
-  transition: opacity 500ms ease-out;
-
-  .slider:hover:not(:disabled) &,
-  &:focus-visible {
-    opacity: 1;
-  }
-
-  // On long reviews the controls cover the end of the author's line.
-  background-image: url('../../assets/backgrounds/noise.jpg');
   color: #95b3d2;
+  cursor: pointer;
+  background-color: transparent;
+  border: 0;
+
+  @include sizes.desktop {
+    display: block;
+    width: 35px;
+    height: 12px;
+
+    // On long reviews the controls cover the end of the author's line.
+    background-image: url('../../assets/backgrounds/noise.jpg');
+    transition: opacity 500ms ease-out;
+
+    // Touch screens have no pointer to bring them out, so there they are always visible
+    @media (hover: hover) {
+      opacity: 0;
+
+      .slider:hover &,
+      &:focus-visible {
+        opacity: 1;
+      }
+    }
+  }
 
   @media (forced-colors: active) {
     background-image: none;
     background-color: buttonface;
   }
 
+  // The arrow
   &::before {
     content: '';
-    display: block;
-    height: 100%;
+    width: 30px;
+    height: 11px;
+    margin: auto;
     background-color: currentcolor;
+
+    @include sizes.desktop {
+      display: block;
+      width: auto;
+      height: 100%;
+      margin: 0;
+    }
 
     @media (forced-colors: active) {
       forced-color-adjust: none;
@@ -81,9 +117,51 @@
     transform: scaleX(-1);
   }
 
-  &:hover:not(:disabled),
   &:focus-visible {
     color: #ffa000;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      color: #ffa000;
+    }
+  }
+}
+
+.dots {
+  display: flex;
+  gap: 9px;
+
+  @include sizes.desktop {
+    display: none;
+  }
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  background-color: #5b7699;
+  border-radius: 4px;
+  transition: width 200ms ease-out;
+
+  &[data-is-current] {
+    width: 20px;
+    background-color: #ffa000;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  justify-content: space-between;
+  margin-top: 6px;
+  border-top: 1px dashed #5d6f88;
+
+  @include sizes.desktop {
+    display: block;
+    margin-top: 0;
+    border-top: 0;
   }
 }
 
@@ -92,20 +170,34 @@
   line-height: normal;
 
   &:first-of-type {
-    padding: 9px 0 10px;
+    @include sizes.desktop {
+      padding: 9px 0 10px;
+    }
   }
 }
 
 .link {
+  display: inline-block;
   font-size: 1rem;
+  line-height: 2.75rem;
   font-weight: 700;
   color: #fbd291;
   text-decoration: none;
 
   @include chevron.link(1.125rem);
 
-  &:hover:not(:disabled),
-  &:focus {
+  @include sizes.desktop {
+    display: inline;
+    line-height: inherit;
+  }
+
+  &:focus-visible {
     color: #fff;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      color: #fff;
+    }
   }
 }

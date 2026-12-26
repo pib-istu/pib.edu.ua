@@ -30,3 +30,7 @@ export const Hover: Story = {
 export const Focus: Story = {
   play: ({ canvas }) => canvas.getByRole('link', { name: /фото 1$/ }).focus(),
 }
+
+export const Phone: Story = {
+  globals: { viewport: { value: 'mobile1' } },
+}

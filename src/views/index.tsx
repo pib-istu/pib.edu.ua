@@ -44,14 +44,6 @@ export default () => {
             самостійного життя - виборі майбутньої професії.
           </p>
           <div className={styles.invitation}>
-            <ActionLink
-              variant="compact"
-              className={styles.aboutButton}
-              href="/pib/about"
-              title="Дізнатися більше про ПІБ МНТУ"
-            >
-              Дізнатися більше
-            </ActionLink>
             <p className={`${styles.introText} ${styles.motto}`}>
               Тож зробіть правильний вибір!
               <br />
@@ -61,6 +53,14 @@ export default () => {
               Бугая!
               <br />
             </p>
+            <ActionLink
+              variant="compact"
+              className={styles.aboutButton}
+              href="/pib/about"
+              title="Дізнатися більше про ПІБ МНТУ"
+            >
+              Дізнатися більше
+            </ActionLink>
           </div>
         </div>
       </div>

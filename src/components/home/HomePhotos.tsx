@@ -26,8 +26,7 @@ export const HomePhotos: FC = () => {
   return (
     <div className={styles.root}>
       <div className={styles.header}>
-        Останні фото:
-        <br />
+        <span className={styles.title}>Останні фото:</span>
         <a className={styles.link} href="/other/gallery">
           фотоархів
         </a>

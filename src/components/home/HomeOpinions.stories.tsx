@@ -1,7 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { userEvent } from 'storybook/test'
 
-import { changeAutoplay, NEVER, waitUntilShown } from '../../../.storybook/play'
+import {
+  changeAutoplay,
+  NEVER,
+  showHidden,
+  waitUntilShown,
+} from '../../../.storybook/play'
 import { OPINIONS } from '../opinions'
 import { HomeOpinions } from './HomeOpinions'
 
@@ -14,15 +19,22 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
+/** The script would run only once per page. `Opinion` has a story that folds, and `Slider` one that scrolls */
+export const Phone: Story = {
+  parameters: { site: { hasClientScript: false } },
+  globals: { viewport: { value: 'mobile1' } },
+  play: ({ canvasElement }) => {
+    showHidden(canvasElement)
+  },
+}
+
 export const Default: Story = {
   beforeEach: () => {
     changeAutoplay(3_000)
   },
   play: async ({ canvas }) => {
     const findAuthor = (position: number) =>
-      canvas.getByText((text) =>
-        text.startsWith(`${OPINIONS.at(position)?.name},`),
-      )
+      canvas.getByText(OPINIONS.at(position)?.name ?? '')
     const first = findAuthor(0)
     const second = findAuthor(1)
     const last = findAuthor(-1)

@@ -8,7 +8,7 @@ export const HomeActions: FC = () => (
   <div className={styles.root}>
     <div className={styles.wrapper}>
       <div className={styles.action}>
-        <div>
+        <div className={styles.actionContent}>
           <a className={styles.actionTitle} href="/pib#courses">
             Спеціальності
           </a>
@@ -26,7 +26,7 @@ export const HomeActions: FC = () => (
         </ActionLink>
       </div>
       <div className={`${styles.action} ${styles.juridicalHelp}`}>
-        <div>
+        <div className={styles.actionContent}>
           <a className={styles.actionTitle} href="/other/juridical-help">
             Юридична допомога
           </a>
@@ -45,7 +45,7 @@ export const HomeActions: FC = () => (
         </ActionLink>
       </div>
       <div className={`${styles.action} ${styles.apply}`}>
-        <div>
+        <div className={styles.actionContent}>
           <a className={styles.actionTitle} href="/entrant/apply">
             Бажаєш вчитися?
           </a>

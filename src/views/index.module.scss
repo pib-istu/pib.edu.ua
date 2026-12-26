@@ -10,45 +10,70 @@
 // ============
 
 .intro {
-  // Lines are already long on the narrowest page, so only the space around them grows
-  padding: 33px calc(58px + sizes.$page-growth / 2) 52px
-    calc(55px + sizes.$page-growth / 2);
+  padding-block: 22px 26px;
+
+  @include sizes.desktop {
+    // Lines are already long on the narrowest page, so only the space around them grows
+    padding: 33px calc(58px + sizes.$page-growth / 2) 52px
+      calc(55px + sizes.$page-growth / 2);
+  }
 }
 
 .introTitle {
   padding: 10px 0 5px;
-  font-size: 1.875rem;
+  font-size: 1.5rem;
   font-weight: 600;
-  line-height: 1.5625rem;
+  line-height: 1.2;
   color: #fbd291;
   text-align: center;
+  text-wrap: balance;
+
+  @include sizes.desktop {
+    font-size: 1.875rem;
+    line-height: 1.5625rem;
+  }
 }
 
 .introText {
   padding: 0;
-  margin: 8px;
-  font-size: sizes.growing-text(0.9375rem);
-  line-height: sizes.growing-text(1.25rem);
+  margin: 10px 0;
+  font-size: 1rem;
+  line-height: 1.5;
   color: #bed5e9;
 
+  @include sizes.desktop {
+    margin: 8px;
+    font-size: sizes.growing-text(0.9375rem);
+    line-height: sizes.growing-text(1.25rem);
+  }
+
   &.motto {
-    padding: 15px 0;
+    padding: 10px 0 14px;
     margin-block: 0;
     font-size: 1.0625rem;
     font-style: italic;
     font-weight: 700;
+    line-height: 1.4;
+
+    @include sizes.desktop {
+      padding: 15px 0;
+      line-height: sizes.growing-text(1.25rem);
+    }
   }
 }
 
 .invitation {
-  display: flex;
-  flex-direction: row-reverse;
-  justify-content: space-between;
+  @include sizes.desktop {
+    display: flex;
+    justify-content: space-between;
+  }
 }
 
 .aboutButton {
-  flex: none;
-  margin-top: 37px;
+  @include sizes.desktop {
+    flex: none;
+    margin-top: 37px;
+  }
 }
 
 // News and photos
@@ -57,6 +82,13 @@
 .news {
   position: relative;
   isolation: isolate;
+
+  // The same clear space above the footer as on other pages, together with the space below the photos
+  padding-bottom: 2rem;
+
+  @include sizes.desktop {
+    padding-bottom: 0;
+  }
 
   &::before {
     @include pageLighting.footer-light;
