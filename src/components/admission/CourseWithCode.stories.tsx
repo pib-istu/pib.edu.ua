@@ -8,7 +8,7 @@ const meta = {
   decorators: [
     // As in the tables of related courses
     (Story) => (
-      <table className={relatedCourses.table} style={{ width: '500px' }}>
+      <table className={relatedCourses.root} style={{ width: '500px' }}>
         <tbody>
           <tr>
             <td className={relatedCourses.course}>
