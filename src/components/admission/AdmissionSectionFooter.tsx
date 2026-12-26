@@ -33,7 +33,11 @@ export const AdmissionSectionFooter: FC<Props> = ({ rules = RULES }) => (
         <li className={styles.rules}>
           {rules.map(({ href, title }) => (
             <div key={href} className={styles.rule}>
-              <a href={href} className="gold external" target="_blank">
+              <a
+                href={href}
+                className={`gold external ${styles.ruleLink}`}
+                target="_blank"
+              >
                 {title}
               </a>
             </div>
@@ -70,7 +74,9 @@ export const AdmissionSectionFooter: FC<Props> = ({ rules = RULES }) => (
       <p className={styles.phone}>
         або зателефонуйте до приймальної комісії за номером
         <br />
-        <span className={styles.number}>(0532) 50-81-05</span>
+        <a className={styles.number} href="tel:+380532508105">
+          (0532) 50-81-05
+        </a>
       </p>
     </li>
   </>

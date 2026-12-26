@@ -2,25 +2,52 @@
 
 .list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
-  padding-right: 15px;
   margin-bottom: 12px;
+
+  @include sizes.wide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include sizes.desktop {
+    padding-right: 15px;
+  }
 }
 
 .rules {
-  padding: 16px 0 0 30px;
+  @include sizes.desktop {
+    padding: 16px 0 0 30px;
+  }
 }
 
 .rule {
-  font-size: sizes.growing-text(0.875rem);
-  line-height: sizes.growing-text(1.4375rem);
+  font-size: 0.9375rem;
+
+  @include sizes.desktop {
+    font-size: sizes.growing-text(0.875rem);
+    line-height: sizes.growing-text(1.4375rem);
+  }
+}
+
+.ruleLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+
+  @include sizes.desktop {
+    display: inline;
+  }
 }
 
 .benefits {
   padding-bottom: 20px;
-  font-size: sizes.growing-text(0.875rem);
+  font-size: 0.9375rem;
   text-align: center;
+
+  @include sizes.desktop {
+    font-size: sizes.growing-text(0.875rem);
+  }
 }
 
 .apply {
@@ -32,13 +59,26 @@
 }
 
 .phone {
-  font-size: sizes.growing-text(0.875rem);
+  font-size: 0.9375rem;
   color: #6b85a1;
   text-align: center;
+
+  @include sizes.desktop {
+    font-size: sizes.growing-text(0.875rem);
+  }
 }
 
 .number {
-  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 1.125rem;
   font-weight: 700;
   color: #f69a0b;
+  text-decoration: none;
+
+  @include sizes.desktop {
+    display: inline;
+    font-size: 1rem;
+  }
 }

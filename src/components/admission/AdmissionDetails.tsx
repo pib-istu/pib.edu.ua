@@ -17,7 +17,6 @@ export const AdmissionDetails: FC<PropsWithChildren<Props>> = ({
     <button
       type="button"
       className={styles.root}
-      aria-expanded={false}
       aria-controls={id}
       data-admission-details
     >
