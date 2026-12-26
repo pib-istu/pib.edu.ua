@@ -161,7 +161,7 @@ $fade: 120ms ease-in-out;
   transition: color $fade;
   padding-bottom: 1px;
   margin-left: 39px;
-  font-size: 23px;
+  font-size: 1.4375rem;
   color: #f69a0b;
   border-bottom: 1px dashed #5e502d;
 
@@ -177,7 +177,7 @@ $fade: 120ms ease-in-out;
 .cardDescription {
   display: block;
   padding: 21px 32px 0 152px;
-  line-height: 22px;
+  line-height: 1.375rem;
   color: #bed5e9;
 }
 
@@ -189,19 +189,19 @@ $fade: 120ms ease-in-out;
   align-self: end;
 
   // Below the title of the card. A padding would cover its link
-  margin: 62px 32px 42px 170px;
+  margin: calc(28px + 2.125rem) 32px 42px 170px;
 }
 
 .link {
   display: block;
   margin-top: 11px;
-  line-height: 19px;
+  line-height: 1.1875rem;
   text-decoration: none;
 }
 
 .linkTitle {
   transition: color $fade;
-  font-size: 18px;
+  font-size: 1.125rem;
   color: #fbd291;
 
   .link:hover:not(:disabled) &,
@@ -241,7 +241,7 @@ $fade: 120ms ease-in-out;
 .facultyName {
   padding-right: 14px;
   margin: 0;
-  font-size: 23px;
+  font-size: 1.4375rem;
   font-weight: 400;
   color: #fbd291;
 

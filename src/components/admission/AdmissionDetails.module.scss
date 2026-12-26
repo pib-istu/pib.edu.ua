@@ -19,7 +19,7 @@
 }
 
 .label {
-  @include chevron.link(18px);
+  @include chevron.link(1.125rem);
 
   &::after {
     // The middle of the glyph, which is a bit lower than the middle of its line
@@ -30,4 +30,9 @@
       transform: rotate(-90deg);
     }
   }
+}
+
+.content {
+  // Courses in a table look different when it has little room for its text
+  container-type: inline-size;
 }

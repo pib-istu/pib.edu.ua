@@ -50,6 +50,9 @@ $frame-width: 8px;
   cursor: pointer;
   background-color: transparent;
   border: 0;
+
+  // The picture covers what is outside of it
+  outline-offset: -2px;
   transition: 120ms ease-in-out;
 
   &[aria-current='true'] {
@@ -95,6 +98,13 @@ $frame-width: 8px;
   margin-block: $frame-width ($frame-width + 1px);
 }
 
+.link {
+  display: block;
+
+  // The slide cuts what is outside of it
+  outline-offset: -2px;
+}
+
 .picture {
   display: block;
   width: 100%;
@@ -132,7 +142,7 @@ $frame-width: 8px;
 .title {
   padding-bottom: 8px;
   margin-bottom: 8px;
-  line-height: 15px;
+  line-height: 0.9375rem;
   color: #fbd291;
   border-bottom: 1px dashed #737873;
 }

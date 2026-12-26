@@ -11,9 +11,9 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 82px;
-  height: 31px;
-  font-size: 12px;
+  width: 5.125rem;
+  height: 1.9375rem;
+  font-size: 0.75rem;
   color: #c6d0d9;
 
   border-radius: 3px;
@@ -27,7 +27,7 @@
   margin: 0;
 
   // The same for every heading level
-  font-size: 20px;
+  font-size: 1.25rem;
 
   @include sizes.when-growing {
     text-wrap: balance;
@@ -35,7 +35,7 @@
 }
 
 .link {
-  font-size: 16px;
+  font-size: 1rem;
   color: #fbd291;
   text-decoration: none;
   border-bottom: 1px dotted #897c63;

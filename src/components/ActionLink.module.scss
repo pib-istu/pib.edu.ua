@@ -75,7 +75,7 @@ $light:
   overflow: hidden;
   text-decoration: none;
   font:
-    700 15px / 1 'PT Sans',
+    700 0.9375rem / 1 'PT Sans',
     sans-serif;
   -webkit-font-smoothing: antialiased;
 
@@ -85,19 +85,19 @@ $light:
 
   &.compact {
     min-width: 156px;
-    height: 36px;
+    height: 2.25rem;
     font-weight: 400;
   }
 
   &.split {
     min-width: 185px;
-    height: 42px;
+    height: 2.625rem;
   }
 
   &.wide {
     min-width: 239px;
-    height: 48px;
-    font-size: 16px;
+    height: 3rem;
+    font-size: 1rem;
   }
 
   &.large {
@@ -206,7 +206,7 @@ $light:
   position: relative;
   top: -1px;
   left: -0.5px;
-  font-size: 18px;
+  font-size: 1.125rem;
 }
 
 .arrow {
@@ -214,7 +214,7 @@ $light:
   right: 0;
   width: 31px;
   text-align: center;
-  font-size: 22px;
+  font-size: 1.375rem;
   inset-block: 0;
   line-height: 1.73;
   font-weight: 400;

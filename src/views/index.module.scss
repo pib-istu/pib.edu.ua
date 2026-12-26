@@ -17,9 +17,9 @@
 
 .introTitle {
   padding: 10px 0 5px;
-  font-size: 30px;
+  font-size: 1.875rem;
   font-weight: 600;
-  line-height: 25px;
+  line-height: 1.5625rem;
   color: #fbd291;
   text-align: center;
 }
@@ -27,14 +27,14 @@
 .introText {
   padding: 0;
   margin: 8px;
-  font-size: sizes.growing-text(15px);
-  line-height: sizes.growing-text(20px);
+  font-size: sizes.growing-text(0.9375rem);
+  line-height: sizes.growing-text(1.25rem);
   color: #bed5e9;
 
   &.motto {
     padding: 15px 0;
     margin-block: 0;
-    font-size: 17px;
+    font-size: 1.0625rem;
     font-style: italic;
     font-weight: 700;
   }
@@ -47,6 +47,7 @@
 }
 
 .aboutButton {
+  flex: none;
   margin-top: 37px;
 }
 
