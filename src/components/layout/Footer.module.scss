@@ -2,6 +2,10 @@
 @use '../../surface';
 @use '../../sizes';
 
+$panel-shadow:
+  0 0 0 1px rgb(0 0 0 / 21%),
+  0 0 10px rgb(0 0 0 / 53%);
+
 // Enlarges the link and leaves the texts around it in their places
 @mixin easy-to-tap {
   display: inline-block;
@@ -19,33 +23,42 @@
   position: relative;
   isolation: isolate;
   overflow: clip;
-  background-color: #13263b;
+  background-color: #141d1c;
 
-  &::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset: 0;
+  // Separates the panel from the page above. On desktop, the panel has its own shadow
+  box-shadow: $panel-shadow;
 
-    // The blue layer covers this backing except along fractional edge pixels.
-    box-shadow: inset 0 6px #1c2e44;
+  @include sizes.desktop {
+    background-color: #13263b;
+    box-shadow: none;
 
-    // The top vertex lands 73px below the sawtooth texture's origin.
-    background:
-      surface.diamonds(73, 129, rgb(0 0 0 / 20%)),
-      surface.$facets 0 73px,
-      surface.$shimmer,
-      linear-gradient(
-        #141b1a 57%,
-        #141c1b 62%,
-        #131b1a 68%,
-        #121918 73%,
-        #101515 79%
-      ),
-      #151d1c;
-    background-blend-mode: normal, normal, overlay, color-dodge, normal;
+    // On phones and tablets, the panel and the strip below it cover the whole footer
+    &::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      inset: 0;
 
-    @include surface.bleed;
+      // The blue layer covers this backing except along fractional edge pixels.
+      box-shadow: inset 0 6px #1c2e44;
+
+      // The top vertex lands 73px below the sawtooth texture's origin.
+      background:
+        surface.diamonds(73, 129, rgb(0 0 0 / 20%)),
+        surface.$facets 0 73px,
+        surface.$shimmer,
+        linear-gradient(
+          #141b1a 57%,
+          #141c1b 62%,
+          #131b1a 68%,
+          #121918 73%,
+          #101515 79%
+        ),
+        #151d1c;
+      background-blend-mode: normal, normal, overlay, color-dodge, normal;
+
+      @include surface.bleed;
+    }
   }
 }
 
@@ -65,48 +78,31 @@
   }
 
   // The blue texture ends in a six-pixel sawtooth along both margins.
+  // The panel leaves no margins on phones and tablets.
   &::before {
-    top: 0;
-    height: 198px;
+    display: none;
 
-    background:
-      surface.$shimmer, linear-gradient(#040506, #0b0e10), surface.$noise,
-      #13273c;
-    background-blend-mode: color-dodge, screen, normal;
+    @include sizes.desktop {
+      top: 0;
+      display: block;
+      height: 198px;
 
-    @include surface.bleed;
+      background:
+        surface.$shimmer, linear-gradient(#040506, #0b0e10), surface.$noise,
+        #13273c;
+      background-blend-mode: color-dodge, screen, normal;
 
-    mask:
-      linear-gradient(#000 0 0) top / 100% 192px no-repeat,
-      url('./assets/Footer/footer-edge.svg') left bottom repeat-x;
-    mask-origin: content-box;
+      @include surface.bleed;
+
+      mask:
+        linear-gradient(#000 0 0) top / 100% 192px no-repeat,
+        url('./assets/Footer/footer-edge.svg') left bottom repeat-x;
+      mask-origin: content-box;
+    }
   }
 
   &::after {
-    // The top rim loses light at both corners, then runs down each side.
-    $bevel: linear-gradient(rgb(128 188 179 / 6%), rgb(128 188 179 / 4%));
-    $corner: linear-gradient(
-      to right,
-      #0003,
-      transparent 38px calc(100% - 38px),
-      #0003
-    );
-
-    top: 9px;
-    bottom: 0;
-    width: sizes.$page-width;
-    margin-inline: auto;
-    box-shadow:
-      0 0 0 1px rgb(0 0 0 / 21%),
-      0 0 10px rgb(0 0 0 / 53%);
-    background:
-      $bevel left / 1px 100% no-repeat,
-      $bevel right / 1px 100% no-repeat,
-      $corner top / 100% 2px no-repeat,
-      radial-gradient(ellipse 115px 68px at 0 31px, #0003, transparent)
-        no-repeat,
-      radial-gradient(ellipse 120px 66px at 100% 31px, #0002, transparent)
-        no-repeat,
+    $panel:
       surface.diamonds(53, 127, rgb(0 0 0 / 20%)),
       // The panel has its own grid, offset from the pattern in the margins.
       surface.$facets 89px -37px,
@@ -128,9 +124,39 @@
         #111716
       ),
       #141d1c;
-    background-blend-mode:
-      normal, normal, normal, normal, normal, normal, normal, overlay, normal,
-      overlay, normal;
+    $panel-blend: normal, normal, overlay, normal, overlay, normal;
+
+    // The top rim loses light at both corners, then runs down each side.
+    $bevel: linear-gradient(rgb(128 188 179 / 6%), rgb(128 188 179 / 4%));
+    $corner: linear-gradient(
+      to right,
+      #0003,
+      transparent 38px calc(100% - 38px),
+      #0003
+    );
+
+    top: 0;
+    bottom: 0;
+    background: $panel;
+    background-blend-mode: $panel-blend;
+
+    @include sizes.desktop {
+      top: 9px;
+      width: sizes.$page-width;
+      margin-inline: auto;
+      box-shadow: $panel-shadow;
+      background:
+        $bevel left / 1px 100% no-repeat,
+        $bevel right / 1px 100% no-repeat,
+        $corner top / 100% 2px no-repeat,
+        radial-gradient(ellipse 115px 68px at 0 31px, #0003, transparent)
+          no-repeat,
+        radial-gradient(ellipse 120px 66px at 100% 31px, #0002, transparent)
+          no-repeat,
+        $panel;
+      background-blend-mode:
+        normal, normal, normal, normal, normal, $panel-blend;
+    }
   }
 }
 
@@ -140,7 +166,7 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 18px;
   width: sizes.$page-width;
-  padding: 18px 16px 16px;
+  padding: 9px 0 16px;
   margin: 0 auto;
 
   @include sizes.wide {
@@ -228,8 +254,12 @@
     gap: 8px;
     padding-top: 11px;
 
+    // The first icon has this much empty space at its side
+    margin-left: -10px;
+
     @include sizes.desktop {
       gap: 5px;
+      margin-left: 0;
       padding-left: 22px;
     }
   }
@@ -425,7 +455,7 @@
 .bottomWrapper {
   box-sizing: border-box;
   width: sizes.$page-width;
-  padding: 0 16px env(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
   margin: 0 auto;
 
   @include sizes.desktop {
