@@ -25,7 +25,7 @@ export default () => {
         <p>
           <a
             href="/media/docs/news/news-2017-05-18/Збірник-матеріалів-конференції-ПІБ-МНТУ-2017-05-18-Актуальні-проблеми-розвитку-сучасної-науки.pdf"
-            className="gold external"
+            className="gold external link-row"
             target="_blank"
           >
             Завантажити збірник матеріалів конференції

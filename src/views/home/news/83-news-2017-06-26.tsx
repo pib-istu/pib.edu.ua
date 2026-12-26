@@ -25,7 +25,7 @@ export default () => {
         <p>
           <a
             href="/media/docs/news/news-2017-06-26/Висновок-експертної-комісії-2017-06-26-Програмна-інженерія-ПІБ-МНТУ.pdf"
-            className="gold external"
+            className="gold external link-row"
             target="_blank"
           >
             Переглянути висновок експертної комісії

@@ -2,6 +2,7 @@ import { ArticleHeader } from 'components/ArticleHeader'
 import { findArticle } from 'components/articles'
 import { findPhotos } from 'components/gallery/Album.helpers'
 import { PageContent } from 'components/layout/PageContent'
+import styles from './80-news-2016-06-24.module.scss'
 
 const ARTICLE = findArticle('/home/news/80-news-2016-06-24')
 
@@ -49,6 +50,7 @@ export default () => {
             target="_blank"
           >
             <img
+              className={styles.scan}
               src={preview}
               alt={`Висновки експертної комісії, сторінка ${index + 1}`}
               width={155}

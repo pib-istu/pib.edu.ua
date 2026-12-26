@@ -132,7 +132,7 @@ export default () => {
       <p>
         <a
           href="/media/docs/other/ombudsman/Витяг-з-положення-положення-про-уповноваженного-з-прав-студентів-ПІМ-МНТУ.pdf"
-          className="gold external"
+          className="gold external link-row"
           target="_blank"
         >
           Положення про уповноваженого з прав студентів

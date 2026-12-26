@@ -23,7 +23,7 @@ export default () => {
         <p>
           <a
             href="/media/docs/news/news-2017-07-26/Додаток-5-до-Ліцензійних-умов--Навчально-методичне-забезепечення-спеціальності-227-Фізична-терапія-ерготерапія.pdf"
-            className="gold external"
+            className="gold external link-row"
             target="_blank"
           >
             Навчально-методичне забезпечення спеціальності 227 «Фізична терапія,
@@ -33,7 +33,7 @@ export default () => {
         <p>
           <a
             href="/media/docs/news/news-2017-07-26/Додаток-6-до-Ліцензійних-умов--Інформаційне-забезпечення-спеціальності-227-Фізична-терапія-ерготерапія.pdf"
-            className="gold external"
+            className="gold external link-row"
             target="_blank"
           >
             Інформаційне забезпечення спеціальності 227 «Фізична терапія,

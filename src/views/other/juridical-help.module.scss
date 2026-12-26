@@ -7,19 +7,35 @@
 .intro {
   box-sizing: border-box;
 
-  // As high as the icon
-  min-height: 132px;
-  padding: 20px 0 15px 140px;
-  background: url('./assets/juridical-help/icon@2x.webp') 0 4px / 118px 128px
-    no-repeat;
+  padding: 128px 0 8px;
+  background: url('./assets/juridical-help/icon@2x.webp') center top / auto
+    116px no-repeat;
+
+  @include sizes.wide {
+    // As high as the icon
+    min-height: 132px;
+    padding: 12px 0 15px 140px;
+    background-position: 0 4px;
+    background-size: 118px 128px;
+  }
+
+  @include sizes.desktop {
+    padding-top: 20px;
+  }
 }
 
 .columns {
   display: grid;
-  grid-template-columns: minmax(0, 313fr) minmax(0, 310fr);
-  gap: 27px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
   align-items: start;
-  margin-top: 30px;
+  margin-top: 20px;
+
+  @include sizes.desktop {
+    grid-template-columns: minmax(0, 313fr) minmax(0, 310fr);
+    gap: 27px;
+    margin-top: 30px;
+  }
 }
 
 .note {
@@ -32,7 +48,9 @@
 }
 
 .noteText {
-  font-size: sizes.growing-text(0.875rem);
+  @include sizes.desktop {
+    font-size: sizes.growing-text(0.875rem);
+  }
 
   &.isMain {
     font-size: 1.125rem;
@@ -43,8 +61,12 @@
 }
 
 .info {
-  padding: 15px;
-  font-size: sizes.growing-text(0.875rem);
+  padding-top: 4px;
+
+  @include sizes.desktop {
+    padding: 15px;
+    font-size: sizes.growing-text(0.875rem);
+  }
 }
 
 .infoTitle {

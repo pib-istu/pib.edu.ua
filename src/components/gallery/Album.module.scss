@@ -1,14 +1,21 @@
+@use '../../sizes';
 @use '../chevron';
 
 .back {
   width: fit-content;
-  margin: 25px 20px 30px;
+  margin: 14px 0 20px;
   background-image: url('../../assets/backgrounds/overlay-37.jpg');
   border-radius: 3px;
   transition: 120ms ease-in-out;
 
-  &:hover:not(:disabled) {
-    background-image: url('../../assets/backgrounds/overlay-63.jpg');
+  @include sizes.desktop {
+    margin: 25px 20px 30px;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      background-image: url('../../assets/backgrounds/overlay-63.jpg');
+    }
   }
 }
 
@@ -21,9 +28,14 @@
 
   @include chevron.bullet(0.875rem, 1.125rem);
 
-  &:hover:not(:disabled),
-  &:focus {
+  &:focus-visible {
     color: #fff;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      color: #fff;
+    }
   }
 }
 

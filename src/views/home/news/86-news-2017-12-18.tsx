@@ -31,7 +31,7 @@ export default () => {
           <li>
             <a
               href="/media/docs/news/news-2017-12-18/Лист-3410-02-01-15-ДОІН-Полтавської-ОДА--Додаток-1.pdf"
-              className="gold external"
+              className="gold external link-row"
               target="_blank"
             >
               Щодо особливостей пробного ЗНО-2018 — Додаток 1
@@ -40,7 +40,7 @@ export default () => {
           <li>
             <a
               href="/media/docs/news/news-2017-12-18/Лист-3410-02-01-15-ДОІН-Полтавської-ОДА--Додаток-2.pdf"
-              className="gold external"
+              className="gold external link-row"
               target="_blank"
             >
               Щодо особливостей пробного ЗНО-2018 — Додаток 2
@@ -57,7 +57,7 @@ export default () => {
           <li>
             <a
               href="/media/docs/news/news-2017-12-18/Лист-2875-02-01-15-ДОІН-Полтавської-ОДА--Додаток-1.pptx"
-              className="gold external"
+              className="gold external link-row"
               target="_blank"
             >
               ЗНО-2018 — Додаток 1
@@ -66,7 +66,7 @@ export default () => {
           <li>
             <a
               href="/media/docs/news/news-2017-12-18/Лист-2875-02-01-15-ДОІН-Полтавської-ОДА--Додаток-2.pptx"
-              className="gold external"
+              className="gold external link-row"
               target="_blank"
             >
               ЗНО-2018 — Додаток 2

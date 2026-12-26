@@ -2,7 +2,13 @@
 
 .root {
   display: grid;
-  grid-template-columns: repeat(auto-fill, 182px);
+
+  // Fit two photos even when the previews have to shrink
+  grid-template-columns: repeat(auto-fill, minmax(min(162px, 50%), 1fr));
+
+  @include sizes.desktop {
+    grid-template-columns: repeat(auto-fill, 182px);
+  }
 
   // Shares the space that isn't enough for one more photo
   @include sizes.when-growing {

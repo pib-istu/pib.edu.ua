@@ -15,7 +15,7 @@ export default () => {
         <li>
           <a
             href="/media/docs/pib/activity/2020-05-21-Актуальні-проблеми-розвитку-сучасної-науки.pdf"
-            className="gold external"
+            className="gold external link-row"
             target="_blank"
           >
             АКТУАЛЬНІ ПРОБЛЕМИ РОЗВИТКУ СУЧАСНОЇ НАУКИ - 21 травня 2020 року

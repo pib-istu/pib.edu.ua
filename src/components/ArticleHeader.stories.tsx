@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect } from 'storybook/test'
 
 import { withContent } from '../../.storybook/decorators'
 import { forceHover } from '../../.storybook/play'
@@ -23,4 +24,18 @@ export const Default: Story = {}
 
 export const Hovered: Story = {
   play: ({ canvas }) => forceHover(canvas.getByRole('link')),
+}
+
+export const Phone: Story = {
+  globals: { viewport: { value: 'mobile1' } },
+  play: async ({ canvas }) => {
+    const date = canvas.getByText('11.12.2013').getBoundingClientRect()
+    const title = canvas.getByRole('heading').getBoundingClientRect()
+    const link = canvas.getByRole('link').getBoundingClientRect()
+
+    await expect(title.top).toBeGreaterThan(date.bottom)
+    await expect(link.top).toBeLessThanOrEqual(date.top)
+    await expect(link.bottom).toBeGreaterThanOrEqual(title.bottom)
+    await expect(link.height).toBeGreaterThanOrEqual(44)
+  },
 }

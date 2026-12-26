@@ -23,7 +23,7 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   play: async ({ canvas }) => {
-    const image = canvas.getByRole<HTMLImageElement>('img')
+    const image = canvas.getByRole<HTMLImageElement>('presentation')
 
     // Without the plugin from `vite/photoPreviews.ts`, the original is there instead
     await waitFor(() => expect(image.naturalWidth).toBe(121))
@@ -31,5 +31,18 @@ export const Default: Story = {
 }
 
 export const Hover: Story = {
-  play: ({ canvas }) => forceHover(canvas.getByRole('img')),
+  play: ({ canvas }) => forceHover(canvas.getByRole('link')),
+}
+
+export const Phone: Story = {
+  globals: { viewport: { value: 'mobile1' } },
+  args: {
+    title: 'Конференція 2016 «Актуальні проблеми розвитку сучасної науки»',
+  },
+  play: async ({ canvas }) => {
+    const link = canvas.getByRole('link')
+
+    await expect(link).toHaveAccessibleName(/Конференція.*\(12\)/)
+    await expect(link.scrollWidth).toBeLessThanOrEqual(link.clientWidth)
+  },
 }
