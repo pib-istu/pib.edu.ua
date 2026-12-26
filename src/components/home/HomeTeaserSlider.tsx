@@ -1,12 +1,17 @@
 import type { FC, ReactNode } from 'react'
 
 import admission2025Poster from './assets/HomeTeaserSlider/admission-2025.png?poster-preview'
+import admission2025WidePoster from './assets/HomeTeaserSlider/admission-2025.png?wide-poster-preview'
 import admission2025Image from './assets/HomeTeaserSlider/admission-2025.png?url'
 import admission2025StepsPoster from './assets/HomeTeaserSlider/admission-2025-steps.png?poster-preview'
+import admission2025StepsWidePoster from './assets/HomeTeaserSlider/admission-2025-steps.png?wide-poster-preview'
 import admission2025StepsImage from './assets/HomeTeaserSlider/admission-2025-steps.png?url'
 import admissionWithoutZnoPoster from './assets/HomeTeaserSlider/admission-without-zno.jpg?poster-preview'
+import admissionWithoutZnoWidePoster from './assets/HomeTeaserSlider/admission-without-zno.jpg?wide-poster-preview'
 import businessCollegePoster from './assets/HomeTeaserSlider/business-college.jpg?poster-preview'
+import businessCollegeWidePoster from './assets/HomeTeaserSlider/business-college.jpg?wide-poster-preview'
 import military2023Poster from './assets/HomeTeaserSlider/military-2023.png?poster-preview'
+import military2023WidePoster from './assets/HomeTeaserSlider/military-2023.png?wide-poster-preview'
 import military2023Image from './assets/HomeTeaserSlider/military-2023.png?url'
 import { Slide, Slider } from '../Slider'
 import styles from './HomeTeaserSlider.module.scss'
@@ -42,19 +47,16 @@ const TeaserButton: FC<TeaserButtonProps> = ({
   )
 }
 
-/**
- * Width of a slide, for browsers to choose a file before they know the styles
- *
- * @note Phones up to 440px have 360px at most here. Their slide is up to 36px wider, but for these few pixels
- *       screens with a triple density would load the file for desktop
- */
-const SLIDE_WIDTH =
-  '(min-width: 975px) min(773px, 63.1vw), (min-width: 441px) calc(100vw - 44px), 360px'
+// Widths of a slide, for browsers to choose a file before they know the styles
+const PHONE_WIDTH = 'calc(100vw - 44px)'
+const DESKTOP_WIDTH = 'clamp(615px, 65.6vw - 67px, 773px)'
 
 interface TeaserProps {
   url: string
   heading: string
   poster: PreviewImage
+  /** For the desktop layout */
+  widePoster: PreviewImage
   isFirst: boolean
   /** The image is narrower than the widest slide of desktop, which is 773px */
   isImageSmall?: boolean
@@ -65,6 +67,7 @@ interface TeaserProps {
 const Teaser: FC<TeaserProps> = ({
   url,
   poster,
+  widePoster,
   isFirst,
   isImageSmall = false,
   heading,
@@ -80,15 +83,26 @@ const Teaser: FC<TeaserProps> = ({
         title={heading}
         aria-label={heading}
       >
-        <img
-          className={`${styles.picture} ${isImageSmall ? styles.isSmall : ''}`}
-          {...poster}
-          sizes={isImageSmall ? `${poster.width}px` : SLIDE_WIDTH}
-          alt={heading}
-          loading={isFirst ? 'eager' : 'lazy'}
-          data-teaser-poster
-          fetchPriority={isFirst ? 'high' : undefined}
-        />
+        <picture>
+          <source
+            media="(min-width: 975px)"
+            srcSet={widePoster.srcSet}
+            sizes={isImageSmall ? `${widePoster.width}px` : DESKTOP_WIDTH}
+          />
+          <img
+            className={`${styles.picture} ${isImageSmall ? styles.isSmall : ''}`}
+            {...poster}
+            sizes={
+              isImageSmall
+                ? `min(${poster.width}px, ${PHONE_WIDTH})`
+                : PHONE_WIDTH
+            }
+            alt={heading}
+            loading={isFirst ? 'eager' : 'lazy'}
+            data-teaser-poster
+            fetchPriority={isFirst ? 'high' : undefined}
+          />
+        </picture>
       </a>
       <a className={styles.description} target={target} href={url}>
         <h3 className={styles.title}>{heading}</h3>
@@ -106,6 +120,7 @@ const TEASERS = [
     url: admission2025Image,
     target: '_blank',
     poster: admission2025Poster,
+    widePoster: admission2025WidePoster,
     children: null,
   },
   {
@@ -113,6 +128,7 @@ const TEASERS = [
     url: admission2025StepsImage,
     target: '_blank',
     poster: admission2025StepsPoster,
+    widePoster: admission2025StepsWidePoster,
   },
   // Вступ без ЗНО
   // <img src="./assets/HomeTeaserSlider/without-oir.jpg" border="0" alt="" />
@@ -122,6 +138,7 @@ const TEASERS = [
     url: '/images/hero/ФПБК%20ВСТУП%20БЕЗ%20%20ЗНО.doc',
     target: '_blank',
     poster: admissionWithoutZnoPoster,
+    widePoster: admissionWithoutZnoWidePoster,
     children: (
       <p className={styles.text}>
         Перелік спеціальностей та умов за яких можливий вступ без ЗНО
@@ -132,6 +149,7 @@ const TEASERS = [
     heading: 'Полтавський бізнес-коледж',
     url: '/business-college/about',
     poster: businessCollegePoster,
+    widePoster: businessCollegeWidePoster,
     // @todo Remove `isImageSmall` when the image is at least 773px wide. Now it's 615px
     isImageSmall: true,
     children: (
@@ -143,10 +161,12 @@ const TEASERS = [
   },
 
   // import securityManagementPoster from './assets/HomeTeaserSlider/spec-management-sob.jpg?poster-preview'
+  // import securityManagementWidePoster from './assets/HomeTeaserSlider/spec-management-sob.jpg?wide-poster-preview'
   // {
   //   heading: "Менеджмент безпеки підприємницької діяльності",
   //   url: "/9-home/teaser/32-spec-management",
   //   poster: securityManagementPoster,
+  //   widePoster: securityManagementWidePoster,
   //   children: <p>Унікальна спеціалізація для тих, кто дбає про безпеку</p>,
   // },
 
@@ -158,6 +178,7 @@ const TEASERS = [
     url: military2023Image,
     target: '_blank',
     poster: military2023Poster,
+    widePoster: military2023WidePoster,
     children: null,
   },
 ]

@@ -23,6 +23,11 @@ declare module '*?square-preview' {
   export default preview
 }
 
+declare module '*?wide-poster-preview' {
+  const preview: PreviewImage
+  export default preview
+}
+
 declare module '*?poster-preview' {
   const preview: PreviewImage
   export default preview

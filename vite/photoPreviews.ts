@@ -16,13 +16,15 @@ const SIZES = {
 
 const DENSITIES = [1, 2]
 
-/** Picture that is as wide as its place on the page. Isn't cropped, and browsers choose a file by its width */
-const POSTER = 'poster-preview'
+/** Widths of a picture that is as wide as its place on the page. Isn't cropped, and browsers choose a file by its width */
+const POSTER_WIDTHS = {
+  /** Phones would choose a wider file, but it adds more to the page than visitors can see */
+  'poster-preview': [360, 720, 1080],
+  /** For desktop. The last one is the widest slide of the home page, 773px, on a screen with a double density */
+  'wide-poster-preview': [720, 1080, 1546],
+} as const
 
-/** The last one is the widest slide of the home page, 773px, on a screen with a double density */
-const POSTER_WIDTHS = [360, 720, 1080, 1546]
-
-const KINDS = [...Object.keys(SIZES), POSTER]
+const KINDS = [...Object.keys(SIZES), ...Object.keys(POSTER_WIDTHS)]
 
 /** Also matches unknown sizes, for which Vite would silently give the original */
 const IMPORT_REGEX = /^(?<file>[^?]+)\?(?<kind>[\w-]*preview[\w-]*)$/
@@ -37,6 +39,8 @@ interface Preview {
 }
 
 const isSize = (kind: string): kind is keyof typeof SIZES => kind in SIZES
+const isPoster = (kind: string): kind is keyof typeof POSTER_WIDTHS =>
+  kind in POSTER_WIDTHS
 
 const createPreview = ({ file, resize, format }: Preview) => {
   const image = sharp(file)
@@ -54,12 +58,15 @@ const readSize = async (file: string) =>
   (await sharp(file).metadata()).autoOrient
 
 /** Files of a preview and the size in the page, which keeps its place until the file loads */
-const findPreviews = async (file: string, kind: string) => {
+const findPreviews = async (
+  file: string,
+  kind: keyof typeof SIZES | keyof typeof POSTER_WIDTHS,
+) => {
   const original = await readSize(file)
 
-  if (!isSize(kind)) {
+  if (isPoster(kind)) {
     const widths = new Set(
-      POSTER_WIDTHS.map((width) => Math.min(width, original.width)),
+      POSTER_WIDTHS[kind].map((width) => Math.min(width, original.width)),
     )
     const width = Math.max(...widths)
 
@@ -126,7 +133,7 @@ export const photoPreviews = (): Plugin => {
 
         if (!file || !kind) return
 
-        if (!KINDS.includes(kind))
+        if (!isSize(kind) && !isPoster(kind))
           throw new Error(
             `Unknown preview ?${kind} of ${file}. Known ones: ${KINDS.join(', ')}`,
           )
@@ -163,7 +170,7 @@ export const photoPreviews = (): Plugin => {
             })),
           )
           // The file whose size is the size in the page
-          const main = kind === POSTER ? files.at(-1) : files[0]
+          const main = isPoster(kind) ? files.at(-1) : files[0]
 
           return `export default {
             src: ${main?.url},

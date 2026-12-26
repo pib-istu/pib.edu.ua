@@ -58,7 +58,8 @@ describe('photoPreviews', () => {
       `export { default as preview } from './photo (1).jpg?preview'
       export { default as square } from './photo (1).jpg?square-preview'
       export { default as whole } from './photo (1).jpg?whole-preview'
-      export { default as poster } from './photo (1).jpg?poster-preview'`,
+      export { default as poster } from './photo (1).jpg?poster-preview'
+      export { default as widePoster } from './photo (1).jpg?wide-poster-preview'`,
     )
   })
 
