@@ -146,10 +146,8 @@ $title-space: 40px;
   .requisitesNote & {
     display: inline;
     line-height: inherit;
-  }
 
-  // Browsers break lines after hyphens
-  .requisitesNote & {
+    // Browsers break lines after hyphens
     white-space: nowrap;
   }
 }
