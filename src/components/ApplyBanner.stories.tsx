@@ -13,6 +13,11 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = { decorators: [withContent] }
 
+export const Phone: Story = {
+  ...Default,
+  globals: { viewport: { value: 'mobile1' } },
+}
+
 export const FullSize: Story = {
   args: { isFullSize: true },
   decorators: [withWideContent],

@@ -45,5 +45,35 @@
   flex-direction: column;
   flex-grow: 1;
   width: sizes.$page-width;
+
+  // Clear space between the end of every page and the footer
+  padding-bottom: 3.5rem;
   margin: 0 auto;
+
+  @include sizes.desktop {
+    padding-bottom: 0;
+  }
+}
+
+/// The first stop of the Tab key. Takes keyboard users past the menu
+.skipLink {
+  position: fixed;
+
+  // Above the bar of phones
+  z-index: 40;
+  top: calc(8px + env(safe-area-inset-top));
+  left: sizes.$page-gutter;
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 16px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fbd291;
+  background-color: #122947;
+  border-radius: 4px;
+
+  &:not(:focus-visible) {
+    clip-path: inset(50%);
+  }
 }

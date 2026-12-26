@@ -52,6 +52,11 @@ export const Large: Story = {
   },
 }
 
+export const Phone: Story = {
+  ...Large,
+  globals: { viewport: { value: 'mobile1' } },
+}
+
 export const Hovered: Story = {
   ...WithDescription,
   play: ({ canvas }) => forceHover(canvas.getByRole('link')),

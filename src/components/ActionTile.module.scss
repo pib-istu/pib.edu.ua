@@ -1,10 +1,14 @@
+@use '../sizes';
+
 .root {
   background-image: url('../assets/backgrounds/overlay-37.jpg');
   border-radius: 3px;
   transition: 120ms ease-in-out;
 
-  &:hover {
-    background-image: url('../assets/backgrounds/overlay-63.jpg');
+  @media (hover: hover) {
+    &:hover {
+      background-image: url('../assets/backgrounds/overlay-63.jpg');
+    }
   }
 }
 
@@ -14,32 +18,40 @@
   flex-direction: column;
   justify-content: center;
   height: 100%;
+  min-height: 4.5rem;
+  padding: 8px 12px 8px 84px;
+  font-size: 0.9375rem;
   text-decoration: none;
   background-repeat: no-repeat;
-  background-position-y: center;
+  background-position: 22px center;
 
   // Sizes
   // -----
+  // Only desktop has different ones
 
-  &.small {
-    min-height: 80px;
-    padding: 0 0 1px 80px;
-    font-size: 0.875rem;
-  }
+  @include sizes.desktop {
+    font-size: inherit;
 
-  &.medium {
-    min-height: 70px;
-    padding-left: 90px;
-  }
+    &.small {
+      min-height: 80px;
+      padding: 0 0 1px 80px;
+      font-size: 0.875rem;
+    }
 
-  &.large {
-    min-height: 81px;
-    padding: 1px 0 0 100px;
+    &.medium {
+      min-height: 70px;
+      padding: 0 0 0 90px;
+    }
+
+    &.large {
+      min-height: 81px;
+      padding: 1px 0 0 100px;
+    }
   }
 
   // Icons
   // -----
-  // They have different widths, so each has its own place
+  // They have different widths, so on desktop each has its own place
 
   &.reasons {
     background-image: url('../assets/icons/quality.svg?no-inline');
@@ -47,61 +59,90 @@
 
     // Centre the tick above its shadow.
     background-position-y: calc(50% + 1px);
-    background-position-x: 25px;
 
-    &.large {
-      background-position-x: 36px;
+    @include sizes.desktop {
+      background-position-x: 25px;
+
+      &.large {
+        background-position-x: 36px;
+      }
     }
   }
 
   &.student {
     background-image: url('./assets/ActionTile/student@2x.webp');
     background-size: 35px 51px;
-    background-position-x: 25px;
+
+    @include sizes.desktop {
+      background-position-x: 25px;
+    }
   }
 
   &.certificates {
     background-image: url('./assets/ActionTile/certificates@2x.webp');
     background-size: 42px 48px;
-    background-position-x: 27px;
 
-    &.large {
-      background-position-x: 34px;
+    @include sizes.desktop {
+      background-position-x: 27px;
+
+      &.large {
+        background-position-x: 34px;
+      }
     }
   }
 
   &.faq {
     background-image: url('../assets/icons/question.svg?no-inline');
-    background-position-x: 29px;
+
+    @include sizes.desktop {
+      background-position-x: 29px;
+    }
   }
 
   &.call {
     background-image: url('./assets/ActionTile/call@2x.webp');
     background-size: 42px 44px;
-    background-position-x: 23px;
+
+    @include sizes.desktop {
+      background-position-x: 23px;
+    }
   }
 }
 
 .title {
-  font-size: 1rem;
+  font-size: 1.0625rem;
   color: #b3d2f2;
+
+  @include sizes.desktop {
+    font-size: 1rem;
+  }
 
   // The two lines look centred slightly below the middle
   &:not(:last-child) {
     margin-top: 3px;
   }
 
-  .link:hover &,
-  .link:focus & {
+  .link:focus-visible & {
     color: #fff;
+  }
+
+  @media (hover: hover) {
+    .link:hover & {
+      color: #fff;
+    }
   }
 }
 
 .description {
   color: #578ec7;
 
-  .link:hover &,
-  .link:focus & {
+  .link:focus-visible & {
     color: #6ca7e4;
+  }
+
+  @media (hover: hover) {
+    .link:hover & {
+      color: #6ca7e4;
+    }
   }
 }

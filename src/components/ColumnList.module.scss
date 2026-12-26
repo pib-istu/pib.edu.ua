@@ -2,16 +2,26 @@
 
 .root {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 4px;
+
+  @include sizes.tablet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
 }
 
 .list {
   display: grid;
   gap: 4px;
   align-content: start;
-  padding: 2px 0 2px 40px;
-  font-size: sizes.growing-text(0.875rem);
-  line-height: 1.429;
+  padding: 2px 0 2px 24px;
+  font-size: 1rem;
+  line-height: 1.45;
   list-style: square;
+
+  @include sizes.desktop {
+    padding-left: 40px;
+    font-size: sizes.growing-text(0.875rem);
+    line-height: 1.429;
+  }
 }
