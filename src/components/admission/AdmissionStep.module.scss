@@ -1,8 +1,15 @@
+@use '../../sizes';
+
 .root {
   display: flex;
   gap: 11px;
-  align-items: center;
-  padding: 27px 0 20px;
+  align-items: flex-start;
+  padding: 22px 0 14px;
+
+  @include sizes.desktop {
+    align-items: center;
+    padding: 27px 0 20px;
+  }
 }
 
 .number {
@@ -20,11 +27,21 @@
 }
 
 .title {
+  // Puts the first line at the middle of the number
+  padding-top: 0.3rem;
   margin: 0;
   font-size: 1.125rem;
+  line-height: 1.25;
   color: #f69a0b;
+
+  @include sizes.desktop {
+    padding-top: 0;
+    line-height: inherit;
+  }
 }
 
 .content {
-  padding-left: 14px;
+  @include sizes.desktop {
+    padding-left: 14px;
+  }
 }

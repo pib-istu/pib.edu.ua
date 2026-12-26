@@ -4,11 +4,47 @@
 // Hard light multiplies the dark texture by the tint, preserving bright flecks.
 $lit-tint: #fcfbfc;
 
+/// The lowest part of a button, reserved for the pointer to the open section. It also separates the rows of phones
+$pointer-height: 10px;
+$wide-pointer-height: 15px;
+
+// Phones have the choices in rows and mix them with the sections, see `.choice`.
+// The script recognizes them by `flex`
+.group {
+  display: flex;
+  flex-direction: column;
+
+  @include sizes.wide {
+    display: block;
+  }
+}
+
 .root {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 15px;
-  padding-inline: 10px;
+  display: contents;
+
+  @include sizes.wide {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  @include sizes.desktop {
+    gap: 15px;
+    padding-inline: 10px;
+  }
+}
+
+.choice {
+  // Without the script each section stands under its own choice, which has the same order in `AdmissionSection`
+  :root:not([data-has-client-script]) & {
+    &:nth-last-child(2) {
+      order: 1;
+    }
+
+    &:last-child {
+      order: 2;
+    }
+  }
 }
 
 .button {
@@ -16,26 +52,40 @@ $lit-tint: #fcfbfc;
   isolation: isolate;
 
   display: flex;
-  flex-direction: column;
-  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
   width: 100%;
-  height: 100%;
-  min-height: 171px;
-  padding: 10px calc(14px + sizes.$page-growth / 16) 25px;
+  min-height: calc(3.5rem + $pointer-height);
+  padding: 10px 14px calc(10px + $pointer-height) 18px;
   font: inherit;
   color: #aac9ed;
-  text-align: center;
+  text-align: left;
   cursor: pointer;
   background-color: transparent;
   border: 0;
   transition: 120ms ease-in-out;
 
-  // Reserve the bottom 15px of the hit area for the open panel pointer.
+  @include sizes.wide {
+    flex-flow: column;
+    align-items: stretch;
+    justify-content: center;
+    height: 100%;
+    min-height: 140px;
+    padding: 10px calc(14px + sizes.$page-growth / 16)
+      calc(10px + $wide-pointer-height);
+    text-align: center;
+  }
+
+  @include sizes.desktop {
+    min-height: 171px;
+  }
+
   &::before {
     content: '';
     position: absolute;
     z-index: -1;
-    inset: 0 0 15px;
+    inset: 0 0 $pointer-height;
     transition: background-color 120ms ease-in-out;
     background:
       surface.$grain,
@@ -43,12 +93,20 @@ $lit-tint: #fcfbfc;
     background-blend-mode: overlay, hard-light;
 
     @include surface.bleed(2px, 4px);
+
+    @include sizes.wide {
+      bottom: $wide-pointer-height;
+    }
   }
 
-  &:hover:not(:disabled)::before,
-  &:focus::before,
-  &[aria-expanded='true']::before {
+  &:focus-visible::before {
     background-color: $lit-tint;
+  }
+
+  @media (hover: hover) {
+    &:hover:not(:disabled)::before {
+      background-color: $lit-tint;
+    }
   }
 
   &::after {
@@ -56,30 +114,109 @@ $lit-tint: #fcfbfc;
     transition: opacity 120ms ease-in-out;
     content: '';
     position: absolute;
-    inset: auto 0 0;
-    margin-inline: auto;
-    width: 37px;
-    height: 15px;
+    inset: auto auto 0 22px;
+    width: 26px;
+    height: $pointer-height;
     background:
       surface.$grain,
       $lit-tint url('../../assets/backgrounds/noise.jpg');
     background-blend-mode: overlay, hard-light;
     clip-path: polygon(0 0, 100% 0, 50% 100%);
-  }
 
-  &[aria-expanded='true']::after {
-    opacity: 1;
+    @include sizes.wide {
+      inset-inline: 0;
+      margin-inline: auto;
+      width: 37px;
+      height: $wide-pointer-height;
+    }
   }
 }
 
 .label {
-  // As wide as the button, so the text is in the middle
-  display: block;
+  // Leaves «Змінити» at its side only when the longest word also fits there
+  flex: 1 1 8rem;
+  max-width: 100%;
+  font-weight: 700;
+  overflow-wrap: break-word;
+
+  @include sizes.wide {
+    flex: none;
+    font-weight: inherit;
+  }
 }
 
 .note {
   display: block;
-  margin-top: 10px;
+  margin-top: 4px;
   font-size: 0.875rem;
-  color: #4d76a4;
+  font-weight: 400;
+  color: #7ea3cf;
+
+  @include sizes.wide {
+    margin-top: 10px;
+  }
+
+  @include sizes.desktop {
+    color: #4d76a4;
+  }
+}
+
+.change {
+  display: none;
+  padding: 5px 10px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #fbd291;
+  border: 1px solid rgb(251 210 145 / 45%);
+  border-radius: 4px;
+}
+
+// The chosen one
+// ==============
+// Without the script all sections are open, and no choice looks chosen
+
+[data-has-client-script] {
+  // On phones it stays alone until its «Змінити» brings the others back
+  .root:has([aria-expanded='true']) .choice {
+    display: none;
+
+    @include sizes.wide {
+      display: block;
+    }
+  }
+
+  .root .choice:has([aria-expanded='true']) {
+    display: block;
+  }
+
+  .button[aria-expanded='true'] {
+    color: #fff;
+
+    @include sizes.wide {
+      color: #aac9ed;
+    }
+
+    &::before {
+      background-color: $lit-tint;
+
+      // 2px of it are cut off with the bleed
+      box-shadow: inset 6px 0 #f69a0b;
+
+      @include sizes.wide {
+        box-shadow: none;
+      }
+    }
+
+    &::after {
+      opacity: 1;
+    }
+
+    .change {
+      display: block;
+
+      @include sizes.wide {
+        display: none;
+      }
+    }
+  }
 }

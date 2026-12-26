@@ -1,12 +1,20 @@
 @use '../../sizes';
 
 .list {
-  padding: 10px 0 0 30px;
+  padding: 10px 0 0 18px;
+
+  @include sizes.desktop {
+    padding-left: 30px;
+  }
 }
 
 .personal {
-  padding: 25px 0 30px;
+  padding: 18px 0 22px;
   text-align: center;
+
+  @include sizes.desktop {
+    padding: 25px 0 30px;
+  }
 
   // Otherwise one word is left on the second line
   @include sizes.when-growing {
@@ -18,12 +26,20 @@
   display: inline-block;
   padding: 5px;
   margin: 5px 0;
-  font-size: sizes.growing-text(0.9375rem);
+  font-size: 1rem;
   color: #f69a0b;
   background-image: url('../../assets/backgrounds/overlay-37.jpg');
   border-radius: 3px;
+
+  @include sizes.desktop {
+    font-size: sizes.growing-text(0.9375rem);
+  }
 }
 
 .exemption {
-  padding: 0 0 20px 10px;
+  padding: 0 0 20px;
+
+  @include sizes.desktop {
+    padding-left: 10px;
+  }
 }
