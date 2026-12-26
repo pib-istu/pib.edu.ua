@@ -1,19 +1,19 @@
 /** What the page of an album and its card in the gallery share */
 export interface AlbumData {
   readonly title: string
-  readonly coverSrc: string
+  readonly cover: PreviewImage
   /** Files of the album's folder in the order of the album */
   readonly photoNames: readonly string[]
 }
 
 export interface PhotoUrls {
   readonly original: string
-  readonly preview: string
+  readonly preview: PreviewImage
 }
 
 interface AlbumUrls {
   readonly originals: Readonly<Record<string, string>>
-  readonly previews: Readonly<Record<string, string>>
+  readonly previews: Readonly<Record<string, PreviewImage>>
 }
 
 /**

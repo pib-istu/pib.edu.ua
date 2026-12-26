@@ -1,9 +1,9 @@
 import type { AlbumData } from 'components/gallery/Album.helpers'
-import coverSrc from '../../../../assets/gallery/24-archive-2011-09-14/DSCF3902.JPG?square-preview'
+import cover from '../../../../assets/gallery/24-archive-2011-09-14/DSCF3902.JPG?square-preview'
 
 export const ALBUM: AlbumData = {
   title: 'Екскурсія до ботанічного саду ПДПУ ім. В.Г. Короленка 2011',
-  coverSrc,
+  cover,
   photoNames: [
     'SAM_1106.JPG',
     'SAM_1105.JPG',

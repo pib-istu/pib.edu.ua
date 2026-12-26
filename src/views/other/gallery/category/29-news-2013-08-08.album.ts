@@ -1,9 +1,9 @@
 import type { AlbumData } from 'components/gallery/Album.helpers'
-import coverSrc from '../../../../assets/gallery/29-news-2013-08-08/20kh30.jpg?square-preview'
+import cover from '../../../../assets/gallery/29-news-2013-08-08/20kh30.jpg?square-preview'
 
 export const ALBUM: AlbumData = {
   title: 'Чемпіонат світу з підводного спорту 2013',
-  coverSrc,
+  cover,
   photoNames: [
     'dsc01778_11.jpg',
     'dsc01771.jpg',

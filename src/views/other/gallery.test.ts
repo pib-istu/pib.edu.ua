@@ -9,10 +9,10 @@ it('has a cover from the album itself on every card', () => {
       eager: true,
     }),
   )
-  const isOwnCover = ([file, { coverSrc }]: (typeof albums)[number]) => {
+  const isOwnCover = ([file, { cover }]: (typeof albums)[number]) => {
     const folder = file.replace(/^.*\/|\.album\.ts$/g, '')
 
-    return coverSrc.includes(`/assets/gallery/${folder}/`)
+    return cover.src.includes(`/assets/gallery/${folder}/`)
   }
 
   expect(albums).not.toEqual([])

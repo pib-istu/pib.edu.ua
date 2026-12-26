@@ -9,6 +9,8 @@ const INTERVAL_MS = 8_000
 const SCROLL_END_MS = 200
 
 const WIDTH = 300
+/** From one slide to the next, with the gap between them */
+const STEP = WIDTH + 16
 
 /** Heights of slides, in their order */
 const HEIGHTS = [100, 200, 150]
@@ -29,7 +31,7 @@ const layOut = (frame: HTMLElement) => {
   })
   frame.querySelectorAll('[data-slide]').forEach((slide, index) => {
     Object.defineProperties(slide, {
-      offsetLeft: { value: index * WIDTH },
+      offsetLeft: { value: index * STEP },
       offsetHeight: { value: HEIGHTS[index], configurable: true },
     })
   })
@@ -37,8 +39,14 @@ const layOut = (frame: HTMLElement) => {
 }
 
 /** Styles depend on the width of the window */
-const setScrollable = (frame: HTMLElement, isScrollable: boolean) => {
+const applyStyles = (frame: HTMLElement, isScrollable: boolean) => {
   frame.style.scrollSnapType = isScrollable ? 'x mandatory' : 'none'
+  // Slides that visitors scroll are fitted here
+  frame.style.alignItems = isScrollable ? 'start' : 'stretch'
+}
+
+const setScrollable = (frame: HTMLElement, isScrollable: boolean) => {
+  applyStyles(frame, isScrollable)
   window.dispatchEvent(new Event('resize'))
 }
 
@@ -63,7 +71,7 @@ const createSlider = ({ isScrollable = false, scrollLeft = 0 } = {}) => {
   if (!root || !area || !frame) throw new Error('No slider')
 
   layOut(frame)
-  frame.style.scrollSnapType = isScrollable ? 'x mandatory' : 'none'
+  applyStyles(frame, isScrollable)
   frame.scrollLeft = scrollLeft
 
   const slider = new Slider(root, {
@@ -261,17 +269,19 @@ describe('Slider that visitors scroll', () => {
   it('makes the slide that takes most of the frame current', () => {
     const { slider, frame } = createSlider({ isScrollable: true })
 
-    scroll(frame, WIDTH * 0.4)
+    scroll(frame, STEP * 0.4)
     expect(onChange).not.toHaveBeenCalled()
 
-    scroll(frame, WIDTH * 0.6)
-    scroll(frame, WIDTH)
+    scroll(frame, STEP * 0.6)
+    scroll(frame, STEP)
+    // Without the gaps, this would be more than a half of the third slide
+    scroll(frame, STEP * 1.45)
     expect(slider.index).toBe(1)
     expect(onChange.mock.calls).toEqual([[1]])
   })
 
   it('starts from the slide that visitors scrolled to before the script', () => {
-    const { slider } = createSlider({ isScrollable: true, scrollLeft: WIDTH })
+    const { slider } = createSlider({ isScrollable: true, scrollLeft: STEP })
 
     expect(slider.index).toBe(1)
     expect(onChange).toHaveBeenCalledWith(1)
@@ -283,7 +293,7 @@ describe('Slider that visitors scroll', () => {
     reportSize(slides[0])
     expect(frame.style.height).toBe('100px')
 
-    scroll(frame, WIDTH)
+    scroll(frame, STEP)
     expect(frame.style.height).toBe('100px')
 
     vi.advanceTimersByTime(SCROLL_END_MS)
@@ -294,7 +304,7 @@ describe('Slider that visitors scroll', () => {
     const { frame, slides } = createSlider({ isScrollable: true })
 
     slides.forEach((slide, index) => {
-      scroll(frame, index * WIDTH)
+      scroll(frame, index * STEP)
       vi.advanceTimersByTime(SCROLL_END_MS)
       Object.defineProperty(slide, 'offsetHeight', { value: 300 + index })
       reportSize(slide)
@@ -306,13 +316,13 @@ describe('Slider that visitors scroll', () => {
   it('keeps a choice that comes before the end of an earlier scroll', () => {
     const { slider, frame } = createSlider({ isScrollable: true })
 
-    scroll(frame, WIDTH)
+    scroll(frame, STEP)
     vi.advanceTimersByTime(SCROLL_END_MS / 2)
     slider.show(2, 'next')
     // A browser can also start to scroll late
     vi.advanceTimersByTime(SCROLL_END_MS)
-    scroll(frame, WIDTH * 1.2)
-    scroll(frame, WIDTH * 2)
+    scroll(frame, STEP * 1.2)
+    scroll(frame, STEP * 2)
     vi.advanceTimersByTime(SCROLL_END_MS)
 
     expect(onChange.mock.calls).toEqual([[1], [2]])
@@ -323,11 +333,11 @@ describe('Slider that visitors scroll', () => {
 
     slider.show(2, 'next')
     expect(scrollTo).toHaveBeenLastCalledWith({
-      left: WIDTH * 2,
+      left: STEP * 2,
       behavior: 'smooth',
     })
-    scroll(frame, WIDTH)
-    scroll(frame, WIDTH * 2)
+    scroll(frame, STEP)
+    scroll(frame, STEP * 2)
     vi.advanceTimersByTime(SCROLL_END_MS)
 
     expect(onChange.mock.calls).toEqual([[2]])
@@ -338,7 +348,7 @@ describe('Slider that visitors scroll', () => {
     const { slider, frame } = createSlider({ isScrollable: true })
 
     slider.show(2, 'next')
-    scroll(frame, WIDTH)
+    scroll(frame, STEP)
     vi.advanceTimersByTime(SCROLL_END_MS)
 
     expect(slider.index).toBe(1)
@@ -352,7 +362,7 @@ describe('Slider that visitors scroll', () => {
 
     slider.next()
     expect(scrollTo).toHaveBeenLastCalledWith({
-      left: WIDTH,
+      left: STEP,
       behavior: 'instant',
     })
   })
@@ -369,7 +379,7 @@ describe('Slider in a window that changes its width', () => {
 
     expect(cancel).toHaveBeenCalledOnce()
     expect(scrollTo).toHaveBeenLastCalledWith({
-      left: WIDTH,
+      left: STEP,
       behavior: 'instant',
     })
     expect(frame.style.height).toBe('200px')
@@ -385,17 +395,29 @@ describe('Slider in a window that changes its width', () => {
     expect(slider.index).toBe(1)
   })
 
+  it('lets visitors scroll when styles come after the script', () => {
+    const { slider, frame, slides } = createSlider()
+
+    applyStyles(frame, true)
+    reportSize(slides[0])
+    slider.play()
+    vi.advanceTimersByTime(INTERVAL_MS * 2)
+
+    expect(frame.hasAttribute('data-is-started')).toBe(false)
+    expect(slider.index).toBe(0)
+  })
+
   it('stays on its slide when a phone turns', () => {
     const { slider, frame } = createSlider({ isScrollable: true })
 
-    scroll(frame, WIDTH)
+    scroll(frame, STEP)
     Object.defineProperty(frame, 'clientWidth', { value: WIDTH / 2 })
     // The browser keeps the distance, which is two slides now
-    scroll(frame, WIDTH)
+    scroll(frame, STEP)
 
     expect(slider.index).toBe(1)
     expect(scrollTo).toHaveBeenLastCalledWith({
-      left: WIDTH,
+      left: STEP,
       behavior: 'instant',
     })
   })
@@ -403,7 +425,7 @@ describe('Slider in a window that changes its width', () => {
   it('moves slides again from the current one when visitors stop to scroll them', () => {
     const { slider, frame, slides } = createSlider({ isScrollable: true })
 
-    scroll(frame, WIDTH)
+    scroll(frame, STEP)
     setScrollable(frame, false)
     // The browser reports it after the change
     scroll(frame, 0)

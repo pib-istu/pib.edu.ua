@@ -31,6 +31,7 @@ export class Slider {
   readonly #root: HTMLElement
   readonly #frame: HTMLElement
   readonly #slides: readonly HTMLElement[]
+  readonly #dots: NodeListOf<HTMLElement>
   readonly #options: Options
   readonly #reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
   #index = 0
@@ -55,6 +56,7 @@ export class Slider {
     this.#slides = Array.from(
       frame.querySelectorAll<HTMLElement>('[data-slide]'),
     )
+    this.#dots = root.querySelectorAll('[data-slider-dot]')
     this.#options = options
 
     if (this.#canScroll) {
@@ -62,14 +64,31 @@ export class Slider {
       this.#width = frame.clientWidth
       // Visitors can scroll before the script starts
       this.#setCurrent(this.#nearestIndex)
+
+      // Slides are measured later, and until then the frame would grow to the highest one
+      if (this.#isFitted) frame.style.height = `${frame.offsetHeight}px`
     } else this.#start()
 
+    root
+      .querySelector('[data-slider-next]')
+      ?.addEventListener('click', () => this.#showNeighbour('next'))
+    root
+      .querySelector('[data-slider-previous]')
+      ?.addEventListener('click', () => this.#showNeighbour('previous'))
+    this.#dots.forEach((dot, index) =>
+      dot.addEventListener('click', () => this.show(index, 'next')),
+    )
+
     // Styles change with the width of the window
-    window.addEventListener('resize', () => this.#onResize())
+    window.addEventListener('resize', () => this.#updateLayout())
     frame.addEventListener('scroll', () => this.#onScroll(), { passive: true })
 
     // Only slides, because the frame changes its height itself
-    const resizeObserver = new ResizeObserver(() => this.#fitHeight())
+    const resizeObserver = new ResizeObserver(() => {
+      // Safari can run the script before it has the styles
+      this.#updateLayout()
+      this.#fitHeight()
+    })
 
     this.#slides.forEach((slide) => resizeObserver.observe(slide))
 
@@ -101,10 +120,6 @@ export class Slider {
     return this.#index
   }
 
-  get isMoving() {
-    return this.#animations.length > 0
-  }
-
   get #animations() {
     return this.#slides.flatMap((slide) => slide.getAnimations())
   }
@@ -113,11 +128,16 @@ export class Slider {
     return getComputedStyle(this.#frame).scrollSnapType.startsWith('x')
   }
 
-  /** The slide that takes most of the frame. All slides are as wide as the frame */
-  get #nearestIndex() {
-    const { scrollLeft, clientWidth } = this.#frame
+  /** The frame is as high as the current slide, not as the highest one */
+  get #isFitted() {
+    return getComputedStyle(this.#frame).alignItems === 'start'
+  }
 
-    return Math.round(scrollLeft / clientWidth)
+  /** The slide that takes most of the frame. All slides are as wide as the frame, with the same gap between them */
+  get #nearestIndex() {
+    const [, second] = this.#slides
+
+    return second ? Math.round(this.#frame.scrollLeft / second.offsetLeft) : 0
   }
 
   /** A click focuses a button too, but doesn't make its focus visible */
@@ -177,19 +197,34 @@ export class Slider {
     const [start, end] =
       direction === 'next' ? [next, previous] : [previous, next]
 
-    this.#index = index
     this.#setActive(entering, true)
     this.#setActive(leaving, false)
     this.#move(entering, start, '0, 0')
     this.#move(leaving, '0, 0', end)
-    this.#options.onChange?.(index)
+    this.#changeIndex(index)
     this.play()
+  }
+
+  /** For arrows. Clicks while a slide moves are ignored */
+  #showNeighbour(direction: Direction) {
+    if (this.#animations.length > 0) return
+
+    if (direction === 'next') this.next()
+    else this.previous()
+  }
+
+  #changeIndex(index: number) {
+    this.#index = index
+    this.#dots.forEach((dot, dotIndex) =>
+      dot.setAttribute('aria-current', String(dotIndex === index)),
+    )
+    this.#options.onChange?.(index)
   }
 
   // Slides that visitors scroll
   // ---------------------------
 
-  #onResize() {
+  #updateLayout() {
     if (this.#canScroll === this.#isScrollable) {
       this.#keepCurrent()
 
@@ -259,10 +294,7 @@ export class Slider {
   }
 
   #setCurrent(index: number) {
-    if (index === this.#index) return
-
-    this.#index = index
-    this.#options.onChange?.(index)
+    if (index !== this.#index) this.#changeIndex(index)
   }
 
   #scrollTo(slide: HTMLElement, behavior: ScrollBehavior) {
@@ -272,7 +304,7 @@ export class Slider {
   #fitHeight() {
     const current = this.#slides[this.#index]
 
-    if (this.#isScrollable && current)
+    if (this.#isScrollable && this.#isFitted && current)
       this.#frame.style.height = `${current.offsetHeight}px`
   }
 

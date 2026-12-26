@@ -22,4 +22,13 @@ if (root) {
     ),
   )
   slider.play()
+
+  // Posters of the other slides wait for the rest of the page, but have to be there before their slide moves in
+  window.addEventListener('load', () =>
+    root
+      .querySelectorAll<HTMLImageElement>('[data-teaser-poster]')
+      .forEach((poster) => {
+        poster.loading = 'eager'
+      }),
+  )
 }

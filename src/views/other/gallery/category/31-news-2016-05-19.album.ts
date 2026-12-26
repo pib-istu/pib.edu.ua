@@ -1,9 +1,9 @@
 import type { AlbumData } from 'components/gallery/Album.helpers'
-import coverSrc from '../../../../assets/gallery/31-news-2016-05-19/img_9645.jpg?square-preview'
+import cover from '../../../../assets/gallery/31-news-2016-05-19/img_9645.jpg?square-preview'
 
 export const ALBUM: AlbumData = {
   title: 'Конференція 2016 «Актуальні проблеми розвитку сучасної науки»',
-  coverSrc,
+  cover,
   photoNames: [
     'img_9742.jpg',
     'img_9731.jpg',

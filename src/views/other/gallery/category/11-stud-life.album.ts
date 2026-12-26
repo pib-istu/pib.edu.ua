@@ -1,9 +1,9 @@
 import type { AlbumData } from 'components/gallery/Album.helpers'
-import coverSrc from '../../../../assets/gallery/11-stud-life/14.jpg?square-preview'
+import cover from '../../../../assets/gallery/11-stud-life/14.jpg?square-preview'
 
 export const ALBUM: AlbumData = {
   title: 'Студентське життя',
-  coverSrc,
+  cover,
   photoNames: [
     'File0019.jpg',
     'File0018.jpg',

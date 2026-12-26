@@ -1,0 +1,173 @@
+@use '../sizes';
+
+.root {
+  display: flex;
+  justify-content: center;
+
+  // They need the script. They keep their place, so the page doesn't move when it starts
+  visibility: hidden;
+
+  [data-has-client-script] & {
+    visibility: visible;
+  }
+
+  &.isAtEnd {
+    justify-content: flex-end;
+
+    // The arrow is narrower than its button, and ends where the content does
+    margin-right: -7px;
+
+    @include sizes.wide {
+      justify-content: center;
+      margin-right: 0;
+    }
+  }
+
+  @include sizes.desktop {
+    display: none;
+
+    &.hasDesktopArrows {
+      position: absolute;
+      bottom: 30px;
+      left: 40px;
+      display: flex;
+      justify-content: space-between;
+      width: 79px;
+      height: 19px;
+    }
+  }
+}
+
+.arrow {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  overflow: hidden;
+  color: #95b3d2;
+  cursor: pointer;
+  background-color: transparent;
+  border: 0;
+
+  @include sizes.desktop {
+    display: block;
+    width: 35px;
+    height: 12px;
+
+    // On long reviews the controls cover the end of the author's line.
+    background-image: url('../assets/backgrounds/noise.jpg');
+    transition: opacity 500ms ease-out;
+
+    // Touch screens have no pointer to bring them out, so there they are always visible
+    @media (hover: hover) {
+      opacity: 0;
+
+      // The slider around them
+      :hover > .root &,
+      &:focus-visible {
+        opacity: 1;
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    background-image: none;
+    background-color: buttonface;
+  }
+
+  &::before {
+    content: '';
+    width: 30px;
+    height: 11px;
+    margin: auto;
+    background-color: currentcolor;
+
+    @include sizes.desktop {
+      display: block;
+      width: auto;
+      height: 100%;
+      margin: 0;
+    }
+
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+      background-color: buttontext;
+    }
+
+    clip-path: polygon(
+      3% 50%,
+      43% 4%,
+      35% 42%,
+      100% 42%,
+      100% 58%,
+      35% 58%,
+      43% 96%
+    );
+  }
+
+  &.next::before {
+    transform: scaleX(-1);
+  }
+
+  &:focus-visible {
+    color: #ffa000;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      color: #ffa000;
+    }
+  }
+}
+
+.dots {
+  display: flex;
+
+  @include sizes.desktop {
+    display: none;
+  }
+}
+
+.dot {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 2.75rem;
+  padding: 0;
+  color: #5b7699;
+  cursor: pointer;
+  background-color: transparent;
+  border: 0;
+
+  &::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background-color: currentcolor;
+    border-radius: 4px;
+    transition: width 200ms ease-out;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+      background-color: buttontext;
+    }
+  }
+
+  &[aria-current='true'] {
+    color: #ffa000;
+
+    &::before {
+      width: 18px;
+    }
+  }
+
+  @media (hover: hover) {
+    &:hover:not([aria-current='true']) {
+      color: #95b3d2;
+    }
+  }
+}

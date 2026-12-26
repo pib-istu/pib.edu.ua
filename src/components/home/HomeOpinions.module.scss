@@ -21,147 +21,30 @@
   }
 }
 
-// Under the opinion, with dots between the arrows. On desktop, only the arrows, below the bubble
-.controls {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  justify-content: center;
-  margin-top: 6px;
-
-  @include sizes.desktop {
-    position: absolute;
-    bottom: 30px;
-    left: 40px;
-    gap: 0;
-    align-items: normal;
-    justify-content: space-between;
-    width: 79px;
-    height: 19px;
-    margin-top: 0;
-  }
-
-  &[hidden] {
-    display: none;
-  }
+.slider {
+  grid-area: 1 / 1;
 }
 
-.control {
-  display: grid;
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0;
-  overflow: hidden;
-  color: #95b3d2;
-  cursor: pointer;
-  background-color: transparent;
-  border: 0;
-
-  @include sizes.desktop {
-    display: block;
-    width: 35px;
-    height: 12px;
-
-    // On long reviews the controls cover the end of the author's line.
-    background-image: url('../../assets/backgrounds/noise.jpg');
-    transition: opacity 500ms ease-out;
-
-    // Touch screens have no pointer to bring them out, so there they are always visible
-    @media (hover: hover) {
-      opacity: 0;
-
-      .slider:hover &,
-      &:focus-visible {
-        opacity: 1;
-      }
-    }
-  }
-
-  @media (forced-colors: active) {
-    background-image: none;
-    background-color: buttonface;
-  }
-
-  // The arrow
-  &::before {
-    content: '';
-    width: 30px;
-    height: 11px;
-    margin: auto;
-    background-color: currentcolor;
-
-    @include sizes.desktop {
-      display: block;
-      width: auto;
-      height: 100%;
-      margin: 0;
-    }
-
-    @media (forced-colors: active) {
-      forced-color-adjust: none;
-      background-color: buttontext;
-    }
-
-    clip-path: polygon(
-      3% 50%,
-      43% 4%,
-      35% 42%,
-      100% 42%,
-      100% 58%,
-      35% 58%,
-      43% 96%
-    );
-  }
-
-  &.next::before {
-    transform: scaleX(-1);
-  }
-
-  &:focus-visible {
-    color: #ffa000;
-  }
-
-  @media (hover: hover) {
-    &:hover {
-      color: #ffa000;
-    }
-  }
-}
-
-.dots {
-  display: flex;
-  gap: 9px;
-
-  @include sizes.desktop {
-    display: none;
-  }
-}
-
-.dot {
-  width: 7px;
-  height: 7px;
-  background-color: #5b7699;
-  border-radius: 4px;
-  transition: width 200ms ease-out;
-
-  &[data-is-current] {
-    width: 20px;
-    background-color: #ffa000;
-  }
-}
-
+// On one line with the controls of the slider, which stand at the right, and in the middle of wider windows
 .actions {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0 24px;
-  justify-content: space-between;
-  margin-top: 6px;
-  border-top: 1px dashed #5d6f88;
+  justify-content: flex-end;
+
+  // Fits next to the controls, also with bigger text
+  @media (min-width: 20em) {
+    grid-area: 1 / 1;
+    justify-content: space-between;
+    align-self: end;
+
+    // Lies over the controls
+    pointer-events: none;
+  }
 
   @include sizes.desktop {
     display: block;
-    margin-top: 0;
-    border-top: 0;
+    grid-area: auto;
+    align-self: auto;
+    pointer-events: auto;
   }
 }
 
@@ -174,6 +57,15 @@
       padding: 9px 0 10px;
     }
   }
+
+  // The page with all opinions tells how to leave one too
+  &:last-of-type {
+    display: none;
+
+    @include sizes.wide {
+      display: block;
+    }
+  }
 }
 
 .link {
@@ -183,6 +75,7 @@
   font-weight: 700;
   color: #fbd291;
   text-decoration: none;
+  pointer-events: auto;
 
   @include chevron.link(1.125rem);
 

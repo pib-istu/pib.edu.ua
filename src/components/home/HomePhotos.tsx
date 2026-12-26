@@ -40,10 +40,9 @@ export const HomePhotos: FC = () => {
               <a href={original} aria-label={name}>
                 <img
                   className={styles.image}
-                  src={preview}
+                  {...preview}
                   alt={name}
-                  width={121}
-                  height={121}
+                  loading="lazy"
                 />
               </a>
             </div>

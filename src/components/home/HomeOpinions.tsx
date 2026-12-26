@@ -3,6 +3,7 @@ import type { FC } from 'react'
 import { Opinion } from '../Opinion'
 import { OPINIONS } from '../opinions'
 import { Slide, Slider } from '../Slider'
+import { SliderControls } from '../SliderControls'
 import styles from './HomeOpinions.module.scss'
 
 export const HomeOpinions: FC = () => {
@@ -10,32 +11,15 @@ export const HomeOpinions: FC = () => {
     <div className={styles.root}>
       <div className={styles.slider} data-opinions>
         <Slider
+          isFitted
           controls={
-            // They need the script, so it shows them
-            <div className={styles.controls} hidden data-opinions-controls>
-              <button
-                type="button"
-                className={styles.control}
-                data-opinions-previous
-                aria-label="Попередній відгук"
-              />
-              <span className={styles.dots} aria-hidden="true">
-                {OPINIONS.map(({ name }, index) => (
-                  <span
-                    key={name}
-                    className={styles.dot}
-                    data-opinions-dot
-                    data-is-current={index === 0 ? '' : undefined}
-                  />
-                ))}
-              </span>
-              <button
-                type="button"
-                className={`${styles.control} ${styles.next}`}
-                data-opinions-next
-                aria-label="Наступний відгук"
-              />
-            </div>
+            <SliderControls
+              slideNames={OPINIONS.map(({ name }) => name)}
+              previousLabel="Попередній відгук"
+              nextLabel="Наступний відгук"
+              isAtEnd
+              hasDesktopArrows
+            />
           }
         >
           {OPINIONS.map((opinion) => (
