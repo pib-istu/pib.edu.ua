@@ -147,6 +147,11 @@ $title-space: 40px;
     display: inline;
     line-height: inherit;
   }
+
+  // Browsers break lines after hyphens
+  .requisitesNote & {
+    white-space: nowrap;
+  }
 }
 
 .faxNumber {
