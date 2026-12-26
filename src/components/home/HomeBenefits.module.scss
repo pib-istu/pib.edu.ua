@@ -12,7 +12,7 @@ $icon-shadow: drop-shadow(0 0 3px rgb(0 0 0 / 16%));
   // Over the light below the teaser
   margin-top: -65px;
 
-  @include sizes.tablet {
+  @include sizes.wide {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
@@ -42,8 +42,21 @@ $icon-shadow: drop-shadow(0 0 3px rgb(0 0 0 / 16%));
     background-repeat: no-repeat;
     background-position: 14px 14px;
 
-    @include sizes.tablet {
-      background-position-y: 20px;
+    // Above the title, and above the panel that appears under the pointer
+    @include sizes.wide {
+      z-index: 1;
+      inset: 20px 0 auto;
+      width: auto;
+      height: 56px;
+      background-position: center;
+      pointer-events: none;
+    }
+
+    @include sizes.desktop {
+      z-index: auto;
+      inset: 0 auto 0 0;
+      width: $icon-space;
+      height: auto;
     }
   }
 
@@ -86,7 +99,7 @@ $icon-shadow: drop-shadow(0 0 3px rgb(0 0 0 / 16%));
     );
     pointer-events: none;
 
-    @include sizes.tablet {
+    @include sizes.wide {
       inset: 0 auto 0 0;
       width: 2px;
       height: auto;
@@ -100,7 +113,7 @@ $icon-shadow: drop-shadow(0 0 3px rgb(0 0 0 / 16%));
   }
 
   &.diploma::after {
-    @include sizes.tablet {
+    @include sizes.wide {
       left: -1px;
     }
   }
@@ -109,12 +122,8 @@ $icon-shadow: drop-shadow(0 0 3px rgb(0 0 0 / 16%));
     background-image: url('../../assets/icons/quality.svg?no-inline');
     filter: $icon-shadow;
 
-    @include sizes.tablet {
-      background-position-x: 27px;
-    }
-
     @include sizes.desktop {
-      background-position-y: 27px;
+      background-position: 27px 27px;
     }
   }
 
@@ -124,12 +133,8 @@ $icon-shadow: drop-shadow(0 0 3px rgb(0 0 0 / 16%));
     // The home page uses a warmer print of the same diploma.
     filter: saturate(1.25) brightness(0.96);
 
-    @include sizes.tablet {
-      background-position-x: 24px;
-    }
-
     @include sizes.desktop {
-      background-position-y: 27px;
+      background-position: 24px 27px;
     }
   }
 
@@ -137,12 +142,8 @@ $icon-shadow: drop-shadow(0 0 3px rgb(0 0 0 / 16%));
     background-image: url('../../assets/benefits/professionalism.svg?no-inline');
     filter: drop-shadow(0 5px rgb(0 0 0 / 17%)) $icon-shadow;
 
-    @include sizes.tablet {
-      background-position-x: 25px;
-    }
-
     @include sizes.desktop {
-      background-position-y: 26px;
+      background-position: 25px 26px;
     }
   }
 }
@@ -155,13 +156,20 @@ $icon-shadow: drop-shadow(0 0 3px rgb(0 0 0 / 16%));
   color: #cedcef;
   text-decoration: none;
 
+  @include sizes.wide {
+    // Below the icon
+    padding: 88px 4px 20px;
+    text-align: center;
+  }
+
   @include sizes.tablet {
-    padding-block: 18px;
+    padding-inline: 14px;
   }
 
   @include sizes.desktop {
-    padding-block: 25px 22px;
+    padding: 25px 14px 22px $icon-space;
     font-size: 1.0625rem;
+    text-align: left;
   }
 
   // Fade the icon and the chevron on the same curve as the sliding text.
@@ -249,6 +257,27 @@ $icon-shadow: drop-shadow(0 0 3px rgb(0 0 0 / 16%));
     width: 24px;
     height: 33px;
     background: url('./assets/HomeBenefits/chevrons.svg') no-repeat;
+
+    @include sizes.wide {
+      display: none;
+    }
+
+    @include sizes.desktop {
+      display: block;
+    }
+  }
+}
+
+// Over the icon, when it's at the left
+@mixin slide {
+  transform: translateX(-50px);
+
+  @include sizes.wide {
+    transform: none;
+  }
+
+  @include sizes.desktop {
+    transform: translateX(-50px);
   }
 }
 
@@ -257,12 +286,12 @@ $icon-shadow: drop-shadow(0 0 3px rgb(0 0 0 / 16%));
   transition: transform 150ms ease-in-out;
 
   .link:focus-visible & {
-    transform: translateX(-50px);
+    @include slide;
   }
 
   @media (hover: hover) {
     .link:hover & {
-      transform: translateX(-50px);
+      @include slide;
     }
   }
 }
@@ -274,6 +303,16 @@ $icon-shadow: drop-shadow(0 0 3px rgb(0 0 0 / 16%));
   line-height: 1.1;
   color: #f69a0b;
   text-transform: uppercase;
+  text-wrap: balance;
+
+  // «Міжнародного зразка» on one line
+  @include sizes.wide {
+    font-size: 1rem;
+  }
+
+  @include sizes.tablet {
+    font-size: 1.125rem;
+  }
 
   @include sizes.desktop {
     font-size: 1.1875rem;
@@ -283,16 +322,20 @@ $icon-shadow: drop-shadow(0 0 3px rgb(0 0 0 / 16%));
 
 .text {
   display: block;
-
-  // Balancing splits only text that wraps, so keep this narrower than the
-  // shortest text.
-  max-width: 240px;
   font-size: 0.9375rem;
   line-height: 1.308;
   text-wrap: balance;
   color: #7fa1be;
 
+  @include sizes.wide {
+    padding-inline: 8px;
+  }
+
   @include sizes.desktop {
+    // Balancing splits only text that wraps, so keep this narrower than the
+    // shortest text.
+    max-width: 240px;
+    padding-inline: 0;
     font-size: 0.8125rem;
   }
 }

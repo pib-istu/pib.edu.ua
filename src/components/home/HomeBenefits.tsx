@@ -7,8 +7,7 @@ export const HomeBenefits: FC = () => (
     <li className={`${styles.item} ${styles.quality}`}>
       <a className={styles.link} href="/pib/benefits/#anchor1">
         <span className={styles.title}>
-          Якість
-          <br />
+          Якість <br className="desktop-only" />
           та досвід
         </span>
         <span className={styles.text}>
@@ -19,8 +18,7 @@ export const HomeBenefits: FC = () => (
     <li className={`${styles.item} ${styles.diploma}`}>
       <a className={styles.link} href="/pib/benefits/#anchor2">
         <span className={styles.title}>
-          Диплом
-          <br />
+          Диплом <br className="desktop-only" />
           міжнародного зразка
         </span>
         <span className={styles.text}>
