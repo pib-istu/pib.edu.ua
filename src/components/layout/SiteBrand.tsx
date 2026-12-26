@@ -24,7 +24,9 @@ export const SiteBrand: FC = () => {
           </span>
         </div>
       </div>
-      <div className={styles.phone}>050 15-57-774</div>
+      <a className={styles.phone} href="tel:+380501557774">
+        050 15-57-774
+      </a>
     </div>
   )
 }

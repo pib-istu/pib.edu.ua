@@ -1,5 +1,12 @@
+@use '../../sizes';
+
 .root {
-  display: flex;
+  display: none;
+
+  @include sizes.desktop {
+    display: flex;
+  }
+
   gap: 20px;
   justify-content: space-between;
   padding: 27px 101px 0 36px;
@@ -35,9 +42,14 @@
   color: #e9ecf0;
   text-decoration: none;
 
-  &:hover,
-  &:focus {
+  &:focus-visible {
     color: #fff;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      color: #fff;
+    }
   }
 }
 
@@ -48,4 +60,6 @@
   line-height: 1.1;
   white-space: nowrap;
   color: #f69a0b;
+  text-decoration: none;
+  align-self: flex-start;
 }

@@ -7,6 +7,7 @@ import 'components/home/HomeOpinions.client'
 import 'components/admission/AdmissionChoices.client'
 import 'components/admission/AdmissionDetails.client'
 import 'components/layout/Footer.client'
+import 'components/layout/Nav.client'
 
 // Has to stay last: without it, `pages/[...path].astro` decides that the script is broken and shows closed content
 document.documentElement.dataset.hasClientScript = ''

@@ -1,9 +1,10 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect, userEvent } from 'storybook/test'
+import type { Meta, StoryObj, StoryContext } from '@storybook/react-vite'
+import { expect, userEvent, waitFor } from 'storybook/test'
 
 import { withHeader } from '../../../.storybook/decorators'
 import { forceHover, waitUntilShown } from '../../../.storybook/play'
 import { Nav } from './Nav'
+import { SiteHeader } from './SiteHeader'
 
 const meta = {
   component: Nav,
@@ -26,6 +27,7 @@ export const NestedPage: Story = {
 export const Keyboard: Story = {
   parameters: { site: { pathname: '/pib/about' } },
   play: async ({ canvas }) => {
+    canvas.getByRole('navigation', { hidden: true }).hidden = false
     const item = canvas.getByText('Новини')
 
     await expect(item).not.toBeVisible()
@@ -42,6 +44,7 @@ export const Keyboard: Story = {
 export const KeyboardAndPointer: Story = {
   parameters: { site: { pathname: '/pib/about' } },
   play: async ({ canvas }) => {
+    canvas.getByRole('navigation', { hidden: true }).hidden = false
     forceHover(canvas.getByText('Бізнес-коледж'))
 
     // Focus opens the submenu with the next item
@@ -60,9 +63,10 @@ export const KeyboardAndPointer: Story = {
 }
 
 /** The third level is open, so the first and the second are too. The current page is next to the hovered item */
-export const Open: Story = {
+export const Open = {
   parameters: { site: { pathname: '/entrant/courses/course-psychology' } },
-  play: async ({ canvas }) => {
+  play: async ({ canvas }: Pick<StoryContext, 'canvas'>) => {
+    canvas.getByRole('navigation', { hidden: true }).hidden = false
     const course = canvas.getByText('Інженерія програмного забезпечення', {
       ignore: '[href^="/business-college"] *',
     })
@@ -73,7 +77,7 @@ export const Open: Story = {
 
     await waitUntilShown(course)
   },
-}
+} satisfies Story
 
 /** The window has no room to the right of the second level, so it opens to the left */
 export const NarrowWindow: Story = {
@@ -90,6 +94,7 @@ export const NarrowWindow: Story = {
   },
   globals: { viewport: { value: 'narrow' } },
   play: async ({ canvas }) => {
+    canvas.getByRole('navigation', { hidden: true }).hidden = false
     const course = canvas.getByText('Нафтогазова інженерія та технології')
     const { clientWidth, scrollWidth } = document.documentElement
 
@@ -103,5 +108,103 @@ export const NarrowWindow: Story = {
 
     await expect(left).toBeGreaterThanOrEqual(0)
     await expect(right).toBeLessThanOrEqual(clientWidth)
+  },
+}
+
+export const CurrentCourse: Story = {
+  parameters: {
+    site: { pathname: '/entrant/courses/course-it', hasClientScript: true },
+    viewport: {
+      options: {
+        phone: {
+          name: 'Phone',
+          styles: { width: '320px', height: '640px' },
+        },
+      },
+    },
+  },
+  globals: { viewport: { value: 'phone' } },
+  render: () => (
+    <>
+      <SiteHeader />
+      <button type="button">Outside</button>
+    </>
+  ),
+  play: async ({ canvas, canvasElement, step }) => {
+    const menu = canvas.getByRole('button', { name: 'Відкрити меню' })
+    const outside = canvas.getByRole('button', { name: 'Outside' })
+    const toggle = (title: string) =>
+      canvas.getByRole('button', { name: `Сторінки розділу «${title}»` })
+
+    menu.focus()
+    await userEvent.keyboard('{Enter}')
+    const course = canvas.getByRole('link', {
+      name: 'Інженерія програмного забезпечення',
+    })
+
+    await expect(course).toHaveFocus()
+    await expect(outside.inert).toBe(true)
+    const section = toggle('Абітурієнту')
+    const panel = canvas.getByRole('navigation')
+
+    await expect(section.getBoundingClientRect().top).toBe(
+      panel.getBoundingClientRect().top,
+    )
+    await expect(toggle('Спеціальності')).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    )
+
+    await userEvent.click(toggle('Вступ до ПІБ МНТУ'))
+    await expect(course).not.toBeVisible()
+    await expect(canvas.getByText('Умови прийому МОН')).toBeVisible()
+    await userEvent.click(toggle('Студенту'))
+    await expect(
+      canvas.getByRole('link', { name: 'Розклад занять' }),
+    ).toBeVisible()
+    await expect(toggle('Абітурієнту')).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    )
+    await userEvent.click(toggle('Абітурієнту'))
+    await expect(toggle('Вступ до ПІБ МНТУ')).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    )
+    await userEvent.keyboard('{Escape}')
+    await expect(menu).toHaveFocus()
+    await expect(outside.inert).toBe(false)
+
+    await userEvent.click(menu)
+    await expect(course).toHaveFocus()
+    const backdrop = canvasElement.querySelector<HTMLElement>(
+      '[data-nav-backdrop]',
+    )
+
+    if (!backdrop) throw new Error('Missing backdrop')
+
+    await userEvent.click(backdrop)
+    await expect(menu).toHaveFocus()
+    await expect(course).not.toBeVisible()
+
+    // Only the browser test runner can resize the story's viewport.
+    if ('__vitest_browser__' in window) {
+      await step('Switch to desktop with the menu open', async () => {
+        const { page } = await import('vitest/browser')
+
+        await page.viewport(974, 640)
+        await userEvent.click(menu)
+        await expect(outside.inert).toBe(true)
+        await page.viewport(975, 640)
+        await waitFor(() => expect(outside.inert).toBe(false))
+        await expect(panel).toBeVisible()
+        await expect(backdrop).not.toBeVisible()
+        await expect(section).toHaveAttribute('aria-expanded', 'false')
+
+        await page.viewport(320, 640)
+        await waitFor(() => expect(panel).not.toBeVisible())
+        await expect(menu).toHaveAttribute('aria-expanded', 'false')
+      })
+    }
   },
 }
