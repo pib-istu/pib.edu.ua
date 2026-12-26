@@ -108,8 +108,12 @@ $column-gap: 28px;
   align-items: flex-start;
   padding-block: 8px 16px;
 
-  @include sizes.desktop {
+  // The buttons of a row are on one line, however long the texts are
+  @include sizes.tablet {
     justify-content: space-between;
+  }
+
+  @include sizes.desktop {
     padding-block: 0;
   }
 
