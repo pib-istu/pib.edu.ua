@@ -27,11 +27,13 @@ $title-space: 40px;
 // Address, phones and email
 // =========================
 
-// Rows of the same height. On phones, each label is above its value
+// Rows of the same height
 .details {
   line-height: 2.75rem;
 
-  @include sizes.wide {
+  // Phone numbers fit beside the labels from this width. It follows the text size of the browser,
+  // so each label is above its value only when the text is bigger
+  @media (min-width: 18em) {
     display: grid;
     grid-template-columns: max-content minmax(0, 1fr);
     column-gap: 24px;
@@ -45,20 +47,7 @@ $title-space: 40px;
 }
 
 .mainTitle {
-  line-height: 1.5;
   color: #fbd291;
-
-  // Closer to its own value than to the previous one
-  margin-block: 8px -6px;
-
-  &.address {
-    margin-top: 0;
-  }
-
-  @include sizes.wide {
-    margin-block: 0;
-    line-height: inherit;
-  }
 
   &.address {
     @include sizes.desktop {
@@ -104,7 +93,12 @@ $title-space: 40px;
 
 .addressLink {
   display: inline-block;
+  padding-block: 0.625rem;
+  line-height: 1.5rem;
   text-decoration: none;
+
+  // Keeps the number of the house with its street
+  text-wrap: balance;
 
   @include sizes.desktop {
     @include highlight;

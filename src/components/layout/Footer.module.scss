@@ -424,13 +424,12 @@
 
 .bottomWrapper {
   box-sizing: border-box;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
   width: sizes.$page-width;
   padding: 0 16px env(safe-area-inset-bottom);
   margin: 0 auto;
 
   @include sizes.desktop {
+    display: grid;
     grid-template-columns: 301fr 535fr;
     gap: 39px;
     padding: 0 61px 0 39px;
@@ -438,12 +437,11 @@
 }
 
 .copyright {
-  padding: 14px 0 18px;
+  padding: 18px 0;
   font-size: 0.875rem;
   text-align: center;
 
   @include sizes.desktop {
-    grid-area: 1 / 1;
     padding: 30px 0 0;
     font-size: 0.8125rem;
   }
@@ -474,17 +472,11 @@
   // The lines between the columns have to keep their place in these shares
   $line-size: 1px calc(100% - 34px);
 
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  padding-top: 10px;
-
-  @include sizes.wide {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+  display: none;
 
   @include sizes.desktop {
+    display: grid;
     grid-template-columns: 192fr 240fr 102fr;
-    grid-area: 1 / 2;
     grid-auto-rows: minmax(24px, auto);
     padding: 19px 0 14px;
     background:
@@ -494,15 +486,7 @@
 }
 
 .menuLink {
-  display: flex;
-  align-items: center;
-  min-height: 2.75rem;
   font-family: Arial, Helvetica, sans-serif;
-  font-size: 0.875rem;
+  font-size: 0.75rem;
   text-decoration: none;
-
-  @include sizes.desktop {
-    display: inline;
-    font-size: 0.75rem;
-  }
 }

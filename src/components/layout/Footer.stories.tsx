@@ -22,5 +22,8 @@ export const Phone: Story = {
     await expect(phone.getBoundingClientRect().top).toBeLessThan(
       about.getBoundingClientRect().top,
     )
+    await expect(
+      canvas.queryByRole('link', { name: 'Фотоархів' }),
+    ).not.toBeInTheDocument()
   },
 }
