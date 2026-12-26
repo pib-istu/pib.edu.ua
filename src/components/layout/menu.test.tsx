@@ -5,7 +5,8 @@ import { describe, expect, it } from 'vitest'
 
 import { PathnameContext } from '../../PathnameContext'
 import { ROUTES } from '../../routes'
-import { isItemOpen } from './menu'
+import { App } from '../../App'
+import { isItemOpen, MENU } from './menu'
 import { Nav } from './Nav'
 import navStyles from './Nav.module.scss'
 import { NavSide } from './NavSide'
@@ -49,7 +50,7 @@ describe.each([
     const links = pathnames
       .flatMap((pathname) => findHrefs(renderMenu(Menu, pathname), 'a[href]'))
       // Other sites, documents, buttons and sections of pages
-      .filter((href) => !/\/\/|^\/media\/|#/.test(href ?? ''))
+      .filter((href) => !/\/\/|^\/media\/|#|^tel:/.test(href ?? ''))
 
     expect(
       [...new Set(links)].filter((href) => !pathnames.some((p) => p === href)),
@@ -70,11 +71,43 @@ describe('Nav', () => {
     expect(findActive('/home/reviews')).toEqual(['/home/reviews'])
   })
 
-  it('leaves out items that only the side menu shows', () => {
-    const hrefs = findHrefs(renderMenu(Nav, '/entrant/entrance'), 'a')
+  it('gives each menu and disclosure a unique id on the page', () => {
+    const page = document.createElement('div')
 
-    expect(hrefs).toContain('/entrant/entrance')
-    expect(hrefs.filter((href) => href?.startsWith('/media/'))).toEqual([])
+    page.innerHTML = renderToStaticMarkup(
+      <App pathname="/" view={() => null} />,
+    )
+    const ids = Array.from(
+      page.querySelectorAll('[id]'),
+      (element) => element.id,
+    )
+
+    expect(new Set(ids).size).toBe(ids.length)
+    for (const button of page.querySelectorAll('button[aria-controls]')) {
+      expect(ids).toContain(button.getAttribute('aria-controls'))
+    }
+  })
+
+  it.each(['/business-college/about', '/entrant/courses'])(
+    'marks a single page when several links lead to %s',
+    (pathname) => {
+      const menu = renderMenu(Nav, pathname)
+
+      expect(findHrefs(menu, '[aria-current="page"]')).toEqual([pathname])
+    },
+  )
+
+  it('includes admission documents from both side menus', () => {
+    const hrefs = findHrefs(renderMenu(Nav, '/'), 'a')
+
+    for (const section of MENU) {
+      for (const item of section.items ?? []) {
+        if (item.hasItemsOnlyInSide) {
+          for (const child of item.items ?? [])
+            expect(hrefs).toContain(child.href)
+        }
+      }
+    }
   })
 })
 

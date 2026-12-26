@@ -1,87 +1,102 @@
-import { use } from 'react'
-import type { FC, ReactNode } from 'react'
+import { use, useId } from 'react'
+import type { FC } from 'react'
 
 import { PathnameContext } from '../../PathnameContext'
 import { isItemOpen, MENU } from './menu'
-import type { MenuItem, MenuSection } from './menu'
+import type { MenuItem } from './menu'
 import styles from './Nav.module.scss'
 
-interface NavLinkProps {
-  readonly item: Pick<MenuItem, 'href' | 'target'>
-  readonly className: string | undefined
-  readonly children: ReactNode
+interface ItemProps {
+  readonly item: MenuItem
+  readonly isSection?: boolean
+  readonly isMobileOnly?: boolean
 }
 
-const NavLink: FC<NavLinkProps> = ({
-  item: { href, target },
-  className,
-  children,
-}) => (
-  <a
-    href={href}
-    target={target}
-    className={className}
-    aria-current={use(PathnameContext) === href ? 'page' : undefined}
-  >
-    {children}
-  </a>
-)
-
-const Submenu: FC<{ readonly items: readonly MenuItem[] }> = ({ items }) => (
-  <div className={styles.submenu}>
-    <ul className={styles.items}>
-      {items.map((item) => (
-        <NavItem key={item.title} item={item} />
-      ))}
-    </ul>
-  </div>
-)
-
-/** Item of a submenu */
-const NavItem: FC<{ readonly item: MenuItem }> = ({ item }) => {
-  const { title, hasItemsOnlyInSide = false } = item
-  const items = hasItemsOnlyInSide ? undefined : item.items
-  const isOpen = isItemOpen(item, use(PathnameContext))
+const NavItem: FC<ItemProps> = ({ item, isSection = false, isMobileOnly }) => {
+  const { title, href, target, items, hasItemsOnlyInSide } = item
+  const pathname = use(PathnameContext)
+  const listId = useId()
+  const isParent = isItemOpen(item, pathname)
+  // The desktop row highlights Home only on the home page.
+  const isActive = href === '/' ? pathname === href : isParent
+  // A section can share its URL with a page in the list, as can the college's course list.
+  const isCurrent =
+    pathname === href &&
+    (!isSection || !items?.some((child) => child.href === href)) &&
+    isActive
+  const hasArrow = items && !hasItemsOnlyInSide
+  const isLabel = href === '#'
 
   return (
     <li
-      className={`${styles.item} ${isOpen ? styles.isActive : ''} ${items ? styles.hasArrow : ''}`}
+      data-nav-section={isSection || undefined}
+      className={`${isSection ? styles.section : styles.item} ${isActive ? styles.isActive : ''}`}
     >
-      <NavLink item={item} className={styles.itemLink}>
-        <span className={styles.itemTitle}>{title}</span>
-      </NavLink>
-      {items && <Submenu items={items} />}
-    </li>
-  )
-}
-
-/** Item of the menu bar */
-const NavSection: FC<{ readonly item: MenuSection }> = ({ item }) => {
-  const { title, href, items } = item
-  const pathname = use(PathnameContext)
-  // The home page isn't a parent of other pages here, although `NavSide` groups some of them under it
-  const isOpen = href === '/' ? pathname === href : isItemOpen(item, pathname)
-
-  return (
-    <li className={`${styles.section} ${isOpen ? styles.isActive : ''}`}>
-      <NavLink item={item} className={styles.sectionLink}>
+      <a
+        href={href}
+        target={target}
+        data-nav-link
+        data-nav-parent={(isParent && !isLabel) || undefined}
+        className={isSection ? styles.sectionLink : styles.itemLink}
+        aria-current={isCurrent ? 'page' : undefined}
+      >
         <span
-          className={`${styles.sectionTitle} ${items ? styles.hasArrow : ''}`}
+          className={`${isSection ? styles.sectionTitle : styles.itemTitle} ${hasArrow ? styles.hasArrow : ''}`}
         >
-          {title}
+          {isMobileOnly ? title.replace(/([23]) курс/g, '$1\u00a0курс') : title}
         </span>
-      </NavLink>
-      {items && <Submenu items={items} />}
+      </a>
+      {items && (
+        <>
+          <button
+            type="button"
+            className={`${styles.toggle} ${isLabel ? styles.wholeRow : ''} ${hasItemsOnlyInSide ? styles.mobileOnly : ''}`}
+            data-nav-toggle
+            data-nav-parent={(isParent && isLabel) || undefined}
+            aria-expanded={false}
+            aria-label={`Сторінки розділу «${title}»`}
+            aria-controls={listId}
+          >
+            {isLabel && title}
+          </button>
+          <div
+            className={`${styles.submenu} ${hasItemsOnlyInSide ? styles.mobileOnly : ''}`}
+          >
+            <ul id={listId} className={styles.items}>
+              {items.map((child) => (
+                <NavItem
+                  key={child.title}
+                  item={child}
+                  isMobileOnly={hasItemsOnlyInSide}
+                />
+              ))}
+            </ul>
+          </div>
+        </>
+      )}
     </li>
   )
 }
 
-export const Nav: FC = () => (
-  <nav className={styles.root} aria-label="Головне меню">
-    <ul className={styles.list}>
-      {MENU.map((item) => (
-        <NavSection key={item.title} item={item} />
-      ))}
-    </ul>
-  </nav>
+export const Nav: FC<{ readonly id?: string }> = ({ id }) => (
+  <>
+    <div className={styles.backdrop} data-nav-backdrop hidden />
+    <nav
+      id={id}
+      className={styles.root}
+      aria-label="Головне меню"
+      data-nav
+      data-shown-without-script
+      hidden
+    >
+      <ul className={styles.list} data-nav-list>
+        {MENU.map((item) => (
+          <NavItem key={item.title} item={item} isSection />
+        ))}
+      </ul>
+      <a data-nav-call className={styles.call} href="tel:+380501557774">
+        050 15-57-774
+      </a>
+    </nav>
+  </>
 )
