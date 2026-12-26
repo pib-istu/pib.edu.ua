@@ -1,6 +1,7 @@
 import { HighlightLink } from 'components/HighlightLink'
 import { PageHeading } from 'components/PageHeading'
 import { PageContent } from 'components/layout/PageContent'
+import styles from './apply.module.scss'
 
 export const title =
   'ПІБ МНТУ - Полтавський інститут бізнесу - Подати заявку на вступ'
@@ -28,7 +29,9 @@ export default () => {
 
         <p>
           Або зателефонуйте нам за номером{' '}
-          <span className="orange bold">(0532) 50-81-78</span>
+          <a className={styles.phone} href="tel:+380532508178">
+            (0532) 50-81-78
+          </a>
         </p>
       </div>
     </PageContent>

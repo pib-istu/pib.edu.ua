@@ -94,13 +94,6 @@ $photo-size: min(121px, 100% - 14px);
   @include sizes.wide {
     flex-basis: 20%;
   }
-
-  // @todo Remove when `photoFrame.thumbnail` fits into narrow columns itself. Now its frame is always 125px wide
-  &::before {
-    width: calc($photo-size + 4px);
-    height: auto;
-    aspect-ratio: 1;
-  }
 }
 
 .image {

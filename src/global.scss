@@ -236,6 +236,25 @@
     list-style: decimal;
   }
 
+  // Keep the icon at the end of the last line of a wrapping link
+  .link-row {
+    padding-block: 0.8125rem;
+
+    @include sizes.desktop {
+      padding-block: 0;
+    }
+  }
+
+  // Inline padding enlarges the target without moving adjacent rows apart
+  p:has(> .link-row),
+  li:has(> .link-row) {
+    padding-top: 1.25rem;
+
+    @include sizes.desktop {
+      padding-top: 0;
+    }
+  }
+
   .external {
     padding-right: 15px;
     background: url('./assets/icons/external.svg?no-inline') right center

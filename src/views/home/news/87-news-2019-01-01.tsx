@@ -24,7 +24,7 @@ export default () => {
           <li>
             <a
               href="/media/docs/news/news-2019-01-01/прес-реліз.pdf"
-              className="gold external"
+              className="gold external link-row"
               target="_blank"
             >
               Прес-реліз
@@ -33,7 +33,7 @@ export default () => {
           <li>
             <a
               href="http://testportal.gov.ua"
-              className="gold external"
+              className="gold external link-row"
               target="_blank"
             >
               Український центр оцінювання якості освіти
@@ -42,7 +42,7 @@ export default () => {
           <li>
             <a
               href="https://zno-kharkiv.org.ua"
-              className="gold external"
+              className="gold external link-row"
               target="_blank"
             >
               Харківський регіональний центр оцінювання якості
