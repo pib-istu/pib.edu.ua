@@ -31,13 +31,13 @@ Two TypeScript versions are installed on purpose: `@typescript/native` is TypeSc
 
 `tsconfig.json` only lists the projects below, and `tsconfig.base.json` has their shared options. They only check types: Astro, Vite and Storybook do the building.
 
-| Project                 | Files                                                          | Can use                     |
-| ----------------------- | -------------------------------------------------------------- | --------------------------- |
-| `tsconfig.site.json`    | Everything in `src/` that isn't listed below                   | Neither the DOM nor Node.js |
-| `tsconfig.browser.json` | `src/client.ts`, `*.client.ts` and files they share with views | The DOM                     |
-| `tsconfig.astro.json`   | `src/pages/`, `src/middleware.ts`                              | Node.js, Astro's modules    |
-| `tsconfig.test.json`    | Unit tests, stories, `.storybook/`                             | The DOM, Node.js            |
-| `tsconfig.tooling.json` | `*.config.ts`, `vite/`, Node.js files of `.storybook/`         | Node.js                     |
+| Project                 | Files                                                                 | Can use                     |
+| ----------------------- | --------------------------------------------------------------------- | --------------------------- |
+| `tsconfig.site.json`    | Everything in `src/` that isn't listed below                          | Neither the DOM nor Node.js |
+| `tsconfig.browser.json` | `src/client.ts`, `*.client.ts` and files they share with views        | The DOM                     |
+| `tsconfig.astro.json`   | `src/pages/`, `src/middleware.ts`                                     | Node.js, Astro's modules    |
+| `tsconfig.test.json`    | Unit tests, stories, `.storybook/`                                    | The DOM, Node.js            |
+| `tsconfig.tooling.json` | `*.config.ts`, `vite/`, Node.js files of `.storybook/` and `.agents/` | Node.js                     |
 
 - Components can use neither the DOM nor Node.js, because they render in Node.js during the build and in a browser in Storybook
 - `astro` and `test` cover both environments, so ESLint checks there that pages don't use the browser and stories don't use Node.js
@@ -295,7 +295,7 @@ Browser scripts and the build log with `console`.
 
 ### Linters
 
-ESLint and Stylelint check many of the rules above.
+ESLint and Stylelint check many of the rules above. Hooks in `.agents/hooks/` format a file right after a coding agent edits it, but they stay silent about what they can't fix, so `npm run lint` is still what checks the code.
 
 - Fix violations instead of disabling rules. If a rule doesn't fit the project, turn it off in the config with a reason
 
