@@ -21,7 +21,7 @@ $frame-width: 8px;
   background-blend-mode: normal, overlay, normal, normal;
 }
 
-// Slides with dots under them. On desktop, the dots are a list next to the slides
+// Slides, with a list of them on desktop
 .root {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -34,17 +34,15 @@ $frame-width: 8px;
     margin: 6px 17px 19px 13px;
   }
 
-  // The surround of the slides and the dots. On desktop, only of the slides,
-  // and the list begins inside of its right side
+  // The surround of the slides. On desktop, the list begins inside of its right side
   &::before {
     content: '';
-    grid-area: 1 / 1 / span 2;
+    grid-area: 1 / 1;
     border-radius: 4px;
     background-image: $frame-shade, $frame-texture;
     background-blend-mode: normal, overlay, normal, normal;
 
     @include sizes.desktop {
-      grid-row-end: auto;
       margin-inline: -$frame-width;
       background-image:
         linear-gradient(to right, transparent 80%, rgb(33 60 97 / 56%) 99%),
@@ -66,6 +64,18 @@ $frame-width: 8px;
   }
 }
 
+// All slides are as high as the highest one, and their pictures and descriptions share this height
+.teaser {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  @include sizes.desktop {
+    display: block;
+    height: auto;
+  }
+}
+
 .link {
   display: block;
 
@@ -75,29 +85,56 @@ $frame-width: 8px;
   // The slide cuts what is outside of it
   outline-offset: -2px;
 
+  // Takes what the description leaves
+  &.isPhoto {
+    position: relative;
+    flex: 1 0 auto;
+
+    // Not lower than this, otherwise it would cut faces
+    aspect-ratio: 5 / 2;
+  }
+
   @include sizes.desktop {
     background-color: transparent;
+
+    &.isPhoto {
+      position: static;
+      aspect-ratio: auto;
+    }
   }
 }
 
-// Posters have dates at their edges, so phones show the whole picture
 .picture {
   display: block;
   width: 100%;
   height: auto;
 
-  @include sizes.desktop {
+  // Posters have different proportions, which add up on wide slides
+  @include sizes.wide {
     aspect-ratio: 615 / 353;
-    object-fit: cover;
+    object-fit: contain;
   }
 
-  // Would be blurred over the whole slide. Its place has to be known before it loads
-  &.isSmall {
-    width: min(615px, 100%);
-    margin-inline: auto;
+  .isPhoto & {
+    position: absolute;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: top;
+  }
 
-    @include sizes.desktop {
-      width: 100%;
+  @include sizes.desktop {
+    object-fit: cover;
+
+    .isPhoto & {
+      position: static;
+      height: auto;
+      aspect-ratio: 615 / 353;
+      object-position: center;
+    }
+
+    // Would be blurred over the whole slide
+    &.isSmall {
       object-fit: scale-down;
     }
   }
@@ -108,6 +145,7 @@ $frame-width: 8px;
   display: flex;
   flex-wrap: wrap;
   gap: 2px 12px;
+  align-content: space-between;
   align-items: baseline;
   min-height: 2.75rem;
   padding: 9px 12px 11px;
@@ -118,6 +156,11 @@ $frame-width: 8px;
   border-radius: 0 0 3px 3px;
   outline-offset: -2px;
   transition-duration: 300ms;
+
+  // Pictures of other slides leave some height, and the link stays at the bottom
+  .link:not(.isPhoto) + & {
+    flex-grow: 1;
+  }
 
   @include sizes.desktop {
     position: absolute;
@@ -163,9 +206,7 @@ $frame-width: 8px;
 }
 
 .text {
-  // Under both the title and the words of the link
   flex-basis: 100%;
-  order: 1;
   padding: 4px 0 0;
   font-size: 0.9375rem;
   line-height: 1.35;
@@ -179,7 +220,8 @@ $frame-width: 8px;
 }
 
 .more {
-  margin-left: auto;
+  flex-basis: 100%;
+  text-align: right;
   font-size: 1rem;
   font-weight: 700;
   color: #fff;
@@ -189,7 +231,6 @@ $frame-width: 8px;
   transition: 120ms ease-in-out;
 
   @include sizes.desktop {
-    margin-left: 0;
     font-size: inherit;
   }
 
@@ -204,36 +245,29 @@ $frame-width: 8px;
   }
 }
 
-// Dots, a list on desktop
-// =======================
+// The list next to the slides on desktop
+// ======================================
 
 .list {
-  display: flex;
-  grid-area: 2 / 1;
-  justify-content: center;
-
-  // Dots need the script. They keep their place, so the page doesn't move when it starts
-  visibility: hidden;
-
-  [data-has-client-script] & {
-    visibility: visible;
-  }
+  display: none;
 
   @include sizes.desktop {
     display: grid;
     grid-area: 1 / 2;
     grid-auto-rows: 1fr;
-    justify-content: normal;
-    visibility: visible;
   }
 }
 
 .button {
   position: relative;
   isolation: isolate;
-  width: 1.75rem;
-  height: 2.75rem;
-  padding: 0;
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 58px;
+  padding: 0 10px 0 25px;
   font: inherit;
   color: #bed5e9;
   text-align: left;
@@ -245,93 +279,38 @@ $frame-width: 8px;
   outline-offset: -2px;
   transition: 120ms ease-in-out;
 
-  @include sizes.desktop {
-    display: flex;
-    gap: 11px;
-    align-items: center;
-    width: 100%;
-    height: 100%;
-    min-height: 58px;
-    padding: 0 10px 0 25px;
-  }
-
   &[aria-current='true'] {
     color: #fff;
   }
 
-  // The dot, the background of the row on desktop
+  // The background of the row
   &::before {
     content: '';
     position: absolute;
     z-index: -1;
     inset: 0;
-    width: 8px;
-    height: 8px;
-    margin: auto;
-    background-color: rgb(190 213 233 / 38%);
-    border-radius: 4px;
-    transition: 160ms ease-in-out;
-
-    @media (prefers-reduced-motion: reduce) {
-      transition: none;
-    }
-
-    @include sizes.desktop {
-      width: auto;
-      height: auto;
-      margin: 0;
-      background-color: transparent;
-      border-radius: 0 2px 2px 0;
-      transition: none;
-    }
+    border-radius: 0 2px 2px 0;
   }
 
+  // The current row covers the rim even while another slide moves.
   &[aria-current='true']::before {
-    width: 20px;
-    background-color: #f69a0b;
-
-    // The current row covers the rim even while another slide moves.
-    @include sizes.desktop {
-      width: auto;
-      background: linear-gradient(to right, #090710, #07050c), $frame-texture;
-      background-blend-mode: screen, overlay, normal, normal;
-    }
+    background: linear-gradient(to right, #090710, #07050c), $frame-texture;
+    background-blend-mode: screen, overlay, normal, normal;
   }
 
-  @include sizes.desktop {
-    &[aria-current='false']:focus-visible::before {
-      @include highlighted-row;
-    }
+  &[aria-current='false']:focus-visible::before {
+    @include highlighted-row;
+  }
 
-    @media (hover: hover) {
-      &[aria-current='false']:hover::before {
-        @include highlighted-row;
-      }
+  @media (hover: hover) {
+    &[aria-current='false']:hover::before {
+      @include highlighted-row;
     }
   }
 }
 
 .preview {
-  display: none;
-
-  @include sizes.desktop {
-    display: inline;
-    width: 88px;
-    height: 50px;
-    object-fit: cover;
-  }
-}
-
-// The name of a dot for screen readers
-.buttonText {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-
-  @include sizes.desktop {
-    position: static;
-    overflow: visible;
-    clip-path: none;
-  }
+  width: 88px;
+  height: 50px;
+  object-fit: cover;
 }

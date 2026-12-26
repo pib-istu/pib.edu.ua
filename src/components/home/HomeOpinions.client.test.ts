@@ -14,14 +14,14 @@ const scrollIntoView = vi.fn<(slide: Element) => void>()
 const load = async ({ isPhone = true } = {}) => {
   document.body.innerHTML = `
     <div data-opinions>
-      <button data-opinions-next></button>
+      <button data-slider-next></button>
       <div data-slider>
         <div data-slider-frame>${'<div data-slide><div data-opinion-text></div><button></button></div>'.repeat(3)}</div>
       </div>
     </div>`
 
   const frame = document.querySelector<HTMLElement>('[data-slider-frame]')
-  const next = document.querySelector<HTMLElement>('[data-opinions-next]')
+  const next = document.querySelector<HTMLElement>('[data-slider-next]')
 
   if (!frame || !next) throw new Error('No opinions')
 

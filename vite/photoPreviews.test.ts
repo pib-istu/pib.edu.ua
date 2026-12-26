@@ -231,6 +231,27 @@ describe('photoPreviews', () => {
       })
     })
 
+    it('makes wider posters only for desktop', async () => {
+      await writeFile(
+        path.join(root, 'wide.png'),
+        await sharp({
+          create: { width: 1600, height: 900, channels: 3, background: RED },
+        })
+          .png()
+          .toBuffer(),
+      )
+      await writeFile(
+        path.join(root, 'wide.js'),
+        `export { default as poster } from './wide.png?poster-preview'
+        export { default as widePoster } from './wide.png?wide-poster-preview'`,
+      )
+
+      expect(await server.ssrLoadModule('/wide.js')).toMatchObject({
+        poster: { width: 1080 },
+        widePoster: { width: 1546 },
+      })
+    })
+
     it('has no preview of a removed photo', async () => {
       expect((await fetch(url)).status).toBe(200)
 
