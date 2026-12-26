@@ -1,7 +1,9 @@
 @use '../../sizes';
 
 .content {
-  padding-bottom: 30px;
+  @include sizes.desktop {
+    padding-bottom: 30px;
+  }
 }
 
 .intro {
@@ -61,17 +63,33 @@
 }
 
 .info {
-  padding-top: 4px;
+  @include sizes.wide {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: 20px;
+  }
 
   @include sizes.desktop {
+    display: block;
     padding: 15px;
     font-size: sizes.growing-text(0.875rem);
   }
 }
 
 .infoTitle {
-  padding-bottom: 8px;
   margin: 0;
   font-size: inherit;
+  line-height: 1.5;
   color: #f69a0b;
+
+  @include sizes.desktop {
+    padding-bottom: 8px;
+    line-height: inherit;
+  }
+}
+
+.infoText {
+  @include sizes.desktop {
+    text-align: center;
+  }
 }
