@@ -15,13 +15,13 @@ export default () => {
       <a
         href={studentsPhoto}
         aria-label="Студенти військової кафедри"
+        className={styles.photo}
         target="_blank"
       >
         <img
           src={studentsPhoto}
           alt="Студенти військової кафедри"
-          width="200px"
-          className={styles.photo}
+          width={200}
           height={150}
         />
       </a>
@@ -77,12 +77,13 @@ export default () => {
           <a
             href={lozaPhoto}
             aria-label="Голова Факультету військової підготовки, полковник Лоза Олександр Михайлович"
+            className={styles.portraitLink}
             target="_blank"
           >
             <img
               src={lozaPhoto}
               alt="Голова Факультету військової підготовки, полковник Лоза Олександр Михайлович"
-              width="250px"
+              width={250}
               height={187}
             />
           </a>

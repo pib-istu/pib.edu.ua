@@ -1,8 +1,15 @@
+@use '../../sizes';
+
 .benefit {
   // To the right of the icon
-  padding: 10px 0 10px 90px;
+  padding: 10px 0 10px 72px;
   background-repeat: no-repeat;
-  background-position: 30px 14px;
+  background-position: 12px 14px;
+
+  @include sizes.desktop {
+    padding-left: 90px;
+    background-position: 30px 14px;
+  }
 
   &.quality {
     background-image: url('../../assets/icons/quality.svg?no-inline');
@@ -19,15 +26,25 @@
 
 .title {
   margin: 0 0 10px;
-  font-size: 1.375rem;
+  font-size: 1.3125rem;
+  line-height: 1.2;
   font-weight: 400;
   color: #f69a0b;
+
+  @include sizes.desktop {
+    font-size: 1.375rem;
+    line-height: normal;
+  }
 }
 
 .opinionsTitle {
-  margin: 35px 0;
+  margin: 28px 0 20px;
   color: #f69a0b;
   text-align: center;
+
+  @include sizes.desktop {
+    margin: 35px 0;
+  }
 }
 
 .author {
@@ -36,6 +53,9 @@
 }
 
 .opinion {
-  padding: 0 20px 15px;
   font-style: italic;
+
+  @include sizes.desktop {
+    padding-inline: 20px;
+  }
 }

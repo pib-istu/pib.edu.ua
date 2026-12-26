@@ -19,7 +19,11 @@
   line-height: 1.45;
   list-style: square;
 
+  // A long job title must not set the minimum width of both lists
+  overflow-wrap: anywhere;
+
   @include sizes.desktop {
+    overflow-wrap: inherit;
     padding-left: 40px;
     font-size: sizes.growing-text(0.875rem);
     line-height: 1.429;
