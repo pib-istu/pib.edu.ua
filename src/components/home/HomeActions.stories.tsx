@@ -32,12 +32,22 @@ export const Default: Story = {
   },
 }
 
-export const Phone: Story = {
-  globals: { viewport: { value: 'mobile1' } },
-}
-
 const getLeft = (element: Element) => element.getBoundingClientRect().left
 const getTop = (element: Element) => element.getBoundingClientRect().top
+
+/** On the narrowest phones all buttons still start at the edge of the texts */
+export const Phone: Story = {
+  globals: { viewport: { value: 'mobile1' } },
+  play: async ({ canvas }) => {
+    const text = canvas.getByText('Вступ до ПІБ МНТУ')
+
+    for (const name of [/Ознайомитись/, /Детальніше/, /Подати заявку/])
+      await expect(getLeft(canvas.getByRole('link', { name }))).toBeCloseTo(
+        getLeft(text),
+        0,
+      )
+  },
+}
 
 /** Rows, where all three buttons start at the same edge as the texts */
 export const Rows: Story = {

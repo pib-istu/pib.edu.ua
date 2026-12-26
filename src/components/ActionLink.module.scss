@@ -216,6 +216,10 @@ $light:
       inset 0 -1px rgb(255 255 255 / 6%);
   }
 
+  .wide & {
+    padding-inline: 8px;
+  }
+
   .split & {
     padding-right: 35px;
     color: rgb(20 13 0 / 83%);
@@ -243,6 +247,12 @@ $light:
   .wide &,
   .large & {
     text-box: trim-both cap alphabetic;
+  }
+
+  // Two lines where the button is too narrow for one
+  .wide & {
+    line-height: 1.2;
+    text-wrap: balance;
   }
 }
 

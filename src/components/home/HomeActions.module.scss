@@ -100,8 +100,6 @@ $column-gap: 28px;
 }
 
 .action {
-  // The button for applying takes a full row when the text's column is too narrow for it
-  container-type: inline-size;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -336,8 +334,14 @@ $column-gap: 28px;
 }
 
 .actionButton {
-  // Under the text. An enlarged label also takes the space under the picture
-  margin: 16px 0 0 clamp(0px, 100% - 12em, #{$picture-space});
+  // Under the text. Only a label too long for the column also takes the space under the picture:
+  // 6.4em of the longest one, and 51px around it
+  margin: 16px 0 0 clamp(0px, 100% - 6.4em - 51px, #{$picture-space});
+
+  // Stronger than the button's own width
+  .root .action & {
+    min-width: min(185px, 100% - $picture-space);
+  }
 
   @include sizes.desktop {
     margin: 5px 0 3px 61px;
@@ -346,15 +350,9 @@ $column-gap: 28px;
 
 .applyButton {
   // The button fills it on phones and has a fixed width on wider screens
-  $width: 15rem;
-
-  width: 100%;
-  margin-top: 16px;
-
-  @container (min-width: #{$width + 5.5rem}) {
-    width: $width;
-    margin-left: $picture-space;
-  }
+  width: 15rem;
+  max-width: calc(100% - $picture-space);
+  margin: 16px 0 0 $picture-space;
 
   @include sizes.tablet {
     grid-area: 3 / 2;
@@ -363,6 +361,7 @@ $column-gap: 28px;
   @include sizes.desktop {
     align-self: center;
     width: auto;
+    max-width: none;
     margin: 18px 5px 0 0;
   }
 }
