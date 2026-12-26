@@ -25,6 +25,27 @@ export const FullSize: Story = {
   decorators: [withWideContent],
 }
 
+/** Texts of the element by the lines they are on */
+const getLines = (element: Element) => {
+  const lines = new Map<number, string>()
+  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
+  const range = document.createRange()
+
+  while (walker.nextNode()) {
+    const text = walker.currentNode.textContent ?? ''
+
+    for (const [index, character] of [...text].entries()) {
+      range.setStart(walker.currentNode, index)
+      range.setEnd(walker.currentNode, index + 1)
+      const { top } = range.getBoundingClientRect()
+
+      lines.set(top, (lines.get(top) ?? '') + character.replace('\u00A0', ' '))
+    }
+  }
+
+  return [...lines.values()].map((line) => line.trim())
+}
+
 /** The arrow leads to the button and never reaches the text, however wide the banner is */
 export const Widths: Story = {
   args: { isFullSize: true },
@@ -58,6 +79,11 @@ export const Widths: Story = {
       { width: 940, place: 'beside' },
     ]) {
       canvasElement.style.width = `${width}px`
+
+      // The first line, then the longer text on one line or two
+      await expect(getLines(title).at(-1)).toMatch(
+        /^(Подай заявку на вступ )?в режимі онлайн!$/,
+      )
 
       const textBox = text.getBoundingClientRect()
       const arrowBox = arrow.getBoundingClientRect()

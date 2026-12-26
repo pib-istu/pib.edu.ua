@@ -17,9 +17,11 @@ export const ApplyBanner: FC<Props> = ({ isFullSize = false }) => (
       <div className={styles.title}>
         Вже вирішив?
         <br />
-        {isFullSize
-          ? 'Подай заявку на вступ в режимі онлайн!'
-          : 'Подай заявку на вступ!'}
+        {isFullSize ? (
+          <>Подай заявку на вступ в&nbsp;режимі&nbsp;онлайн!</>
+        ) : (
+          'Подай заявку на вступ!'
+        )}
       </div>
       <span className={styles.arrow} />
       <ApplyButton className={styles.button} />
