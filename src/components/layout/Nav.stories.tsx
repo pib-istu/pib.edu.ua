@@ -228,6 +228,8 @@ export const CurrentCourse: Story = {
         }
         const news = canvas.getByText('Новини')
 
+        // The panel left visible focus there, which keeps the submenus around it open.
+        course.blur()
         window.addEventListener('click', onClick)
 
         try {
@@ -258,6 +260,8 @@ export const CurrentCourse: Story = {
           await waitUntilHidden(news)
 
           // Its submenu is only for the panel.
+          await tap('Абітурієнту')
+          await waitUntilShown(canvas.getByText('Військова кафедра'))
           await tap('Вступ до ПІБ МНТУ')
           await tap('Контакти')
           await userEvent.click(canvas.getByText('Головна'))
@@ -271,6 +275,26 @@ export const CurrentCourse: Story = {
         } finally {
           window.removeEventListener('click', onClick)
         }
+      })
+
+      // As screen readers do
+      await step('Open submenus by clicks without a pointer', async () => {
+        const home = canvas.getByRole('link', { name: 'Головна' })
+        const student = canvas.getByRole('link', { name: 'Студенту' })
+        const { hash } = window.location
+
+        await userEvent.pointer({ keys: '[TouchA]', target: outside })
+        home.click()
+        await waitUntilShown(canvas.getByText('Новини'))
+        await expect(home).toHaveAttribute('aria-expanded', 'true')
+
+        student.click()
+        await waitUntilShown(canvas.getByText('Фотоархів'))
+        await expect(home).toHaveAttribute('aria-expanded', 'false')
+        await expect(student).toHaveAttribute('aria-expanded', 'true')
+        student.click()
+        await waitUntilHidden(canvas.getByText('Фотоархів'))
+        await expect(window.location.hash).toBe(hash)
       })
 
       await step('Switch back to a phone', async () => {

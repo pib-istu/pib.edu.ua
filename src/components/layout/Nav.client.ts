@@ -9,6 +9,8 @@ class Nav {
   readonly #background: HTMLElement[] = []
   #isMobile = false
   #isTouched = false
+  /** The title under a finger, and whether its submenu was open before the browser emulated hover */
+  #pressed: { toggle: HTMLElement; isShown: boolean } | null = null
 
   constructor(
     bar: HTMLElement,
@@ -24,6 +26,8 @@ class Nav {
     this.#backdrop = backdrop
     this.#toggles = panel.querySelectorAll('[data-nav-toggle]')
 
+    // A screen reader can click on a touch screen without any pointer
+    this.#setTouched(matchMedia('(hover: none)').matches)
     this.#updateLayout()
     new ResizeObserver(() => this.#updateLayout()).observe(bar)
     button.addEventListener('click', () => {
@@ -33,6 +37,8 @@ class Nav {
     backdrop.addEventListener('click', () => this.#close())
     // Back can restore the page with its menu open and the rest of the page inert.
     window.addEventListener('pagehide', () => {
+      this.#pressed = null
+
       if (!this.#isMobile) this.#expandPath(null)
       else if (!panel.hidden) this.#close()
     })
@@ -40,10 +46,9 @@ class Nav {
       toggle.addEventListener('click', () => this.#toggle(toggle))
     }
     document.addEventListener('keydown', (event) => this.#onKeyDown(event))
-    // Before the browser emulates hover for a tap
-    panel.addEventListener('pointerdown', ({ pointerType }) => {
-      this.#setTouched(pointerType !== 'mouse')
-    })
+    document.addEventListener('pointerdown', (event) => this.#onPress(event))
+    for (const type of ['pointercancel', 'contextmenu'])
+      document.addEventListener(type, () => (this.#pressed = null))
     panel.addEventListener('pointerover', ({ pointerType }) => {
       if (pointerType !== 'mouse' || !this.#isTouched) return
 
@@ -54,6 +59,9 @@ class Nav {
     panel.addEventListener('click', (event) => this.#onLinkClick(event))
     for (const type of ['click', 'focusin'])
       document.addEventListener(type, ({ target }) => this.#leave(target))
+    // Everything that opens or closes desktop submenus, also without the script
+    for (const type of ['click', 'focusin', 'focusout', 'keyup', 'pointerover'])
+      document.addEventListener(type, () => this.#describeLinks())
   }
 
   #updateLayout() {
@@ -65,6 +73,7 @@ class Nav {
 
     this.#isMobile = isMobile
     this.#panel.hidden = isMobile && this.#backdrop.hidden
+    this.#describeLinks()
   }
 
   // Only the lists around the destination stay open. The destination itself can be a toggle.
@@ -94,27 +103,82 @@ class Nav {
     )
   }
 
-  /** Desktop submenus open on hover, which taps don't have */
-  #onLinkClick(event: MouseEvent) {
-    // The keyboard makes clicks without a pointer, so their count is 0.
-    const isTap = this.#isTouched && event.detail > 0
+  #findToggle(target: EventTarget | null) {
+    const link =
+      target instanceof Element ? target.closest('[data-nav-link]') : null
 
-    if (this.#isMobile || !isTap || !(event.target instanceof Element)) return
-
-    const link = event.target.closest('[data-nav-link]')
-    const toggle = link?.parentElement?.querySelector<HTMLElement>(
+    return link?.parentElement?.querySelector<HTMLElement>(
       ':scope > [data-nav-toggle]:not([data-nav-panel-only])',
     )
+  }
 
-    if (!toggle) return
+  /** Repeats the styles of desktop. A computed style is late, because submenus fade */
+  #isShown(toggle: HTMLElement) {
+    const item = toggle.parentElement
 
-    const isOpen = toggle.getAttribute('aria-expanded') === 'true'
+    return (
+      toggle.getAttribute('aria-expanded') === 'true' ||
+      (!this.#isTouched && item?.matches(':hover') === true) ||
+      Boolean(item?.querySelector(':focus-visible'))
+    )
+  }
 
-    if (isOpen && link?.getAttribute('href') !== '#') return
+  #onPress({ pointerType, target }: PointerEvent) {
+    const isTouch = pointerType !== 'mouse'
+    const toggle = this.#findToggle(target)
 
-    // The first tap only opens the submenu. A link without a page never leads anywhere.
+    this.#pressed =
+      isTouch && toggle ? { toggle, isShown: this.#isShown(toggle) } : null
+    this.#setTouched(isTouch)
+  }
+
+  /** A click on a title opens its submenu if it isn't visible yet, and follows the link otherwise */
+  #onLinkClick(event: MouseEvent) {
+    const toggle = this.#findToggle(event.target)
+    const pressed = this.#pressed
+
+    this.#pressed = null
+
+    if (
+      this.#isMobile ||
+      !toggle ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return
+
+    const isShown =
+      pressed?.toggle === toggle ? pressed.isShown : this.#isShown(toggle)
+    const hasPage = toggle.previousElementSibling?.getAttribute('href') !== '#'
+
+    if (isShown && hasPage) return
+
+    // The click only opens the submenu, and a title without a page never leads anywhere.
     event.preventDefault()
-    this.#toggle(toggle)
+
+    // Hover and focus keep it open anyway
+    if (!isShown || toggle.getAttribute('aria-expanded') === 'true')
+      this.#toggle(toggle)
+  }
+
+  /** The panel has separate buttons for this */
+  #describeLinks() {
+    for (const toggle of this.#toggles) {
+      const link = toggle.previousElementSibling
+
+      if (this.#isMobile) {
+        link?.removeAttribute('aria-expanded')
+        link?.removeAttribute('aria-controls')
+      } else if (this.#findToggle(link)) {
+        link?.setAttribute('aria-expanded', String(this.#isShown(toggle)))
+        link?.setAttribute(
+          'aria-controls',
+          toggle.getAttribute('aria-controls') ?? '',
+        )
+      }
+    }
   }
 
   // The styles open submenus on hover only without this attribute.

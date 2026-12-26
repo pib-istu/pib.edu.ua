@@ -284,10 +284,6 @@ $touch-list-space: $list-space - $touch-item-space;
   margin-top: 0;
   visibility: visible;
   opacity: 1;
-
-  @media (hover: none) {
-    padding-top: $touch-list-space;
-  }
 }
 
 @include sizes.desktop {
@@ -486,10 +482,10 @@ $touch-list-space: $list-space - $touch-item-space;
       // Its first item is level with the item that opens it
       top: -$list-space;
       left: 279px;
+    }
 
-      @media (hover: none) {
-        top: -$touch-list-space;
-      }
+    .section[data-is-touched] .item > & {
+      top: -$touch-list-space;
     }
 
     .section:has(:focus-visible) > & {
@@ -517,10 +513,10 @@ $touch-list-space: $list-space - $touch-item-space;
       .item > & {
         top: calc(anchor(top) - #{$list-space});
         left: calc(anchor(right) - 1px);
+      }
 
-        @media (hover: none) {
-          top: calc(anchor(top) - #{$touch-list-space});
-        }
+      .section[data-is-touched] .item > & {
+        top: calc(anchor(top) - #{$touch-list-space});
       }
     }
   }
@@ -528,11 +524,6 @@ $touch-list-space: $list-space - $touch-item-space;
   .items {
     // The last item adds 8px, so an open submenu has 18px on both sides
     padding: 14px 0 10px;
-
-    @media (hover: none) {
-      padding-block: 1px $touch-list-space;
-    }
-
     pointer-events: auto;
     visibility: hidden;
     border-radius: 3px;
@@ -563,6 +554,10 @@ $touch-list-space: $list-space - $touch-item-space;
       @include open;
     }
 
+    .section[data-is-touched] .submenu > & {
+      padding-block: $touch-list-space;
+    }
+
     // Triangle that points at the menu bar
     &::before {
       .section > .submenu > & {
@@ -589,11 +584,6 @@ $touch-list-space: $list-space - $touch-item-space;
   .itemLink {
     display: block;
     padding: 0 8px 8px 16px;
-
-    @media (hover: none) {
-      padding-block: $touch-item-space;
-    }
-
     margin: 0 15px;
     font-size: 0.875rem;
     color: #cedcef;
@@ -608,6 +598,10 @@ $touch-list-space: $list-space - $touch-item-space;
 
     .item:has(> .toggle[aria-expanded='true']) > & {
       color: #fff;
+    }
+
+    .section[data-is-touched] & {
+      padding-block: $touch-item-space;
     }
 
     .item .item > & {
