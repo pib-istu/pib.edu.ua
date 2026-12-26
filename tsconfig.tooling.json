@@ -9,6 +9,7 @@
     "*.config.ts",
     "vite/*.ts",
     ".storybook/main.ts",
-    ".storybook/*.config.ts"
+    ".storybook/*.config.ts",
+    ".agents/hooks/*.mts"
   ]
 }
