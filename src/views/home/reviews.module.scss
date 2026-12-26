@@ -16,3 +16,9 @@
     margin-bottom: 0;
   }
 }
+
+.address {
+  @include sizes.desktop {
+    padding: 0 0 12px 15px;
+  }
+}

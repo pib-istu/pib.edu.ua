@@ -44,14 +44,18 @@
   padding-bottom: 20px;
   font-size: 0.9375rem;
   text-align: center;
+  text-wrap: balance;
 
   @include sizes.desktop {
     font-size: sizes.growing-text(0.875rem);
+    text-wrap: wrap;
   }
 }
 
 .apply {
-  margin-bottom: 30px;
+  @include sizes.desktop {
+    margin-bottom: 30px;
+  }
 }
 
 .button {
@@ -59,12 +63,17 @@
 }
 
 .phone {
+  // Ends the page
+  padding-bottom: 0;
   font-size: 0.9375rem;
   color: #6b85a1;
   text-align: center;
+  text-wrap: balance;
 
   @include sizes.desktop {
+    padding-bottom: 15px;
     font-size: sizes.growing-text(0.875rem);
+    text-wrap: wrap;
   }
 }
 

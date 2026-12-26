@@ -35,6 +35,16 @@
     outline-offset: -2px;
   }
 
+  // The space above the first row belongs to what stands there
+  li:first-child > & {
+    padding-top: 0;
+    margin-top: 15px;
+
+    @include sizes.desktop {
+      padding-top: 15px;
+    }
+  }
+
   &:focus-visible {
     @include highlight;
   }

@@ -1,0 +1,7 @@
+@use '../../../sizes';
+
+.withPhotos {
+  @include sizes.desktop {
+    padding-bottom: 25px;
+  }
+}

@@ -28,13 +28,13 @@ export default () => {
           </div>
           <div className={styles.info}>
             <h2 className={styles.infoTitle}>графік роботи:</h2>
-            <p className="center">
+            <p className={styles.infoText}>
               понеділок-середа з 13:00 до 15:00
               <br />
               (упродовж навчального року)
             </p>
             <h2 className={styles.infoTitle}>адреса клініки:</h2>
-            <p className="center">
+            <p className={styles.infoText}>
               м. Полтава, вул. Сінна, 7<br /> кабінет 102 (І поверх)
             </p>
           </div>

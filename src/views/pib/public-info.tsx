@@ -188,7 +188,7 @@ export default () => {
     <PageContent hasSidebar={true}>
       <PageHeading>Публічна інформація</PageHeading>
       <Files files={FILES} />
-      <br />
+      <br className="desktop-only" />
     </PageContent>
   )
 }

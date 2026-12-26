@@ -8,9 +8,7 @@ export const MobileBar: FC<{ readonly menuId: string }> = ({ menuId }) => (
     <a data-mobile-home className={styles.brand} href="/">
       <img className={styles.logo} src={logo} alt="На головну" />
       <span aria-hidden="true">
-        Полтавський
-        <br />
-        інститут бізнесу
+        Полтавський <span className={styles.nameEnd}>інститут бізнесу</span>
       </span>
     </a>
     <button

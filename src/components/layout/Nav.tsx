@@ -52,6 +52,7 @@ const NavItem: FC<ItemProps> = ({ item, isSection = false, isMobileOnly }) => {
             type="button"
             className={`${styles.toggle} ${isLabel ? styles.wholeRow : ''} ${hasItemsOnlyInSide ? styles.mobileOnly : ''}`}
             data-nav-toggle
+            data-nav-panel-only={hasItemsOnlyInSide}
             data-nav-parent={(isParent && isLabel) || undefined}
             aria-expanded={false}
             aria-label={`Сторінки розділу «${title}»`}

@@ -59,7 +59,13 @@ html {
   text-decoration: none;
 }
 
+// Stays whole, so on narrow phones only «Полтавський» is on the first line
+.nameEnd {
+  display: inline-block;
+}
+
 .logo {
+  flex: none;
   width: clamp(70px, 21vw, 84px);
 }
 

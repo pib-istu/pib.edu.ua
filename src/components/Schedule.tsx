@@ -15,11 +15,11 @@ export const Schedule: FC<Props> = ({ className, placement = 'page' }) => (
     role="status"
     tabIndex={-1}
   >
-    <p data-schedule-state="loading" hidden>
+    <p className={styles.message} data-schedule-state="loading" hidden>
       Завантажуємо розклад…
     </p>
     <Files data-schedule-state="files" hidden files={[]} />
-    <p data-schedule-state="empty" hidden>
+    <p className={styles.message} data-schedule-state="empty" hidden>
       Розкладу поки немає.
     </p>
     <div data-schedule-state="failed" hidden>

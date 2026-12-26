@@ -1,4 +1,13 @@
+@use '../../../sizes';
+
 .scan {
   max-width: 50%;
   height: auto;
+
+  // Without the space for descenders under it, because it ends the page
+  vertical-align: bottom;
+
+  @include sizes.desktop {
+    vertical-align: baseline;
+  }
 }

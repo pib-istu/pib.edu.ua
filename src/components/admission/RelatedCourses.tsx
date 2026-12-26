@@ -114,8 +114,7 @@ export const RelatedCourses: FC<RelatedCoursesProps> = ({
                     </>
                   ) : (
                     <>
-                      {duration.years}
-                      <br />
+                      {duration.years} <br className="desktop-only" />
                       {duration.months}
                     </>
                   )}

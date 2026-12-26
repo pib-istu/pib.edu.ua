@@ -1,8 +1,12 @@
 import type { Meta, StoryObj, StoryContext } from '@storybook/react-vite'
-import { expect, userEvent, waitFor } from 'storybook/test'
+import { expect, userEvent, waitFor, within } from 'storybook/test'
 
 import { withHeader } from '../../../.storybook/decorators'
-import { forceHover, waitUntilShown } from '../../../.storybook/play'
+import {
+  forceHover,
+  waitUntilHidden,
+  waitUntilShown,
+} from '../../../.storybook/play'
 import { Nav } from './Nav'
 import { SiteHeader } from './SiteHeader'
 
@@ -200,6 +204,101 @@ export const CurrentCourse: Story = {
         await expect(panel).toBeVisible()
         await expect(backdrop).not.toBeVisible()
         await expect(section).toHaveAttribute('aria-expanded', 'false')
+      })
+
+      await step('Open submenus of the desktop menu by touch', async () => {
+        const followed: (string | null)[] = []
+        const onClick = (event: MouseEvent) => {
+          if (event.defaultPrevented || !(event.target instanceof Element))
+            return
+
+          // Leaving the page would end the test.
+          event.preventDefault()
+          followed.push(event.target.closest('a')?.getAttribute('href') ?? null)
+        }
+        const tap = async (title: string) => {
+          await userEvent.pointer({
+            keys: '[TouchA]',
+            target: within(panel).getAllByText(title, { selector: 'span' })[0],
+          })
+
+          // Unlike after a real tap, this focus is visible and keeps the submenu open.
+          if (document.activeElement instanceof HTMLElement)
+            document.activeElement.blur()
+        }
+        const news = canvas.getByText('Новини')
+
+        // The panel left visible focus there, which keeps the submenus around it open.
+        course.blur()
+        window.addEventListener('click', onClick)
+
+        try {
+          await tap('Абітурієнту')
+          await waitUntilShown(canvas.getByText('Військова кафедра'))
+          await expect(followed).toEqual([])
+
+          await tap('Спеціальності')
+          await waitUntilShown(course)
+          await expect(followed).toEqual([])
+          await tap('Спеціальності')
+          await expect(followed).toEqual(['/entrant/courses'])
+
+          await tap('Головна')
+          await waitUntilShown(news)
+          await expect(course).not.toBeVisible()
+          await userEvent.keyboard('{Escape}')
+          await waitUntilHidden(news)
+
+          await tap('Студенту')
+          await waitUntilShown(canvas.getByText('Фотоархів'))
+          await tap('Студенту')
+          await waitUntilHidden(canvas.getByText('Фотоархів'))
+
+          await tap('Головна')
+          await waitUntilShown(news)
+          await userEvent.pointer({ keys: '[TouchA]', target: outside })
+          await waitUntilHidden(news)
+
+          // Its submenu is only for the panel.
+          await tap('Абітурієнту')
+          await waitUntilShown(canvas.getByText('Військова кафедра'))
+          await tap('Вступ до ПІБ МНТУ')
+          await tap('Контакти')
+          await userEvent.click(canvas.getByText('Головна'))
+          await expect(followed).toEqual([
+            '/entrant/courses',
+            null,
+            '/entrant/entrance',
+            '/contact',
+            '/',
+          ])
+        } finally {
+          window.removeEventListener('click', onClick)
+        }
+      })
+
+      // As screen readers do
+      await step('Open submenus by clicks without a pointer', async () => {
+        const home = canvas.getByRole('link', { name: 'Головна' })
+        const student = canvas.getByRole('link', { name: 'Студенту' })
+        const { hash } = window.location
+
+        await userEvent.pointer({ keys: '[TouchA]', target: outside })
+        home.click()
+        await waitUntilShown(canvas.getByText('Новини'))
+        await expect(home).toHaveAttribute('aria-expanded', 'true')
+
+        student.click()
+        await waitUntilShown(canvas.getByText('Фотоархів'))
+        await expect(home).toHaveAttribute('aria-expanded', 'false')
+        await expect(student).toHaveAttribute('aria-expanded', 'true')
+        student.click()
+        await waitUntilHidden(canvas.getByText('Фотоархів'))
+        await expect(window.location.hash).toBe(hash)
+      })
+
+      await step('Switch back to a phone', async () => {
+        const { page } = await import('vitest/browser')
 
         await page.viewport(320, 640)
         await waitFor(() => expect(panel).not.toBeVisible())

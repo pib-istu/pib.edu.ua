@@ -7,7 +7,9 @@
 }
 
 .root {
-  padding-bottom: 30px;
+  @include sizes.desktop {
+    padding-bottom: 30px;
+  }
 }
 
 .field {

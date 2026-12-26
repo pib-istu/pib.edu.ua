@@ -13,13 +13,18 @@ export const ApplyBanner: FC<Props> = ({ isFullSize = false }) => (
     id={isFullSize ? 'ready-apply' : 'ready-apply-other'}
     className={`${styles.root} ${isFullSize ? styles.isFullSize : ''}`}
   >
-    <div className={styles.title}>
-      Вже вирішив?
-      <br />
-      {isFullSize
-        ? 'Подай заявку на вступ в режимі онлайн!'
-        : 'Подай заявку на вступ!'}
+    <div className={styles.layout}>
+      <div className={styles.title}>
+        Вже вирішив?
+        <br />
+        {isFullSize ? (
+          <>Подай заявку на вступ в&nbsp;режимі&nbsp;онлайн!</>
+        ) : (
+          'Подай заявку на вступ!'
+        )}
+      </div>
+      <span className={styles.arrow} />
+      <ApplyButton className={styles.button} />
     </div>
-    <ApplyButton />
   </div>
 )

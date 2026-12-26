@@ -27,13 +27,13 @@ const File: FC<FileItem> = ({ name, ext, url }) => {
   )
 }
 
-interface Props extends HTMLAttributes<HTMLDivElement> {
+interface Props extends Omit<HTMLAttributes<HTMLDivElement>, 'className'> {
   readonly files: readonly FileItem[]
 }
 
 export const Files: FC<Props> = ({ files, ...props }) => {
   return (
-    <div {...props}>
+    <div className={styles.root} {...props}>
       <ul>
         {files.map((f) => (
           <File key={f.url} {...f} />

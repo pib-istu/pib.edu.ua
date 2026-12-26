@@ -3,6 +3,7 @@ import { findArticle } from 'components/articles'
 import { findPhotos } from 'components/gallery/Album.helpers'
 import { AlbumPhotos } from 'components/gallery/AlbumPhotos'
 import { PageContent } from 'components/layout/PageContent'
+import styles from './article.module.scss'
 
 const ARTICLE = findArticle('/home/news/103-news-2020-07-21')
 
@@ -50,7 +51,7 @@ const PHOTOS = findPhotos(
 export default () => {
   return (
     <PageContent hasSidebar={true}>
-      <div style={{ paddingBottom: '25px' }}>
+      <div className={styles.withPhotos}>
         <ArticleHeader {...ARTICLE} level={1} />
         <p>
           20 грудня 2019 року Студентський парламент та студенти ПІБ МНТУ
