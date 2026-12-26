@@ -287,6 +287,18 @@ $title-space: 40px;
   }
 }
 
+// Corners of the table
+$radius: 5px;
+
+// The same width of labels in all tables of phones and tablets
+$label: 42%;
+
+/// «Назва організації:» on one line
+$wide-label: 9.75rem;
+
+/// All labels on one line
+$widest-label: 12.5rem;
+
 .table {
   width: 100%;
   overflow-wrap: anywhere;
@@ -333,7 +345,15 @@ $title-space: 40px;
 
   .bankDetails & {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-columns: $label minmax(0, 1fr);
+
+    @container (min-width: 22em) {
+      grid-template-columns: $wide-label minmax(0, 1fr);
+    }
+
+    @include sizes.wide {
+      grid-template-columns: $widest-label minmax(0, 1fr);
+    }
 
     &.account {
       grid-template-columns: minmax(0, 1fr);
@@ -349,9 +369,6 @@ $title-space: 40px;
   }
 }
 
-// Corners of the table
-$radius: 5px;
-
 .label,
 .value {
   padding: 12px 8px 12px 12px;
@@ -361,19 +378,21 @@ $radius: 5px;
   }
 }
 
-// The same width in all tables of phones and tablets
 .label {
   box-sizing: border-box;
-  width: 42%;
+  width: $label;
 
-  // «Назва організації:» on one line
   @container (min-width: 22em) {
-    width: 9.75rem;
+    width: $wide-label;
   }
 
-  // All labels on one line
   @include sizes.wide {
-    width: 12.5rem;
+    width: $widest-label;
+  }
+
+  // The grid sets it there
+  .bankDetails & {
+    width: auto;
   }
 
   @include sizes.desktop {
