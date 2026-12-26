@@ -17,19 +17,6 @@ $wide-pointer-height: 15px;
   @include sizes.wide {
     display: block;
   }
-
-  // Without an open section the choices end the page, and nothing is visible in the place for the pointer
-  &:not(:has(.choice [aria-expanded='true'])) {
-    margin-bottom: -$pointer-height;
-
-    @include sizes.wide {
-      margin-bottom: -$wide-pointer-height;
-    }
-
-    @include sizes.desktop {
-      margin-bottom: 0;
-    }
-  }
 }
 
 .root {
@@ -189,6 +176,19 @@ $wide-pointer-height: 15px;
 // Without the script all sections are open, and no choice looks chosen
 
 [data-has-client-script] {
+  // Without an open section the choices end the page, and nothing is visible in the place for the pointer
+  .group:not(:has(.choice [aria-expanded='true'])) {
+    margin-bottom: -$pointer-height;
+
+    @include sizes.wide {
+      margin-bottom: -$wide-pointer-height;
+    }
+
+    @include sizes.desktop {
+      margin-bottom: 0;
+    }
+  }
+
   // On phones it stays alone until its «Змінити» brings the others back
   .root:has([aria-expanded='true']) .choice {
     display: none;
