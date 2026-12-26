@@ -3,31 +3,47 @@
 // Links to a section also show the space above its title
 $title-space: 40px;
 
-.content {
-  padding: 0 37px;
+.root {
+  @include sizes.desktop {
+    padding: 0 37px;
+  }
 }
 
 .top {
   display: grid;
-  grid-template-columns: minmax(0, 468fr) minmax(0, 433fr);
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 14px;
+
+  @include sizes.desktop {
+    grid-template-columns: minmax(0, 468fr) minmax(0, 433fr);
+  }
 }
 
 // Address, phones and email
 // =========================
 
 .mainTitle {
+  padding: 14px 0 8px;
   color: #fbd291;
 
   &.address {
-    padding: 12px 0 35px;
+    padding: 4px 0 10px;
+
+    @include sizes.desktop {
+      padding: 12px 0 35px;
+    }
   }
 
   &.phone {
-    padding: 35px 0 19px;
+    @include sizes.desktop {
+      padding: 35px 0 19px;
+    }
   }
 
   &.fax {
-    padding: 19px 0 18px;
+    @include sizes.desktop {
+      padding: 19px 0 18px;
+    }
   }
 }
 
@@ -40,17 +56,30 @@ $title-space: 40px;
   background-image: url('../assets/backgrounds/overlay-37.jpg');
   border-radius: 3px;
 
-  &:hover,
-  &:focus {
+  &:focus-visible {
     background-image: url('../assets/backgrounds/overlay-63.jpg');
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      background-image: url('../assets/backgrounds/overlay-63.jpg');
+    }
   }
 }
 
 .addressLink {
   @include highlight;
 
-  padding: 10px 20px;
+  display: inline-block;
+  padding: 12px 20px;
+  line-height: 1.25;
   text-decoration: none;
+
+  @include sizes.desktop {
+    display: inline;
+    padding: 10px 20px;
+    line-height: normal;
+  }
 }
 
 .phones {
@@ -62,16 +91,51 @@ $title-space: 40px;
   text-align: right;
 }
 
+.phoneLink,
+.mapLink a,
+.bank a {
+  display: inline-block;
+  line-height: 2.75rem;
+
+  @include sizes.desktop {
+    display: inline;
+    line-height: inherit;
+  }
+}
+
+.phoneLink {
+  color: inherit;
+  text-decoration-color: rgb(255 255 255 / 35%);
+  text-underline-offset: 3px;
+
+  .requisitesNote & {
+    display: inline;
+    line-height: inherit;
+  }
+
+  @include sizes.desktop {
+    text-decoration: none;
+  }
+}
+
 .faxNumber {
-  min-height: 68px;
+  min-height: 2.75rem;
   font-size: 1.125rem;
   font-weight: 700;
   color: #fff;
   text-align: center;
+
+  @include sizes.desktop {
+    min-height: 68px;
+  }
 }
 
 .cityCode {
-  font-size: 0.9375rem;
+  font-size: 1rem;
+
+  @include sizes.desktop {
+    font-size: 0.9375rem;
+  }
 }
 
 .email {
@@ -81,17 +145,35 @@ $title-space: 40px;
 .emailBox {
   @include highlight;
 
-  padding: 11px 0;
+  display: inline-block;
+
+  @include sizes.desktop {
+    display: inline;
+    padding: 11px 0;
+  }
 }
 
 .emailLink {
-  padding: 11px 15px 11px 50px;
+  display: inline-block;
+  padding: 12px 15px 12px 50px;
+  line-height: 1.25;
   color: #fbd291;
   background: url('./assets/contact/email.svg?no-inline') 15px center no-repeat;
 
-  &:hover,
-  &:focus {
+  @include sizes.desktop {
+    display: inline;
+    padding-block: 11px;
+    line-height: normal;
+  }
+
+  &:focus-visible {
     color: #fff;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      color: #fff;
+    }
   }
 }
 
@@ -106,15 +188,23 @@ $title-space: 40px;
 
 .mapFrame {
   width: 100%;
+  height: 300px;
   border: 0;
+
+  @include sizes.desktop {
+    height: 341px;
+  }
 }
 
 .mapLink {
   display: block;
-  padding: 5px 5px 0;
+  padding-inline: 5px;
   font-size: 0.875rem;
-  color: #4d76a4;
   text-align: right;
+
+  @include sizes.desktop {
+    padding-top: 5px;
+  }
 }
 
 // Other contacts
@@ -122,23 +212,30 @@ $title-space: 40px;
 
 .other {
   display: grid;
+  container-type: inline-size;
   grid-template-columns: minmax(0, 1fr);
   column-gap: 41px;
   padding-bottom: 30px;
 
   // Not with bigger text in a narrow window, where a bank account is longer than half of the page
-  @include sizes.tablet {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  @include sizes.desktop {
+    @include sizes.tablet {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 }
 
 .title {
   margin: $title-space 0 22px;
   scroll-margin-top: $title-space;
-  font-size: sizes.growing-text(0.9375rem);
+  font-size: 1.0625rem;
   font-weight: 400;
   color: #fbd291;
   border-bottom: 1px dashed #737873;
+
+  @include sizes.desktop {
+    font-size: sizes.growing-text(0.9375rem);
+  }
 
   .payment & {
     margin-bottom: 19px;
@@ -147,23 +244,60 @@ $title-space: 40px;
 
 .table {
   width: 100%;
+  overflow-wrap: anywhere;
   border: 0;
   border-spacing: 0;
 
-  .departments &,
-  .requisites & {
-    width: calc(100% - 42px);
-    margin-left: 28px;
+  // Once both columns can fit their longest words, let those words set the minimum widths
+  @container (min-width: 13em) {
+    overflow-wrap: inherit;
   }
 
-  .hours & {
-    width: calc(100% - 110px);
-    margin: 65px 55px 0;
+  @include sizes.desktop {
+    .departments &,
+    .requisites & {
+      width: calc(100% - 42px);
+      margin-left: 28px;
+    }
+
+    .hours & {
+      width: calc(100% - 110px);
+      margin: 65px 55px 0;
+    }
+  }
+}
+
+.bankDetails {
+  display: block;
+
+  @include sizes.desktop {
+    display: table;
+  }
+
+  tbody {
+    display: block;
+
+    @include sizes.desktop {
+      display: table-row-group;
+    }
   }
 }
 
 .row {
   background-image: url('../assets/backgrounds/overlay-24.jpg');
+
+  .bankDetails & {
+    display: grid;
+    grid-template-columns: 42% minmax(0, 1fr);
+
+    &.account {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    @include sizes.desktop {
+      display: table-row;
+    }
+  }
 
   &:nth-child(even) {
     background-image: url('./assets/backgrounds/overlay-7.jpg');
@@ -173,9 +307,16 @@ $title-space: 40px;
 // Corners of the table
 $radius: 5px;
 
-.label {
-  padding: 14px 0 14px 19px;
+.label,
+.value {
+  padding: 12px 8px 12px 12px;
 
+  @include sizes.desktop {
+    padding: 14px 0 14px 19px;
+  }
+}
+
+.label {
   .row:first-child & {
     border-top-left-radius: $radius;
   }
@@ -196,11 +337,36 @@ $radius: 5px;
   .payment & {
     width: 42%;
   }
+
+  .bankDetails & {
+    width: auto;
+
+    @include sizes.desktop {
+      width: 42%;
+    }
+  }
+
+  .account & {
+    padding-bottom: 0;
+    border-top-right-radius: $radius;
+
+    @include sizes.desktop {
+      padding-bottom: 14px;
+      border-top-right-radius: 0;
+    }
+  }
 }
 
 .value {
-  padding: 14px 0 14px 19px;
   color: #fff;
+
+  &:has(.phoneLink) {
+    padding-block: 0;
+
+    @include sizes.desktop {
+      padding-block: 14px;
+    }
+  }
 
   .row:first-child & {
     border-top-right-radius: $radius;
@@ -213,6 +379,29 @@ $radius: 5px;
   .hours & {
     color: #b2d2f3;
   }
+
+  .row.account & {
+    padding-top: 2px;
+    font-size: clamp(0.9375rem, 4.4vw, 1.0625rem);
+    letter-spacing: 0.01em;
+
+    // Let enlarged text wrap without shrinking the account column on desktop
+    overflow-wrap: break-word;
+    border-top-right-radius: 0;
+
+    @include sizes.desktop {
+      padding-top: 14px;
+      font-size: sizes.growing-text(0.9375rem);
+      letter-spacing: normal;
+      border-top-right-radius: $radius;
+    }
+  }
+}
+
+.students {
+  @include sizes.desktop {
+    display: none;
+  }
 }
 
 .dim {
@@ -222,21 +411,42 @@ $radius: 5px;
 .lunchBreak {
   padding-top: 14px;
   padding-bottom: 0;
-  font-size: sizes.growing-text(0.875rem);
+  font-size: 0.9375rem;
   color: #b2d2f3;
   text-align: center;
+
+  @include sizes.desktop {
+    font-size: sizes.growing-text(0.875rem);
+  }
 }
 
 .requisitesNote {
-  padding: 10px 25px 0 45px;
-  font-size: sizes.growing-text(0.875rem);
+  padding: 10px 0 0;
+  font-size: 0.9375rem;
   text-align: center;
+
+  @include sizes.desktop {
+    padding-inline: 45px 25px;
+    font-size: sizes.growing-text(0.875rem);
+  }
 
   @include sizes.when-growing {
     text-wrap: balance;
   }
 }
 
+.rectorPhoto {
+  max-width: min(100%, 26rem);
+
+  @include sizes.desktop {
+    max-width: 100%;
+  }
+}
+
 .bank {
-  padding: 15px 0;
+  padding: 5px 0;
+
+  @include sizes.desktop {
+    padding: 15px 0;
+  }
 }
