@@ -259,6 +259,17 @@
     list-style: decimal;
   }
 
+  // Each item starts with a dash in its text
+  .list-dashes li {
+    padding-left: 0.8em;
+    text-indent: -0.8em;
+
+    @include sizes.desktop {
+      padding-left: 0;
+      text-indent: 0;
+    }
+  }
+
   // Line breaks and indents that suit only the wide layout
   .desktop-only {
     display: none;

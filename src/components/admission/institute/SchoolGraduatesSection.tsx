@@ -72,7 +72,7 @@ export const SchoolGraduatesSection: FC = () => {
             Заяву на ім'я ректора із зазначенням обраної спеціальності та форми
             навчання
             <br />
-            &nbsp;&nbsp;&nbsp;&nbsp;
+            <span className="desktop-only">&nbsp;&nbsp;&nbsp;&nbsp;</span>
             <span className="italic">
               (заповнюється безпосередньо в приймальній комісії)
             </span>

@@ -58,12 +58,12 @@ export default () => {
         number={2}
         title="Які документи необхідно представити у відбіркову комісію при подачі заяви?"
       >
-        <ul>
+        <ul className="list-dashes">
           <li>
             – Заяву на ім'я ректора із зазначенням обраної спеціальності та
             форми навчання
             <br />
-            &nbsp;&nbsp;&nbsp;&nbsp;
+            <span className="desktop-only">&nbsp;&nbsp;&nbsp;&nbsp;</span>
             <span className="italic">
               (заповнюється безпосередньо в приймальній комісії)
             </span>
@@ -75,7 +75,7 @@ export default () => {
           <li>– Документ про освіту з додатком (оригінал та копія)</li>
           <li>– Сертифікат Українського центру оцінювання якості освіти</li>
         </ul>
-        <br />
+        <br className="desktop-only" />
         <p>
           Більше інформації можна отримати на сторінці, присвяченій{' '}
           <a href="/entrant/entrance" className="gold">
