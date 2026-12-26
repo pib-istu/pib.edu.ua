@@ -5,30 +5,77 @@ import { Slider } from './Slider.client'
 
 const INTERVAL_MS = 8_000
 
+/** Enough for the slider to notice that scrolling is over */
+const SCROLL_END_MS = 200
+
+const WIDTH = 300
+
+/** Heights of slides, in their order */
+const HEIGHTS = [100, 200, 150]
+
 let reducedMotion: EventTarget & { matches: boolean }
 const animate = vi.fn()
-const getAnimations = vi.fn<() => Pick<Animation, 'finish'>[]>(() => [])
+const getAnimations = vi.fn<() => Partial<Animation>[]>(() => [])
+const scrollTo = vi.fn()
+const onChange = vi.fn()
+/** Reports the new size of an element, if anything observes it */
+let reportSize: (element: Element | undefined) => void = () => {}
 
-const createSlider = () => {
+/** Sizes that jsdom doesn't measure, and scrolling that it doesn't do */
+const layOut = (frame: HTMLElement) => {
+  Object.defineProperty(frame, 'clientWidth', {
+    value: WIDTH,
+    configurable: true,
+  })
+  frame.querySelectorAll('[data-slide]').forEach((slide, index) => {
+    Object.defineProperties(slide, {
+      offsetLeft: { value: index * WIDTH },
+      offsetHeight: { value: HEIGHTS[index], configurable: true },
+    })
+  })
+  frame.scrollTo = scrollTo
+}
+
+/** Styles depend on the width of the window */
+const setScrollable = (frame: HTMLElement, isScrollable: boolean) => {
+  frame.style.scrollSnapType = isScrollable ? 'x mandatory' : 'none'
+  window.dispatchEvent(new Event('resize'))
+}
+
+const scroll = (frame: HTMLElement, left: number) => {
+  frame.scrollLeft = left
+  frame.dispatchEvent(new Event('scroll'))
+}
+
+const createSlider = ({ isScrollable = false, scrollLeft = 0 } = {}) => {
   document.body.innerHTML = `
     <div id="root">
       <button></button>
-      <div data-slider>${'<p data-slide><a href="/"></a></p>'.repeat(3)}</div>
+      <div data-slider>
+        <div data-slider-frame>${'<p data-slide><a href="/"></a></p>'.repeat(3)}</div>
+      </div>
     </div>`
 
   const root = document.querySelector<HTMLElement>('#root')
-  const frame = root?.querySelector('[data-slider]')
+  const area = root?.querySelector('[data-slider]')
+  const frame = root?.querySelector<HTMLElement>('[data-slider-frame]')
 
-  if (!root || !frame) throw new Error('No slider')
+  if (!root || !area || !frame) throw new Error('No slider')
+
+  layOut(frame)
+  frame.style.scrollSnapType = isScrollable ? 'x mandatory' : 'none'
+  frame.scrollLeft = scrollLeft
 
   const slider = new Slider(root, {
     intervalMs: INTERVAL_MS,
     easing: 'linear',
     nextFrom: 'left',
+    onChange,
   })
 
   return {
     slider,
+    area,
     frame,
     slides: [...root.querySelectorAll<HTMLElement>('[data-slide]')],
   }
@@ -37,6 +84,8 @@ const createSlider = () => {
 beforeEach(() => {
   reducedMotion = Object.assign(new EventTarget(), { matches: false })
   animate.mockClear()
+  scrollTo.mockClear()
+  onChange.mockClear()
   vi.useFakeTimers()
   vi.stubGlobal('matchMedia', (query: string) => {
     if (query !== '(prefers-reduced-motion: reduce)')
@@ -44,7 +93,23 @@ beforeEach(() => {
 
     return reducedMotion
   })
-  // jsdom has no animations
+  // jsdom has neither this observer nor animations
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      readonly #observed = new Set<Element>()
+
+      constructor(callback: () => void) {
+        reportSize = (element) => {
+          if (element && this.#observed.has(element)) callback()
+        }
+      }
+
+      observe(element: Element) {
+        this.#observed.add(element)
+      }
+    },
+  )
   Object.assign(Element.prototype, {
     animate,
     getAnimations,
@@ -95,14 +160,14 @@ describe('Slider', () => {
   })
 
   it('waits while the pointer is over it', () => {
-    const { slider, frame } = createSlider()
+    const { slider, area } = createSlider()
 
     slider.play()
-    frame.dispatchEvent(new MouseEvent('mouseenter'))
+    area.dispatchEvent(new MouseEvent('mouseenter'))
     vi.advanceTimersByTime(INTERVAL_MS * 2)
     expect(slider.index).toBe(0)
 
-    frame.dispatchEvent(new MouseEvent('mouseleave'))
+    area.dispatchEvent(new MouseEvent('mouseleave'))
     vi.advanceTimersByTime(INTERVAL_MS)
     expect(slider.index).toBe(1)
   })
@@ -111,27 +176,27 @@ describe('Slider', () => {
     const matches = vi
       .spyOn(Element.prototype, 'matches')
       .mockImplementation((selector) => selector === ':hover')
-    const { slider, frame } = createSlider()
+    const { slider, area } = createSlider()
 
     matches.mockRestore()
     slider.play()
     vi.advanceTimersByTime(INTERVAL_MS * 2)
     expect(slider.index).toBe(0)
 
-    frame.dispatchEvent(new MouseEvent('mouseleave'))
+    area.dispatchEvent(new MouseEvent('mouseleave'))
     vi.advanceTimersByTime(INTERVAL_MS)
     expect(slider.index).toBe(1)
   })
 
   it('waits under the pointer after a click too', () => {
-    const { slider, frame } = createSlider()
+    const { slider, area } = createSlider()
 
-    frame.dispatchEvent(new MouseEvent('mouseenter'))
+    area.dispatchEvent(new MouseEvent('mouseenter'))
     slider.next()
     vi.advanceTimersByTime(INTERVAL_MS * 2)
     expect(slider.index).toBe(1)
 
-    frame.dispatchEvent(new MouseEvent('mouseleave'))
+    area.dispatchEvent(new MouseEvent('mouseleave'))
     vi.advanceTimersByTime(INTERVAL_MS)
     expect(slider.index).toBe(2)
   })
@@ -179,5 +244,174 @@ describe('Slider', () => {
     change(false)
     vi.advanceTimersByTime(INTERVAL_MS)
     expect(slider.index).toBe(1)
+  })
+})
+
+describe('Slider that visitors scroll', () => {
+  it('lets visitors reach every slide and plays nothing', () => {
+    const { slider, slides } = createSlider({ isScrollable: true })
+
+    slider.play()
+    vi.advanceTimersByTime(INTERVAL_MS * 2)
+
+    expect(slider.index).toBe(0)
+    expect(slides.map(({ inert }) => inert)).not.toContain(true)
+  })
+
+  it('makes the slide that takes most of the frame current', () => {
+    const { slider, frame } = createSlider({ isScrollable: true })
+
+    scroll(frame, WIDTH * 0.4)
+    expect(onChange).not.toHaveBeenCalled()
+
+    scroll(frame, WIDTH * 0.6)
+    scroll(frame, WIDTH)
+    expect(slider.index).toBe(1)
+    expect(onChange.mock.calls).toEqual([[1]])
+  })
+
+  it('starts from the slide that visitors scrolled to before the script', () => {
+    const { slider } = createSlider({ isScrollable: true, scrollLeft: WIDTH })
+
+    expect(slider.index).toBe(1)
+    expect(onChange).toHaveBeenCalledWith(1)
+  })
+
+  it('is as high as the current slide after scrolling ends', () => {
+    const { frame, slides } = createSlider({ isScrollable: true })
+
+    reportSize(slides[0])
+    expect(frame.style.height).toBe('100px')
+
+    scroll(frame, WIDTH)
+    expect(frame.style.height).toBe('100px')
+
+    vi.advanceTimersByTime(SCROLL_END_MS)
+    expect(frame.style.height).toBe('200px')
+  })
+
+  it('follows the height of every slide while it is current', () => {
+    const { frame, slides } = createSlider({ isScrollable: true })
+
+    slides.forEach((slide, index) => {
+      scroll(frame, index * WIDTH)
+      vi.advanceTimersByTime(SCROLL_END_MS)
+      Object.defineProperty(slide, 'offsetHeight', { value: 300 + index })
+      reportSize(slide)
+
+      expect(frame.style.height).toBe(`${300 + index}px`)
+    })
+  })
+
+  it('keeps a choice that comes before the end of an earlier scroll', () => {
+    const { slider, frame } = createSlider({ isScrollable: true })
+
+    scroll(frame, WIDTH)
+    vi.advanceTimersByTime(SCROLL_END_MS / 2)
+    slider.show(2, 'next')
+    // A browser can also start to scroll late
+    vi.advanceTimersByTime(SCROLL_END_MS)
+    scroll(frame, WIDTH * 1.2)
+    scroll(frame, WIDTH * 2)
+    vi.advanceTimersByTime(SCROLL_END_MS)
+
+    expect(onChange.mock.calls).toEqual([[1], [2]])
+  })
+
+  it('scrolls to the chosen slide past the others', () => {
+    const { slider, frame } = createSlider({ isScrollable: true })
+
+    slider.show(2, 'next')
+    expect(scrollTo).toHaveBeenLastCalledWith({
+      left: WIDTH * 2,
+      behavior: 'smooth',
+    })
+    scroll(frame, WIDTH)
+    scroll(frame, WIDTH * 2)
+    vi.advanceTimersByTime(SCROLL_END_MS)
+
+    expect(onChange.mock.calls).toEqual([[2]])
+    expect(slider.index).toBe(2)
+  })
+
+  it('follows a visitor who stops it on the way to the chosen slide', () => {
+    const { slider, frame } = createSlider({ isScrollable: true })
+
+    slider.show(2, 'next')
+    scroll(frame, WIDTH)
+    vi.advanceTimersByTime(SCROLL_END_MS)
+
+    expect(slider.index).toBe(1)
+    expect(onChange).toHaveBeenLastCalledWith(1)
+  })
+
+  it('jumps to the chosen slide when visitors prefer less motion', () => {
+    reducedMotion.matches = true
+
+    const { slider } = createSlider({ isScrollable: true })
+
+    slider.next()
+    expect(scrollTo).toHaveBeenLastCalledWith({
+      left: WIDTH,
+      behavior: 'instant',
+    })
+  })
+})
+
+describe('Slider in a window that changes its width', () => {
+  it('takes back what it set and stays on its slide when visitors start to scroll', () => {
+    const { slider, frame, slides } = createSlider()
+    const cancel = vi.fn()
+
+    slider.next()
+    getAnimations.mockReturnValueOnce([{ cancel }])
+    setScrollable(frame, true)
+
+    expect(cancel).toHaveBeenCalledOnce()
+    expect(scrollTo).toHaveBeenLastCalledWith({
+      left: WIDTH,
+      behavior: 'instant',
+    })
+    expect(frame.style.height).toBe('200px')
+    expect(frame.hasAttribute('data-is-started')).toBe(false)
+
+    for (const slide of slides) {
+      expect(slide.inert).toBe(false)
+      expect(slide.hasAttribute('data-is-inactive')).toBe(false)
+      expect(slide.querySelector('a')?.hasAttribute('tabindex')).toBe(false)
+    }
+
+    vi.advanceTimersByTime(INTERVAL_MS * 2)
+    expect(slider.index).toBe(1)
+  })
+
+  it('stays on its slide when a phone turns', () => {
+    const { slider, frame } = createSlider({ isScrollable: true })
+
+    scroll(frame, WIDTH)
+    Object.defineProperty(frame, 'clientWidth', { value: WIDTH / 2 })
+    // The browser keeps the distance, which is two slides now
+    scroll(frame, WIDTH)
+
+    expect(slider.index).toBe(1)
+    expect(scrollTo).toHaveBeenLastCalledWith({
+      left: WIDTH,
+      behavior: 'instant',
+    })
+  })
+
+  it('moves slides again from the current one when visitors stop to scroll them', () => {
+    const { slider, frame, slides } = createSlider({ isScrollable: true })
+
+    scroll(frame, WIDTH)
+    setScrollable(frame, false)
+    // The browser reports it after the change
+    scroll(frame, 0)
+
+    expect(frame.style.height).toBe('')
+    expect(slides.map(({ inert }) => inert)).toEqual([true, false, true])
+
+    vi.advanceTimersByTime(INTERVAL_MS)
+    expect(slider.index).toBe(2)
   })
 })

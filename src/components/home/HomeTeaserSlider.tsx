@@ -27,7 +27,7 @@ const TeaserButton: FC<TeaserButtonProps> = ({
       data-teaser-button
     >
       <img className={styles.preview} src={imageSrc} alt="" />
-      <span>{heading}</span>
+      <span className={styles.buttonText}>{heading}</span>
     </button>
   )
 }
@@ -36,7 +36,7 @@ interface TeaserProps {
   url: string
   heading: string
   imageSrc: string
-  /** The image is narrower than the widest slide, which is 773px */
+  /** The image is narrower than the widest slide of desktop, which is 773px */
   isImageSmall?: boolean
   target?: string
   children?: ReactNode
@@ -74,7 +74,7 @@ const Teaser: FC<TeaserProps> = ({
   )
 }
 
-/** The list next to the slides has room for five */
+/** The list next to the slides on desktop has room for five */
 const TEASERS = [
   {
     heading: 'Вступ 2025',
@@ -140,6 +140,13 @@ const TEASERS = [
 export const HomeTeaserSlider: FC = () => {
   return (
     <div className={styles.root} data-teaser>
+      <div className={styles.slides}>
+        <Slider>
+          {TEASERS.map((teaser) => (
+            <Teaser key={teaser.heading} {...teaser} />
+          ))}
+        </Slider>
+      </div>
       <ul className={styles.list}>
         {TEASERS.map(({ heading, imageSrc }, index) => (
           <li key={heading}>
@@ -151,13 +158,6 @@ export const HomeTeaserSlider: FC = () => {
           </li>
         ))}
       </ul>
-      <div className={styles.slides}>
-        <Slider>
-          {TEASERS.map((teaser) => (
-            <Teaser key={teaser.heading} {...teaser} />
-          ))}
-        </Slider>
-      </div>
     </div>
   )
 }
