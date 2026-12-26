@@ -60,20 +60,14 @@
   // A fast swipe moves one slide too
   scroll-snap-stop: always;
 
-  // Until the script sets the height, the frame is as high as the first slide, otherwise the page would jump then.
-  // The margin takes the other slides out of its height, but the script can still measure them
-  & + & {
-    @media (scripting: enabled) {
-      margin-bottom: -100vh;
+  // Until the script sets the height, the frame is as high as the first slide, otherwise the page would jump then
+  [data-is-client-script-pending] & + & {
+    height: 0;
+    overflow: visible;
 
-      // When the script is broken, slides still have to be readable
-      :root:not([data-has-client-script]) & {
-        animation: show-whole-slides 0s 5s forwards;
-      }
-
-      @include sizes.desktop {
-        margin-bottom: 0;
-      }
+    @include sizes.desktop {
+      height: auto;
+      overflow: hidden;
     }
   }
 
@@ -88,11 +82,5 @@
 
     // Outside of the frame, because transitions of links inside delay the `visibility` that they inherit
     transform: translateX(100%);
-  }
-}
-
-@keyframes show-whole-slides {
-  to {
-    margin-bottom: 0;
   }
 }

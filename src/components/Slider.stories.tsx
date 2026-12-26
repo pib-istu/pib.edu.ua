@@ -56,18 +56,17 @@ export const Phone: Story = {
   },
   globals: { viewport: { value: 'mobile1' } },
   beforeEach: () => () => {
-    delete document.documentElement.dataset.hasClientScript
+    delete document.documentElement.dataset.isClientScriptPending
   },
   play: async ({ canvasElement, canvas }) => {
     const frame = canvasElement.querySelector('[data-slider-frame]')
 
-    // As high as the first slide from the beginning, so the page doesn't jump when the script starts
+    // As high as the first slide while the page waits for the script, so it doesn't jump then
+    document.documentElement.dataset.isClientScriptPending = ''
     await expect(frame?.clientHeight).toBe(100)
 
-    // Without the script, as high as the highest one after a while
-    frame
-      ?.getAnimations({ subtree: true })
-      .forEach((animation) => animation.finish())
+    // Without the script, as high as the highest one
+    delete document.documentElement.dataset.isClientScriptPending
     await expect(frame?.clientHeight).toBe(200)
 
     const controller = new SliderController(canvasElement, {
@@ -75,8 +74,6 @@ export const Phone: Story = {
       nextFrom: 'left',
       easing: 'linear',
     })
-
-    document.documentElement.dataset.hasClientScript = ''
 
     const waitForSlide = async (index: number, height: number) => {
       await waitUntilShown(canvas.getByRole('link', { name: `${index + 1}` }))
