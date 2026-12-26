@@ -27,11 +27,18 @@
   // Reserve room for the longest word of a title and the gap beside it
   width: clamp(80px, 100% - 9.5rem, 139px);
   padding: $padding;
+
+  // The rim, not the space around it, is level with the texts above
+  margin-left: 2px - $padding;
   line-height: 1;
   text-align: center;
 
   // Keep the 2px rim above the photo independent of the line box below it.
   @include photoFrame.frame(($padding - 2px) 0 auto);
+
+  @include sizes.desktop {
+    margin-left: 0;
+  }
 
   .root:focus-visible &::before {
     box-shadow: photoFrame.$glow;
