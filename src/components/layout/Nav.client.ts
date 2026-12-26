@@ -8,6 +8,7 @@ class Nav {
   readonly #toggles: NodeListOf<HTMLElement>
   readonly #background: HTMLElement[] = []
   #isMobile = false
+  #isTouched = false
 
   constructor(
     bar: HTMLElement,
@@ -32,16 +33,27 @@ class Nav {
     backdrop.addEventListener('click', () => this.#close())
     // Back can restore the page with its menu open and the rest of the page inert.
     window.addEventListener('pagehide', () => {
-      if (this.#isMobile && !panel.hidden) this.#close()
+      if (!this.#isMobile) this.#expandPath(null)
+      else if (!panel.hidden) this.#close()
     })
     for (const toggle of this.#toggles) {
       toggle.addEventListener('click', () => this.#toggle(toggle))
     }
     document.addEventListener('keydown', (event) => this.#onKeyDown(event))
-    document.addEventListener('click', ({ target }) => {
-      if (!this.#isMobile && target instanceof Node && !panel.contains(target))
-        this.#expandPath(null)
+    // Before the browser emulates hover for a tap
+    panel.addEventListener('pointerdown', ({ pointerType }) => {
+      this.#setTouched(pointerType !== 'mouse')
     })
+    panel.addEventListener('pointerover', ({ pointerType }) => {
+      if (pointerType !== 'mouse' || !this.#isTouched) return
+
+      this.#setTouched(false)
+
+      if (!this.#isMobile) this.#expandPath(null)
+    })
+    panel.addEventListener('click', (event) => this.#onLinkClick(event))
+    for (const type of ['click', 'focusin'])
+      document.addEventListener(type, ({ target }) => this.#leave(target))
   }
 
   #updateLayout() {
@@ -80,6 +92,46 @@ class Nav {
     this.#scrollTo(
       isOpening && toggle.parentElement !== section ? section : null,
     )
+  }
+
+  /** Desktop submenus open on hover, which taps don't have */
+  #onLinkClick(event: MouseEvent) {
+    // The keyboard makes clicks without a pointer, so their count is 0.
+    const isTap = this.#isTouched && event.detail > 0
+
+    if (this.#isMobile || !isTap || !(event.target instanceof Element)) return
+
+    const link = event.target.closest('[data-nav-link]')
+    const toggle = link?.parentElement?.querySelector<HTMLElement>(
+      ':scope > [data-nav-toggle]:not([data-nav-panel-only])',
+    )
+
+    if (!toggle) return
+
+    const isOpen = toggle.getAttribute('aria-expanded') === 'true'
+
+    if (isOpen && link?.getAttribute('href') !== '#') return
+
+    // The first tap only opens the submenu. A link without a page never leads anywhere.
+    event.preventDefault()
+    this.#toggle(toggle)
+  }
+
+  // The styles open submenus on hover only without this attribute.
+  #setTouched(isTouched: boolean) {
+    this.#isTouched = isTouched
+    for (const { parentElement } of this.#toggles)
+      parentElement?.toggleAttribute('data-is-touched', isTouched)
+  }
+
+  #leave(target: EventTarget | null) {
+    if (this.#isMobile || !(target instanceof Node)) return
+
+    const section = this.#list
+      .querySelector('[data-nav-toggle][aria-expanded="true"]')
+      ?.closest('[data-nav-section]')
+
+    if (section && !section.contains(target)) this.#expandPath(null)
   }
 
   #scrollTo(section: Element | null) {
@@ -160,7 +212,17 @@ class Nav {
 
     if (event.key === 'Escape') {
       if (this.#isMobile) this.#close()
-      else this.#expandPath(null)
+      else {
+        this.#expandPath(null)
+
+        // The key makes focus of the tapped link visible, which would keep its submenu open.
+        if (
+          this.#isTouched &&
+          document.activeElement instanceof HTMLElement &&
+          this.#panel.contains(document.activeElement)
+        )
+          document.activeElement.blur()
+      }
     }
 
     if (!this.#isMobile || event.key !== 'Tab') return

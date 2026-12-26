@@ -274,11 +274,20 @@ html:has(.backdrop:not([hidden])) {
   left: auto;
 }
 
+// Space above and below the text in an open submenu. Items for a finger bring a part of it
+$list-space: 18px;
+$touch-item-space: 13px;
+$touch-list-space: $list-space - $touch-item-space;
+
 @mixin open {
-  padding-top: 18px;
+  padding-top: $list-space;
   margin-top: 0;
   visibility: visible;
   opacity: 1;
+
+  @media (hover: none) {
+    padding-top: $touch-list-space;
+  }
 }
 
 @include sizes.desktop {
@@ -349,6 +358,10 @@ html:has(.backdrop:not([hidden])) {
       }
     }
 
+    .section:has(> .toggle[aria-expanded='true']) & {
+      color: #fff;
+    }
+
     // The submenu overlaps the bottom of the link. Outline the title instead.
     &:focus-visible {
       outline: none;
@@ -388,6 +401,12 @@ html:has(.backdrop:not([hidden])) {
         }
       }
     }
+
+    .section:not(.isActive):has(> .toggle[aria-expanded='true']) &::before {
+      box-shadow:
+        0 0 15px 3px rgb(40 105 216 / 20%),
+        0 0 3px 1px rgb(58 97 168 / 20%);
+    }
   }
 
   .sectionTitle {
@@ -405,6 +424,10 @@ html:has(.backdrop:not([hidden])) {
       .section:hover:not(:disabled) & {
         background-color: #091019;
       }
+    }
+
+    .section:has(> .toggle[aria-expanded='true']) & {
+      background-color: #091019;
     }
 
     .sectionLink:focus-visible & {
@@ -461,8 +484,12 @@ html:has(.backdrop:not([hidden])) {
 
     .item > & {
       // Its first item is level with the item that opens it
-      top: -18px;
+      top: -$list-space;
       left: 279px;
+
+      @media (hover: none) {
+        top: -$touch-list-space;
+      }
     }
 
     .section:has(:focus-visible) > & {
@@ -488,8 +515,12 @@ html:has(.backdrop:not([hidden])) {
       }
 
       .item > & {
-        top: calc(anchor(top) - 18px);
+        top: calc(anchor(top) - #{$list-space});
         left: calc(anchor(right) - 1px);
+
+        @media (hover: none) {
+          top: calc(anchor(top) - #{$touch-list-space});
+        }
       }
     }
   }
@@ -497,6 +528,11 @@ html:has(.backdrop:not([hidden])) {
   .items {
     // The last item adds 8px, so an open submenu has 18px on both sides
     padding: 14px 0 10px;
+
+    @media (hover: none) {
+      padding-block: 1px $touch-list-space;
+    }
+
     pointer-events: auto;
     visibility: hidden;
     border-radius: 3px;
@@ -512,16 +548,10 @@ html:has(.backdrop:not([hidden])) {
       background-color: #140000;
     }
 
-    .section:hover:not(:disabled) > .submenu > &,
-    .item:hover:not(:disabled) > .submenu > & {
-      @media (hover: hover) {
-        @include open;
-      }
-
-      // Without the script, touch browsers use a tap to emulate hover on the section link.
-      :root:not([data-has-client-script]) & {
-        @include open;
-      }
+    // A tap can leave the pointer over a link. The script opens submenus for taps instead.
+    .section:hover:not([data-is-touched]) > .submenu > &,
+    .item:hover:not([data-is-touched]) > .submenu > & {
+      @include open;
     }
 
     .toggle[aria-expanded='true'] + .submenu > & {
@@ -559,6 +589,11 @@ html:has(.backdrop:not([hidden])) {
   .itemLink {
     display: block;
     padding: 0 8px 8px 16px;
+
+    @media (hover: none) {
+      padding-block: $touch-item-space;
+    }
+
     margin: 0 15px;
     font-size: 0.875rem;
     color: #cedcef;
@@ -569,6 +604,10 @@ html:has(.backdrop:not([hidden])) {
       .item:hover:not(:disabled) > & {
         color: #fff;
       }
+    }
+
+    .item:has(> .toggle[aria-expanded='true']) > & {
+      color: #fff;
     }
 
     .item .item > & {
@@ -632,52 +671,6 @@ html:has(.backdrop:not([hidden])) {
         forced-color-adjust: none;
         background-color: linktext;
         filter: none;
-      }
-    }
-  }
-
-  // Touch screens have no hover to open a submenu before following its link.
-  @media (hover: none) {
-    [data-has-client-script] {
-      .section,
-      .item {
-        display: flex;
-        align-items: center;
-      }
-
-      .toggle:not(.mobileOnly) {
-        display: flex;
-        min-width: 44px;
-        min-height: 44px;
-      }
-
-      .sectionLink:has(+ .wholeRow),
-      .sectionTitle::after,
-      .itemTitle::after {
-        display: none;
-      }
-
-      .wholeRow {
-        gap: 12px;
-        padding-top: 0;
-        font-size: 1.0625rem;
-        color: #cedcef;
-        border-radius: 3px;
-      }
-
-      .section.isActive > .wholeRow {
-        background-color: #091019;
-      }
-
-      // The section titles leave room for their pointers underneath.
-      .section > .toggle {
-        padding-bottom: 12px;
-      }
-
-      .itemLink {
-        flex: 1;
-        display: flex;
-        min-height: 44px;
       }
     }
   }
