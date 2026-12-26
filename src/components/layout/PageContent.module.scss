@@ -19,7 +19,7 @@
 .content {
   padding-top: 14px;
 
-  @include sizes.tablet {
+  @include sizes.desktop {
     padding-top: 22px;
   }
 }

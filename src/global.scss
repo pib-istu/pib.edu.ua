@@ -2,6 +2,14 @@
 // Styles of components belong in their SCSS modules.
 @use 'sizes';
 
+/// The last text of a page. The page frame adds the space above the footer, see `$page-end`
+@mixin at-page-end {
+  // stylelint-disable-next-line selector-max-compound-selectors, selector-max-pseudo-class, selector-max-universal -- Only the last of all elements ends the page, however deep it is
+  main &:not(:has(~ :not(.desktop-only)), main :not(:last-child) *) {
+    @content;
+  }
+}
+
 // Fonts
 // =====
 // Every page uses them.
@@ -160,6 +168,14 @@
     @include sizes.desktop {
       line-height: sizes.growing-text(1.4375rem);
     }
+
+    @include at-page-end {
+      padding-bottom: 0;
+
+      @include sizes.desktop {
+        padding-bottom: 15px;
+      }
+    }
   }
 
   td {
@@ -224,6 +240,14 @@
 
     li {
       padding-bottom: 10px;
+
+      @include at-page-end {
+        padding-bottom: 0;
+
+        @include sizes.desktop {
+          padding-bottom: 10px;
+        }
+      }
     }
   }
 
@@ -233,6 +257,26 @@
 
   .list-ordered {
     list-style: decimal;
+  }
+
+  // Each item starts with a dash in its text
+  .list-dashes li {
+    padding-left: 0.8em;
+    text-indent: -0.8em;
+
+    @include sizes.desktop {
+      padding-left: 0;
+      text-indent: 0;
+    }
+  }
+
+  // Line breaks and indents that suit only the wide layout
+  .desktop-only {
+    display: none;
+
+    @include sizes.desktop {
+      display: revert;
+    }
   }
 
   // Keep the icon at the end of the last line of a wrapping link
@@ -252,6 +296,11 @@
     @include sizes.desktop {
       padding-top: 0;
     }
+  }
+
+  // Nothing is above it that a finger could hit instead
+  li:first-child:has(> .link-row) {
+    padding-top: 0;
   }
 
   .external {

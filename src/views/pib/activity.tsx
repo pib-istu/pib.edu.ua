@@ -9,7 +9,7 @@ export default () => {
     <PageContent hasSidebar={true}>
       <PageHeading>Наукова діяльність</PageHeading>
 
-      <br />
+      <br className="desktop-only" />
 
       <ul className="list-dots">
         <li>

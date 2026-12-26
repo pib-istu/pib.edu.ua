@@ -3,7 +3,9 @@
 .albums {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  padding-bottom: 30px;
+
+  // The first row has a space of its own above the photos
+  margin-top: -10px;
 
   @include sizes.wide {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -11,6 +13,8 @@
   }
 
   @include sizes.desktop {
+    padding-bottom: 30px;
+    margin-top: 0;
     grid-template-columns: repeat(auto-fill, minmax(21.25rem, 1fr));
     column-gap: 30px;
     padding-inline: 30px 15px;

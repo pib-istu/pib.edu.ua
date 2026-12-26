@@ -124,11 +124,11 @@ export default () => {
             </table>
           </AdmissionTerms>
           <AdmissionDocuments>
-            <ul className={styles.documents}>
+            <ul className={`list-dashes ${styles.documents}`}>
               <li>
                 – Заяву на ім'я директора із зазначенням обраної спеціальності
                 <br />
-                &nbsp;&nbsp;&nbsp;&nbsp;
+                <span className="desktop-only">&nbsp;&nbsp;&nbsp;&nbsp;</span>
                 <span className="italic">
                   (заповнюється безпосередньо в приймальній комісії)
                 </span>
@@ -177,11 +177,11 @@ export default () => {
           </AdmissionText>
           </AdmissionTerms>
           <AdmissionDocuments>
-            <ul className={styles.documents}>
+            <ul className={`list-dashes ${styles.documents}`}>
               <li>
                 – Заяву на ім'я директора із зазначенням обраної спеціальності
                 <br />
-                &nbsp;&nbsp;&nbsp;&nbsp;
+                <span className="desktop-only">&nbsp;&nbsp;&nbsp;&nbsp;</span>
                 <span className="italic">
                   (заповнюється безпосередньо в приймальній комісії)
                 </span>
@@ -227,11 +227,11 @@ export default () => {
             </AdmissionDetails>
           </AdmissionTerms>
           <AdmissionDocuments>
-            <ul className={styles.documents}>
+            <ul className={`list-dashes ${styles.documents}`}>
               <li>
                 – Заяву на ім'я директора із зазначенням обраної спеціальності
                 <br />
-                &nbsp;&nbsp;&nbsp;&nbsp;
+                <span className="desktop-only">&nbsp;&nbsp;&nbsp;&nbsp;</span>
                 <span className="italic">
                   (заповнюється безпосередньо в приймальній комісії)
                 </span>

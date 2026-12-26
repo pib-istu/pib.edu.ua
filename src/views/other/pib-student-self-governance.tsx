@@ -52,8 +52,8 @@ export default () => {
 
       <PersonCards persons={PERSONS} />
 
-      <br />
-      <br />
+      <br className="desktop-only" />
+      <br className="desktop-only" />
 
       <p>
         <a
@@ -65,8 +65,8 @@ export default () => {
         </a>
       </p>
 
-      <br />
-      <br />
+      <br className="desktop-only" />
+      <br className="desktop-only" />
     </PageContent>
   )
 }

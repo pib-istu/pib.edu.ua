@@ -8,6 +8,10 @@
 }
 
 .top {
+  @include sizes.tablet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   @include sizes.desktop {
     grid-template-columns: minmax(0, 443fr) minmax(0, 378fr);
     gap: 40px;
@@ -18,7 +22,7 @@
 .bottom {
   margin-top: 24px;
 
-  @include sizes.wide {
+  @include sizes.tablet {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -34,14 +38,27 @@
 
 $fade: 120ms ease-in-out;
 
+/// Space from the edges of a card to its illustration
+$illustration-top: 18px;
+$illustration-left: 16px;
+
+/// Heights of the illustration, the second one from 600px
+$small-illustration: 72px;
+$illustration: 96px;
+
 @mixin frame {
   content: '';
   position: absolute;
   z-index: -1;
   pointer-events: none;
-  inset: 7px 7px 6px;
+  inset: 0;
   border: 2px solid transparent;
   border-radius: 5px;
+
+  // The rest is transparent and belongs to the link
+  @include sizes.desktop {
+    inset: 7px 7px 6px;
+  }
 }
 
 // The stroke follows the light on the face but brightens more on hover.
@@ -69,11 +86,20 @@ $fade: 120ms ease-in-out;
   display: grid;
   isolation: isolate;
 
-  // Keep the illustration and links below the title even when it wraps
-  grid-template-rows: max-content 1fr;
+  // Keep the illustration and links below the title even when it wraps.
+  // The second row is never lower than the illustration with the space around it
+  grid-template-rows:
+    max-content
+    minmax($illustration-top + $small-illustration + 20px, 1fr);
 
   // Enlarged words beside the illustration can be wider than the space left
   overflow-wrap: anywhere;
+
+  @include sizes.wide {
+    grid-template-rows:
+      max-content
+      minmax($illustration-top + $illustration + 20px, 1fr);
+  }
 
   @include sizes.desktop {
     grid-template-rows: auto;
@@ -83,8 +109,11 @@ $fade: 120ms ease-in-out;
   &::before {
     @include frame;
 
-    // The shadow fills the transparent margins without extending past the link.
-    clip-path: inset(-7px -7px -6px);
+    @include sizes.desktop {
+      // The shadow fills the transparent margins without extending past the link.
+      clip-path: inset(-7px -7px -6px);
+    }
+
     box-shadow:
       0 1px 0 1px rgb(0 0 0 / 11%),
       0 0 8px rgb(0 0 0 / 53%);
@@ -97,8 +126,10 @@ $fade: 120ms ease-in-out;
 
   // The taller panel keeps more light at the sides.
   &.about::before {
-    inset-block: 6px;
-    clip-path: inset(-6px -7px);
+    @include sizes.desktop {
+      inset-block: 6px;
+      clip-path: inset(-6px -7px);
+    }
 
     @include panel(
       (#1b3765, #122843 25%, #112a44 47%, #0d1c33 83%, #0d1c34),
@@ -115,8 +146,12 @@ $fade: 120ms ease-in-out;
     grid-area: 2 / 1;
     inset: 0;
     background-repeat: no-repeat;
-    background-position: 22px 22px;
-    background-size: auto 96px;
+    background-position: $illustration-left $illustration-top;
+    background-size: auto $small-illustration;
+
+    @include sizes.wide {
+      background-size: auto $illustration;
+    }
 
     @include sizes.desktop {
       grid-area: auto;
@@ -158,13 +193,8 @@ $fade: 120ms ease-in-out;
   display: grid;
   grid-area: 1 / 1 / 3;
   grid-template-rows: subgrid;
-  min-height: 190px;
-  padding-block: 24px 16px;
+  padding-block: 16px;
   text-decoration: none;
-
-  .about & {
-    min-height: 200px;
-  }
 
   @include sizes.desktop {
     display: block;
@@ -191,7 +221,9 @@ $fade: 120ms ease-in-out;
     transition: opacity $fade;
 
     .about & {
-      inset-block: 6px;
+      @include sizes.desktop {
+        inset-block: 6px;
+      }
 
       @include panel(
         (#1f4897, #14325c 25%, #13345f 47%, #0f1f3e 83%, #102043),
@@ -217,7 +249,7 @@ $fade: 120ms ease-in-out;
   justify-self: start;
   transition: color $fade;
   padding-bottom: 1px;
-  margin-inline: 24px;
+  margin-inline: $illustration-left;
   font-size: 1.3125rem;
   color: #f69a0b;
   border-bottom: 1px dashed #5e502d;
@@ -240,10 +272,14 @@ $fade: 120ms ease-in-out;
 
 .cardDescription {
   display: block;
-  padding: 14px 22px 0 128px;
+  padding: 14px 16px 0 94px;
   font-size: 0.9375rem;
   line-height: 1.4;
   color: #bed5e9;
+
+  @include sizes.wide {
+    padding-left: 118px;
+  }
 
   @include sizes.desktop {
     padding: 21px 32px 0 152px;
@@ -258,7 +294,11 @@ $fade: 120ms ease-in-out;
 .cardLinks {
   grid-area: 2 / 1;
   align-self: end;
-  margin: 10px 20px 26px 136px;
+  margin: 10px 16px 16px 114px;
+
+  @include sizes.wide {
+    margin-left: 142px;
+  }
 
   @include sizes.desktop {
     grid-area: 1 / 1;
@@ -329,8 +369,16 @@ $fade: 120ms ease-in-out;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  @include sizes.desktop {
+  // Beside the card and together as high as it
+  @include sizes.tablet {
     grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: minmax(0, 1fr);
+    height: 100%;
+  }
+
+  @include sizes.desktop {
+    grid-auto-rows: auto;
+    height: auto;
     gap: 11px;
     padding-top: 22px;
   }

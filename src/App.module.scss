@@ -46,8 +46,7 @@
   flex-grow: 1;
   width: sizes.$page-width;
 
-  // Clear space between the end of every page and the footer
-  padding-bottom: 3.5rem;
+  padding-bottom: sizes.$page-end;
   margin: 0 auto;
 
   @include sizes.desktop {

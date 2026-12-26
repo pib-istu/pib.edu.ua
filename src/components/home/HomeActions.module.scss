@@ -4,6 +4,9 @@
 // The picture and the gap between it and the text
 $picture-space: 88px;
 
+/// Between the two columns of tablets, with the stitch in its middle
+$column-gap: 28px;
+
 .root {
   position: relative;
   isolation: isolate;
@@ -80,7 +83,7 @@ $picture-space: 88px;
 
   @include sizes.tablet {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px 5px;
+    gap: 14px $column-gap;
   }
 
   @include sizes.desktop {
@@ -101,20 +104,29 @@ $picture-space: 88px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: space-between;
   padding-block: 8px 16px;
+
+  // The buttons of a row are on one line, however long the texts are
+  @include sizes.tablet {
+    justify-content: space-between;
+  }
 
   @include sizes.desktop {
     padding-block: 0;
   }
 
-  // The last one takes the second row on tablets
+  // The last one takes the second row on tablets, with its link and button under the second column
   &.apply {
     @include sizes.tablet {
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-column: 1 / -1;
+      column-gap: $column-gap;
     }
 
     @include sizes.desktop {
+      display: flex;
       grid-column: auto;
     }
   }
@@ -139,8 +151,8 @@ $picture-space: 88px;
   }
 
   // Opposite edges of the middle column, with the blue reflection one pixel above the dots.
-  @mixin column-stitch {
-    inset: 7px auto -4px -5px;
+  @mixin column-stitch($left: -5px) {
+    inset: 7px auto -4px $left;
     width: 2px;
     height: auto;
     background:
@@ -151,7 +163,11 @@ $picture-space: 88px;
 
   &.juridicalHelp::after {
     @include sizes.tablet {
-      @include column-stitch;
+      @include column-stitch(-0.5 * $column-gap - 1px);
+    }
+
+    @include sizes.desktop {
+      left: -5px;
     }
   }
 
@@ -165,10 +181,21 @@ $picture-space: 88px;
 .actionContent {
   // Lets long words wrap when text is enlarged
   max-width: 100%;
+
+  .apply & {
+    @include sizes.tablet {
+      display: contents;
+    }
+
+    @include sizes.desktop {
+      display: block;
+    }
+  }
 }
 
 .actionTitle {
   display: inline-block;
+  justify-self: start;
   padding-block: 0.75rem 6px;
   font-size: 1.375rem;
   line-height: 1.2;
@@ -199,23 +226,21 @@ $picture-space: 88px;
 
 .actionText {
   position: relative;
-
-  // The picture is beside it
-  min-height: 3.5rem;
   padding: 0 0 0 $picture-space;
-  margin: 8px 0 10px;
+  margin: 8px 0 0;
   font-size: 0.9375rem;
   line-height: 1.4;
   color: #91abc1;
 
-  @include sizes.tablet {
-    padding-right: 14px;
+  .apply & {
+    @include sizes.tablet {
+      grid-area: 2 / 1 / span 2;
+    }
   }
 
   @include sizes.desktop {
-    min-height: 0;
     padding: 0 20px 0 131px;
-    margin-top: 13px;
+    margin-block: 13px 10px;
     font-size: 0.875rem;
     line-height: 1.25rem;
 
@@ -267,7 +292,10 @@ $picture-space: 88px;
 
 .actionMore {
   padding-left: $picture-space;
-  margin-bottom: 8px;
+
+  @include sizes.tablet {
+    grid-area: 2 / 2;
+  }
 
   @include sizes.desktop {
     // Clear the portrait beside the link.
@@ -306,8 +334,14 @@ $picture-space: 88px;
 }
 
 .actionButton {
-  // Under the text. An enlarged label also takes the space under the picture
-  margin: 4px 0 0 clamp(0px, 100% - 12em, #{$picture-space});
+  // Under the text. Only a label too long for the column also takes the space under the picture:
+  // 6.4em of the longest one, and 51px around it
+  margin: 16px 0 0 clamp(0px, 100% - 6.4em - 51px, #{$picture-space});
+
+  // Stronger than the button's own width
+  .root .action & {
+    min-width: min(185px, 100% - $picture-space);
+  }
 
   @include sizes.desktop {
     margin: 5px 0 3px 61px;
@@ -315,13 +349,19 @@ $picture-space: 88px;
 }
 
 .applyButton {
-  margin-top: 14px;
+  // The button fills it on phones and has a fixed width on wider screens
+  width: 15rem;
+  max-width: calc(100% - $picture-space);
+  margin: 16px 0 0 $picture-space;
 
   @include sizes.tablet {
-    align-self: center;
+    grid-area: 3 / 2;
   }
 
   @include sizes.desktop {
+    align-self: center;
+    width: auto;
+    max-width: none;
     margin: 18px 5px 0 0;
   }
 }

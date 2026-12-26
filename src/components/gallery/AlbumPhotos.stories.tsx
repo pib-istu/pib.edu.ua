@@ -4,6 +4,7 @@ import { expect } from 'storybook/test'
 import { withContent } from '../../../.storybook/decorators'
 import { PHOTOS } from '../../views/other/gallery/category/30-news-2013-09-02'
 import { AlbumPhotos } from './AlbumPhotos'
+import styles from './AlbumPhotos.module.scss'
 
 const meta = {
   component: AlbumPhotos,
@@ -19,13 +20,23 @@ export const Default: Story = {}
 
 export const Phone: Story = {
   globals: { viewport: { value: 'mobile1' } },
-  play: async ({ canvas }) => {
-    const getTop = (number: number) =>
+  play: async ({ canvas, canvasElement }) => {
+    const getBox = (number: number) =>
       canvas
         .getByRole('link', { name: `День знань 2013, фото ${number}` })
-        .getBoundingClientRect().top
+        .getBoundingClientRect()
+    const album = canvasElement
+      .querySelector(`.${styles.root}`)
+      ?.getBoundingClientRect()
 
-    await expect(getTop(2)).toBe(getTop(1))
-    await expect(getTop(3)).toBeGreaterThan(getTop(1))
+    await expect(getBox(2).top).toBe(getBox(1).top)
+
+    // The columns reach both edges, with the same space between columns and rows
+    await expect(getBox(1).left).toBe(album?.left)
+    await expect(getBox(2).right).toBe(album?.right)
+    await expect(getBox(3).top - getBox(1).bottom).toBeCloseTo(
+      getBox(2).left - getBox(1).right,
+      0,
+    )
   },
 }

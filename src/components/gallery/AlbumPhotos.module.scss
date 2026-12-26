@@ -3,11 +3,15 @@
 .root {
   display: grid;
 
-  // Fit two photos even when the previews have to shrink
-  grid-template-columns: repeat(auto-fill, minmax(min(162px, 50%), 1fr));
+  // At least two in a row, even on the smallest phones
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 14px;
+  align-items: center;
 
   @include sizes.desktop {
     grid-template-columns: repeat(auto-fill, 182px);
+    gap: 0;
+    align-items: normal;
   }
 
   // Shares the space that isn't enough for one more photo

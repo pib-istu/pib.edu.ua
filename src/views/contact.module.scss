@@ -12,23 +12,55 @@ $title-space: 40px;
 .top {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  row-gap: 14px;
+  gap: 14px;
+
+  @include sizes.tablet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 
   @include sizes.desktop {
     grid-template-columns: minmax(0, 468fr) minmax(0, 433fr);
+    gap: 14px 0;
   }
 }
 
 // Address, phones and email
 // =========================
 
+// Rows of the same height. On phones, each label is above its value
+.details {
+  line-height: 2.75rem;
+
+  @include sizes.wide {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: 24px;
+    align-content: start;
+  }
+
+  @include sizes.desktop {
+    display: block;
+    line-height: inherit;
+  }
+}
+
 .mainTitle {
-  padding: 14px 0 8px;
+  line-height: 1.5;
   color: #fbd291;
 
-  &.address {
-    padding: 4px 0 10px;
+  // Closer to its own value than to the previous one
+  margin-block: 8px -6px;
 
+  &.address {
+    margin-top: 0;
+  }
+
+  @include sizes.wide {
+    margin-block: 0;
+    line-height: inherit;
+  }
+
+  &.address {
     @include sizes.desktop {
       padding: 12px 0 35px;
     }
@@ -49,7 +81,10 @@ $title-space: 40px;
 
 .addressText {
   font-weight: 700;
-  text-align: center;
+
+  @include sizes.desktop {
+    text-align: center;
+  }
 }
 
 @mixin highlight {
@@ -68,14 +103,12 @@ $title-space: 40px;
 }
 
 .addressLink {
-  @include highlight;
-
   display: inline-block;
-  padding: 12px 20px;
-  line-height: 1.25;
   text-decoration: none;
 
   @include sizes.desktop {
+    @include highlight;
+
     display: inline;
     padding: 10px 20px;
     line-height: normal;
@@ -83,12 +116,15 @@ $title-space: 40px;
 }
 
 .phones {
-  display: flex;
-  justify-content: center;
   font-size: 1.25rem;
   font-weight: 700;
   color: #f69a0b;
-  text-align: right;
+
+  @include sizes.desktop {
+    display: flex;
+    justify-content: center;
+    text-align: right;
+  }
 }
 
 .phoneLink,
@@ -105,65 +141,74 @@ $title-space: 40px;
 
 .phoneLink {
   color: inherit;
-  text-decoration-color: rgb(255 255 255 / 35%);
-  text-underline-offset: 3px;
+  text-decoration: none;
 
   .requisitesNote & {
     display: inline;
     line-height: inherit;
-  }
 
-  @include sizes.desktop {
-    text-decoration: none;
+    // Browsers break lines after hyphens
+    white-space: nowrap;
   }
 }
 
 .faxNumber {
-  min-height: 2.75rem;
   font-size: 1.125rem;
   font-weight: 700;
   color: #fff;
-  text-align: center;
 
   @include sizes.desktop {
     min-height: 68px;
+    text-align: center;
   }
 }
 
 .cityCode {
   font-size: 1rem;
 
+  // As wide as the longest one, so the numbers after them start at the same place
+  .phones & {
+    display: inline-block;
+    min-width: 5em;
+  }
+
   @include sizes.desktop {
     font-size: 0.9375rem;
+
+    .phones & {
+      display: inline;
+    }
   }
 }
 
 .email {
-  text-align: center;
+  // It has no label
+  grid-column: 2;
+
+  @include sizes.desktop {
+    text-align: center;
+  }
 }
 
 .emailBox {
-  @include highlight;
-
-  display: inline-block;
-
   @include sizes.desktop {
-    display: inline;
+    @include highlight;
+
     padding: 11px 0;
   }
 }
 
 .emailLink {
   display: inline-block;
-  padding: 12px 15px 12px 50px;
-  line-height: 1.25;
+  padding-left: 35px;
   color: #fbd291;
-  background: url('./assets/contact/email.svg?no-inline') 15px center no-repeat;
+  background: url('./assets/contact/email.svg?no-inline') 0 center no-repeat;
 
   @include sizes.desktop {
     display: inline;
-    padding-block: 11px;
+    padding: 11px 15px 11px 50px;
     line-height: normal;
+    background-position-x: 15px;
   }
 
   &:focus-visible {
@@ -215,7 +260,10 @@ $title-space: 40px;
   container-type: inline-size;
   grid-template-columns: minmax(0, 1fr);
   column-gap: 41px;
-  padding-bottom: 30px;
+
+  @include sizes.desktop {
+    padding-bottom: 30px;
+  }
 
   // Not with bigger text in a narrow window, where a bank account is longer than half of the page
   @include sizes.desktop {
@@ -241,6 +289,18 @@ $title-space: 40px;
     margin-bottom: 19px;
   }
 }
+
+// Corners of the table
+$radius: 5px;
+
+// The same width of labels in all tables of phones and tablets
+$label: 42%;
+
+/// «Назва організації:» on one line
+$wide-label: 9.75rem;
+
+/// All labels on one line
+$widest-label: 12.5rem;
 
 .table {
   width: 100%;
@@ -288,7 +348,15 @@ $title-space: 40px;
 
   .bankDetails & {
     display: grid;
-    grid-template-columns: 42% minmax(0, 1fr);
+    grid-template-columns: $label minmax(0, 1fr);
+
+    @container (min-width: 22em) {
+      grid-template-columns: $wide-label minmax(0, 1fr);
+    }
+
+    @include sizes.wide {
+      grid-template-columns: $widest-label minmax(0, 1fr);
+    }
 
     &.account {
       grid-template-columns: minmax(0, 1fr);
@@ -304,9 +372,6 @@ $title-space: 40px;
   }
 }
 
-// Corners of the table
-$radius: 5px;
-
 .label,
 .value {
   padding: 12px 8px 12px 12px;
@@ -317,6 +382,27 @@ $radius: 5px;
 }
 
 .label {
+  box-sizing: border-box;
+  width: $label;
+
+  @container (min-width: 22em) {
+    width: $wide-label;
+  }
+
+  @include sizes.wide {
+    width: $widest-label;
+  }
+
+  // The grid sets it there
+  .bankDetails & {
+    width: auto;
+  }
+
+  @include sizes.desktop {
+    box-sizing: content-box;
+    width: auto;
+  }
+
   .row:first-child & {
     border-top-left-radius: $radius;
   }
@@ -326,31 +412,32 @@ $radius: 5px;
   }
 
   .departments & {
-    width: 41%;
+    @include sizes.desktop {
+      width: 41%;
+    }
   }
 
   .hours & {
-    width: 46%;
     color: #8dc4ff;
+
+    @include sizes.desktop {
+      width: 46%;
+    }
   }
 
   .payment & {
-    width: 42%;
-  }
-
-  .bankDetails & {
-    width: auto;
-
     @include sizes.desktop {
       width: 42%;
     }
   }
 
-  .account & {
+  .row.account & {
+    width: auto;
     padding-bottom: 0;
     border-top-right-radius: $radius;
 
     @include sizes.desktop {
+      width: 42%;
       padding-bottom: 14px;
       border-top-right-radius: 0;
     }
@@ -359,6 +446,13 @@ $radius: 5px;
 
 .value {
   color: #fff;
+
+  .departments &,
+  .hours & {
+    @include sizes.desktop {
+      text-align: center;
+    }
+  }
 
   &:has(.phoneLink) {
     padding-block: 0;
@@ -409,24 +503,24 @@ $radius: 5px;
 }
 
 .lunchBreak {
-  padding-top: 14px;
-  padding-bottom: 0;
+  padding: 14px 12px 0;
   font-size: 0.9375rem;
   color: #b2d2f3;
-  text-align: center;
 
   @include sizes.desktop {
+    padding-inline: 0;
+    text-align: center;
     font-size: sizes.growing-text(0.875rem);
   }
 }
 
 .requisitesNote {
-  padding: 10px 0 0;
+  padding: 10px 12px 0;
   font-size: 0.9375rem;
-  text-align: center;
 
   @include sizes.desktop {
     padding-inline: 45px 25px;
+    text-align: center;
     font-size: sizes.growing-text(0.875rem);
   }
 

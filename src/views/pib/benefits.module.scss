@@ -1,30 +1,20 @@
 @use '../../sizes';
 
 .benefit {
-  // To the right of the icon
-  padding: 10px 0 10px 72px;
-  background-repeat: no-repeat;
-  background-position: 12px 14px;
+  padding-block: 10px;
 
   @include sizes.desktop {
+    position: relative;
+
+    // To the right of the icon
     padding-left: 90px;
-    background-position: 30px 14px;
-  }
-
-  &.quality {
-    background-image: url('../../assets/icons/quality.svg?no-inline');
-  }
-
-  &.diploma {
-    background-image: url('../../assets/benefits/diploma.svg?no-inline');
-  }
-
-  &.professionalism {
-    background-image: url('../../assets/benefits/professionalism.svg?no-inline');
   }
 }
 
 .title {
+  display: flex;
+  gap: 14px;
+  align-items: center;
   margin: 0 0 10px;
   font-size: 1.3125rem;
   line-height: 1.2;
@@ -32,8 +22,38 @@
   color: #f69a0b;
 
   @include sizes.desktop {
+    display: block;
     font-size: 1.375rem;
     line-height: normal;
+  }
+
+  // The icon. On desktop, at the left of the whole text
+  &::before {
+    content: '';
+    flex: none;
+    width: 39px;
+    height: 56px;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    @include sizes.desktop {
+      position: absolute;
+      top: 14px;
+      left: 30px;
+      background-position: 0 0;
+    }
+
+    .quality & {
+      background-image: url('../../assets/icons/quality.svg?no-inline');
+    }
+
+    .diploma & {
+      background-image: url('../../assets/benefits/diploma.svg?no-inline');
+    }
+
+    .professionalism & {
+      background-image: url('../../assets/benefits/professionalism.svg?no-inline');
+    }
   }
 }
 

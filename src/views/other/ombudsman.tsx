@@ -21,7 +21,7 @@ export default () => {
 
       <PersonCards persons={PERSONS} />
 
-      <br />
+      <br className="desktop-only" />
 
       <p>
         Ми обожнюємо наших студентів і готові зробити все, щоб роки в МНТУ
@@ -34,9 +34,9 @@ export default () => {
         ситуацію, де законні права чи свободи студентів були порушені.
       </p>
 
-      <br />
+      <br className="desktop-only" />
       <h2 className="orange">Хто такий студентський омбудсмен?</h2>
-      <br />
+      <br className="desktop-only" />
 
       <p>
         Студентський омбудсмен – це правозахисник основних свобод та інтересів
@@ -47,11 +47,11 @@ export default () => {
         зобов’язані допомагати студентському омбудсмену в його діяльності.
       </p>
 
-      <br />
+      <br className="desktop-only" />
       <h2 className="orange">
         Коли і в яких випадках звертатися до студентського омбудсмена?
       </h2>
-      <br />
+      <br className="desktop-only" />
 
       <p>
         Студентський омбудсмен розглядає скарги (звернення), якщо ваші законні
@@ -63,9 +63,9 @@ export default () => {
         омбудсмена.
       </p>
 
-      <br />
+      <br className="desktop-only" />
       <h2 className="orange">Що може студентський омбудсмен?</h2>
-      <br />
+      <br className="desktop-only" />
 
       <ul className="list-dots">
         <li>
@@ -110,11 +110,11 @@ export default () => {
         </li>
       </ul>
 
-      <br />
+      <br className="desktop-only" />
       <h2 className="orange">
         Хто може звернутись до студентського омбудсмена?{' '}
       </h2>
-      <br />
+      <br className="desktop-only" />
 
       <ul className="list-dots">
         <li>студенти, незалежно від форми навчання;</li>
@@ -126,8 +126,8 @@ export default () => {
         <li>аспіранти Університету та ін.</li>
       </ul>
 
-      <br />
-      <br />
+      <br className="desktop-only" />
+      <br className="desktop-only" />
 
       <p>
         <a
@@ -139,8 +139,8 @@ export default () => {
         </a>
       </p>
 
-      <br />
-      <br />
+      <br className="desktop-only" />
+      <br className="desktop-only" />
     </PageContent>
   )
 }

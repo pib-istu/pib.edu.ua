@@ -17,8 +17,8 @@ export default () => {
         зручним для вас способом:
       </p>
 
-      <br />
-      <br />
+      <br className="desktop-only" />
+      <br className="desktop-only" />
 
       <div className="center">
         <p>
@@ -27,7 +27,7 @@ export default () => {
           </HighlightLink>
         </p>
 
-        <p>
+        <p className={styles.call}>
           Або зателефонуйте нам за номером{' '}
           <a className={styles.phone} href="tel:+380532508178">
             (0532) 50-81-78

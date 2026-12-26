@@ -5,11 +5,23 @@
   align-items: center;
   justify-content: center;
   min-height: 2.75rem;
+
+  // Higher than its text for fingers, but the text ends the page
+  margin-bottom: -10px;
   font-weight: 700;
   color: #f69a0b;
+  text-decoration: none;
 
   @include sizes.desktop {
     display: inline;
-    text-decoration: none;
+  }
+}
+
+.call {
+  // Ends the page
+  padding-bottom: 0;
+
+  @include sizes.desktop {
+    padding-bottom: 15px;
   }
 }

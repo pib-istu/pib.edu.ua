@@ -66,7 +66,9 @@ export const HomeActions: FC = () => (
             </span>
           </div>
         </div>
-        <ApplyButton className={styles.applyButton} />
+        <div className={styles.applyButton}>
+          <ApplyButton />
+        </div>
       </div>
     </div>
   </div>

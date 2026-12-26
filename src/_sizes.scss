@@ -10,6 +10,10 @@ $page-margin: 32px;
 /// Space on both sides of the content on phones and tablets. Wider when the screen has a cutout there
 $page-gutter: max(14px, env(safe-area-inset-left), env(safe-area-inset-right));
 
+/// Space below the content of a page on phones and tablets. The panel of the footer begins 9px below the edge
+/// of the footer, so 32px are left above it. Only the page frame adds it, and what ends a page adds none
+$page-end: 23px;
+
 /// Content of every page. Everything inside takes its share of it,
 /// and backgrounds go on to the edges of the window. `global.scss` sets it for each layout
 $page-width: var(--page-width);

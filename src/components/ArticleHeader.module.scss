@@ -1,11 +1,23 @@
 @use '../sizes';
 
+/// Space under a title below desktop
+$title-end: 20px;
+
 .root {
   display: flex;
   flex-direction: column;
   gap: 7px;
   align-items: flex-start;
   text-decoration: none;
+
+  // Ends the page with the list, but stays high enough for fingers
+  &:last-child {
+    margin-bottom: -$title-end;
+
+    @include sizes.desktop {
+      margin-bottom: 0;
+    }
+  }
 
   @include sizes.wide {
     flex-direction: row;
@@ -33,7 +45,7 @@
 }
 
 .title {
-  padding-bottom: 20px;
+  padding-bottom: $title-end;
   margin: 0;
   font-size: 1.25rem;
   line-height: 1.3;
