@@ -83,8 +83,8 @@
   position: relative;
   isolation: isolate;
 
-  // The same clear space above the footer as on other pages, together with the space below the photos
-  padding-bottom: 2rem;
+  // Together with 9px between the frames of the photos and the end of their row
+  padding-bottom: calc(sizes.$page-end - 9px);
 
   @include sizes.desktop {
     padding-bottom: 0;

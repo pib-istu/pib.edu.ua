@@ -1,3 +1,14 @@
+@use '../sizes';
+
+// Ends its page
+.message {
+  padding-bottom: 0;
+
+  @include sizes.desktop {
+    padding-bottom: 15px;
+  }
+}
+
 .retry {
   min-height: 2.75rem;
   padding: 6px 16px;

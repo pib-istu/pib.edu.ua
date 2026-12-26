@@ -17,6 +17,19 @@ $wide-pointer-height: 15px;
   @include sizes.wide {
     display: block;
   }
+
+  // Without an open section the choices end the page, and nothing is visible in the place for the pointer
+  &:not(:has(.choice [aria-expanded='true'])) {
+    margin-bottom: -$pointer-height;
+
+    @include sizes.wide {
+      margin-bottom: -$wide-pointer-height;
+    }
+
+    @include sizes.desktop {
+      margin-bottom: 0;
+    }
+  }
 }
 
 .root {

@@ -5,7 +5,7 @@
 .root {
   box-sizing: border-box;
   width: sizes.$page-width;
-  padding-block: 18px 21px;
+  padding-top: 18px;
   margin: 0 auto;
 
   @include sizes.desktop {
