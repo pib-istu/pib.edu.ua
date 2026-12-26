@@ -19,6 +19,16 @@ export const HomeOpinions: FC = () => {
                 data-opinions-previous
                 aria-label="Попередній відгук"
               />
+              <span className={styles.dots} aria-hidden="true">
+                {OPINIONS.map(({ name }, index) => (
+                  <span
+                    key={name}
+                    className={styles.dot}
+                    data-opinions-dot
+                    data-is-current={index === 0 ? '' : undefined}
+                  />
+                ))}
+              </span>
               <button
                 type="button"
                 className={`${styles.control} ${styles.next}`}
@@ -35,7 +45,7 @@ export const HomeOpinions: FC = () => {
           ))}
         </Slider>
       </div>
-      <div>
+      <div className={styles.actions}>
         <p className={styles.action}>
           <a className={styles.link} href="/home/reviews">
             Всі відгуки

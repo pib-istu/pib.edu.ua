@@ -1,4 +1,4 @@
-import { Fragment } from 'react'
+import { Fragment, useId } from 'react'
 import type { FC } from 'react'
 
 import { QuoteMark } from './QuoteMark'
@@ -16,6 +16,7 @@ export interface OpinionProps {
 
 interface Props extends OpinionProps {
   readonly className?: string
+  /** For the slider of the home page. On phones long texts fold, and `Opinion.client.ts` opens them */
   readonly isCompact?: boolean
 }
 
@@ -28,17 +29,16 @@ export const Opinion: FC<Props> = ({
   isCompact = false,
   className = '',
 }) => {
+  const textId = useId()
   const fullName = [name, ...position].join(', ')
 
   return (
     <div
       className={`${styles.root} ${className} ${isCompact ? styles.isCompact : ''}`}
+      data-opinion
     >
-      <div className={styles.photo}>
-        <img src={photoSrc} alt={fullName} />
-      </div>
       <div className={styles.bubble}>
-        <div className={styles.content}>
+        <div className={styles.content} id={textId} data-opinion-text>
           <QuoteMark />
           {paragraphs.map((paragraph) => (
             <p
@@ -49,11 +49,28 @@ export const Opinion: FC<Props> = ({
             </p>
           ))}
         </div>
+        {isCompact && (
+          // Only for texts that fold, so the script shows it
+          <button
+            type="button"
+            className={styles.toggle}
+            hidden
+            aria-expanded={false}
+            aria-controls={textId}
+            data-opinion-toggle
+          >
+            <span className={styles.open}>Читати повністю</span>
+            <span className={styles.close}>Згорнути</span>
+          </button>
+        )}
+      </div>
+      <div className={styles.photo}>
+        <img className={styles.image} src={photoSrc} alt={fullName} />
       </div>
       <div className={styles.author}>
         <span>-&nbsp;</span>
         <span>
-          {name}
+          <span className={styles.name}>{name}</span>
           {position.map((line) => (
             <Fragment key={line}>
               ,
