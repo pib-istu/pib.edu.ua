@@ -13,7 +13,7 @@ const PHOTOS = findPhotos(
       import: 'default',
       eager: true,
     }),
-    previews: import.meta.glob<string>('./*', {
+    previews: import.meta.glob<PreviewImage>('./*', {
       base: '../../../../assets/gallery/25-archive-2011-09-30',
       query: '?preview',
       import: 'default',

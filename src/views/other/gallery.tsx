@@ -24,12 +24,12 @@ export default () => {
     <PageContent hasSidebar={false}>
       <PageHeading>Фотоархів</PageHeading>
       <div className={styles.albums}>
-        {ALBUMS.map(({ href, title: albumTitle, coverSrc, photoNames }) => (
+        {ALBUMS.map(({ href, title: albumTitle, cover, photoNames }) => (
           <AlbumCard
             key={href}
             href={href}
             title={albumTitle}
-            coverSrc={coverSrc}
+            cover={cover}
             photoCount={photoNames.length}
           />
         ))}

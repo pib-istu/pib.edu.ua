@@ -2,16 +2,26 @@ import { describe, expect, it } from 'vitest'
 
 import { findPhotos } from './Album.helpers'
 
+const createPreview = (src: string): PreviewImage => ({
+  src,
+  srcSet: `${src} 1x`,
+  width: 162,
+  height: 140,
+})
+
 describe('findPhotos', () => {
   const urls = {
     originals: { './1.jpg': '/original-1.jpg', './2.jpg': '/original-2.jpg' },
-    previews: { './1.jpg': '/preview-1.jpg', './2.jpg': '/preview-2.jpg' },
+    previews: {
+      './1.jpg': createPreview('/preview-1.jpg'),
+      './2.jpg': createPreview('/preview-2.jpg'),
+    },
   }
 
   it('keeps the order of names', () => {
     expect(findPhotos('10-military', urls, ['2.jpg', '1.jpg'])).toEqual([
-      { original: '/original-2.jpg', preview: '/preview-2.jpg' },
-      { original: '/original-1.jpg', preview: '/preview-1.jpg' },
+      { original: '/original-2.jpg', preview: createPreview('/preview-2.jpg') },
+      { original: '/original-1.jpg', preview: createPreview('/preview-1.jpg') },
     ])
   })
 

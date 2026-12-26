@@ -4,50 +4,49 @@
 
 // Fonts
 // =====
-// Every page uses them
+// Every page uses them.
+// The files are PT Sans without some letters of other Cyrillic languages, and its license wants another name in changed
+// files: PIB Sans. They have all of Latin, Ukrainian and Russian, and other characters fall back to Arial.
+// Changed files have to keep the names of glyphs, otherwise macOS draws the same letters differently
 
 @font-face {
   font-family: 'PT Sans';
   font-style: normal;
   font-weight: 400;
-  font-display: auto;
+  font-display: swap;
   src:
     local('PT Sans'),
-    url('./assets/fonts/PTS55F_W.woff') format('woff'),
-    url('./assets/fonts/PTS55F_W.ttf') format('truetype');
+    url('./assets/fonts/PTS55F_W.woff2') format('woff2');
 }
 
 @font-face {
   font-family: 'PT Sans';
   font-style: italic;
   font-weight: 400;
-  font-display: auto;
+  font-display: swap;
   src:
     local('PT Sans Italic'),
-    url('./assets/fonts/PTS56F_W.woff') format('woff'),
-    url('./assets/fonts/PTS56F_W.ttf') format('truetype');
+    url('./assets/fonts/PTS56F_W.woff2') format('woff2');
 }
 
 @font-face {
   font-family: 'PT Sans';
   font-style: normal;
   font-weight: 700;
-  font-display: auto;
+  font-display: swap;
   src:
     local('PT Sans Bold'),
-    url('./assets/fonts/PTS75F_W.woff') format('woff'),
-    url('./assets/fonts/PTS75F_W.ttf') format('truetype');
+    url('./assets/fonts/PTS75F_W.woff2') format('woff2');
 }
 
 @font-face {
   font-family: 'PT Sans';
   font-style: italic;
   font-weight: 700;
-  font-display: auto;
+  font-display: swap;
   src:
     local('PT Sans Bold Italic'),
-    url('./assets/fonts/PTS76F_W.woff') format('woff'),
-    url('./assets/fonts/PTS76F_W.ttf') format('truetype');
+    url('./assets/fonts/PTS76F_W.woff2') format('woff2');
 }
 
 // Styles outside of layers win over this one whatever their specificity and place are,

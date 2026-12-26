@@ -1,9 +1,9 @@
 import type { AlbumData } from 'components/gallery/Album.helpers'
-import coverSrc from '../../../../assets/gallery/27-archive-2011-10-19/SAM_1238.JPG?square-preview'
+import cover from '../../../../assets/gallery/27-archive-2011-10-19/SAM_1238.JPG?square-preview'
 
 export const ALBUM: AlbumData = {
   title: 'Які чарівні очі у казок! 2012',
-  coverSrc,
+  cover,
   photoNames: [
     'SAM_1238.JPG',
     'SAM_1237.JPG',

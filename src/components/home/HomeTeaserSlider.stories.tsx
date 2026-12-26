@@ -2,6 +2,9 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, userEvent } from 'storybook/test'
 
 import { changeAutoplay, NEVER, waitUntilShown } from '../../../.storybook/play'
+import admission2025Image from './assets/HomeTeaserSlider/admission-2025.png?url'
+import admission2025StepsImage from './assets/HomeTeaserSlider/admission-2025-steps.png?url'
+import military2023Image from './assets/HomeTeaserSlider/military-2023.png?url'
 import headerStyles from '../layout/SiteHeader.module.scss'
 import { HomeTeaserSlider } from './HomeTeaserSlider'
 
@@ -62,9 +65,6 @@ export const Default: Story = {
       for (const link of links) await expect(link).toHaveAttribute('href', href)
     }
 
-    const findPictureUrl = (name: string) =>
-      canvas.getByTitle(name).querySelector('img')?.getAttribute('src') ?? ''
-
     /** Waits for the slide, and checks that only its button is highlighted */
     const waitForTeaser = async (name: string) => {
       const { button, slide } = findTeaser(name)
@@ -91,7 +91,7 @@ export const Default: Story = {
     await waitForTeaser('6 кроків для вступу')
 
     await choose('Військова кафедра')
-    await checkLinks('Військова кафедра', findPictureUrl('Військова кафедра'))
+    await checkLinks('Військова кафедра', military2023Image)
 
     await choose('Полтавський бізнес-коледж')
     await checkLinks('Полтавський бізнес-коледж', '/business-college/about')
@@ -104,13 +104,10 @@ export const Default: Story = {
 
     // These open their picture in full size, like the first one above
     await choose('6 кроків для вступу')
-    await checkLinks(
-      '6 кроків для вступу',
-      findPictureUrl('6 кроків для вступу'),
-    )
+    await checkLinks('6 кроків для вступу', admission2025StepsImage)
 
     await choose('Вступ 2025')
-    await checkLinks('Вступ 2025', findPictureUrl('Вступ 2025'))
+    await checkLinks('Вступ 2025', admission2025Image)
 
     // Moves on after a click too, from the last slide to the first
     changeAutoplay(2_000)

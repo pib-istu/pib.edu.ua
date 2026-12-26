@@ -60,9 +60,11 @@
 
 .image {
   display: block;
+  width: auto;
   max-width: 100%;
+  height: auto;
 
-  // Whole previews of upright photos are higher than the frame
+  // Whole previews of upright photos are higher than the frame. Without both `auto`, they would lose their proportions
   max-height: 140px;
 
   @include sizes.desktop {

@@ -19,9 +19,6 @@ html {
   z-index: 30;
   display: flex;
   box-sizing: border-box;
-
-  // On phones, wide page content can stretch a fixed element past the screen.
-  max-width: 100vw;
   height: var(--bar-height);
   padding: env(safe-area-inset-top) max(6px, env(safe-area-inset-right)) 3px
     sizes.$page-gutter;

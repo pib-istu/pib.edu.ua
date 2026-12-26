@@ -17,7 +17,7 @@ const SCANS = findPhotos(
       import: 'default',
       eager: true,
     }),
-    previews: import.meta.glob<string>('./*', {
+    previews: import.meta.glob<PreviewImage>('./*', {
       base: './assets/80-news-2016-06-24',
       query: '?whole-preview',
       import: 'default',
@@ -51,10 +51,11 @@ export default () => {
           >
             <img
               className={styles.scan}
-              src={preview}
+              {...preview}
               alt={`Висновки експертної комісії, сторінка ${index + 1}`}
               width={155}
               height={213}
+              loading="lazy"
             />
           </a>
         ))}
