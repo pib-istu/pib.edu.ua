@@ -20,14 +20,17 @@ export const SCHEDULE_FILES = [
 
 /** Answers only the request that the server supports */
 export const createScheduleServer =
-  (createResponse: () => Response): typeof fetch =>
+  (
+    createResponse: (request: Request) => Response | Promise<Response>,
+  ): typeof fetch =>
   (input, init) =>
     // Errors thrown here become rejections, as in the real `fetch`
     new Promise((resolve) => {
-      const { method, url } = new Request(input, init)
+      const request = new Request(input, init)
+      const { method, url } = request
 
       if (method !== 'GET' || url !== SCHEDULE_URL)
         throw new TypeError(`Unexpected request: ${method} ${url}`)
 
-      resolve(createResponse())
+      resolve(createResponse(request))
     })
