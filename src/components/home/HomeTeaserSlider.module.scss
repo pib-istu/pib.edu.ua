@@ -21,7 +21,7 @@ $frame-width: 8px;
   background-blend-mode: normal, overlay, normal, normal;
 }
 
-// Slides with dots under them. On desktop, the dots are a list next to the slides
+// Slides, with a list of them on desktop
 .root {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -34,17 +34,15 @@ $frame-width: 8px;
     margin: 6px 17px 19px 13px;
   }
 
-  // The surround of the slides and the dots. On desktop, only of the slides,
-  // and the list begins inside of its right side
+  // The surround of the slides. On desktop, the list begins inside of its right side
   &::before {
     content: '';
-    grid-area: 1 / 1 / span 2;
+    grid-area: 1 / 1;
     border-radius: 4px;
     background-image: $frame-shade, $frame-texture;
     background-blend-mode: normal, overlay, normal, normal;
 
     @include sizes.desktop {
-      grid-row-end: auto;
       margin-inline: -$frame-width;
       background-image:
         linear-gradient(to right, transparent 80%, rgb(33 60 97 / 56%) 99%),
@@ -247,36 +245,29 @@ $frame-width: 8px;
   }
 }
 
-// Dots, a list on desktop
-// =======================
+// The list next to the slides on desktop
+// ======================================
 
 .list {
-  display: flex;
-  grid-area: 2 / 1;
-  justify-content: center;
-
-  // Dots need the script. They keep their place, so the page doesn't move when it starts
-  visibility: hidden;
-
-  [data-has-client-script] & {
-    visibility: visible;
-  }
+  display: none;
 
   @include sizes.desktop {
     display: grid;
     grid-area: 1 / 2;
     grid-auto-rows: 1fr;
-    justify-content: normal;
-    visibility: visible;
   }
 }
 
 .button {
   position: relative;
   isolation: isolate;
-  width: 1.75rem;
-  height: 2.75rem;
-  padding: 0;
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 58px;
+  padding: 0 10px 0 25px;
   font: inherit;
   color: #bed5e9;
   text-align: left;
@@ -288,93 +279,38 @@ $frame-width: 8px;
   outline-offset: -2px;
   transition: 120ms ease-in-out;
 
-  @include sizes.desktop {
-    display: flex;
-    gap: 11px;
-    align-items: center;
-    width: 100%;
-    height: 100%;
-    min-height: 58px;
-    padding: 0 10px 0 25px;
-  }
-
   &[aria-current='true'] {
     color: #fff;
   }
 
-  // The dot, the background of the row on desktop
+  // The background of the row
   &::before {
     content: '';
     position: absolute;
     z-index: -1;
     inset: 0;
-    width: 8px;
-    height: 8px;
-    margin: auto;
-    background-color: rgb(190 213 233 / 38%);
-    border-radius: 4px;
-    transition: 160ms ease-in-out;
-
-    @media (prefers-reduced-motion: reduce) {
-      transition: none;
-    }
-
-    @include sizes.desktop {
-      width: auto;
-      height: auto;
-      margin: 0;
-      background-color: transparent;
-      border-radius: 0 2px 2px 0;
-      transition: none;
-    }
+    border-radius: 0 2px 2px 0;
   }
 
+  // The current row covers the rim even while another slide moves.
   &[aria-current='true']::before {
-    width: 20px;
-    background-color: #f69a0b;
-
-    // The current row covers the rim even while another slide moves.
-    @include sizes.desktop {
-      width: auto;
-      background: linear-gradient(to right, #090710, #07050c), $frame-texture;
-      background-blend-mode: screen, overlay, normal, normal;
-    }
+    background: linear-gradient(to right, #090710, #07050c), $frame-texture;
+    background-blend-mode: screen, overlay, normal, normal;
   }
 
-  @include sizes.desktop {
-    &[aria-current='false']:focus-visible::before {
-      @include highlighted-row;
-    }
+  &[aria-current='false']:focus-visible::before {
+    @include highlighted-row;
+  }
 
-    @media (hover: hover) {
-      &[aria-current='false']:hover::before {
-        @include highlighted-row;
-      }
+  @media (hover: hover) {
+    &[aria-current='false']:hover::before {
+      @include highlighted-row;
     }
   }
 }
 
 .preview {
-  display: none;
-
-  @include sizes.desktop {
-    display: inline;
-    width: 88px;
-    height: 50px;
-    object-fit: cover;
-  }
-}
-
-// The name of a dot for screen readers
-.buttonText {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-
-  @include sizes.desktop {
-    position: static;
-    overflow: visible;
-    clip-path: none;
-  }
+  width: 88px;
+  height: 50px;
+  object-fit: cover;
 }

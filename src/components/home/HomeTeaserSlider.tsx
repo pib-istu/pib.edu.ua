@@ -14,6 +14,7 @@ import military2023Poster from './assets/HomeTeaserSlider/military-2023.png?post
 import military2023WidePoster from './assets/HomeTeaserSlider/military-2023.png?wide-poster-preview'
 import military2023Image from './assets/HomeTeaserSlider/military-2023.png?url'
 import { Slide, Slider } from '../Slider'
+import { SliderControls } from '../SliderControls'
 import styles from './HomeTeaserSlider.module.scss'
 
 interface TeaserButtonProps {
@@ -39,10 +40,10 @@ const TeaserButton: FC<TeaserButtonProps> = ({
         {...poster}
         sizes="88px"
         alt=""
-        // Phones don't show it, and without this they would still load it
+        // Without this, phones would load it, although they don't show the list
         loading="lazy"
       />
-      <span className={styles.buttonText}>{heading}</span>
+      {heading}
     </button>
   )
 }
@@ -190,7 +191,15 @@ export const HomeTeaserSlider: FC = () => {
   return (
     <div className={styles.root} data-teaser>
       <div className={styles.slides}>
-        <Slider>
+        <Slider
+          controls={
+            <SliderControls
+              slideNames={TEASERS.map(({ heading }) => heading)}
+              previousLabel="Попередній слайд"
+              nextLabel="Наступний слайд"
+            />
+          }
+        >
           {TEASERS.map((teaser, index) => (
             <Teaser key={teaser.heading} {...teaser} isFirst={index === 0} />
           ))}

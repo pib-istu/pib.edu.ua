@@ -9,6 +9,9 @@
   display: grid;
   grid-auto-columns: 100%;
   grid-auto-flow: column;
+
+  // Shows only while slides move
+  column-gap: 16px;
   overflow: auto hidden;
 
   // Otherwise a swipe on the first slide would leave the page
@@ -25,6 +28,7 @@
   }
 
   @include sizes.desktop {
+    column-gap: 0;
     overflow: auto;
     overscroll-behavior-x: auto;
     scroll-snap-type: none;
