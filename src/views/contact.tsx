@@ -35,7 +35,7 @@ export default () => {
       <PageHeading>Контакти </PageHeading>
       <div className={styles.root}>
         <div className={styles.top}>
-          <div id="contacts-top">
+          <div id="contacts-top" className={styles.details}>
             <div className={`${styles.mainTitle} ${styles.address}`}>
               Адреса:
             </div>
@@ -105,7 +105,7 @@ export default () => {
               <tbody>
                 <tr className={styles.row}>
                   <td className={styles.label}>Приймальня ректора:</td>
-                  <td className={`${styles.value} center`}>
+                  <td className={styles.value}>
                     <a className={styles.phoneLink} href="tel:+380532508178">
                       50-81-78
                     </a>
@@ -117,7 +117,7 @@ export default () => {
                 </tr>
                 <tr className={styles.row}>
                   <td className={styles.label}>Бухгалтерія:</td>
-                  <td className={`${styles.value} center`}>
+                  <td className={styles.value}>
                     <a className={styles.phoneLink} href="tel:+380532508104">
                       50-81-04
                     </a>
@@ -125,7 +125,7 @@ export default () => {
                 </tr>
                 <tr className={styles.row}>
                   <td className={styles.label}>Відділ кадрів:</td>
-                  <td className={`${styles.value} center`}>
+                  <td className={styles.value}>
                     <a className={styles.phoneLink} href="tel:+380532508103">
                       50-81-03
                     </a>
@@ -133,7 +133,7 @@ export default () => {
                 </tr>
                 <tr className={styles.row}>
                   <td className={styles.label}>Навчальний відділ:</td>
-                  <td className={`${styles.value} center`}>
+                  <td className={styles.value}>
                     <a className={styles.phoneLink} href="tel:+380532610892">
                       61-08-92
                     </a>
@@ -141,7 +141,7 @@ export default () => {
                 </tr>
                 <tr className={styles.row}>
                   <td className={styles.label}>Бібліотека:</td>
-                  <td className={`${styles.value} center`}>
+                  <td className={styles.value}>
                     <a className={styles.phoneLink} href="tel:+380532506783">
                       50-67-83
                     </a>
@@ -149,7 +149,7 @@ export default () => {
                 </tr>
                 <tr className={styles.row}>
                   <td className={styles.label}>Приймальна комісія:</td>
-                  <td className={`${styles.value} center`}>
+                  <td className={styles.value}>
                     <a className={styles.phoneLink} href="tel:+380532508105">
                       50-81-05
                     </a>
@@ -168,19 +168,19 @@ export default () => {
                     <wbr />
                     Четвер:
                   </td>
-                  <td className={`${styles.value} center bold`}>
+                  <td className={`${styles.value} bold`}>
                     8:30 <span className={styles.dim}>–</span> 17:30
                   </td>
                 </tr>
                 <tr className={styles.row}>
                   <td className={styles.label}>П’ятниця:</td>
-                  <td className={`${styles.value} center bold`}>
+                  <td className={`${styles.value} bold`}>
                     8:30 <span className={styles.dim}>–</span> 16:30
                   </td>
                 </tr>
                 <tr className={styles.row}>
                   <td className={styles.label}>Субота, Неділя:</td>
-                  <td className={`${styles.value} center bold`}>
+                  <td className={`${styles.value} bold`}>
                     <span className={styles.dim}>Вихідний</span>
                   </td>
                 </tr>
