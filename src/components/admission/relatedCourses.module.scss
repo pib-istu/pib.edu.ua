@@ -21,7 +21,7 @@
 .headerCell {
   padding: 15px 10px;
   font-family: 'Trebuchet MS', Arial, Helvetica, sans-serif;
-  font-size: 12px;
+  font-size: 0.75rem;
 
   &:first-child {
     border-top-left-radius: 5px;
@@ -35,7 +35,7 @@
 
 .studyForms {
   font-family: Arial, Helvetica, sans-serif;
-  font-size: 10px;
+  font-size: 0.625rem;
   font-weight: 400;
 }
 
@@ -48,7 +48,7 @@
 
   // With more on the right, the longest words make the table wider than its place on the narrowest page
   padding: 5px 7px 5px 12px;
-  font-size: sizes.growing-text(14px);
+  font-size: sizes.growing-text(0.875rem);
   color: #f69a0b;
   vertical-align: top;
   background-image: url('../../assets/backgrounds/overlay-24.jpg');
@@ -90,7 +90,7 @@
 
 .footnote {
   padding: 15px 20px 0;
-  font-size: sizes.growing-text(14px);
+  font-size: sizes.growing-text(0.875rem);
   font-style: italic;
 }
 

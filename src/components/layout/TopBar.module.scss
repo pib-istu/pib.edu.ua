@@ -48,25 +48,31 @@
   // Hangs out of the bar, over the header that follows it
   z-index: 999;
   min-width: 156px;
-  height: 29px;
+  height: 1.8125rem;
   padding: 0;
   margin-right: 100px;
   overflow: hidden;
   cursor: pointer;
   background-color: transparent;
   border: 0;
+
+  // Starts at the edge of the window
+  outline-offset: -2px;
   display: flex;
   align-items: flex-start;
 
   text-decoration: none;
   text-transform: uppercase;
   font:
-    700 12px / 1.083 'PT Sans',
+    700 0.75rem / 1.083 'PT Sans',
     sans-serif;
 }
 
 .tab {
   position: relative;
+
+  // Below the focus outline of the button
+  z-index: -1;
   isolation: isolate;
   display: flex;
   transition:
@@ -81,7 +87,7 @@
 
   // The right padding reserves room for the calendar, even with a longer label.
   min-width: 98px;
-  height: 19px;
+  height: 1.1875rem;
   padding: 2px 31.5px 2px 12.5px;
   margin-inline: 8px 4px;
   color: #e4e4e4;

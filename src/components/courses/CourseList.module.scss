@@ -15,6 +15,9 @@
   text-decoration: none;
   background-image: url('../../assets/backgrounds/noise.jpg');
 
+  // The narrowest page ends at the edge of the window
+  outline-offset: -2px;
+
   &:hover:not(:disabled),
   &:focus {
     background-image: url('../../assets/backgrounds/overlay-37.jpg');
@@ -25,7 +28,7 @@
 .title {
   // Wrapped lines start under the name, not under its code of three digits
   padding-left: 1.9em;
-  font-size: 18px;
+  font-size: 1.125rem;
   text-indent: -1.9em;
   text-wrap: balance;
 }
@@ -49,5 +52,5 @@
   color: #fbd291;
   text-decoration: underline;
 
-  @include chevron.link(18px, #fbd291);
+  @include chevron.link(1.125rem, #fbd291);
 }

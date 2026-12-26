@@ -1,6 +1,16 @@
 .root {
   display: grid;
   grid-template-columns: auto 1fr;
+
+  // Bigger text in the browser leaves too little room in a table. Its narrowest place on desktop is 40.5em wide
+  // with the usual text size, and everything fits there
+  @container not (min-width: 40em) {
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: anywhere;
+
+    // Fits most words. Without it, the table gives this room to the arrow between the courses
+    min-width: 8em;
+  }
 }
 
 .code {

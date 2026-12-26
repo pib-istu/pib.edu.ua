@@ -19,11 +19,11 @@ export const Default: Story = {
 
     // At equal stacking levels the panel's ::after paints over the illustrations.
     const face = getComputedStyle(panel, '::after')
-    const columns = panel.querySelectorAll(`.${styles.action}`)
+    const texts = panel.querySelectorAll(`.${styles.actionText}`)
 
-    await expect(columns).toHaveLength(3)
-    for (const column of columns) {
-      const illustration = getComputedStyle(column, '::before')
+    await expect(texts).toHaveLength(3)
+    for (const text of texts) {
+      const illustration = getComputedStyle(text, '::before')
 
       await expect(Number(illustration.zIndex)).toBeGreaterThan(
         Number(face.zIndex),

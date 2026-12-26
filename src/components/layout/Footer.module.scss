@@ -148,7 +148,7 @@
 .title {
   min-height: 28px;
   padding-top: 10px;
-  font-size: 18px;
+  font-size: 1.125rem;
   color: #fbd291;
   border-bottom: 1px dashed #737873;
 }
@@ -166,7 +166,7 @@
   }
 
   .contacts & {
-    padding: 30px 0 36px;
+    padding: 30px 0 31px;
     margin-top: 11px;
     color: #f69a0b;
     text-align: center;
@@ -182,7 +182,7 @@
 
 .text {
   padding-bottom: 10px;
-  line-height: 18px;
+  line-height: 1.125rem;
   color: #f69a0b;
 
   &:last-child {
@@ -200,14 +200,18 @@
 
 .phone {
   padding-bottom: 1px;
-  font-size: 30px;
+  font-size: 1.875rem;
   font-weight: 700;
-  line-height: 33px;
+  line-height: 2.0625rem;
 }
 
 .contact {
   padding: 5px 0 0;
-  line-height: 8px;
+  line-height: 1.125rem;
+
+  & + & {
+    padding-top: 0;
+  }
 }
 
 .contactLink {
@@ -298,14 +302,14 @@
 
 .copyright {
   padding-top: 30px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   text-align: center;
 }
 
 .homeLink {
-  font-size: 17px;
+  font-size: 1.0625rem;
   font-weight: 700;
-  line-height: 24px;
+  line-height: 1.5rem;
   color: #b7bcc7;
   text-transform: uppercase;
   text-decoration: none;
@@ -331,6 +335,6 @@
 
 .menuLink {
   font-family: Arial, Helvetica, sans-serif;
-  font-size: 12px;
+  font-size: 0.75rem;
   text-decoration: none;
 }

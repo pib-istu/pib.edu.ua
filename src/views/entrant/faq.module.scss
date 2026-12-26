@@ -9,13 +9,13 @@
 
 .introText {
   padding-bottom: 10px;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .question {
   display: grid;
   grid-template-rows: auto 1fr;
-  grid-template-columns: 56px minmax(0, 1fr);
+  grid-template-columns: 3.5rem minmax(0, 1fr);
   column-gap: 25px;
 
   // Keeps short answers apart
@@ -29,7 +29,7 @@
 
 .number {
   grid-row: span 2;
-  font-size: 50px;
+  font-size: 3.125rem;
   font-weight: 700;
   color: #fbd291;
   text-align: right;
@@ -38,8 +38,8 @@
 .title {
   padding: 7px 0 10px;
   margin: 0;
-  font-size: 17px;
-  line-height: 26px;
+  font-size: 1.0625rem;
+  line-height: 1.625rem;
   color: #f69a0b;
 
   @include sizes.when-growing {

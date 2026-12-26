@@ -1,5 +1,6 @@
 .root {
   display: flex;
+  gap: 20px;
   justify-content: space-between;
   padding: 27px 101px 0 36px;
 }
@@ -19,14 +20,14 @@
 
 .title {
   display: block;
-  font-size: 23px;
+  font-size: 1.4375rem;
   font-weight: 700;
   text-transform: uppercase;
 }
 
 .subtitle {
   padding-left: 1px;
-  font-size: 10px;
+  font-size: 0.625rem;
   text-transform: uppercase;
 }
 
@@ -42,7 +43,7 @@
 
 .phone {
   padding-top: 16px;
-  font-size: 28px;
+  font-size: 1.75rem;
   font-weight: 700;
   line-height: 1.1;
   white-space: nowrap;

@@ -84,7 +84,7 @@ $icon-shadow: drop-shadow(0 0 3px rgb(0 0 0 / 16%));
   position: relative;
   isolation: isolate;
   padding: 25px 14px 22px $icon-space;
-  font-size: 17px;
+  font-size: 1.0625rem;
   color: #cedcef;
   text-decoration: none;
 
@@ -183,8 +183,8 @@ $icon-shadow: drop-shadow(0 0 3px rgb(0 0 0 / 16%));
 .title {
   display: block;
   padding-bottom: 5px;
-  font-size: 19px;
-  line-height: 18px;
+  font-size: 1.1875rem;
+  line-height: 1.125rem;
   color: #f69a0b;
   text-transform: uppercase;
 }
@@ -195,7 +195,7 @@ $icon-shadow: drop-shadow(0 0 3px rgb(0 0 0 / 16%));
   // Balancing splits only text that wraps, so keep this narrower than the
   // shortest text.
   max-width: 240px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   line-height: 1.308;
   text-wrap: balance;
   color: #7fa1be;

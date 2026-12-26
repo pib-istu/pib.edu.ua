@@ -15,11 +15,11 @@
 .backLink {
   display: block;
   padding: 16px 26px 14px 35px;
-  line-height: 18px;
+  line-height: 1.125rem;
   color: #fbd291;
   text-decoration: none;
 
-  @include chevron.bullet(14px, 18px);
+  @include chevron.bullet(0.875rem, 1.125rem);
 
   &:hover:not(:disabled),
   &:focus {
