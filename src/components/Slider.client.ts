@@ -64,6 +64,7 @@ export class Slider {
       this.#width = frame.clientWidth
       // Visitors can scroll before the script starts
       this.#setCurrent(this.#nearestIndex)
+
       // Slides are measured later, and until then the frame would grow to the highest one
       if (this.#isFitted) frame.style.height = `${frame.offsetHeight}px`
     } else this.#start()

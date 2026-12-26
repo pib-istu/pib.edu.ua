@@ -35,7 +35,7 @@ describe('every page', () => {
           href !== `#${content.id}` ||
           !content.querySelector('h1') ||
           // The side menu marks the open page
-          content.querySelector('[aria-current]')
+          content.querySelector('a[aria-current]')
         )
       }).map(({ pathname }) => pathname),
     ).toEqual([])
